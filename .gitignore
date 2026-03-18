@@ -52,3 +52,5 @@ wp-content/plugins/*/
 
 # Virtual environments
 venv/
+repomix-output.xml
+.build-cache/*

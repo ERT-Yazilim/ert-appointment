@@ -27,9 +27,15 @@ final class AdminProviderApiController {
 		private readonly ProviderRepository $providers
 	) {}
 
-	// ── List ──────────────────────────────────────────────────────────────
+	private function isProActive(): bool {
+		return (bool) apply_filters('erta_is_pro_active', false);
+	}
 
+	// ── List ──────────────────────────────────────────────────────────────
 	public function index( WP_REST_Request $request ): WP_REST_Response {
+		if (! $this->isProActive()) {
+			return new WP_REST_Response(array('items' => [], 'total' => 0));
+		}
 		$departmentId = $request->get_param( 'department_id' )
 			? (int) $request->get_param( 'department_id' )
 			: null;
@@ -47,8 +53,10 @@ final class AdminProviderApiController {
 	}
 
 	// ── Create ────────────────────────────────────────────────────────────
-
 	public function create( WP_REST_Request $request ): WP_REST_Response {
+		if (! $this->isProActive()) {
+			return new WP_REST_Response(array('error' => __('Providers management is available in Pro.', 'ert-appointment')), 403);
+		}
 		$data   = $this->extractFields( $request );
 		$errors = $this->validate( $data );
 
@@ -78,8 +86,10 @@ final class AdminProviderApiController {
 	}
 
 	// ── Update ────────────────────────────────────────────────────────────
-
 	public function update( WP_REST_Request $request ): WP_REST_Response {
+		if (! $this->isProActive()) {
+			return new WP_REST_Response(array('error' => __('Providers management is available in Pro.', 'ert-appointment')), 403);
+		}
 		$id       = (int) $request->get_param( 'id' );
 		$provider = $this->providers->findById( $id );
 
@@ -113,8 +123,10 @@ final class AdminProviderApiController {
 	}
 
 	// ── Delete (soft) ─────────────────────────────────────────────────────
-
 	public function delete( WP_REST_Request $request ): WP_REST_Response {
+		if (! $this->isProActive()) {
+			return new WP_REST_Response(array('error' => __('Providers management is available in Pro.', 'ert-appointment')), 403);
+		}
 		$id       = (int) $request->get_param( 'id' );
 		$provider = $this->providers->findById( $id );
 
@@ -143,8 +155,10 @@ final class AdminProviderApiController {
 	}
 
 	// ── User assignments ──────────────────────────────────────────────────
-
 	public function listUsers( WP_REST_Request $request ): WP_REST_Response {
+		if (! $this->isProActive()) {
+			return new WP_REST_Response(array('items' => []));
+		}
 		$id    = (int) $request->get_param( 'id' );
 		$users = $this->getAssignedUsers( $id );
 
@@ -152,6 +166,9 @@ final class AdminProviderApiController {
 	}
 
 	public function assignUser( WP_REST_Request $request ): WP_REST_Response {
+		if (! $this->isProActive()) {
+			return new WP_REST_Response(array('error' => __('Providers management is available in Pro.', 'ert-appointment')), 403);
+		}
 		$id     = (int) $request->get_param( 'id' );
 		$userId = (int) ( $request->get_param( 'user_id' ) ?? 0 );
 		$role   = sanitize_key( $request->get_param( 'role' ) ?? 'staff' );
@@ -178,6 +195,9 @@ final class AdminProviderApiController {
 	}
 
 	public function removeUser( WP_REST_Request $request ): WP_REST_Response {
+		if (! $this->isProActive()) {
+			return new WP_REST_Response(array('error' => __('Providers management is available in Pro.', 'ert-appointment')), 403);
+		}
 		$id     = (int) $request->get_param( 'id' );
 		$userId = (int) $request->get_param( 'user_id' );
 
@@ -187,7 +207,6 @@ final class AdminProviderApiController {
 	}
 
 	// ── Helpers ───────────────────────────────────────────────────────────
-
 	private function extractFields( WP_REST_Request $request ): array {
 		return array(
 			'department_id' => (int) ( $request->get_param( 'department_id' ) ?? 0 ) ?: null,
@@ -237,7 +256,6 @@ final class AdminProviderApiController {
 		// Attach department name for display.
 		if ( $p->departmentId ) {
 			global $wpdb;
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional lookup on plugin table.
 			$row['department_name'] = $wpdb->get_var(
 				$wpdb->prepare(
 					"SELECT name FROM {$wpdb->prefix}erta_departments WHERE id = %d",
@@ -251,32 +269,28 @@ final class AdminProviderApiController {
 
 	private function getAssignedUsers( int $providerId ): array {
 		global $wpdb;
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional join for provider-user mapping.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT pu.user_id, pu.role, u.display_name, u.user_email
-             FROM {$wpdb->prefix}erta_provider_users pu
-             JOIN {$wpdb->users} u ON u.ID = pu.user_id
-             WHERE pu.provider_id = %d
-             ORDER BY pu.role ASC, u.display_name ASC",
+				 FROM {$wpdb->prefix}erta_provider_users pu
+				 JOIN {$wpdb->users} u ON u.ID = pu.user_id
+				 WHERE pu.provider_id = %d
+				 ORDER BY pu.role ASC, u.display_name ASC",
 				$providerId
 			),
 			ARRAY_A
 		);
-
 		return $rows ?: array();
 	}
 
 	private function hasUpcomingAppointments( int $providerId ): bool {
 		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional count query for safe delete guard.
 		return (bool) $wpdb->get_var(
 			$wpdb->prepare(
 				"SELECT COUNT(*) FROM {$wpdb->prefix}erta_appointments
-             WHERE provider_id = %d
-               AND status IN ('pending','confirmed')
-               AND start_datetime > NOW()",
+				 WHERE provider_id = %d
+				   AND status IN ('pending','confirmed')
+				   AND start_datetime > NOW()",
 				$providerId
 			)
 		);
