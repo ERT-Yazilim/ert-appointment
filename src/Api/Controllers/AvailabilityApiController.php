@@ -45,6 +45,9 @@ final class AvailabilityApiController {
 		$slots = $this->availabilityService->getAvailableSlots( $providerId, $date );
 		$config = $this->resolveMetaConfig( $providerId );
 
+		// Debug: Log slots data before sending to frontend
+		error_log("ERT Debug - Slots API Response: Provider {$providerId}, Date {$dateStr}, Slot Count: " . count($slots));
+
 		return new WP_REST_Response(
 			array(
 				'date'  => $dateStr,
@@ -84,6 +87,9 @@ final class AvailabilityApiController {
 
 		$calendar = $this->availabilityService->getAvailabilityCalendar( $providerId, $from, $to );
 		$config = $this->resolveMetaConfig( $providerId );
+
+		// Debug: Log calendar data before sending to frontend
+		error_log("ERT Debug - API Response: Provider {$providerId}, Calendar: " . print_r($calendar, true));
 
 		return new WP_REST_Response(
 			array(

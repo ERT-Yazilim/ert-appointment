@@ -83,11 +83,16 @@ const daysInMonth = computed(() => {
     const pad  = (v) => String(v).padStart(2, '0');
     const date = `${currentYear.value}-${pad(currentMonth.value)}-${pad(n)}`;
     const d    = new Date(currentYear.value, currentMonth.value - 1, n);
+    const isAvailable = props.availableDates.includes(date) && d >= today;
+
+    // Debug: Log availability for each date
+    console.log(`ERT Debug - Date ${date}, Available: ${isAvailable}, AvailableDates:`, props.availableDates);
+
     return {
       dayNumber: n,
       date,
       isToday:   date === formatDate(today),
-      available: props.availableDates.includes(date) && d >= today,
+      available: isAvailable,
     };
   });
 });

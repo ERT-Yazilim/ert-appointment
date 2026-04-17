@@ -78,7 +78,11 @@ final class AvailabilityService {
 				)
 				: $config->workingHoursForDay( $dayOfWeek );
 
+				// Debug: Log working hours data
+				error_log("ERT Debug - Provider {$providerId}, Date {$dateStr}, Day {$dayOfWeek}, Hours: " . print_r($hours, true));
+
 				if ( $hours === null || ! ( $hours['open'] ?? true ) ) {
+					error_log("ERT Debug - Non-working day or null hours for Provider {$providerId}, Date {$dateStr}");
 					return array(); // Non-working day.
 				}
 
@@ -86,7 +90,9 @@ final class AvailabilityService {
 				$breaks = $this->loadBreaks( $providerId, $date, $config, $dayOfWeek );
 
 				// --- Load booked blocks. ---
-				$bookedBlocks = $this->appointmentRepository->findBookedBlocks( $providerId, $date );
+				$config = $this->resolveAvailabilityConfig( $providerId );
+				$departmentId = $config->departmentId();
+				$bookedBlocks = $this->appointmentRepository->findBookedBlocks( $providerId, $date, $departmentId );
 
 				$bookedBlocksForGenerator = $slotCapacity > 1 ? array() : $bookedBlocks;
 
@@ -104,14 +110,23 @@ final class AvailabilityService {
 					bookedBlocks:   $bookedBlocksForGenerator,
 				);
 
+				error_log("ERT Debug - Slot Capacity Check: Capacity = {$slotCapacity}, Total slots before filter = " . count($slots));
+
 				if ( $slotCapacity > 1 ) {
+					error_log("ERT Debug - Using capacity-based filtering (capacity > 1)");
 					$bookedCountByTime = $this->countBookedStartsByTime( $bookedBlocks );
+					$slotsBefore = count($slots);
 					$slots = array_values(
 						array_filter(
 							$slots,
 							static fn( TimeSlot $slot ): bool => ( $bookedCountByTime[ $slot->time ] ?? 0 ) < $slotCapacity
 						)
 					);
+					error_log("ERT Debug - Slots after capacity filter: {$slotsBefore} -> " . count($slots));
+				} else {
+					error_log("ERT Debug - Using booked blocks for generator (capacity = 1)");
+					// For capacity = 1, booked blocks should prevent double booking
+					error_log("ERT Debug - Booked blocks for generator: " . count($bookedBlocksForGenerator));
 				}
 
 				/**
@@ -143,6 +158,8 @@ final class AvailabilityService {
 
 		$enabled = (bool) apply_filters( 'erta_enable_slot_capacity', false, $providerId, $dateStr, $capacity );
 
+		error_log("ERT Debug - Slot Capacity: Provider {$providerId}, Date {$dateStr}, Config Capacity: {$capacity}, Enabled: " . ($enabled ? 'true' : 'false') . ", Final: " . ($enabled ? $capacity : 1));
+
 		return $enabled ? $capacity : 1;
 	}
 
@@ -152,6 +169,8 @@ final class AvailabilityService {
 	 */
 	private function countBookedStartsByTime( array $bookedBlocks ): array {
 		$counts = array();
+
+		error_log("ERT Debug - Booked blocks count: " . count($bookedBlocks));
 
 		foreach ( $bookedBlocks as $block ) {
 			if ( ! isset( $block['start'] ) || ! ( $block['start'] instanceof DateTimeImmutable ) ) {
@@ -196,12 +215,20 @@ final class AvailabilityService {
 		$current = $from->setTime( 0, 0, 0 );
 		$end     = $to->setTime( 0, 0, 0 );
 
+		error_log("ERT Debug - getAvailabilityCalendar: Provider {$providerId}, From {$from->format('Y-m-d')}, To {$to->format('Y-m-d')}");
+
 		while ( $current <= $end ) {
-			$slots                                 = $this->getAvailableSlots( $providerId, $current );
-			$result[ $current->format( 'Y-m-d' ) ] = count( $slots );
-			$current                               = $current->modify( '+1 day' );
+			$slots = $this->getAvailableSlots( $providerId, $current );
+			$slotCount = count( $slots );
+			$dateStr = $current->format( 'Y-m-d' );
+
+			error_log("ERT Debug - Date {$dateStr}, Slots: {$slotCount}");
+
+			$result[ $dateStr ] = $slotCount;
+			$current = $current->modify( '+1 day' );
 		}
 
+		error_log("ERT Debug - Final Calendar Result: " . print_r($result, true));
 		return $result;
 	}
 
@@ -225,6 +252,13 @@ final class AvailabilityService {
 			array( 'department', $config->departmentId() ),
 			array( 'global', null ),
 		);
+
+		// Handle providerId=0 for global availability (general/department modes)
+		if ( $providerId === 0 ) {
+			$scopes = array(
+				array( 'global', null ),
+			);
+		}
 
 		foreach ( $scopes as [$scope, $scopeId] ) {
 			if ( $scopeId === null && $scope !== 'global' ) {
@@ -266,6 +300,13 @@ final class AvailabilityService {
 			array( 'department', $config->departmentId() ),
 			array( 'provider', $providerId ),
 		);
+
+		// Handle providerId=0 for global availability (general/department modes)
+		if ( $providerId === 0 ) {
+			$scopeParts = array(
+				array( 'global', null ),
+			);
+		}
 
 		$allBreaks = array();
 

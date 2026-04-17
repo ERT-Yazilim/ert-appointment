@@ -213,13 +213,72 @@ final class ResolvedConfig {
 	}
 
 	/**
-	 * Returns working hours for a given ISO day of week (1=Monday…7=Sunday).
+	 * Returns working hours for a given ISO day of week (1=Monday...7=Sunday).
 	 * Returns null if the day is not configured.
 	 */
 	public function workingHoursForDay( int $dayOfWeek ): ?array {
-		$hours = $this->settings['default_working_hours'] ?? array();
+		// First try to load from working_hours table (admin panel settings)
+		$workingHours = $this->loadWorkingHoursFromTable( $dayOfWeek );
+		if ( $workingHours !== null ) {
+			return $workingHours;
+		}
 
+		// Fallback to settings (for backward compatibility)
+		$hours = $this->settings['default_working_hours'] ?? array();
 		return $hours[ $dayOfWeek ] ?? null;
+	}
+
+	/**
+	 * Loads working hours from the working_hours table with proper scope resolution.
+	 * Priority: provider > department > global.
+	 *
+	 * @return array<string, mixed>|null
+	 */
+	private function loadWorkingHoursFromTable( int $dayOfWeek ): ?array {
+		global $wpdb;
+		$table = $wpdb->prefix . 'erta_working_hours';
+
+		// Determine scope based on context
+		$scopes = array();
+
+		// If we have a department context, add it
+		if ( $this->departmentId !== null ) {
+			$scopes[] = array( 'department', $this->departmentId );
+		}
+
+		// Always include global as fallback
+		$scopes[] = array( 'global', null );
+
+		foreach ( $scopes as [$scope, $scopeId] ) {
+			$scopeIdValue = $scopeId === null ? 0 : $scopeId;
+
+			$row = $wpdb->get_row(
+				$wpdb->prepare(
+					'SELECT * FROM %i
+                     WHERE scope = %s AND scope_id = %d AND day_of_week = %d
+                     LIMIT 1',
+					$table,
+					$scope,
+					$scopeIdValue,
+					$dayOfWeek
+				)
+			);
+
+			// Convert object to array if needed
+			if ( $row !== null && is_object( $row ) ) {
+				$row = json_decode( json_encode( $row ), true );
+			}
+
+			if ( $row !== null ) {
+				return array(
+					'open'  => (bool) $row['is_open'],
+					'start' => $row['open_time'],
+					'end'   => $row['close_time'],
+				);
+			}
+		}
+
+		return null;
 	}
 
 	/**

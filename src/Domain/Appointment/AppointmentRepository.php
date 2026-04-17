@@ -41,7 +41,7 @@ interface AppointmentRepository {
 	 *
 	 * @return list<array{start: DateTimeImmutable, end: DateTimeImmutable}>
 	 */
-	public function findBookedBlocks( int $providerId, DateTimeImmutable $date ): array;
+	public function findBookedBlocks( int $providerId, DateTimeImmutable $date, ?int $departmentId = null ): array;
 
 	/**
 	 * Returns appointments for a customer email (all time).

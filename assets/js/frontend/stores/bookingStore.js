@@ -250,6 +250,15 @@ export const useBookingStore = defineStore('booking', () => {
             return;
         }
 
+        // Debug: Log API response
+        console.log('ERT Debug - Calendar API Response:', {
+            providerId,
+            from,
+            to,
+            availability: data?.availability,
+            meta: data?.meta
+        });
+
         calendar.value = { ...calendar.value, ...(data?.availability ?? {}) };
         bookingMeta.value = { ...bookingMeta.value, ...(data?.meta ?? {}) };
     }
@@ -258,8 +267,30 @@ export const useBookingStore = defineStore('booking', () => {
         await ensureProviderCandidatesLoaded();
         const candidates = providerCandidates();
 
+        // Handle case where no specific provider is selected (general/department modes)
         if (candidates.length === 0) {
-            calendar.value = {};
+            // For general/department modes, use providerId=0 or null to get global availability
+            const pad = (value) => String(value).padStart(2, '0');
+            const from = `${year}-${pad(month)}-01`;
+            const lastDay = new Date(year, month, 0).getDate();
+            const to = `${year}-${pad(month)}-${pad(lastDay)}`;
+
+            // Try to get global availability (providerId=0)
+            const { data, error: err } = await api.getCalendar(0, from, to);
+            if (err) {
+                error.value = err;
+                return;
+            }
+
+            console.log('ERT Debug - General/Department mode calendar response:', {
+                from,
+                to,
+                availability: data?.availability,
+                meta: data?.meta
+            });
+
+            calendar.value = { ...calendar.value, ...(data?.availability ?? {}) };
+            bookingMeta.value = { ...bookingMeta.value, ...(data?.meta ?? {}) };
             return;
         }
 
@@ -288,9 +319,15 @@ export const useBookingStore = defineStore('booking', () => {
         loading.value = true;
         slots.value = [];
 
+        // Debug: Log slot request
+        console.log('ERT Debug - Loading slots for provider:', providerId, 'date:', date);
+
         const { data, error: err } = await api.getSlots(providerId, date);
 
         loading.value = false;
+
+        // Debug: Log slot response
+        console.log('ERT Debug - Slots API Response:', { data, error: err });
 
         if (err) {
             error.value = err;
@@ -305,8 +342,23 @@ export const useBookingStore = defineStore('booking', () => {
         await ensureProviderCandidatesLoaded();
         const candidates = providerCandidates();
 
+        // Handle case where no specific provider is selected (general/department modes)
         if (candidates.length === 0) {
-            slots.value = [];
+            // For general/department modes, use providerId=0 to get global slots
+            console.log('ERT Debug - Loading slots for general/department mode, providerId=0, date:', date);
+
+            const { data, error: err } = await api.getSlots(0, date);
+
+            console.log('ERT Debug - General/Department mode slots response:', { data, error: err });
+
+            if (err) {
+                error.value = err;
+                slots.value = [];
+                return;
+            }
+
+            slots.value = data?.slots ?? [];
+            bookingMeta.value = { ...bookingMeta.value, ...(data?.meta ?? {}) };
             return;
         }
 

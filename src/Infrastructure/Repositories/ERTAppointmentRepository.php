@@ -82,25 +82,88 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 		return array_map( fn( $row ) => Appointment::fromRow( $row ), $rows );
 	}
 
-	public function findBookedBlocks( int $providerId, DateTimeImmutable $date ): array {
+	public function findBookedBlocks( int $providerId, DateTimeImmutable $date, ?int $departmentId = null ): array {
 		global $wpdb;
 
 		$table   = $this->table();
 		$dateStr = $date->format( 'Y-m-d' );
 
+		error_log("ERT Debug - findBookedBlocks: Provider {$providerId}, Department {$departmentId}, Date {$dateStr}");
+
+		// Handle different booking modes
+		if ( $providerId === 0 ) {
+			if ( $departmentId !== null ) {
+				// Department mode (without provider): check specific department_id with NULL provider_id
+				error_log("ERT Debug - findBookedBlocks: Department mode - checking department_id {$departmentId} with NULL provider_id for Date {$dateStr}");
 				$rows = $wpdb->get_results(
-						$wpdb->prepare(
-								'SELECT start_datetime, end_datetime FROM %i
-								 WHERE provider_id = %d
-									 AND DATE(start_datetime) = %s
-									 AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
-								 ORDER BY start_datetime ASC',
-								$table,
-								$providerId,
-								$dateStr
-						),
-						ARRAY_A
-				);
+								$wpdb->prepare(
+										'SELECT start_datetime, end_datetime FROM %i
+										 WHERE department_id = %d
+										 AND provider_id IS NULL
+										 AND DATE(start_datetime) = %s
+										 AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
+										 ORDER BY start_datetime ASC',
+										$table,
+										$departmentId,
+										$dateStr
+								),
+								ARRAY_A
+						);
+			} else {
+				// General mode: check appointments with NULL provider_id OR any provider_id
+				error_log("ERT Debug - findBookedBlocks: General mode - checking NULL provider_id and all providers for Date {$dateStr}");
+				$rows = $wpdb->get_results(
+								$wpdb->prepare(
+										'SELECT start_datetime, end_datetime FROM %i
+										 WHERE DATE(start_datetime) = %s
+										 AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
+										 ORDER BY start_datetime ASC',
+										$table,
+										$dateStr
+								),
+								ARRAY_A
+						);
+			}
+		} else {
+			// Provider-based modes: check specific provider_id
+			if ( $departmentId !== null ) {
+				// Department with provider mode: check both provider_id and department_id
+				error_log("ERT Debug - findBookedBlocks: Department with provider mode - checking provider_id {$providerId} and department_id {$departmentId} for Date {$dateStr}");
+				$rows = $wpdb->get_results(
+								$wpdb->prepare(
+										'SELECT start_datetime, end_datetime FROM %i
+										 WHERE provider_id = %d
+										 AND department_id = %d
+										 AND DATE(start_datetime) = %s
+										 AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
+										 ORDER BY start_datetime ASC',
+										$table,
+										$providerId,
+										$departmentId,
+										$dateStr
+								),
+								ARRAY_A
+						);
+			} else {
+				// Provider-based mode: check only provider_id
+				error_log("ERT Debug - findBookedBlocks: Provider-based mode - checking provider_id {$providerId} for Date {$dateStr}");
+				$rows = $wpdb->get_results(
+								$wpdb->prepare(
+										'SELECT start_datetime, end_datetime FROM %i
+										 WHERE provider_id = %d
+										 AND DATE(start_datetime) = %s
+										 AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
+										 ORDER BY start_datetime ASC',
+										$table,
+										$providerId,
+										$dateStr
+								),
+								ARRAY_A
+						);
+			}
+		}
+
+		error_log("ERT Debug - findBookedBlocks: Found " . count($rows) . " booked blocks for Provider {$providerId}, Department {$departmentId}, Date {$dateStr}");
 
 		return array_map(
 			fn( $row ) => array(
