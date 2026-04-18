@@ -137,6 +137,8 @@ EXCLUDES=(
     "test-results"
     "WPORG_PRECHECK.md"
     "repomix-output.xml"
+    "repomix-output.md"
+    "repomix-generator.php"
     "*.docx"
     "*.html"
 )

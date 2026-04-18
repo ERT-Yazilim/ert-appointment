@@ -195,6 +195,7 @@ final class AdminFormApiController {
 			'department_label'   => sanitize_text_field( (string) ( $request->get_param( 'department_label' ) ?? '' ) ),
 			'provider_label'     => sanitize_text_field( (string) ( $request->get_param( 'provider_label' ) ?? '' ) ),
 			'ui_styles'          => $this->sanitizeUiStyles( $request->get_param( 'ui_styles' ) ),
+			'enable_search'      => (bool) $request->get_param( 'enable_search' ),
 		);
 	}
 
@@ -281,7 +282,8 @@ final class AdminFormApiController {
 		$row['submit_button_text'] = $this->getSubmitButtonText( isset( $row['id'] ) ? (int) $row['id'] : 0 );
 		$row['department_label'] = $this->getDepartmentLabel( isset( $row['id'] ) ? (int) $row['id'] : 0 );
 		$row['provider_label'] = $this->getProviderLabel( isset( $row['id'] ) ? (int) $row['id'] : 0 );
-		$row['ui_styles'] = $this->getUiStyles( isset( $row['id'] ) ? (int) $row['id'] : 0 );
+		$row['ui_styles']     = $this->getUiStyles( isset( $row['id'] ) ? (int) $row['id'] : 0 );
+		$row['enable_search'] = $this->getEnableSearch( isset( $row['id'] ) ? (int) $row['id'] : 0 );
 		return $row;
 	}
 
@@ -535,6 +537,7 @@ final class AdminFormApiController {
 		$this->persistDepartmentLabel( $formId, (string) ( $data['department_label'] ?? '' ) );
 		$this->persistProviderLabel( $formId, (string) ( $data['provider_label'] ?? '' ) );
 		$this->persistUiStyles( $formId, is_array( $data['ui_styles'] ?? null ) ? $data['ui_styles'] : array() );
+		$this->persistEnableSearch( $formId, (bool) ( $data['enable_search'] ?? false ) );
 	}
 
 	private function deleteExtraMeta( int $formId ): void {
@@ -542,6 +545,32 @@ final class AdminFormApiController {
 		$this->deleteProviderLabel( $formId );
 		$this->deleteUiStyles( $formId );
 	}
+	private function enableSearchOptionKey( int $formId ): string {
+		return 'erta_form_enable_search_' . $formId;
+	}
+
+	private function persistEnableSearch( int $formId, bool $value ): void {
+		if ( $formId <= 0 ) {
+			return;
+		}
+		if ( $this->setExternalMeta( $formId, 'enable_search', $value ) ) {
+			return;
+		}
+		update_option( $this->enableSearchOptionKey( $formId ), $value ? '1' : '0', false );
+	}
+
+	private function getEnableSearch( int $formId ): bool {
+		if ( $formId <= 0 ) {
+			return false;
+		}
+		$externalValue = $this->getExternalMeta( $formId, 'enable_search' );
+		if ( $externalValue !== null ) {
+			return (bool) $externalValue;
+		}
+		$value = get_option( $this->enableSearchOptionKey( $formId ), false );
+		return (bool) $value;
+	}
+
 }
 
 // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching

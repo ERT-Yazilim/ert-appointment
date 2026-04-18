@@ -60,6 +60,14 @@ final class Installer {
 
 		update_option( 'erta_activated_at', current_time( 'mysql' ) );
 
+		// Schedule WP-Cron jobs if not already scheduled.
+		if ( ! wp_next_scheduled( 'erta_send_reminders' ) ) {
+			wp_schedule_event( time(), 'hourly', 'erta_send_reminders' );
+		}
+		if ( ! wp_next_scheduled( 'erta_cleanup_logs' ) ) {
+			wp_schedule_event( time(), 'daily', 'erta_cleanup_logs' );
+		}
+
 		/**
 		 * Fires after the plugin has been activated and tables are ready.
 		 * Extensions (Pro add-on) can hook here to run their own migrations.
@@ -550,6 +558,14 @@ final class Installer {
 			'email_from_address'       => get_option( 'admin_email' ),
 
 			// Misc
+			// Booking flow
+			// provider_only is the safest Lite default: works without departments.
+			'booking_mode'                 => 'provider_only',
+			// For department_no_provider mode:
+			//   'auto' = slot's provider_id is stored internally (not shown to customer)
+			//   'none' = truly provider-less, no provider_id stored at all
+			'dept_provider_assignment_mode' => 'auto',
+
 			'currency'                 => 'USD',
 			'currency_symbol'          => '$',
 			'date_format'              => 'Y-m-d',

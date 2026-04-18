@@ -38,6 +38,7 @@ final class FormApiController {
 				'department_label'   => $this->getDepartmentLabel( $form->id ),
 				'provider_label'     => $this->getProviderLabel( $form->id ),
 				'ui_styles'          => $this->getUiStyles( $form->id ),
+				'enable_search'      => $this->getEnableSearch( $form->id ),
 			)
 		);
 	}
@@ -115,6 +116,18 @@ final class FormApiController {
 	/**
 	 * @return mixed
 	 */
+	private function getEnableSearch( ?int $formId ): bool {
+		if ( ! $formId || $formId <= 0 ) {
+			return false;
+		}
+		$externalValue = $this->getExternalMeta( (int) $formId, 'enable_search' );
+		if ( $externalValue !== null ) {
+			return (bool) $externalValue;
+		}
+		$value = get_option( 'erta_form_enable_search_' . (int) $formId, false );
+		return (bool) $value;
+	}
+
 	private function getExternalMeta( int $formId, string $key ): mixed {
 		return apply_filters( 'erta_form_meta_get', null, $formId, $key );
 	}

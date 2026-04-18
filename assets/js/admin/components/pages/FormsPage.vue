@@ -1,3 +1,4 @@
+
 <!-- FormsPage.vue — Drag-and-drop form builder -->
 <template>
   <div class="erta-page">
@@ -91,6 +92,17 @@
         <div class="erta-form-row">
           <label class="erta-form-label">Person Label</label>
           <input class="erta-input" :disabled="!isPro" v-model="editing.provider_label" placeholder="Select Person" />
+        </div>
+        <div class="erta-form-row">
+          <label class="erta-form-label">
+            {{ t('enableSearch') }}
+            <span class="erta-badge erta-badge--help" style="margin-left:4px;font-size:11px;cursor:help"
+              :title="t('enableSearchHelp')">?</span>
+          </label>
+          <label class="erta-toggle">
+            <input type="checkbox" v-model="editing.enable_search" />
+            <span class="erta-toggle__slider"></span>
+          </label>
         </div>
       </div>
 
@@ -426,6 +438,7 @@ function openNew() {
     submit_button_text: '',
     department_label: '',
     provider_label: '',
+    enable_search: false,
     ui_styles: {
       primary_color: '#2563eb',
       panel_background: '#ffffff',

@@ -1,3 +1,4 @@
+
 <template>
   <div class="erta-page">
     <div class="erta-page-header">
@@ -195,11 +196,24 @@
         <div class="erta-form-row">
           <label>{{ t('bookingMode') }}</label>
           <select class="erta-input" v-model="form.booking_mode">
-            <option value="general">{{ t('bookingModeGeneral') }}</option>
-            <option value="department_no_provider">{{ t('bookingModeDeptOnly') }}</option>
-            <option value="department_with_provider">{{ t('bookingModeDeptProvider') }}</option>
             <option value="provider_only">{{ t('bookingModeProvider') }}</option>
+            <option value="general">{{ t('bookingModeGeneral') }}</option>
+            <option value="department_no_provider" :disabled="!isPro">
+              {{ t('bookingModeDeptOnly') }}{{ !isPro ? ' (' + t('proBadge') + ')' : '' }}
+            </option>
+            <option value="department_with_provider" :disabled="!isPro">
+              {{ t('bookingModeDeptProvider') }}{{ !isPro ? ' (' + t('proBadge') + ')' : '' }}
+            </option>
           </select>
+          <span class="erta-form-hint">{{ bookingModeHints[form.booking_mode] || '' }}</span>
+        </div>
+        <div class="erta-form-row" v-if="form.booking_mode === 'department_no_provider'">
+          <label>{{ t('deptProviderAssignment') }}</label>
+          <select class="erta-input" v-model="form.dept_provider_assignment_mode">
+            <option value="auto">{{ t('deptProviderAuto') }}</option>
+            <option value="none">{{ t('deptProviderNone') }}</option>
+          </select>
+          <span class="erta-form-hint">{{ deptAssignmentHints[form.dept_provider_assignment_mode] || '' }}</span>
         </div>
         <div class="erta-form-row">
           <label>{{ t('appointmentLocation') }}</label>
@@ -568,6 +582,16 @@ const zoomTestResult   = ref(null);  // null | 'ok' | 'fail'
 const restUrl          = window.ertaAdminData?.restUrl ?? '/wp-json/erta/v1/';
 const nonce            = window.ertaAdminData?.nonce   ?? '';
 const isPro            = Boolean(window.ertaAdminData?.isPro);
+const bookingModeHints = {
+  provider_only:            t('bookingModeProviderHint'),
+  general:                  t('bookingModeGeneralHint'),
+  department_no_provider:   t('bookingModeDeptOnlyHint'),
+  department_with_provider: t('bookingModeDeptProviderHint'),
+};
+const deptAssignmentHints = {
+  auto: t('deptProviderAutoHint'),
+  none: t('deptProviderNoneHint'),
+};
 const isActiveProTabLocked = computed(
   () => !isPro && (activeTab.value === 'payment' || activeTab.value === 'integrations')
 );

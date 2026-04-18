@@ -37,11 +37,15 @@ interface AppointmentRepository {
 	): array;
 
 	/**
-	 * Returns booked time blocks for a provider on a given date (for slot calculation).
+	 * Returns booked time blocks for a provider (or provider-less scope) on a given date.
+	 * Used by AvailabilityService to exclude already-booked times from slot generation.
 	 *
+	 * @param int|null $providerId    Specific provider ID, or null/0 for provider-less appointments
+	 *                                 (department_no_provider with assignment = none).
+	 * @param int|null $departmentId  Department ID for department_no_provider mode filtering
 	 * @return list<array{start: DateTimeImmutable, end: DateTimeImmutable}>
 	 */
-	public function findBookedBlocks( int $providerId, DateTimeImmutable $date, ?int $departmentId = null ): array;
+	public function findBookedBlocks( ?int $providerId, DateTimeImmutable $date, ?int $departmentId = null ): array;
 
 	/**
 	 * Returns appointments for a customer email (all time).
@@ -57,6 +61,27 @@ interface AppointmentRepository {
 	 * @return list<Appointment>
 	 */
 	public function findUpcoming( int $limit = 50 ): array;
+
+	/**
+	 * Returns confirmed appointments whose reminder is due within the given window.
+	 *
+	 * Used by the WP-Cron 'erta_send_reminders' job to dispatch 24-hour and
+	 * 1-hour reminder notifications. The implementation must guarantee
+	 * idempotency: an appointment is returned only once per reminder type per
+	 * run. Deduplication is delegated to the notification log — if
+	 * 'appointment_reminder_24h' has already been sent for an appointment it
+	 * will not appear in the list for the 24-hour window.
+	 *
+	 * @param int $windowFromMinutes  Start of the reminder window (minutes from now).
+	 * @param int $windowToMinutes    End of the reminder window (minutes from now).
+	 * @param string $notificationEvent  Event key, e.g. 'appointment_reminder_24h'.
+	 * @return list<Appointment>
+	 */
+	public function findDueReminders(
+		int $windowFromMinutes,
+		int $windowToMinutes,
+		string $notificationEvent
+	): array;
 
 	/**
 	 * Saves (insert or update) an appointment.

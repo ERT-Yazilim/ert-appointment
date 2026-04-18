@@ -82,96 +82,80 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 		return array_map( fn( $row ) => Appointment::fromRow( $row ), $rows );
 	}
 
-	public function findBookedBlocks( int $providerId, DateTimeImmutable $date, ?int $departmentId = null ): array {
+	public function findBookedBlocks( ?int $providerId, DateTimeImmutable $date, ?int $departmentId = null ): array {
 		global $wpdb;
 
 		$table   = $this->table();
 		$dateStr = $date->format( 'Y-m-d' );
 
-		error_log("ERT Debug - findBookedBlocks: Provider {$providerId}, Department {$departmentId}, Date {$dateStr}");
-
-		// Handle different booking modes
-		if ( $providerId === 0 ) {
-			if ( $departmentId !== null ) {
-				// Department mode (without provider): check specific department_id with NULL provider_id
-				error_log("ERT Debug - findBookedBlocks: Department mode - checking department_id {$departmentId} with NULL provider_id for Date {$dateStr}");
-				$rows = $wpdb->get_results(
-								$wpdb->prepare(
-										'SELECT start_datetime, end_datetime FROM %i
-										 WHERE department_id = %d
-										 AND provider_id IS NULL
-										 AND DATE(start_datetime) = %s
-										 AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
-										 ORDER BY start_datetime ASC',
-										$table,
-										$departmentId,
-										$dateStr
-								),
-								ARRAY_A
-						);
-			} else {
-				// General mode: check appointments with NULL provider_id OR any provider_id
-				error_log("ERT Debug - findBookedBlocks: General mode - checking NULL provider_id and all providers for Date {$dateStr}");
-				$rows = $wpdb->get_results(
-								$wpdb->prepare(
-										'SELECT start_datetime, end_datetime FROM %i
-										 WHERE DATE(start_datetime) = %s
-										 AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
-										 ORDER BY start_datetime ASC',
-										$table,
-										$dateStr
-								),
-								ARRAY_A
-						);
-			}
+		// Build the provider filter depending on whether a provider is assigned.
+		//
+		// provider_id > 0: normal provider-scoped booking (provider_only,
+		//   department_with_provider, department_no_provider with mode=auto).
+		//
+		// provider_id = null OR 0: provider-less booking (department_no_provider
+		//   with mode=none). The appointment was stored with provider_id = NULL.
+		//   We match NULL rows so these appointments correctly block their time slot.
+		if ( $providerId !== null && $providerId > 0 ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+			$rows = $wpdb->get_results(
+				$wpdb->prepare(
+					'SELECT start_datetime, end_datetime FROM %i
+					 WHERE provider_id = %d
+					   AND DATE(start_datetime) = %s
+					   AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
+					 ORDER BY start_datetime ASC',
+					$table,
+					$providerId,
+					$dateStr
+				),
+				ARRAY_A
+			);
 		} else {
-			// Provider-based modes: check specific provider_id
-			if ( $departmentId !== null ) {
-				// Department with provider mode: check both provider_id and department_id
-				error_log("ERT Debug - findBookedBlocks: Department with provider mode - checking provider_id {$providerId} and department_id {$departmentId} for Date {$dateStr}");
+			// Provider-less: match rows where provider_id IS NULL.
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+			if ( $departmentId !== null && $departmentId > 0 ) {
+				// With department filtering
 				$rows = $wpdb->get_results(
-								$wpdb->prepare(
-										'SELECT start_datetime, end_datetime FROM %i
-										 WHERE provider_id = %d
-										 AND department_id = %d
-										 AND DATE(start_datetime) = %s
-										 AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
-										 ORDER BY start_datetime ASC',
-										$table,
-										$providerId,
-										$departmentId,
-										$dateStr
-								),
-								ARRAY_A
-						);
+					$wpdb->prepare(
+						'SELECT start_datetime, end_datetime FROM %i
+						 WHERE provider_id IS NULL
+						   AND DATE(start_datetime) = %s
+						   AND department_id = %d
+						   AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
+						 ORDER BY start_datetime ASC',
+						$table,
+						$dateStr,
+						$departmentId
+					),
+					ARRAY_A
+				);
 			} else {
-				// Provider-based mode: check only provider_id
-				error_log("ERT Debug - findBookedBlocks: Provider-based mode - checking provider_id {$providerId} for Date {$dateStr}");
+				// Without department filtering
 				$rows = $wpdb->get_results(
-								$wpdb->prepare(
-										'SELECT start_datetime, end_datetime FROM %i
-										 WHERE provider_id = %d
-										 AND DATE(start_datetime) = %s
-										 AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
-										 ORDER BY start_datetime ASC',
-										$table,
-										$providerId,
-										$dateStr
-								),
-								ARRAY_A
-						);
+					$wpdb->prepare(
+						'SELECT start_datetime, end_datetime FROM %i
+						 WHERE provider_id IS NULL
+						   AND DATE(start_datetime) = %s
+						   AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
+						 ORDER BY start_datetime ASC',
+						$table,
+						$dateStr
+					),
+					ARRAY_A
+				);
 			}
 		}
 
-		error_log("ERT Debug - findBookedBlocks: Found " . count($rows) . " booked blocks for Provider {$providerId}, Department {$departmentId}, Date {$dateStr}");
-
-		return array_map(
+		$blocks = array_map(
 			fn( $row ) => array(
 				'start' => new DateTimeImmutable( $row['start_datetime'] ),
 				'end'   => new DateTimeImmutable( $row['end_datetime'] ),
 			),
-			$rows
+			$rows ?: array()
 		);
+
+		return $blocks;
 	}
 
 	public function findByCustomerEmail( string $email, ?array $statuses = null ): array {
@@ -508,6 +492,57 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 	// -------------------------------------------------------------------------
 	// Query builder helpers
 	// -------------------------------------------------------------------------
+
+	/**
+	 * Returns confirmed appointments whose reminder is due within the given window.
+	 *
+	 * Deduplication: skips appointments for which the given event has already
+	 * been logged in erta_notification_logs (sent or failed — both count).
+	 *
+	 * @param int    $windowFromMinutes  Lower bound — minutes from now until start (inclusive).
+	 * @param int    $windowToMinutes    Upper bound — minutes from now until start (inclusive).
+	 * @param string $notificationEvent  e.g. 'appointment_reminder_24h'.
+	 * @return list<Appointment>
+	 */
+	public function findDueReminders(
+		int $windowFromMinutes,
+		int $windowToMinutes,
+		string $notificationEvent
+	): array {
+		global $wpdb;
+		$table = $this->table();
+		$logs  = $wpdb->prefix . 'erta_notification_logs';
+
+		$from = current_time( 'mysql', false );
+		// Add window bounds to now.
+		$windowStart = gmdate( 'Y-m-d H:i:s', time() + $windowFromMinutes * 60 );
+		$windowEnd   = gmdate( 'Y-m-d H:i:s', time() + $windowToMinutes   * 60 );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional cron read on plugin table.
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT a.* FROM %i a
+				 WHERE a.status = \'confirmed\'
+				   AND a.start_datetime >= %s
+				   AND a.start_datetime <= %s
+				   AND NOT EXISTS (
+						SELECT 1 FROM %i l
+						 WHERE l.appointment_id = a.id
+						   AND l.event_type = %s
+				   )
+				 ORDER BY a.start_datetime ASC
+				 LIMIT 200',
+				$table,
+				$windowStart,
+				$windowEnd,
+				$logs,
+				$notificationEvent
+			),
+			ARRAY_A
+		);
+
+		return array_map( fn( $row ) => Appointment::fromRow( $row ), $rows ?: array() );
+	}
 
 }
 

@@ -99,9 +99,26 @@ final class WorkingHoursApiController {
 			ARRAY_A
 		);
 
-		// If no records exist yet, return empty array
-		// (frontend will show defaults; user saves to create records).
-		return new WP_REST_Response( array_values( $rows ?: array() ) );
+		// If no records exist yet, return empty array so the frontend
+		// shows buildDefaultHours() — which the user can then save.
+		if ( empty( $rows ) ) {
+			return new WP_REST_Response( array() );
+		}
+
+		// Normalise row types for the Vue frontend:
+		// is_open stored as INT 0/1 in MySQL — must be cast to bool so
+		// v-model on a checkbox binds correctly (strict boolean comparison).
+		$normalised = array_map(
+			static function ( array $row ): array {
+				$row['is_open']    = (bool) (int) $row['is_open'];
+				$row['day_of_week'] = (int) $row['day_of_week'];
+				// open_time / close_time stay as strings — Vue uses them directly.
+				return $row;
+			},
+			$rows
+		);
+
+		return new WP_REST_Response( array_values( $normalised ) );
 	}
 
 	public function saveHours( WP_REST_Request $request ): WP_REST_Response {

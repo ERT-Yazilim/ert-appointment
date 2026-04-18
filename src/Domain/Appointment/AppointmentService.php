@@ -50,10 +50,21 @@ final class AppointmentService {
 	 */
 	public function book( BookAppointmentDTO $dto ): Appointment {
 		// 1. Re-check availability (race condition guard).
-		$this->assertSlotAvailable( $dto->resolvedProviderId, $dto->startDatetime, $dto->durationMinutes );
+		// In provider-less mode (resolvedProviderId = 0), slot collision cannot
+		// be checked against a specific provider — skip the assertion.
+		if ( $dto->resolvedProviderId > 0 ) {
+			$this->assertSlotAvailable( $dto->resolvedProviderId, $dto->startDatetime, $dto->durationMinutes );
+		}
 
 		// 2. Resolve settings for price / arrival buffer.
-		$config = $this->settings->resolveForProvider( $dto->resolvedProviderId );
+		if ( $dto->resolvedProviderId > 0 ) {
+			$config = $this->settings->resolveForProvider( $dto->resolvedProviderId );
+		} elseif ( $dto->departmentId !== null ) {
+			$config = $this->settings->resolveForDepartment( $dto->departmentId );
+		} else {
+			$globalSettings = $this->settings->getAll( 'global', null );
+			$config = new \ERTAppointment\Settings\ResolvedConfig( $globalSettings, null );
+		}
 
 		// 3. Build entity.
 		$appointment = Appointment::create( $dto );
@@ -259,6 +270,49 @@ final class AppointmentService {
 		$appointment = $appointment->withStatus( AppointmentStatus::NoShow );
 
 		return $this->repository->save( $appointment );
+	}
+
+	// -------------------------------------------------------------------------
+	// WP-Cron: reminder dispatch
+	// -------------------------------------------------------------------------
+
+	/**
+	 * Dispatches due appointment reminders.
+	 *
+	 * Called hourly by the 'erta_send_reminders' WP-Cron event.
+	 *
+	 * Two reminder windows are checked on every run:
+	 *  • 24-hour: appointments starting in 23h 30m – 24h 30m from now.
+	 *  • 1-hour:  appointments starting in  0h 45m –  1h 15m from now.
+	 *
+	 * Deduplication is handled at the repository level: an appointment only
+	 * appears in the result if its notification event has NOT yet been logged.
+	 */
+	public function sendReminders(): void {
+		$windows = array(
+			array(
+				'event'   => 'appointment_reminder_24h',
+				'fromMin' => 23 * 60 + 30,   // 23 h 30 min
+				'toMin'   => 24 * 60 + 30,   // 24 h 30 min
+			),
+			array(
+				'event'   => 'appointment_reminder_1h',
+				'fromMin' => 45,             //  0 h 45 min
+				'toMin'   => 75,             //  1 h 15 min
+			),
+		);
+
+		foreach ( $windows as $window ) {
+			$appointments = $this->repository->findDueReminders(
+				$window['fromMin'],
+				$window['toMin'],
+				$window['event']
+			);
+
+			foreach ( $appointments as $appointment ) {
+				$this->notificationService->dispatch( $window['event'], $appointment );
+			}
+		}
 	}
 
 	// -------------------------------------------------------------------------

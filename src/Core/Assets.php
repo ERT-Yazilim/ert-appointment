@@ -344,6 +344,27 @@ final class Assets {
 			'bookingModeDeptOnly'     => __( 'Department-based (without provider selection)', 'ert-appointment' ),
 			'bookingModeDeptProvider' => __( 'Department-based (with provider selection)', 'ert-appointment' ),
 			'bookingModeProvider'     => __( 'Provider-based (without department step)', 'ert-appointment' ),
+			// Booking mode hints
+			'bookingModeProviderHint'     => __( 'Customer selects a provider then picks a date and time. No department step. Best for solo practitioners.', 'ert-appointment' ),
+			'bookingModeGeneralHint'      => __( 'Customer goes straight to date/time selection. No department or provider step. Best for single-resource businesses.', 'ert-appointment' ),
+			'bookingModeDeptOnlyHint'     => __( 'Customer selects a department/service only. The system finds available slots across all providers in that department. Pro required.', 'ert-appointment' ),
+			'bookingModeDeptProviderHint' => __( 'Customer selects a department first then a provider. Full selection flow. Pro required.', 'ert-appointment' ),
+			// Dept provider assignment
+			'deptProviderAssignment'      => __( 'Provider Assignment', 'ert-appointment' ),
+			'deptProviderAuto'            => __( 'Auto-assign (internal, not shown to customer)', 'ert-appointment' ),
+			'deptProviderNone'            => __( 'None (no provider stored — department booking only)', 'ert-appointment' ),
+			'deptProviderAutoHint'        => __( 'The provider with the earliest available slot is assigned internally. Customers never see the provider name.', 'ert-appointment' ),
+			'deptProviderNoneHint'        => __( 'No provider is stored. Slot conflict checking is skipped. Suitable for service/room bookings without individual staff.', 'ert-appointment' ),
+			// Search widget
+			'enableSearch'                => __( 'Enable Search Widget', 'ert-appointment' ),
+			'enableSearchHelp'            => __( 'Show a search panel above the booking form so customers can filter by date, department or provider before picking a slot.', 'ert-appointment' ),
+			'searchWidget'                => __( 'Find an Appointment', 'ert-appointment' ),
+			'searchFilter'                => __( 'Filter', 'ert-appointment' ),
+			'searchResults'               => __( 'Available Slots', 'ert-appointment' ),
+			'searchNoResults'             => __( 'No available slots found for the selected filters.', 'ert-appointment' ),
+			'searchSelectDate'            => __( 'Select a date to see available times.', 'ert-appointment' ),
+			'anyDepartment'               => __( 'Any department', 'ert-appointment' ),
+			'anyProvider'                 => __( 'Any provider', 'ert-appointment' ),
 			'paymentRequired'         => __( 'Require payment to confirm', 'ert-appointment' ),
 			'paymentAmount'           => __( 'Payment Amount', 'ert-appointment' ),
 			'paymentGateway'          => __( 'Payment Gateway', 'ert-appointment' ),
@@ -477,6 +498,7 @@ final class Assets {
 			'preview'                 => __( 'Preview', 'ert-appointment' ),
 			'noFieldsYet'             => __( 'No fields added yet.', 'ert-appointment' ),
 			'untitledField'           => __( 'Untitled Field', 'ert-appointment' ),
+			'textarea'                => __( 'Text Area', 'ert-appointment' ),
 
 			// ── Working Hours ──────────────────────────────────────────────
 			'global'                  => __( 'Global', 'ert-appointment' ),
@@ -501,6 +523,7 @@ final class Assets {
 			'noSpecialDays'           => __( 'No special days defined.', 'ert-appointment' ),
 			'customHours'             => __( 'Custom Hours', 'ert-appointment' ),
 			'calendar'                => __( 'Calendar', 'ert-appointment' ),
+			'selectScopeItem'         => __( 'Select a provider or department…', 'ert-appointment' ),
 
 			// ── Integrations ───────────────────────────────────────────────
 			'callbackUrl'             => __( 'Callback URL', 'ert-appointment' ),
@@ -571,6 +594,16 @@ final class Assets {
 			'reportsProDesc'          => __( 'Detailed analytics are available with ERT Appointment Pro.', 'ert-appointment' ),
 			'proFeature'              => __( 'Pro Feature', 'ert-appointment' ),
 			'upgradeToPro'            => __( 'Upgrade to Pro', 'ert-appointment' ),
+
+			// ── Payments (Pro) ─────────────────────────────────────────────────
+			'payments'         => __( 'Payments', 'ert-appointment' ),
+			'paidAppointments' => __( 'Paid Appointments', 'ert-appointment' ),
+			'refunded'         => __( 'Refunded', 'ert-appointment' ),
+			'refundedAmount'   => __( 'Refunded Amount', 'ert-appointment' ),
+			'noPayments'       => __( 'No payment records found.', 'ert-appointment' ),
+			'paymentStatus'    => __( 'Payment Status', 'ert-appointment' ),
+			'amount'           => __( 'Amount', 'ert-appointment' ),
+			'gateway'          => __( 'Gateway', 'ert-appointment' ),
 
 			// ── Misc ───────────────────────────────────────────────────────
 			'myPanel'                 => __( 'My Panel', 'ert-appointment' ),

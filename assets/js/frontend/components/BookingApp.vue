@@ -1,5 +1,17 @@
+
 <template>
   <div class="erta-booking-wizard" :style="wizardStyle">
+
+    <!-- Search widget (shown when form.enable_search = true) -->
+    <SearchWidget
+      v-if="searchVisible"
+      :departments="store.departments"
+      :providers="store.providers"
+      :booking-mode="store.bookingMode"
+      :form-labels="{ department_label: store.form?.department_label, provider_label: store.form?.provider_label }"
+      :always-open="true"
+      @slot-selected="onSearchSlotSelected"
+    />
 
     <!-- Progress bar -->
     <div class="erta-steps" v-if="!isComplete">
@@ -99,6 +111,7 @@ import CalendarStep   from './steps/CalendarStep.vue';
 import SlotsStep      from './steps/SlotsStep.vue';
 import FormStep       from './steps/FormStep.vue';
 import SuccessStep    from './steps/SuccessStep.vue';
+import SearchWidget   from './SearchWidget.vue';
 
 const props = defineProps({
   preselectedDepartment: { type: String,  default: null },
@@ -111,6 +124,7 @@ const props = defineProps({
 });
 
 const store = useBookingStore();
+const searchVisible = computed(() => store.form?.enable_search === true && !isComplete.value);
 const t     = (key) => store.i18n[key] ?? key;
 
 const isComplete = computed(() => store.currentStep === 6);
@@ -161,5 +175,25 @@ async function handleSubmit() {
 
 function onLoadMonth({ year, month }) {
   store.loadCalendarForFlow(year, month);
+}
+
+// Called when user picks a slot from the SearchWidget.
+// Pre-selects department/provider and jumps to the selected slot → form step.
+async function onSearchSlotSelected({ date, slot, departmentId, providerId }) {
+  // Pre-select department if provided
+  if (departmentId && store.showsDepartmentStep) {
+    const dept = store.departments.find(d => d.id === departmentId);
+    if (dept) store.selectedDepartment = dept;
+  }
+  // Pre-select provider if provided and mode uses provider step
+  if (providerId && store.showsProviderStep) {
+    const prov = store.providers.find(p => p.id === providerId);
+    if (prov) store.selectedProvider = prov;
+  }
+  // Set date and slot — jump to form step
+  store.selectedDate = date;
+  store.selectedSlot = { ...slot, provider_id: providerId ?? slot.provider_id ?? null };
+  store.currentStep  = 5;  // FormStep
+  await store.loadForm(null);
 }
 </script>

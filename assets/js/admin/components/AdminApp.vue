@@ -5,7 +5,7 @@
     <nav class="erta-sidebar">
       <div class="erta-sidebar__brand">📅 ERT Appointment</div>
       <ul class="erta-nav">
-        <li v-for="item in navItems" :key="item.page">
+        <li v-for="item in allNavItems" :key="item.page">
           <button
             class="erta-nav__item"
             :class="{ 'erta-nav__item--active': currentPage === item.page }"
@@ -44,7 +44,7 @@
 </template>
 
 <script setup>
-import { ref, computed, defineAsyncComponent } from 'vue';
+import { ref, computed, defineAsyncComponent, markRaw } from 'vue';
 
 const props = defineProps({ page: { type: String, default: 'erta-dashboard' } });
 
@@ -53,38 +53,61 @@ const buyProUrl   = window.ertaAdminData?.buyProUrl ?? 'https://www.ertyazilim.c
 const t           = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
 const currentPage = ref(props.page);
 
-const navItems = [
+// ── Core nav items ─────────────────────────────────────────────────────────
+const coreNavItems = [
   { page: 'erta-dashboard',     icon: '📊', label: t('dashboard')     },
   { page: 'erta-appointments',  icon: '📋', label: t('appointments')  },
-  { page: 'erta-departments',   icon: '🏢', label: t('departments'), proBadgeOnly: true },
-  { page: 'erta-providers',     icon: '👤', label: t('providers'), proBadgeOnly: true },
-  { page: 'erta-forms',          icon: '📝', label: t('forms')         },
+  { page: 'erta-departments',   icon: '🏢', label: t('departments'),   proBadgeOnly: true },
+  { page: 'erta-providers',     icon: '👤', label: t('providers'),     proBadgeOnly: true },
+  { page: 'erta-forms',         icon: '📝', label: t('forms')          },
   { page: 'erta-working-hours', icon: '🕐', label: t('workingHours')  },
   { page: 'erta-notifications', icon: '🔔', label: t('notifications') },
-  { page: 'erta-reports',       icon: '📈', label: t('reports'), pro: true },
-  { page: 'erta-settings',      icon: '⚙️',  label: t('settings')     },
+  { page: 'erta-reports',       icon: '📈', label: t('reports'),       pro: true },
+  { page: 'erta-settings',      icon: '⚙️',  label: t('settings')      },
+  // Pro: Payments — shown only when Pro is active (injected via ertaAdminProPages).
+  // The entry is included here so clicking "erta-payments" in the WP admin
+  // sidebar (added by ProPlugin::registerAdminPages) renders the correct Vue
+  // component rather than falling back to the Dashboard.
+  ...(isPro ? [{ page: 'erta-payments', icon: '💳', label: t('payments') }] : []),
 ];
 
+// ── Pro page injection ──────────────────────────────────────────────────────
+// Pro add-ons can push extra nav items via:
+//   window.ertaAdminProPages = [{ page: 'slug', icon: '…', label: '…', component: AsyncComponent }]
+// This runs before Vue renders, so items defined in wp_add_inline_script (before
+// admin.js) are available immediately.
+const proPages = window.ertaAdminProPages ?? [];
+const allNavItems = [...coreNavItems, ...proPages.filter(p => !coreNavItems.some(c => c.page === p.page))];
+
+// ── Page component map ──────────────────────────────────────────────────────
 // Lazy-load each page component.
 const pages = {
   'erta-dashboard':     defineAsyncComponent(() => import('./pages/DashboardPage.vue')),
   'erta-appointments':  defineAsyncComponent(() => import('./pages/AppointmentsPage.vue')),
   'erta-departments':   defineAsyncComponent(() => import('./pages/DepartmentsPage.vue')),
   'erta-providers':     defineAsyncComponent(() => import('./pages/ProvidersPage.vue')),
-  'erta-forms':          defineAsyncComponent(() => import('./pages/FormsPage.vue')),
-  'erta-working-hours':  defineAsyncComponent(() => import('./pages/WorkingHoursPage.vue')),
-  'erta-notifications':  defineAsyncComponent(() => import('./pages/NotificationsPage.vue')),
+  'erta-forms':         defineAsyncComponent(() => import('./pages/FormsPage.vue')),
+  'erta-working-hours': defineAsyncComponent(() => import('./pages/WorkingHoursPage.vue')),
+  'erta-notifications': defineAsyncComponent(() => import('./pages/NotificationsPage.vue')),
   'erta-reports':       defineAsyncComponent(() => import('./pages/ReportsPage.vue')),
   'erta-settings':      defineAsyncComponent(() => import('./pages/SettingsPage.vue')),
+  'erta-payments':      defineAsyncComponent(() => import('./pages/PaymentsPage.vue')),
 };
+
+// Merge Pro-injected page components (if any).
+for (const p of proPages) {
+  if (p.component && !pages[p.page]) {
+    pages[p.page] = markRaw(p.component);
+  }
+}
 
 const currentComponent = computed(() => pages[currentPage.value] ?? pages['erta-dashboard']);
 
 function navigate(page) {
   // Pro gate: redirect to settings with upgrade notice.
-  const item = navItems.find(n => n.page === page);
+  const item = allNavItems.find(n => n.page === page);
   if (item?.pro && !isPro) {
-    currentPage.value = 'erta-settings'; // show settings with Pro upsell
+    currentPage.value = 'erta-settings';
     return;
   }
   currentPage.value = page;

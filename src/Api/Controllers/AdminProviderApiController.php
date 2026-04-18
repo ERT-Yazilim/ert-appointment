@@ -249,50 +249,83 @@ final class AdminProviderApiController {
 
 	private function providerRow( Provider $p ): array {
 		$row = array_merge(
-			array( 'id' => $p->id ),
+			[ 'id' => $p->id ],
 			$p->toArray()
 		);
 
 		// Attach department name for display.
 		if ( $p->departmentId ) {
-			global $wpdb;
-			$row['department_name'] = $wpdb->get_var(
-				$wpdb->prepare(
-					"SELECT name FROM {$wpdb->prefix}erta_departments WHERE id = %d",
-					$p->departmentId
-				)
-			);
+			$cacheKey = "department_name_{$p->departmentId}";
+			if ( false !== ( $cached = wp_cache_get( $cacheKey, 'erta_departments' ) ) ) {
+				$row['department_name'] = $cached;
+			} else {
+				global $wpdb;
+				$departmentName = $wpdb->get_var(
+					$wpdb->prepare(
+						'SELECT name FROM %i WHERE id = %d',
+						$wpdb->prefix . 'erta_departments',
+						$p->departmentId
+					)
+				); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,PluginCheck.Security.DirectDB.UnescapedDBParameter
+				$row['department_name'] = $departmentName;
+				wp_cache_set( $cacheKey, $departmentName, 'erta_departments', HOUR_IN_SECONDS );
+			}
 		}
 
 		return $row;
 	}
 
 	private function getAssignedUsers( int $providerId ): array {
+		$cacheKey = "provider_users_{$providerId}";
+		$cached   = wp_cache_get( $cacheKey, 'erta_provider_users' );
+
+		if ( $cached !== false ) {
+			return $cached;
+		}
+
 		global $wpdb;
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT pu.user_id, pu.role, u.display_name, u.user_email
-				 FROM {$wpdb->prefix}erta_provider_users pu
-				 JOIN {$wpdb->users} u ON u.ID = pu.user_id
-				 WHERE pu.provider_id = %d
-				 ORDER BY pu.role ASC, u.display_name ASC",
+				'SELECT pu.user_id, pu.role, u.display_name, u.user_email
+				FROM %i pu
+				JOIN %i u ON u.ID = pu.user_id
+				WHERE pu.provider_id = %d
+				ORDER BY pu.role ASC, u.display_name ASC',
+				$wpdb->prefix . 'erta_provider_users',
+				$wpdb->users,
 				$providerId
 			),
 			ARRAY_A
-		);
-		return $rows ?: array();
+		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,PluginCheck.Security.DirectDB.UnescapedDBParameter
+
+		wp_cache_set( $cacheKey, $rows, 'erta_provider_users', HOUR_IN_SECONDS );
+		return $rows ?: [];
 	}
 
 	private function hasUpcomingAppointments( int $providerId ): bool {
+		$cacheKey = "upcoming_appointments_{$providerId}";
+		$cached   = wp_cache_get( $cacheKey, 'erta_appointments' );
+
+		if ( $cached !== false ) {
+			return (bool) $cached;
+		}
+
 		global $wpdb;
-		return (bool) $wpdb->get_var(
+		$count = $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->prefix}erta_appointments
-				 WHERE provider_id = %d
-				   AND status IN ('pending','confirmed')
-				   AND start_datetime > NOW()",
-				$providerId
+				'SELECT COUNT(*) FROM %i
+				WHERE provider_id = %d
+				AND status IN (%s,%s)
+				AND start_datetime > %s',
+				$wpdb->prefix . 'erta_appointments',
+				$providerId,
+				'pending',
+				'confirmed',
+				current_time( 'mysql' )
 			)
-		);
+		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,PluginCheck.Security.DirectDB.UnescapedDBParameter
+
+		wp_cache_set( $cacheKey, $count, 'erta_appointments', 5 * MINUTE_IN_SECONDS );
+		return (bool) $count;
 	}
 }

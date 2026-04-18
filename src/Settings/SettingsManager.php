@@ -91,6 +91,18 @@ final class SettingsManager {
 	}
 
 	/**
+	 * Returns a fully resolved ResolvedConfig for a department,
+	 * merging global → department settings.
+	 * Used when booking mode is 'department_no_provider' with assignment = 'none'.
+	 */
+	public function resolveForDepartment( int $departmentId ): \ERTAppointment\Settings\ResolvedConfig {
+		$global     = $this->loadScope( 'global', null );
+		$deptConfig = $this->loadScope( 'department', $departmentId );
+		$merged     = array_merge( $global, $deptConfig );
+		return new ResolvedConfig( $merged, $departmentId );
+	}
+
+	/**
 	 * Writes a setting to the database (upsert).
 	 *
 	 * @param mixed $value  Scalar or array; will be JSON-encoded if array.

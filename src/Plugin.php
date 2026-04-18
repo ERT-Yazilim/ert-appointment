@@ -286,6 +286,24 @@ final class Plugin {
 		// Script tag'lerine type="module" ekle (Vite ES module output'u için).
 		$hooks->filter( 'script_loader_tag', array( $assets, 'filterScriptTag' ), 10, 3 );
 
+		// WP-Cron: send due reminders (24h and 1h before appointment).
+		$hooks->add( 'erta_send_reminders', function (): void {
+			$this->container->make( AppointmentService::class )->sendReminders();
+		} );
+
+		// WP-Cron: prune old notification log entries (keep 90 days).
+		$hooks->add( 'erta_cleanup_logs', function (): void {
+			global $wpdb;
+			$cutoff = gmdate( 'Y-m-d H:i:s', strtotime( '-90 days' ) );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional cleanup of plugin log table.
+			$wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM {$wpdb->prefix}erta_notification_logs WHERE sent_at < %s",
+					$cutoff
+				)
+			);
+		} );
+
 		$hooks->register();
 	}
 

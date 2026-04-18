@@ -62,6 +62,8 @@ final class RestApiRegistrar {
 	private function registerAvailabilityRoutes(): void {
 		$ctrl = fn() => $this->container->make( AvailabilityApiController::class );
 
+		// ── Provider-scoped (provider_only / department_with_provider) ────────
+
 		// GET /erta/v1/providers/{id}/slots?date=YYYY-MM-DD
 		register_rest_route(
 			'erta/v1',
@@ -71,15 +73,8 @@ final class RestApiRegistrar {
 				'callback'            => fn( $req ) => $ctrl()->getSlots( $req ),
 				'permission_callback' => '__return_true',
 				'args'                => array(
-					'id'   => array(
-						'required' => true,
-						'type'     => 'integer',
-					),
-					'date' => array(
-						'required' => true,
-						'type'     => 'string',
-						'format'   => 'date',
-					),
+					'id'   => array( 'required' => true, 'type' => 'integer' ),
+					'date' => array( 'required' => true, 'type' => 'string', 'format' => 'date' ),
 				),
 			)
 		);
@@ -93,23 +88,45 @@ final class RestApiRegistrar {
 				'callback'            => fn( $req ) => $ctrl()->getCalendar( $req ),
 				'permission_callback' => '__return_true',
 				'args'                => array(
-					'id'   => array(
-						'required' => true,
-						'type'     => 'integer',
-					),
-					'from' => array(
-						'required' => true,
-						'type'     => 'string',
-						'format'   => 'date',
-					),
-					'to'   => array(
-						'required' => true,
-						'type'     => 'string',
-						'format'   => 'date',
-					),
+					'id'   => array( 'required' => true, 'type' => 'integer' ),
+					'from' => array( 'required' => true, 'type' => 'string', 'format' => 'date' ),
+					'to'   => array( 'required' => true, 'type' => 'string', 'format' => 'date' ),
 				),
 			)
 		);
+
+		// ── General mode (booking_mode = general — no provider step) ──────────
+
+		// GET /erta/v1/availability/slots?date=YYYY-MM-DD
+		register_rest_route(
+			'erta/v1',
+			'/availability/slots',
+			array(
+				'methods'             => 'GET',
+				'callback'            => fn( $req ) => $ctrl()->getGeneralSlots( $req ),
+				'permission_callback' => '__return_true',
+				'args'                => array(
+					'date' => array( 'required' => true, 'type' => 'string', 'format' => 'date' ),
+				),
+			)
+		);
+
+		// GET /erta/v1/availability/calendar?from=&to=
+		register_rest_route(
+			'erta/v1',
+			'/availability/calendar',
+			array(
+				'methods'             => 'GET',
+				'callback'            => fn( $req ) => $ctrl()->getGeneralCalendar( $req ),
+				'permission_callback' => '__return_true',
+				'args'                => array(
+					'from' => array( 'required' => true, 'type' => 'string', 'format' => 'date' ),
+					'to'   => array( 'required' => true, 'type' => 'string', 'format' => 'date' ),
+				),
+			)
+		);
+
+		// ── Department mode (Pro registers dept/{id}/slots via erta_rest_api_init)
 	}
 
 	private function registerAppointmentRoutes(): void {

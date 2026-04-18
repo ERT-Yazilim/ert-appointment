@@ -43,6 +43,7 @@ final class SettingsApiController {
 		'booking_end_date',
 		'show_arrival_reminder',
 		'booking_mode',
+		'dept_provider_assignment_mode',
 		'allow_general_booking',
 		'general_provider_id',
 		'appointment_location',

@@ -280,7 +280,7 @@ async function loadScope() {
   loading.value = true;
   error.value   = null;
 
-  const sid = scope.value === 'global' ? null : scopeId.value;
+  const sid = scope.value === 'global' ? 0 : scopeId.value;
 
   const [hoursRes, breaksRes, specialRes] = await Promise.all([
     api.getWorkingHours(scope.value, sid),
@@ -301,7 +301,7 @@ async function save() {
   saved.value  = false;
   error.value  = null;
 
-  const sid = scope.value === 'global' ? null : scopeId.value;
+  const sid = scope.value === 'global' ? 0 : scopeId.value;
 
   const results = await Promise.all([
     api.saveWorkingHours(scope.value, sid, workingHours.value),
@@ -342,7 +342,7 @@ function addSpecialDay() {
 function buildDefaultHours() {
   return Array.from({ length: 7 }, (_, i) => ({
     day_of_week:  i + 1,
-    is_open:      i < 5,   // Mon–Fri open
+    is_open:      i < 5,   // Mon-Fri: true, Sat-Sun: false
     open_time:    '09:00',
     close_time:   '17:00',
   }));

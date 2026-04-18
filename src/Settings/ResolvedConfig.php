@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Settings;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Immutable value object representing the fully-merged settings for a provider.
  *
@@ -228,19 +232,24 @@ final class ResolvedConfig {
 		return $hours[ $dayOfWeek ] ?? null;
 	}
 
-	/**
-	 * Loads working hours from the working_hours table with proper scope resolution.
-	 * Priority: provider > department > global.
-	 *
-	 * @return array<string, mixed>|null
-	 */
-	private function loadWorkingHoursFromTable( int $dayOfWeek ): ?array {
-		global $wpdb;
-		$table = $wpdb->prefix . 'erta_working_hours';
+/**
+ * Loads working hours from the working_hours table with proper scope resolution.
+ * Priority: provider > department > global.
+ *
+ * @return array<string, mixed>|null
+ */
+private function loadWorkingHoursFromTable( int $dayOfWeek ): ?array {
+	global $wpdb;
+	$table = $wpdb->prefix . 'erta_working_hours';
 
-		// Determine scope based on context
-		$scopes = array();
+	// Check cache first
+	$cacheKey = "working_hours_{$dayOfWeek}_" . ($this->departmentId ?? 'global');
+	if ( false !== ( $cached = wp_cache_get( $cacheKey, 'erta_working_hours' ) ) ) {
+		return $cached;
+	}
 
+	// Determine scope based on context
+	$scopes = array();
 		// If we have a department context, add it
 		if ( $this->departmentId !== null ) {
 			$scopes[] = array( 'department', $this->departmentId );
@@ -262,7 +271,7 @@ final class ResolvedConfig {
 					$scopeIdValue,
 					$dayOfWeek
 				)
-			);
+			); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 
 			// Convert object to array if needed
 			if ( $row !== null && is_object( $row ) ) {
@@ -270,14 +279,20 @@ final class ResolvedConfig {
 			}
 
 			if ( $row !== null ) {
-				return array(
+				$result = array(
 					'open'  => (bool) $row['is_open'],
 					'start' => $row['open_time'],
 					'end'   => $row['close_time'],
 				);
+
+				// Cache for 1 hour
+				wp_cache_set( $cacheKey, $result, 'erta_working_hours', 3600 );
+				return $result;
 			}
 		}
 
+		// Cache null result for 10 minutes
+		wp_cache_set( $cacheKey, null, 'erta_working_hours', 600 );
 		return null;
 	}
 

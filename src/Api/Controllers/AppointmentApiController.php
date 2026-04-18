@@ -14,7 +14,6 @@ use ERTAppointment\Domain\Appointment\AppointmentStatus;
 use ERTAppointment\Domain\Appointment\BookAppointmentDTO;
 use ERTAppointment\Domain\Appointment\RescheduleDTO;
 use ERTAppointment\Domain\Appointment\SlotNotAvailableException;
-use ERTAppointment\Infrastructure\Repositories\ERTProviderRepository;
 use ERTAppointment\Settings\ResolvedConfig;
 use ERTAppointment\Settings\SettingsManager;
 
@@ -60,86 +59,6 @@ final class AppointmentApiController {
 		$formData['_erta_selection'] = $selection;
 		$resolvedProviderId = ! empty( $data['resolved_provider_id'] ) ? (int) $data['resolved_provider_id'] : ( ! empty( $data['provider_id'] ) ? (int) $data['provider_id'] : 0 );
 
-		// Get booking mode first to determine validation logic
-		$settings = $this->settings->getAll( 'global', null );
-		$bookingMode = $settings['booking_mode'] ?? '';
-
-		// Handle each booking mode separately
-		switch ( $bookingMode ) {
-			case 'general':
-				// General mode: ignore both departmentId and providerId
-				$resolvedProviderId = 0;
-				break;
-
-			case 'department':
-				// Department mode (without provider): require departmentId, ignore providerId
-				if ( empty( $data['department_id'] ) ) {
-					return new WP_Error(
-						'erta_missing_department',
-						__( 'Department selection is required for this booking mode.', 'ert-appointment' ),
-						array( 'status' => 400 )
-					);
-				}
-				$resolvedProviderId = 0; // No provider needed
-				break;
-
-			case 'department_with_provider':
-				// Department mode (with provider): require both departmentId and providerId
-				if ( empty( $data['department_id'] ) ) {
-					return new WP_Error(
-						'erta_missing_department',
-						__( 'Department selection is required for this booking mode.', 'ert-appointment' ),
-						array( 'status' => 400 )
-					);
-				}
-
-				if ( $resolvedProviderId <= 0 ) {
-					return new WP_Error(
-						'erta_missing_provider',
-						__( 'Provider selection is required for this booking mode.', 'ert-appointment' ),
-						array( 'status' => 400 )
-					);
-				}
-
-				// Verify provider belongs to selected department
-				$providerRepo = new ERTProviderRepository();
-				$departmentId = (int) $data['department_id'];
-				$departmentProviders = $providerRepo->findByDepartment( $departmentId, true );
-
-				$providerInDepartment = false;
-				foreach ( $departmentProviders as $provider ) {
-					if ( $provider->id() === $resolvedProviderId ) {
-						$providerInDepartment = true;
-						break;
-					}
-				}
-
-				if ( ! $providerInDepartment ) {
-					return new WP_Error(
-						'erta_provider_not_in_department',
-						__( 'Selected provider does not belong to the selected department.', 'ert-appointment' ),
-						array( 'status' => 400 )
-					);
-				}
-				break;
-
-			case 'provider_based':
-				// Provider mode: require providerId, ignore departmentId
-				if ( $resolvedProviderId <= 0 ) {
-					return new WP_Error(
-						'erta_missing_provider',
-						__( 'Provider selection is required for this booking mode.', 'ert-appointment' ),
-						array( 'status' => 400 )
-					);
-				}
-				break;
-
-			default:
-				// Unknown booking mode - treat as general for safety
-				$resolvedProviderId = 0;
-				break;
-		}
-
 		// Basic field validation.
 		$required = array( 'start_datetime', 'customer_name', 'customer_email' );
 		foreach ( $required as $field ) {
@@ -161,45 +80,20 @@ final class AppointmentApiController {
 			);
 		}
 
-		// Validate provider based on booking mode
-		if ( $bookingMode === 'provider_based' || $bookingMode === 'department_with_provider' ) {
-			$providerRepo = new ERTProviderRepository();
-			$allProviders = $providerRepo->findAll( true );
+		// Determine if this is a provider-less department booking.
+		// In 'department_no_provider' mode with 'dept_provider_assignment_mode = none',
+		// no provider is required — the appointment is attached to a department only.
+		$isProviderLess = $resolvedProviderId <= 0
+			&& ! empty( $data['department_id'] )
+			&& 'none' === sanitize_key( (string) $this->settings->getGlobal( 'dept_provider_assignment_mode', 'auto' ) );
 
-			if ( empty( $allProviders ) ) {
-				return new WP_Error(
-					'erta_no_providers',
-					__( 'No providers found in the system. Please add providers first.', 'ert-appointment' ),
-					array( 'status' => 400 )
-				);
-			}
-
-			if ( $resolvedProviderId <= 0 ) {
-				return new WP_Error(
-					'erta_missing_provider',
-					__( 'Provider selection is required for this booking mode.', 'ert-appointment' ),
-					array( 'status' => 400 )
-				);
-			}
-
-			// Verify the selected provider exists and is active
-			$selectedProvider = null;
-			foreach ( $allProviders as $provider ) {
-				if ( $provider->id() === $resolvedProviderId ) {
-					$selectedProvider = $provider;
-					break;
-				}
-			}
-
-			if ( $selectedProvider === null ) {
-				return new WP_Error(
-					'erta_invalid_provider',
-					__( 'Selected provider is not found or inactive.', 'ert-appointment' ),
-					array( 'status' => 400 )
-				);
-			}
+		if ( $resolvedProviderId <= 0 && ! $isProviderLess ) {
+			return new WP_Error(
+				'erta_missing_field',
+				__( 'Field "resolved_provider_id" is required.', 'ert-appointment' ),
+				array( 'status' => 400 )
+			);
 		}
-		// General mode: no provider validation needed
 
 		try {
 			$start = new DateTimeImmutable( sanitize_text_field( $data['start_datetime'] ) );
@@ -212,7 +106,14 @@ final class AppointmentApiController {
 		}
 
 		$providerId = ! empty( $data['provider_id'] ) ? (int) $data['provider_id'] : null;
-		$config     = $this->settings->resolveForProvider( $resolvedProviderId );
+
+		// Resolve config: if provider-less, use global/department settings.
+		if ( $isProviderLess ) {
+			$deptId   = (int) $data['department_id'];
+			$config   = $this->settings->resolveForDepartment( $deptId );
+		} else {
+			$config   = $this->settings->resolveForProvider( $resolvedProviderId );
+		}
 
 		$dto = new BookAppointmentDTO(
 			providerId:           $providerId,
