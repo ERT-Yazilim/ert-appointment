@@ -261,6 +261,9 @@ private function loadWorkingHoursFromTable( int $dayOfWeek ): ?array {
 		foreach ( $scopes as [$scope, $scopeId] ) {
 			$scopeIdValue = $scopeId === null ? 0 : $scopeId;
 
+			// Direct database query is necessary for complex scope-based working hours resolution
+			// This query implements priority: provider > department > global
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Complex scope resolution requires direct query
 			$row = $wpdb->get_row(
 				$wpdb->prepare(
 					'SELECT * FROM %i
@@ -271,7 +274,7 @@ private function loadWorkingHoursFromTable( int $dayOfWeek ): ?array {
 					$scopeIdValue,
 					$dayOfWeek
 				)
-			); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+			);
 
 			// Convert object to array if needed
 			if ( $row !== null && is_object( $row ) ) {

@@ -392,7 +392,7 @@ final class Installer {
 		dbDelta(
 		"CREATE TABLE {$p}erta_appointments (
 			id                     BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-			provider_id            BIGINT UNSIGNED NULL,  // <-- NULL olarak tanımlı
+			provider_id            BIGINT UNSIGNED NULL,
 			department_id          BIGINT UNSIGNED NULL,
 			form_id                BIGINT UNSIGNED NULL,
 			customer_user_id       BIGINT UNSIGNED NULL,

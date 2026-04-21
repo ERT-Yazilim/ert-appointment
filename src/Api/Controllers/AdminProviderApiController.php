@@ -8,6 +8,7 @@ use WP_REST_Request;
 use WP_REST_Response;
 use ERTAppointment\Domain\Provider\Provider;
 use ERTAppointment\Domain\Provider\ProviderRepository;
+use ERTAppointment\Domain\Department\DepartmentRepository;
 
 /**
  * Admin REST endpoints for provider management.
@@ -24,7 +25,8 @@ use ERTAppointment\Domain\Provider\ProviderRepository;
 final class AdminProviderApiController {
 
 	public function __construct(
-		private readonly ProviderRepository $providers
+		private readonly ProviderRepository $providers,
+		private readonly DepartmentRepository $departments
 	) {}
 
 	private function isProActive(): bool {
@@ -259,14 +261,8 @@ final class AdminProviderApiController {
 			if ( false !== ( $cached = wp_cache_get( $cacheKey, 'erta_departments' ) ) ) {
 				$row['department_name'] = $cached;
 			} else {
-				global $wpdb;
-				$departmentName = $wpdb->get_var(
-					$wpdb->prepare(
-						'SELECT name FROM %i WHERE id = %d',
-						$wpdb->prefix . 'erta_departments',
-						$p->departmentId
-					)
-				); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,PluginCheck.Security.DirectDB.UnescapedDBParameter
+				$department = $this->departments->findById( $p->departmentId );
+				$departmentName = $department ? $department->name : null;
 				$row['department_name'] = $departmentName;
 				wp_cache_set( $cacheKey, $departmentName, 'erta_departments', HOUR_IN_SECONDS );
 			}
@@ -283,6 +279,9 @@ final class AdminProviderApiController {
 			return $cached;
 		}
 
+		// Direct database query is necessary for complex join with WordPress users table
+		// This query joins our custom provider_users table with WordPress users table
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Complex join requires direct query
 		global $wpdb;
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
@@ -296,7 +295,7 @@ final class AdminProviderApiController {
 				$providerId
 			),
 			ARRAY_A
-		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,PluginCheck.Security.DirectDB.UnescapedDBParameter
+		);
 
 		wp_cache_set( $cacheKey, $rows, 'erta_provider_users', HOUR_IN_SECONDS );
 		return $rows ?: [];
@@ -310,6 +309,9 @@ final class AdminProviderApiController {
 			return (bool) $cached;
 		}
 
+		// Direct database query is necessary for complex count with multiple conditions
+		// This query checks for upcoming appointments with specific statuses
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Complex count query requires direct query
 		global $wpdb;
 		$count = $wpdb->get_var(
 			$wpdb->prepare(
@@ -323,7 +325,7 @@ final class AdminProviderApiController {
 				'confirmed',
 				current_time( 'mysql' )
 			)
-		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,PluginCheck.Security.DirectDB.UnescapedDBParameter
+		);
 
 		wp_cache_set( $cacheKey, $count, 'erta_appointments', 5 * MINUTE_IN_SECONDS );
 		return (bool) $count;

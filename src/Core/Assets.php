@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Core;
 
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 /**
  * Manages script and style enqueueing for both frontend and admin.
  *
@@ -83,11 +85,19 @@ final class Assets {
 
 		wp_localize_script( 'erta-admin', 'ertaAdminData', $this->adminConfig() );
 
-		// type="module" — Vite ES module için zorunlu.
-		$admin_js_url = esc_url( ERTA_URL . 'assets/dist/admin.js?ver=' . ERTA_VERSION );
-		add_action( 'admin_footer', static function () use ( $admin_js_url ): void {
-			echo '<script type="module" src="' . $admin_js_url . '"></script>' . "\n";
-		} );
+		// type="module" -- Vite ES module için zorunlu.
+		// WordPress standards compliance: use wp_register_script with proper attributes
+		wp_register_script(
+			'erta-admin-module',
+			ERTA_URL . 'assets/dist/admin.js',
+			array(),
+			ERTA_VERSION,
+			array(
+				'type' => 'module',
+				'strategy' => 'defer'
+			)
+		);
+		wp_enqueue_script( 'erta-admin-module' );
 	}
 
 	// -------------------------------------------------------------------------
