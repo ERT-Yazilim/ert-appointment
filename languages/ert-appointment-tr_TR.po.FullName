@@ -1,8 +1,8 @@
 # Turkish translation for ERT Appointment
 msgid ""
 msgstr ""
-"Project-Id-Version: ERT Appointment 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/ert-appointment/issues\n"
+"Project-Id-Version: ERT Appointment 1.0.3\n"
+"Report-Msgid-Bugs-To: https://github.com/ertyazilim/ert-appointment/issues\n"
 "POT-Creation-Date: 2025-06-01 00:00+0000\n"
 "PO-Revision-Date: 2025-06-01 00:00+0000\n"
 "Last-Translator: ERT Appointment Team\n"
@@ -12,6 +12,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: ert-appointment\n"
+
+msgid "Appointment Booking by ERT"
+msgstr "ERT ile Randevu Rezervasyonu"
+
+msgid "Appointment Booking by ERT — Pro"
+msgstr "ERT ile Randevu Rezervasyonu Pro"
+
+msgid "A powerful, extensible appointment booking system for WordPress. Manage working hours, custom forms and email notifications."
+msgstr "WordPress için güçlü, genişletilebilir randevu rezervasyon sistemi. Departmanları, personelleri, çalışma saatlerini, özel formları ve e-posta bildirimlerini yönetin."
 
 msgid "Dashboard"
 msgstr "Gösterge Paneli"

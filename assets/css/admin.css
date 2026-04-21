@@ -1110,3 +1110,155 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
   padding: 12px;
   min-height: 80px;
 }
+
+/* License Page Styles */
+.erta-license-page {
+  max-width: 800px;
+}
+
+.erta-license-card {
+  background: #fff;
+  border: 1px solid var(--erta-gray-200);
+  border-radius: var(--erta-radius);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--erta-shadow);
+}
+
+.erta-license-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.erta-license-status--active {
+  background: #dcfce7;
+  color: var(--erta-success);
+  border: 1px solid #bbf7d0;
+}
+
+.erta-license-status--active .dashicons {
+  color: var(--erta-success);
+}
+
+.erta-license-status--inactive {
+  background: #fef2f2;
+  color: var(--erta-danger);
+  border: 1px solid #fecaca;
+}
+
+.erta-license-status--inactive .dashicons {
+  color: var(--erta-danger);
+}
+
+.erta-license-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.erta-license-table th,
+.erta-license-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--erta-gray-200);
+}
+
+.erta-license-table th {
+  font-weight: 600;
+  color: var(--erta-gray-800);
+  background: var(--erta-gray-50);
+  width: 30%;
+}
+
+.erta-license-table td {
+  color: var(--erta-gray-700);
+}
+
+.erta-license-table td code {
+  background: var(--erta-gray-100);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+.erta-license-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.erta-license-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 20px;
+}
+
+.erta-license-col {
+  padding: 20px;
+  background: var(--erta-gray-50);
+  border-radius: 8px;
+  border: 1px solid var(--erta-gray-200);
+}
+
+.erta-license-col h3 {
+  margin: 0 0 12px 0;
+  color: var(--erta-gray-800);
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.erta-license-col .description {
+  margin: 0 0 16px 0;
+  color: var(--erta-gray-600);
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+.erta-license-or {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 20px 0;
+  color: var(--erta-gray-500);
+  font-size: 0.9em;
+}
+
+.erta-license-or::before,
+.erta-license-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--erta-gray-200);
+}
+
+.erta-license-or::before {
+  margin-right: 16px;
+}
+
+.erta-license-or::after {
+  margin-left: 16px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .erta-license-columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .erta-license-table th,
+  .erta-license-table td {
+    padding: 10px 12px;
+  }
+
+  .erta-license-table th {
+    width: 40%;
+  }
+}

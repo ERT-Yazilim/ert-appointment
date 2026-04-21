@@ -17,7 +17,7 @@ use ERTAppointment\Settings\SettingsManager;
 final class Installer {
 
 	private const DB_VERSION_OPTION = 'erta_db_version';
-	private const DB_VERSION        = '1.0.3';
+	private const DB_VERSION        = '1.0.1';
 	private const REQUIRED_TABLES   = array(
 		'erta_departments',
 		'erta_providers',
@@ -83,10 +83,8 @@ final class Installer {
 		$installedVersion = (string) get_option( self::DB_VERSION_OPTION, '' );
 		$providerRole     = get_role( 'erta_provider' );
 		$hasTemplates     = $this->hasNotificationTemplates();
-		$admin            = get_role( 'administrator' );
-		$adminHasCap      = $admin !== null && $admin->has_cap( 'erta_manage_all' );
 
-		if ( $installedVersion === self::DB_VERSION && $providerRole !== null && $hasTemplates && $adminHasCap ) {
+		if ( $installedVersion === self::DB_VERSION && $providerRole !== null && $hasTemplates ) {
 			return;
 		}
 
@@ -129,7 +127,7 @@ final class Installer {
 		}
 
 		global $wpdb;
-		$table    = $wpdb->prefix . 'erta_settings';
+		$table = $wpdb->prefix . 'erta_settings';
 		$tableSql = $table;
 
 		$wpdb->query(
@@ -250,11 +248,6 @@ final class Installer {
 	/**
 	 * Creates or updates all plugin tables using dbDelta.
 	 * Safe to call multiple times; dbDelta only makes necessary changes.
-	 *
-	 * IMPORTANT: dbDelta is strict about SQL formatting:
-	 *   - No inline comments (//, #, --) inside CREATE TABLE strings.
-	 *   - Two spaces before KEY definitions.
-	 *   - PRIMARY KEY must be on its own line.
 	 */
 	public function runMigrations(): void {
 		global $wpdb;
@@ -267,140 +260,139 @@ final class Installer {
 		// --- Departments -----------------------------------------------------
 		dbDelta(
 			"CREATE TABLE {$p}erta_departments (
-			id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-			name          VARCHAR(200)    NOT NULL,
-			slug          VARCHAR(200)    NOT NULL,
-			description   TEXT            NULL,
-			status        VARCHAR(20)     NOT NULL DEFAULT 'active',
-			sort_order    INT             NOT NULL DEFAULT 0,
-			meta          LONGTEXT        NULL COMMENT 'JSON extra data',
-			created_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
-			updated_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-			PRIMARY KEY  (id),
-			UNIQUE  KEY  uq_slug (slug),
-			KEY          idx_status (status)
-		) {$charset};"
+            id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            name          VARCHAR(200)    NOT NULL,
+            slug          VARCHAR(200)    NOT NULL,
+            description   TEXT            NULL,
+            status        VARCHAR(20)     NOT NULL DEFAULT 'active',
+            sort_order    INT             NOT NULL DEFAULT 0,
+            meta          LONGTEXT        NULL COMMENT 'JSON extra data',
+            created_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            PRIMARY KEY  (id),
+            UNIQUE  KEY  uq_slug (slug),
+            KEY          idx_status (status)
+        ) {$charset};"
 		);
 
 		// --- Providers (individuals or units) --------------------------------
 		dbDelta(
 			"CREATE TABLE {$p}erta_providers (
-			id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-			department_id BIGINT UNSIGNED NULL,
-			type          VARCHAR(20)     NOT NULL DEFAULT 'individual' COMMENT 'individual|unit',
-			name          VARCHAR(200)    NOT NULL,
-			email         VARCHAR(200)    NULL,
-			phone         VARCHAR(50)     NULL,
-			description   TEXT            NULL,
-			avatar_url    VARCHAR(500)    NULL,
-			status        VARCHAR(20)     NOT NULL DEFAULT 'active',
-			sort_order    INT             NOT NULL DEFAULT 0,
-			meta          LONGTEXT        NULL COMMENT 'JSON extra data',
-			created_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
-			updated_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-			PRIMARY KEY  (id),
-			KEY          idx_department (department_id),
-			KEY          idx_status (status)
-		) {$charset};"
+            id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            department_id BIGINT UNSIGNED NULL,
+            type          VARCHAR(20)     NOT NULL DEFAULT 'individual' COMMENT 'individual|unit',
+            name          VARCHAR(200)    NOT NULL,
+            email         VARCHAR(200)    NULL,
+            phone         VARCHAR(50)     NULL,
+            description   TEXT            NULL,
+            avatar_url    VARCHAR(500)    NULL,
+            status        VARCHAR(20)     NOT NULL DEFAULT 'active',
+            sort_order    INT             NOT NULL DEFAULT 0,
+            meta          LONGTEXT        NULL COMMENT 'JSON extra data',
+            created_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            PRIMARY KEY  (id),
+            KEY          idx_department (department_id),
+            KEY          idx_status (status)
+        ) {$charset};"
 		);
 
-		// --- Provider <-> WP User assignments --------------------------------
+		// --- Provider ↔ WP User assignments ----------------------------------
 		dbDelta(
 			"CREATE TABLE {$p}erta_provider_users (
-			id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-			provider_id BIGINT UNSIGNED NOT NULL,
-			user_id     BIGINT UNSIGNED NOT NULL,
-			role        VARCHAR(20)     NOT NULL DEFAULT 'staff' COMMENT 'manager|staff',
-			PRIMARY KEY (id),
-			UNIQUE  KEY uq_provider_user (provider_id, user_id),
-			KEY         idx_user (user_id)
-		) {$charset};"
+            id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            provider_id BIGINT UNSIGNED NOT NULL,
+            user_id     BIGINT UNSIGNED NOT NULL,
+            role        VARCHAR(20)     NOT NULL DEFAULT 'staff' COMMENT 'manager|staff',
+            PRIMARY KEY (id),
+            UNIQUE  KEY uq_provider_user (provider_id, user_id),
+            KEY         idx_user (user_id)
+        ) {$charset};"
 		);
 
 		// --- Settings (scoped key-value store) -------------------------------
 		dbDelta(
 			"CREATE TABLE {$p}erta_settings (
-			id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-			scope         VARCHAR(20)     NOT NULL COMMENT 'global|department|provider',
-			scope_id      BIGINT UNSIGNED NULL,
-			setting_key   VARCHAR(100)    NOT NULL,
-			setting_value LONGTEXT        NULL,
-			PRIMARY KEY (id),
-			UNIQUE  KEY uq_scope_key (scope, scope_id, setting_key)
-		) {$charset};"
+            id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            scope         VARCHAR(20)     NOT NULL COMMENT 'global|department|provider',
+            scope_id      BIGINT UNSIGNED NULL,
+            setting_key   VARCHAR(100)    NOT NULL,
+            setting_value LONGTEXT        NULL,
+            PRIMARY KEY (id),
+            UNIQUE  KEY uq_scope_key (scope, scope_id, setting_key)
+        ) {$charset};"
 		);
 
 		// --- Working hours ---------------------------------------------------
 		dbDelta(
 			"CREATE TABLE {$p}erta_working_hours (
-			id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-			scope       VARCHAR(20)     NOT NULL COMMENT 'global|department|provider',
-			scope_id    BIGINT UNSIGNED NULL,
-			day_of_week TINYINT         NOT NULL COMMENT '1=Monday...7=Sunday (ISO-8601)',
-			is_open     TINYINT(1)      NOT NULL DEFAULT 1,
-			open_time   TIME            NOT NULL,
-			close_time  TIME            NOT NULL,
-			PRIMARY KEY (id),
-			KEY         idx_scope (scope, scope_id),
-			KEY         idx_day (day_of_week)
-		) {$charset};"
+            id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            scope       VARCHAR(20)     NOT NULL COMMENT 'global|department|provider',
+            scope_id    BIGINT UNSIGNED NULL,
+            day_of_week TINYINT         NOT NULL COMMENT '1=Monday...7=Sunday (ISO-8601)',
+            is_open     TINYINT(1)      NOT NULL DEFAULT 1,
+            open_time   TIME            NOT NULL,
+            close_time  TIME            NOT NULL,
+            PRIMARY KEY (id),
+            KEY         idx_scope (scope, scope_id),
+            KEY         idx_day (day_of_week)
+        ) {$charset};"
 		);
 
 		// --- Breaks ----------------------------------------------------------
 		dbDelta(
 			"CREATE TABLE {$p}erta_breaks (
-			id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-			scope       VARCHAR(20)     NOT NULL COMMENT 'global|department|provider',
-			scope_id    BIGINT UNSIGNED NULL,
-			day_of_week TINYINT         NULL COMMENT 'NULL = every open day',
-			start_time  TIME            NOT NULL,
-			end_time    TIME            NOT NULL,
-			name        VARCHAR(100)    NOT NULL DEFAULT '',
-			break_type  VARCHAR(20)     NOT NULL DEFAULT 'custom' COMMENT 'short|lunch|custom',
-			PRIMARY KEY (id),
-			KEY         idx_scope (scope, scope_id)
-		) {$charset};"
+            id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            scope       VARCHAR(20)     NOT NULL COMMENT 'global|department|provider',
+            scope_id    BIGINT UNSIGNED NULL,
+            day_of_week TINYINT         NULL COMMENT 'NULL = every open day',
+            start_time  TIME            NOT NULL,
+            end_time    TIME            NOT NULL,
+            name        VARCHAR(100)    NOT NULL DEFAULT '',
+            break_type  VARCHAR(20)     NOT NULL DEFAULT 'custom' COMMENT 'short|lunch|custom',
+            PRIMARY KEY (id),
+            KEY         idx_scope (scope, scope_id)
+        ) {$charset};"
 		);
 
 		// --- Special days (holidays, custom open/close) ----------------------
 		dbDelta(
 			"CREATE TABLE {$p}erta_special_days (
-			id                BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-			scope             VARCHAR(20)     NOT NULL COMMENT 'global|department|provider',
-			scope_id          BIGINT UNSIGNED NULL,
-			date              DATE            NOT NULL,
-			is_closed         TINYINT(1)      NOT NULL DEFAULT 1,
-			custom_open_time  TIME            NULL,
-			custom_close_time TIME            NULL,
-			name              VARCHAR(200)    NOT NULL DEFAULT '',
-			PRIMARY KEY (id),
-			KEY         idx_scope_date (scope, scope_id, date)
-		) {$charset};"
+            id               BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            scope            VARCHAR(20)     NOT NULL COMMENT 'global|department|provider',
+            scope_id         BIGINT UNSIGNED NULL,
+            date             DATE            NOT NULL,
+            is_closed        TINYINT(1)      NOT NULL DEFAULT 1,
+            custom_open_time TIME            NULL,
+            custom_close_time TIME           NULL,
+            name             VARCHAR(200)    NOT NULL DEFAULT '',
+            PRIMARY KEY (id),
+            KEY         idx_scope_date (scope, scope_id, date)
+        ) {$charset};"
 		);
 
 		// --- Forms -----------------------------------------------------------
 		dbDelta(
 			"CREATE TABLE {$p}erta_forms (
-			id         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-			scope      VARCHAR(20)     NOT NULL DEFAULT 'global' COMMENT 'global|department|provider',
-			scope_id   BIGINT UNSIGNED NULL,
-			name       VARCHAR(200)    NOT NULL,
-			fields     LONGTEXT        NOT NULL COMMENT 'JSON field definitions',
-			is_active  TINYINT(1)      NOT NULL DEFAULT 1,
-			created_at DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
-			updated_at DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-			PRIMARY KEY (id),
-			KEY        idx_scope (scope, scope_id),
-			KEY        idx_active (is_active)
-		) {$charset};"
+            id         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            scope      VARCHAR(20)     NOT NULL DEFAULT 'global' COMMENT 'global|department|provider',
+            scope_id   BIGINT UNSIGNED NULL,
+            name       VARCHAR(200)    NOT NULL,
+            fields     LONGTEXT        NOT NULL COMMENT 'JSON field definitions',
+            is_active  TINYINT(1)      NOT NULL DEFAULT 1,
+            created_at DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            KEY        idx_scope (scope, scope_id),
+            KEY        idx_active (is_active)
+        ) {$charset};"
 		);
 
 		// --- Appointments ----------------------------------------------------
-		// provider_id is intentionally NULL to support provider-less booking modes.
 		dbDelta(
-			"CREATE TABLE {$p}erta_appointments (
+		"CREATE TABLE {$p}erta_appointments (
 			id                     BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-			provider_id            BIGINT UNSIGNED NULL,
+			provider_id            BIGINT UNSIGNED NULL,  // <-- NULL olarak tanımlı
 			department_id          BIGINT UNSIGNED NULL,
 			form_id                BIGINT UNSIGNED NULL,
 			customer_user_id       BIGINT UNSIGNED NULL,
@@ -425,65 +417,65 @@ final class Installer {
 			created_at             DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			updated_at             DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 			PRIMARY KEY (id),
-			KEY         idx_provider_dt    (provider_id, start_datetime),
-			KEY         idx_status         (status),
+			KEY         idx_provider_dt   (provider_id, start_datetime),
+			KEY         idx_status        (status),
 			KEY         idx_customer_email (customer_email),
 			KEY         idx_customer_user  (customer_user_id),
 			KEY         idx_group          (group_id)
 		) {$charset};"
-		);
+	);
 
 		// --- Notification templates ------------------------------------------
 		dbDelta(
 			"CREATE TABLE {$p}erta_notification_templates (
-			id             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            id             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
 			event_type     VARCHAR(100)    NOT NULL,
 			channel        VARCHAR(20)     NOT NULL,
 			recipient_type VARCHAR(20)     NOT NULL,
 			subject        VARCHAR(500)    NULL,
-			body           LONGTEXT        NOT NULL,
-			is_active      TINYINT(1)      NOT NULL DEFAULT 1,
+            body           LONGTEXT        NOT NULL,
+            is_active      TINYINT(1)      NOT NULL DEFAULT 1,
 			created_at     DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			updated_at     DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-			PRIMARY KEY (id),
-			KEY         idx_event (event_type),
-			KEY         idx_active (is_active)
-		) {$charset};"
+            PRIMARY KEY (id),
+            KEY         idx_event (event_type),
+            KEY         idx_active (is_active)
+        ) {$charset};"
 		);
 
 		// --- Notification log ------------------------------------------------
 		dbDelta(
 			"CREATE TABLE {$p}erta_notification_logs (
-			id             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-			appointment_id BIGINT UNSIGNED NULL,
-			channel        VARCHAR(20)     NOT NULL,
-			recipient      VARCHAR(200)    NOT NULL,
-			event_type     VARCHAR(100)    NOT NULL,
-			status         VARCHAR(20)     NOT NULL DEFAULT 'sent' COMMENT 'sent|failed',
-			error_message  TEXT            NULL,
-			sent_at        DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
-			PRIMARY KEY (id),
-			KEY         idx_appointment (appointment_id),
-			KEY         idx_event (event_type),
-			KEY         idx_status (status)
-		) {$charset};"
+            id             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            appointment_id BIGINT UNSIGNED NULL,
+            channel        VARCHAR(20)     NOT NULL,
+            recipient      VARCHAR(200)    NOT NULL,
+            event_type     VARCHAR(100)    NOT NULL,
+            status         VARCHAR(20)     NOT NULL DEFAULT 'sent' COMMENT 'sent|failed',
+            error_message  TEXT            NULL,
+            sent_at        DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            KEY         idx_appointment (appointment_id),
+            KEY         idx_event (event_type),
+            KEY         idx_status (status)
+        ) {$charset};"
 		);
 
-		// --- OAuth tokens (Google Calendar / Pro) ----------------------------
+		// OAuth tokens — used by Google Calendar integration (Pro).
 		dbDelta(
 			"CREATE TABLE {$p}erta_oauth_tokens (
-			id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-			user_id       BIGINT UNSIGNED NOT NULL,
-			service       VARCHAR(50)     NOT NULL COMMENT 'google_calendar',
-			access_token  TEXT            NOT NULL,
-			refresh_token TEXT            NOT NULL,
-			expires_at    DATETIME        NOT NULL,
-			created_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
-			updated_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-			PRIMARY KEY (id),
-			UNIQUE KEY  uniq_user_service (user_id, service),
-			KEY         idx_service (service)
-		) {$charset};"
+            id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            user_id       BIGINT UNSIGNED NOT NULL,
+            service       VARCHAR(50)     NOT NULL COMMENT 'google_calendar',
+            access_token  TEXT            NOT NULL,
+            refresh_token TEXT            NOT NULL,
+            expires_at    DATETIME        NOT NULL,
+            created_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            UNIQUE KEY  uniq_user_service (user_id, service),
+            KEY         idx_service (service)
+        ) {$charset};"
 		);
 
 		update_option( self::DB_VERSION_OPTION, self::DB_VERSION );
@@ -505,48 +497,80 @@ final class Installer {
 
 		$defaults = array(
 			// Feature flags
-			'departments_enabled'           => true,
-			'provider_type'                 => 'individual',
-			'auto_confirm'                  => true,
-			'require_payment'               => false,
+			'departments_enabled'      => true,
+			'provider_type'            => 'individual', // individual | unit
+			'auto_confirm'             => true,
+			'require_payment'          => false,
 
 			// Scheduling defaults
-			'slot_duration'                 => 30,
-			'slot_interval'                 => 30,
-			'buffer_before'                 => 0,
-			'buffer_after'                  => 0,
-			'minimum_notice'                => 60,
-			'maximum_advance'               => 60,
-			'arrival_buffer'                => 0,
+			'slot_duration'            => 30,   // minutes
+			'slot_interval'            => 30,   // minutes between slot starts
+			'buffer_before'            => 0,    // minutes before each appointment
+			'buffer_after'             => 0,    // minutes after each appointment
+			'minimum_notice'           => 60,   // minutes in advance required to book
+			'maximum_advance'          => 60,   // days in advance allowed to book
+			'arrival_buffer'           => 0,    // minutes customer should arrive early
 
-			// Working hours (Mon-Fri 09:00-17:00)
-			'default_working_hours'         => array(
-				1 => array( 'open' => true,  'start' => '09:00', 'end' => '17:00' ),
-				2 => array( 'open' => true,  'start' => '09:00', 'end' => '17:00' ),
-				3 => array( 'open' => true,  'start' => '09:00', 'end' => '17:00' ),
-				4 => array( 'open' => true,  'start' => '09:00', 'end' => '17:00' ),
-				5 => array( 'open' => true,  'start' => '09:00', 'end' => '17:00' ),
-				6 => array( 'open' => false, 'start' => '09:00', 'end' => '17:00' ),
-				7 => array( 'open' => false, 'start' => '09:00', 'end' => '17:00' ),
+			// Working hours (Mon–Fri, 09:00–17:00)
+			'default_working_hours'    => array(
+				1 => array(
+					'open'  => true,
+					'start' => '09:00',
+					'end'   => '17:00',
+				),
+				2 => array(
+					'open'  => true,
+					'start' => '09:00',
+					'end'   => '17:00',
+				),
+				3 => array(
+					'open'  => true,
+					'start' => '09:00',
+					'end'   => '17:00',
+				),
+				4 => array(
+					'open'  => true,
+					'start' => '09:00',
+					'end'   => '17:00',
+				),
+				5 => array(
+					'open'  => true,
+					'start' => '09:00',
+					'end'   => '17:00',
+				),
+				6 => array(
+					'open'  => false,
+					'start' => '09:00',
+					'end'   => '17:00',
+				),
+				7 => array(
+					'open'  => false,
+					'start' => '09:00',
+					'end'   => '17:00',
+				),
 			),
 
 			// Notifications
-			'admin_email'                   => get_option( 'admin_email' ),
-			'notify_admin_on_new'           => true,
-			'notify_customer_on_new'        => true,
-			'email_from_name'               => get_bloginfo( 'name' ),
-			'email_from_address'            => get_option( 'admin_email' ),
+			'admin_email'              => get_option( 'admin_email' ),
+			'notify_admin_on_new'      => true,
+			'notify_customer_on_new'   => true,
+			'email_from_name'          => get_bloginfo( 'name' ),
+			'email_from_address'       => get_option( 'admin_email' ),
 
+			// Misc
 			// Booking flow
-			'booking_mode'                  => 'provider_only',
+			// provider_only is the safest Lite default: works without departments.
+			'booking_mode'                 => 'provider_only',
+			// For department_no_provider mode:
+			//   'auto' = slot's provider_id is stored internally (not shown to customer)
+			//   'none' = truly provider-less, no provider_id stored at all
 			'dept_provider_assignment_mode' => 'auto',
 
-			// Locale / display
-			'currency'                      => 'USD',
-			'currency_symbol'               => '$',
-			'date_format'                   => 'Y-m-d',
-			'time_format'                   => 'H:i',
-			'remove_data_on_uninstall'      => false,
+			'currency'                 => 'USD',
+			'currency_symbol'          => '$',
+			'date_format'              => 'Y-m-d',
+			'time_format'              => 'H:i',
+			'remove_data_on_uninstall' => false,
 		);
 
 		foreach ( $defaults as $key => $value ) {
@@ -564,67 +588,67 @@ final class Installer {
 	 */
 	private function seedDefaultNotificationTemplates(): void {
 		global $wpdb;
-		$table    = $wpdb->prefix . 'erta_notification_templates';
+		$table = $wpdb->prefix . 'erta_notification_templates';
 		$tableSql = esc_sql( $table );
 
 		$templates = array(
 			// --- Customer templates ------------------------------------------
 			array(
 				'event_type'     => 'appointment_confirmed',
-				'channel'        => 'email',
+				'channel'   => 'email',
 				'recipient_type' => 'customer',
-				'subject'        => __( 'Your appointment is confirmed – {{appointment_date}}', 'ert-appointment' ),
-				'body'           => $this->getTemplateContent( 'customer-confirmed' ),
-				'is_active'      => 1,
+				'subject'   => __( 'Your appointment is confirmed – {{appointment_date}}', 'ert-appointment' ),
+				'body'      => $this->getTemplateContent( 'customer-confirmed' ),
+				'is_active' => 1,
 			),
 			array(
 				'event_type'     => 'appointment_cancelled',
-				'channel'        => 'email',
+				'channel'   => 'email',
 				'recipient_type' => 'customer',
-				'subject'        => __( 'Your appointment has been cancelled', 'ert-appointment' ),
-				'body'           => $this->getTemplateContent( 'customer-cancelled' ),
-				'is_active'      => 1,
+				'subject'   => __( 'Your appointment has been cancelled', 'ert-appointment' ),
+				'body'      => $this->getTemplateContent( 'customer-cancelled' ),
+				'is_active' => 1,
 			),
 			array(
 				'event_type'     => 'appointment_rescheduled',
-				'channel'        => 'email',
+				'channel'   => 'email',
 				'recipient_type' => 'customer',
-				'subject'        => __( 'Your appointment has been rescheduled – {{appointment_date}}', 'ert-appointment' ),
-				'body'           => $this->getTemplateContent( 'customer-rescheduled' ),
-				'is_active'      => 1,
+				'subject'   => __( 'Your appointment has been rescheduled – {{appointment_date}}', 'ert-appointment' ),
+				'body'      => $this->getTemplateContent( 'customer-rescheduled' ),
+				'is_active' => 1,
 			),
 			array(
 				'event_type'     => 'appointment_reminder_24h',
-				'channel'        => 'email',
+				'channel'   => 'email',
 				'recipient_type' => 'customer',
-				'subject'        => __( 'Reminder: Your appointment is tomorrow', 'ert-appointment' ),
-				'body'           => $this->getTemplateContent( 'customer-reminder' ),
-				'is_active'      => 1,
+				'subject'   => __( 'Reminder: Your appointment is tomorrow', 'ert-appointment' ),
+				'body'      => $this->getTemplateContent( 'customer-reminder' ),
+				'is_active' => 1,
 			),
 			array(
 				'event_type'     => 'appointment_pending',
-				'channel'        => 'email',
+				'channel'   => 'email',
 				'recipient_type' => 'customer',
-				'subject'        => __( 'Your booking request has been received', 'ert-appointment' ),
-				'body'           => $this->getTemplateContent( 'customer-pending' ),
-				'is_active'      => 1,
+				'subject'   => __( 'Your booking request has been received', 'ert-appointment' ),
+				'body'      => $this->getTemplateContent( 'customer-pending' ),
+				'is_active' => 1,
 			),
 			// --- Admin / provider templates ----------------------------------
 			array(
 				'event_type'     => 'appointment_confirmed',
-				'channel'        => 'email',
+				'channel'   => 'email',
 				'recipient_type' => 'admin',
-				'subject'        => __( 'New appointment booked – {{customer_name}}', 'ert-appointment' ),
-				'body'           => $this->getTemplateContent( 'admin-new-appointment' ),
-				'is_active'      => 1,
+				'subject'   => __( 'New appointment booked – {{customer_name}}', 'ert-appointment' ),
+				'body'      => $this->getTemplateContent( 'admin-new-appointment' ),
+				'is_active' => 1,
 			),
 			array(
 				'event_type'     => 'appointment_cancelled',
-				'channel'        => 'email',
+				'channel'   => 'email',
 				'recipient_type' => 'provider',
-				'subject'        => __( 'Appointment cancelled – {{customer_name}}', 'ert-appointment' ),
-				'body'           => $this->getTemplateContent( 'provider-cancelled' ),
-				'is_active'      => 1,
+				'subject'   => __( 'Appointment cancelled – {{customer_name}}', 'ert-appointment' ),
+				'body'      => $this->getTemplateContent( 'provider-cancelled' ),
+				'is_active' => 1,
 			),
 		);
 
@@ -662,19 +686,103 @@ final class Installer {
 		$site      = '{{site_name}}';
 		$templates = array(
 
-			'customer-pending'      => "Hi {{customer_name}},\n\nWe've received your booking request. It is currently pending confirmation.\n\n📅 Date: {{appointment_date}}\n🕐 Time: {{appointment_time}}\n👤 Provider: {{provider_name}}\n\nWe'll send you another email once your appointment is confirmed.\n\nTo manage your booking: {{manage_url}}\n\nThanks,\n{$site}",
+			'customer-pending'      => "Hi {{customer_name}},
 
-			'customer-confirmed'    => "Hi {{customer_name}},\n\nYour appointment is confirmed! We look forward to seeing you.\n\n📅 Date: {{appointment_date}}\n🕐 Time: {{appointment_time}}\n👤 Provider: {{provider_name}}\n\nPlease arrive {{arrival_buffer}} minutes early.\n\n{{zoom_link}}\n\nTo cancel or reschedule: {{manage_url}}\n\nThanks,\n{$site}",
+We've received your booking request. It is currently pending confirmation.
 
-			'customer-cancelled'    => "Hi {{customer_name}},\n\nYour appointment on {{appointment_date}} at {{appointment_time}} has been cancelled.\n\nReason: {{cancellation_reason}}\n\nWe'd love to see you again. Book a new appointment here:\n{{booking_url}}\n\nThanks,\n{$site}",
+📅 Date: {{appointment_date}}
+🕐 Time: {{appointment_time}}
+👤 Provider: {{provider_name}}
 
-			'customer-rescheduled'  => "Hi {{customer_name}},\n\nYour appointment has been rescheduled.\n\n📅 New Date: {{appointment_date}}\n🕐 New Time: {{appointment_time}}\n👤 Provider: {{provider_name}}\n\n{{zoom_link}}\n\nTo manage your appointment: {{manage_url}}\n\nThanks,\n{$site}",
+We'll send you another email once your appointment is confirmed.
 
-			'customer-reminder'     => "Hi {{customer_name}},\n\nThis is a friendly reminder about your appointment tomorrow.\n\n📅 Date: {{appointment_date}}\n🕐 Time: {{appointment_time}}\n👤 Provider: {{provider_name}}\n\nPlease arrive {{arrival_buffer}} minutes early.\n\n{{zoom_link}}\n\nNeed to reschedule? {{manage_url}}\n\nSee you soon,\n{$site}",
+To manage your booking: {{manage_url}}
 
-			'admin-new-appointment' => "A new appointment has been booked.\n\n👤 Customer: {{customer_name}}\n📧 Email: {{customer_email}}\n📞 Phone: {{customer_phone}}\n📅 Date: {{appointment_date}}\n🕐 Time: {{appointment_time}}\n👨 Provider: {{provider_name}}\n📝 Notes: {{notes}}\n\nView in admin: {{admin_url}}",
+Thanks,
+{$site}",
 
-			'provider-cancelled'    => "An appointment has been cancelled.\n\n👤 Customer: {{customer_name}}\n📅 Date: {{appointment_date}}\n🕐 Time: {{appointment_time}}\nReason: {{cancellation_reason}}\n\nView in admin: {{admin_url}}",
+			'customer-confirmed'    => "Hi {{customer_name}},
+
+Your appointment is confirmed! We look forward to seeing you.
+
+📅 Date: {{appointment_date}}
+🕐 Time: {{appointment_time}}
+👤 Provider: {{provider_name}}
+
+Please arrive {{arrival_buffer}} minutes early.
+
+{{zoom_link}}
+
+To cancel or reschedule: {{manage_url}}
+
+Thanks,
+{$site}",
+
+			'customer-cancelled'    => "Hi {{customer_name}},
+
+Your appointment on {{appointment_date}} at {{appointment_time}} has been cancelled.
+
+Reason: {{cancellation_reason}}
+
+We'd love to see you again. Book a new appointment here:
+{{booking_url}}
+
+Thanks,
+{$site}",
+
+			'customer-rescheduled'  => "Hi {{customer_name}},
+
+Your appointment has been rescheduled.
+
+📅 New Date: {{appointment_date}}
+🕐 New Time: {{appointment_time}}
+👤 Provider: {{provider_name}}
+
+{{zoom_link}}
+
+To manage your appointment: {{manage_url}}
+
+Thanks,
+{$site}",
+
+			'customer-reminder'     => "Hi {{customer_name}},
+
+This is a friendly reminder about your appointment tomorrow.
+
+📅 Date: {{appointment_date}}
+🕐 Time: {{appointment_time}}
+👤 Provider: {{provider_name}}
+
+Please arrive {{arrival_buffer}} minutes early.
+
+{{zoom_link}}
+
+Need to reschedule? {{manage_url}}
+
+See you soon,
+{$site}",
+
+			'admin-new-appointment' => 'A new appointment has been booked.
+
+👤 Customer: {{customer_name}}
+📧 Email: {{customer_email}}
+📞 Phone: {{customer_phone}}
+📅 Date: {{appointment_date}}
+🕐 Time: {{appointment_time}}
+👨‍⚕️ Provider: {{provider_name}}
+📝 Notes: {{notes}}
+
+View in admin: {{admin_url}}',
+
+			'provider-cancelled'    => 'An appointment has been cancelled.
+
+👤 Customer: {{customer_name}}
+📅 Date: {{appointment_date}}
+🕐 Time: {{appointment_time}}
+Reason: {{cancellation_reason}}
+
+View in admin: {{admin_url}}',
+
 		);
 
 		return $templates[ $slug ] ?? '';

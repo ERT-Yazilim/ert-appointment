@@ -1,10 +1,10 @@
 # German translation for ERT Appointment
 msgid ""
 msgstr ""
-"Project-Id-Version: ERT Appointment 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/ert-appointment/issues\n"
-"POT-Creation-Date: 2025-06-01 00:00+0000\n"
-"PO-Revision-Date: 2025-06-01 00:00+0000\n"
+"Project-Id-Version: ERT Appointment 1.0.3\n"
+"Report-Msgid-Bugs-To: https://github.com/ertyazilim/ert-appointment/issues\n"
+"POT-Creation-Date: 2026-04-20 00:00+0000\n"
+"PO-Revision-Date: 2026-04-20 00:00+0000\n"
 "Last-Translator: ERT Appointment Team\n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -13,50 +13,56 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: ert-appointment\n"
 
+msgid "Appointment Booking by ERT"
+msgstr "Terminbuchung von ERT"
+
+msgid "A powerful, extensible appointment booking system for WordPress. Manage working hours, custom forms and email notifications."
+msgstr "Ein leistungsstarkes, erweiterbares Terminbuchungssystem für WordPress. Verwalten Sie Arbeitszeiten, benutzerdefinierte Formulare und E-Mail-Benachrichtigungen."
+
 msgid "Dashboard"
-msgstr ""
+msgstr "Dashboard"
 
 msgid "Appointments"
-msgstr ""
+msgstr "Termine"
 
 msgid "Departments"
-msgstr ""
+msgstr "Abteilungen"
 
 msgid "Providers"
 msgstr "Personal"
 
 msgid "Forms"
-msgstr ""
+msgstr "Formulare"
 
 msgid "Working Hours"
-msgstr ""
+msgstr "Arbeitszeiten"
 
 msgid "Notifications"
-msgstr ""
+msgstr "Benachrichtigungen"
 
 msgid "Reports"
-msgstr ""
+msgstr "Berichte"
 
 msgid "Settings"
-msgstr ""
+msgstr "Einstellungen"
 
 msgid "Save"
-msgstr ""
+msgstr "Speichern"
 
 msgid "Cancel"
 msgstr "Abbrechen"
 
 msgid "Edit"
-msgstr ""
+msgstr "Bearbeiten"
 
 msgid "Delete"
-msgstr ""
+msgstr "Löschen"
 
 msgid "Confirm"
-msgstr ""
+msgstr "Bestätigen"
 
 msgid "Close"
-msgstr ""
+msgstr "Schließen"
 
 msgid "Back"
 msgstr "Zurück"
@@ -65,31 +71,31 @@ msgid "Next"
 msgstr "Weiter"
 
 msgid "Prev"
-msgstr ""
+msgstr "Vorherige"
 
 msgid "Apply"
-msgstr ""
+msgstr "Anwenden"
 
 msgid "Select"
-msgstr ""
+msgstr "Auswählen"
 
 msgid "Loading…"
-msgstr "Lädt…"
+msgstr "Laden…"
 
 msgid "Saved."
-msgstr ""
+msgstr "Gespeichert."
 
 msgid "An error occurred."
-msgstr ""
+msgstr "Ein Fehler ist aufgetreten."
 
 msgid "Are you sure you want to delete this item?"
-msgstr ""
+msgstr "Sind Sie sicher, dass Sie dieses Element löschen möchten?"
 
 msgid "Are you sure you want to cancel this appointment?"
-msgstr ""
+msgstr "Sind Sie sicher, dass Sie diesen Termin absagen möchten?"
 
 msgid "Name"
-msgstr ""
+msgstr "Name"
 
 msgid "Email"
 msgstr "E-Mail"
@@ -98,46 +104,46 @@ msgid "Phone"
 msgstr "Telefon"
 
 msgid "Description"
-msgstr ""
+msgstr "Beschreibung"
 
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 msgid "Actions"
-msgstr ""
+msgstr "Aktionen"
 
 msgid "Date"
-msgstr ""
+msgstr "Datum"
 
 msgid "Time"
-msgstr ""
+msgstr "Zeit"
 
 msgid "Date & Time"
-msgstr ""
+msgstr "Datum & Zeit"
 
 msgid "Day"
-msgstr ""
+msgstr "Tag"
 
 msgid "Notes"
 msgstr "Notizen"
 
 msgid "Type"
-msgstr ""
+msgstr "Typ"
 
 msgid "Duration"
-msgstr ""
+msgstr "Dauer"
 
 msgid "Page"
-msgstr ""
+msgstr "Seite"
 
 msgid "General"
-msgstr ""
+msgstr "Allgemein"
 
 msgid "Payment"
-msgstr ""
+msgstr "Zahlung"
 
 msgid "Integrations"
-msgstr ""
+msgstr "Integrationen"
 
 msgid "Appointment Duration (minutes)"
 msgstr "Appointment Duration (minutes)"
@@ -1070,3 +1076,57 @@ msgstr "Staff member features are available in Pro."
 
 msgid "Staff member management is available in Pro."
 msgstr "Staff member management is available in Pro."
+
+msgid "License"
+msgstr "Lizenz"
+
+msgid "License Active"
+msgstr "Lizenz Aktiv"
+
+msgid "License Invalid"
+msgstr "Lizenz Ungültig"
+
+msgid "No Active License"
+msgstr "Keine Aktive Lizenz"
+
+msgid "Plan"
+msgstr "Plan"
+
+msgid "License Key"
+msgstr "Lizenzschlüssel"
+
+msgid "Expires"
+msgstr "Läuft Ab"
+
+msgid "Lifetime"
+msgstr "Lebenslang"
+
+msgid "Activated"
+msgstr "Aktiviert"
+
+msgid "Deactivate License"
+msgstr "Lizenz Deaktivieren"
+
+msgid "I already have a license key"
+msgstr "Ich habe bereits einen Lizenzschlüssel"
+
+msgid "Enter the key you received by email after purchase."
+msgstr "Geben Sie den Schlüssel ein, den Sie nach dem Kauf per E-Mail erhalten haben."
+
+msgid "Activate License"
+msgstr "Lizenz Aktivieren"
+
+msgid "or"
+msgstr "oder"
+
+msgid "Get a license"
+msgstr "Lizenz Erhalten"
+
+msgid "Purchase once - receive your key by email immediately."
+msgstr "Einmal kaufen - erhalten Sie Ihren Schlüssel sofort per E-Mail."
+
+msgid "Buy License"
+msgstr "Lizenz Kaufen"
+
+msgid "License key will be sent to your email."
+msgstr "Der Lizenzschlüssel wird an Ihre E-Mail-Adresse gesendet."

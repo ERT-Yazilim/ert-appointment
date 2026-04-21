@@ -1,10 +1,10 @@
 # Arabic translation for ERT Appointment
 msgid ""
 msgstr ""
-"Project-Id-Version: ERT Appointment 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/ert-appointment/issues\n"
-"POT-Creation-Date: 2025-06-01 00:00+0000\n"
-"PO-Revision-Date: 2025-06-01 00:00+0000\n"
+"Project-Id-Version: ERT Appointment 1.0.3\n"
+"Report-Msgid-Bugs-To: https://github.com/ertyazilim/ert-appointment/issues\n"
+"POT-Creation-Date: 2026-04-20 00:00+0000\n"
+"PO-Revision-Date: 2026-04-20 00:00+0000\n"
 "Last-Translator: ERT Appointment Team\n"
 "Language-Team: Arabic\n"
 "Language: ar\n"
@@ -13,50 +13,56 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: ert-appointment\n"
 
+msgid "Appointment Booking by ERT"
+msgstr "حجز مواعيد بواسطة ERT"
+
+msgid "A powerful, extensible appointment booking system for WordPress. Manage working hours, custom forms and email notifications."
+msgstr "نظام حجز مواعيد قوي وقابل للتوسيع لووردبريس. إدارة الأقسام، مقدمي الخدمة، ساعات العمل، النماذج المخصصة وإشعارات البريد الإلكتروني."
+
 msgid "Dashboard"
-msgstr ""
+msgstr "لوحة التحكم"
 
 msgid "Appointments"
-msgstr ""
+msgstr "المواعيد"
 
 msgid "Departments"
-msgstr ""
+msgstr "الأقسام"
 
 msgid "Providers"
 msgstr "الموظفون"
 
 msgid "Forms"
-msgstr ""
+msgstr "النماذج"
 
 msgid "Working Hours"
-msgstr ""
+msgstr "ساعات العمل"
 
 msgid "Notifications"
-msgstr ""
+msgstr "الإشعارات"
 
 msgid "Reports"
-msgstr ""
+msgstr "التقارير"
 
 msgid "Settings"
-msgstr ""
+msgstr "الإعدادات"
 
 msgid "Save"
-msgstr ""
+msgstr "حفظ"
 
 msgid "Cancel"
 msgstr "إلغاء"
 
 msgid "Edit"
-msgstr ""
+msgstr "تحرير"
 
 msgid "Delete"
-msgstr ""
+msgstr "حذف"
 
 msgid "Confirm"
-msgstr ""
+msgstr "تأكيد"
 
 msgid "Close"
-msgstr ""
+msgstr "إغلاق"
 
 msgid "Back"
 msgstr "رجوع"
@@ -65,88 +71,85 @@ msgid "Next"
 msgstr "التالي"
 
 msgid "Prev"
-msgstr ""
+msgstr "السابق"
 
 msgid "Apply"
-msgstr ""
+msgstr "تطبيق"
 
 msgid "Select"
-msgstr ""
+msgstr "اختيار"
 
 msgid "Loading…"
 msgstr "جارٍ التحميل…"
 
 msgid "Saved."
-msgstr ""
+msgstr "تم الحفظ."
 
 msgid "An error occurred."
-msgstr ""
+msgstr "حدث خطأ."
 
 msgid "Are you sure you want to delete this item?"
-msgstr ""
+msgstr "هل أنت متأكد من أنك تريد حذف هذا العنصر؟"
 
 msgid "Are you sure you want to cancel this appointment?"
-msgstr ""
+msgstr "هل أنت متأكد من أنك تريد إلغاء هذا الموعد؟"
 
 msgid "Name"
-msgstr ""
-
-msgid "Email"
-msgstr "البريد الإلكتروني"
+msgstr "الاسم"
 
 msgid "Phone"
 msgstr "الهاتف"
 
 msgid "Description"
-msgstr ""
+msgstr "الوصف"
 
 msgid "Status"
-msgstr ""
+msgstr "الحالة"
 
 msgid "Actions"
-msgstr ""
+msgstr "الإجراءات"
 
 msgid "Date"
-msgstr ""
+msgstr "التاريخ"
 
 msgid "Time"
-msgstr ""
+msgstr "الوقت"
 
 msgid "Date & Time"
-msgstr ""
+msgstr "التاريخ والوقت"
 
 msgid "Day"
-msgstr ""
+msgstr "اليوم"
 
 msgid "Notes"
 msgstr "ملاحظات"
 
 msgid "Type"
-msgstr ""
+msgstr "النوع"
 
 msgid "Duration"
-msgstr ""
+msgstr "المدة"
 
 msgid "Page"
-msgstr ""
+msgstr "الصفحة"
 
 msgid "General"
-msgstr ""
+msgstr "عام"
 
 msgid "Payment"
-msgstr ""
+msgstr "الدفع"
 
 msgid "Integrations"
-msgstr ""
+msgstr "التكاملات"
 
 msgid "Appointment Duration (minutes)"
-msgstr "Appointment Duration (minutes)"
+msgstr "مدة الموعد (دقائق)"
 
 msgid "Early Arrival Time (minutes)"
-msgstr "Early Arrival Time (minutes)"
+msgstr "وقت الوصول المبكر (دقائق)"
 
 msgid "Gap Between Appointments (minutes)"
-msgstr "Gap Between Appointments (minutes)"
+msgstr "الفجوة بين المواعيد (دقائق)"
 
 msgid "Arrival Buffer (minutes)"
 msgstr ""
@@ -179,15 +182,10 @@ msgid "Allow General Booking"
 msgstr ""
 
 msgid "Note"
-msgstr ""
+msgstr "نظام حجز مواعيد قوي وقابل للتوسيع لووردبريس. إدارة ساعات العمل، النماذج المخصصة وإشعارات البريد الإلكتروني."
 
 msgid "Note: Please arrive at least %d minutes before your appointment."
-msgstr ""
-
-msgid ""
-"Note: Please be in front of %1$s at least %2$d minutes before your "
-"appointment."
-msgstr ""
+msgstr "Nizam hjz mwaid qwy waqabil lil-tawsi lil-wirdbriss. Idarat sat al-amal, al-nawam al-mukhasasa wa-ishar al-briad al-iliktruni."
 
 msgid "Booking Cutoff (hours)"
 msgstr "Booking Cutoff (hours)"
@@ -1058,13 +1056,70 @@ msgid "Some bulk operations failed."
 msgstr "فشلت بعض العمليات الجماعية."
 
 msgid "Department features are available in Pro."
-msgstr "Department features are available in Pro."
+msgstr "ميزات الأقسام متوفرة في النسخة الاحترافية."
 
 msgid "Departments management is available in Pro."
-msgstr "Departments management is available in Pro."
+msgstr "إدارة الأقسام متوفرة في النسخة الاحترافية."
 
 msgid "Staff member features are available in Pro."
-msgstr "Staff member features are available in Pro."
+msgstr "ميزات أعضاء الفريق متوفرة في النسخة الاحترافية."
 
 msgid "Staff member management is available in Pro."
-msgstr "Staff member management is available in Pro."
+msgstr "إدارة أعضاء الفريق متوفرة في النسخة الاحترافية."
+
+msgid "License"
+msgstr "الترخيص"
+
+msgid "License Active"
+msgstr "الترخيص نشط"
+
+msgid "License Invalid"
+msgstr "الترخيص غير صالح"
+
+msgid "No Active License"
+msgstr "لا يوجد ترخيص نشط"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Plan"
+msgstr "الخطة"
+
+msgid "License Key"
+msgstr "مفتاح الترخيص"
+
+msgid "Expires"
+msgstr "تنتهي"
+
+msgid "Lifetime"
+msgstr "مدى الحياة"
+
+msgid "Activated"
+msgstr "مفعل"
+
+msgid "Deactivate License"
+msgstr "إلغاء تفعيل الترخيص"
+
+msgid "I already have a license key"
+msgstr "لدي بالفعل مفتاح ترخيص"
+
+msgid "Enter the key you received by email after purchase."
+msgstr "أدخل المفتاح الذي استلمته عبر البريد الإلكتروني بعد الشراء."
+
+msgid "Activate License"
+msgstr "تفعيل الترخيص"
+
+msgid "or"
+msgstr "أو"
+
+msgid "Get a license"
+msgstr "احصل على ترخيص"
+
+msgid "Purchase once - receive your key by email immediately."
+msgstr "اشتر مرة واحدة - استلم مفتاحك عبر البريد الإلكتروني فوراً."
+
+msgid "Buy License"
+msgstr "شراء ترخيص"
+
+msgid "License key will be sent to your email."
+msgstr "سيتم إرسال مفتاح الترخيص إلى بريدك الإلكتروني."

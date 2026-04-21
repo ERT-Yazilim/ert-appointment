@@ -1,6 +1,6 @@
 {
-  "_pinia-Ds820wdO.js": {
-    "file": "chunks/pinia-Ds820wdO.js",
+  "_pinia-DAW-ZXdU.js": {
+    "file": "chunks/pinia-DAW-ZXdU.js",
     "name": "pinia"
   },
   "_useAdminApi-BojPA_M7.js": {
@@ -8,102 +8,102 @@
     "name": "useAdminApi"
   },
   "assets/js/admin/components/pages/AppointmentsPage.vue": {
-    "file": "chunks/AppointmentsPage-BVJzzk3S.js",
+    "file": "chunks/AppointmentsPage-rqJVSxjg.js",
     "name": "AppointmentsPage",
     "src": "assets/js/admin/components/pages/AppointmentsPage.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_pinia-Ds820wdO.js",
+      "_pinia-DAW-ZXdU.js",
       "_useAdminApi-BojPA_M7.js"
     ]
   },
   "assets/js/admin/components/pages/DashboardPage.vue": {
-    "file": "chunks/DashboardPage-DgwcYq2L.js",
+    "file": "chunks/DashboardPage-Bc562Dtc.js",
     "name": "DashboardPage",
     "src": "assets/js/admin/components/pages/DashboardPage.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_pinia-Ds820wdO.js",
+      "_pinia-DAW-ZXdU.js",
       "_useAdminApi-BojPA_M7.js"
     ]
   },
   "assets/js/admin/components/pages/DepartmentsPage.vue": {
-    "file": "chunks/DepartmentsPage-DLLn5D9L.js",
+    "file": "chunks/DepartmentsPage-CcxeNdch.js",
     "name": "DepartmentsPage",
     "src": "assets/js/admin/components/pages/DepartmentsPage.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_pinia-Ds820wdO.js",
+      "_pinia-DAW-ZXdU.js",
       "_useAdminApi-BojPA_M7.js"
     ]
   },
   "assets/js/admin/components/pages/FormsPage.vue": {
-    "file": "chunks/FormsPage-CWdIl8NE.js",
+    "file": "chunks/FormsPage-P9aIhTBy.js",
     "name": "FormsPage",
     "src": "assets/js/admin/components/pages/FormsPage.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_pinia-Ds820wdO.js",
+      "_pinia-DAW-ZXdU.js",
       "_useAdminApi-BojPA_M7.js"
     ]
   },
   "assets/js/admin/components/pages/NotificationsPage.vue": {
-    "file": "chunks/NotificationsPage-DmnolV0s.js",
+    "file": "chunks/NotificationsPage-DA7v1nXf.js",
     "name": "NotificationsPage",
     "src": "assets/js/admin/components/pages/NotificationsPage.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_pinia-Ds820wdO.js",
+      "_pinia-DAW-ZXdU.js",
       "_useAdminApi-BojPA_M7.js"
     ]
   },
   "assets/js/admin/components/pages/PaymentsPage.vue": {
-    "file": "chunks/PaymentsPage-DspfDN4o.js",
+    "file": "chunks/PaymentsPage-DASqEqcE.js",
     "name": "PaymentsPage",
     "src": "assets/js/admin/components/pages/PaymentsPage.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_pinia-Ds820wdO.js",
+      "_pinia-DAW-ZXdU.js",
       "_useAdminApi-BojPA_M7.js"
     ]
   },
   "assets/js/admin/components/pages/ProvidersPage.vue": {
-    "file": "chunks/ProvidersPage-n8q0UZix.js",
+    "file": "chunks/ProvidersPage-BvoH9qME.js",
     "name": "ProvidersPage",
     "src": "assets/js/admin/components/pages/ProvidersPage.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_pinia-Ds820wdO.js",
+      "_pinia-DAW-ZXdU.js",
       "_useAdminApi-BojPA_M7.js"
     ]
   },
   "assets/js/admin/components/pages/ReportsPage.vue": {
-    "file": "chunks/ReportsPage-BkpOXR6I.js",
+    "file": "chunks/ReportsPage-Bz11KVND.js",
     "name": "ReportsPage",
     "src": "assets/js/admin/components/pages/ReportsPage.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_pinia-Ds820wdO.js",
+      "_pinia-DAW-ZXdU.js",
       "_useAdminApi-BojPA_M7.js"
     ]
   },
   "assets/js/admin/components/pages/SettingsPage.vue": {
-    "file": "chunks/SettingsPage-D_ImHann.js",
+    "file": "chunks/SettingsPage-BuPJUWzI.js",
     "name": "SettingsPage",
     "src": "assets/js/admin/components/pages/SettingsPage.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_pinia-Ds820wdO.js",
+      "_pinia-DAW-ZXdU.js",
       "_useAdminApi-BojPA_M7.js"
     ]
   },
   "assets/js/admin/components/pages/WorkingHoursPage.vue": {
-    "file": "chunks/WorkingHoursPage-Bt4bUUL7.js",
+    "file": "chunks/WorkingHoursPage-B-Ds4CDn.js",
     "name": "WorkingHoursPage",
     "src": "assets/js/admin/components/pages/WorkingHoursPage.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_pinia-Ds820wdO.js",
+      "_pinia-DAW-ZXdU.js",
       "_useAdminApi-BojPA_M7.js"
     ]
   },
@@ -113,7 +113,7 @@
     "src": "assets/js/admin/main.js",
     "isEntry": true,
     "imports": [
-      "_pinia-Ds820wdO.js"
+      "_pinia-DAW-ZXdU.js"
     ],
     "dynamicImports": [
       "assets/js/admin/components/pages/DashboardPage.vue",
@@ -126,8 +126,18 @@
       "assets/js/admin/components/pages/ReportsPage.vue",
       "assets/js/admin/components/pages/SettingsPage.vue",
       "assets/js/admin/components/pages/PaymentsPage.vue",
+      "assets/js/admin/pages/LicensePage.vue",
       "assets/js/admin/components/pages/DashboardPage.vue",
       "assets/js/admin/components/pages/AppointmentsPage.vue"
+    ]
+  },
+  "assets/js/admin/pages/LicensePage.vue": {
+    "file": "chunks/LicensePage-DeHu5Q1Z.js",
+    "name": "LicensePage",
+    "src": "assets/js/admin/pages/LicensePage.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_pinia-DAW-ZXdU.js"
     ]
   },
   "assets/js/frontend/main.js": {
@@ -136,7 +146,7 @@
     "src": "assets/js/frontend/main.js",
     "isEntry": true,
     "imports": [
-      "_pinia-Ds820wdO.js"
+      "_pinia-DAW-ZXdU.js"
     ],
     "css": [
       "css/frontend.css"

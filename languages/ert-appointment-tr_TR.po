@@ -1,17 +1,35 @@
 # Turkish translation for ERT Appointment
 msgid ""
 msgstr ""
-"Project-Id-Version: ERT Appointment 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/ert-appointment/issues\n"
-"POT-Creation-Date: 2025-06-01 00:00+0000\n"
-"PO-Revision-Date: 2025-06-01 00:00+0000\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Project-Id-Version: ERT Appointment 1.0.3\n"
+"Report-Msgid-Bugs-To: https://github.com/ertyazilim/ert-appointment/issues\n"
+"POT-Creation-Date: 2026-04-20 00:00+0000\n"
+"PO-Revision-Date: 2026-04-20 00:00+0000\n"
 "Last-Translator: ERT Appointment Team\n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
 "X-Domain: ert-appointment\n"
+
+msgid "Appointment Booking by ERT"
+msgstr "ERT Yazılım Randevu Sistemi"
+
+msgid "Appointment Booking by ERT — Pro"
+msgstr "ERT Yazılım Randevu Sistemi — Pro"
+
+msgid "ERT Appointment Booking Pro"
+msgstr "ERT Yazılım Randevu Sistemi — Pro"
+
+msgid "ERT Appointment"
+msgstr "ERT Randevu"
+
+msgid "ERT Appointments"
+msgstr "ERT Randevular"
+
+msgid "A powerful, extensible appointment booking system for WordPress. Manage working hours, custom forms and email notifications."
+msgstr "WordPress için güçlü, genişletilebilir randevu rezervasyon sistemi. Çalışma saatlerini, özel formları ve e-posta bildirimlerini yönetin."
 
 msgid "Dashboard"
 msgstr "Gösterge Paneli"
@@ -184,11 +202,6 @@ msgstr "Not"
 msgid "Note: Please arrive at least %d minutes before your appointment."
 msgstr "Not: Lütfen randevunuzdan en az %d dakika önce geliniz."
 
-msgid ""
-"Note: Please be in front of %1$s at least %2$d minutes before your "
-"appointment."
-msgstr "Not: Lütfen randevunuzdan en az %2$d dakika önce %1$s önünde olunuz."
-
 msgid "Booking Cutoff (hours)"
 msgstr "Rezervasyon Kapanış Süresi (saat)"
 
@@ -236,11 +249,6 @@ msgstr "Eksik"
 
 msgid "Installation check passed: tables, roles and capabilities are ready."
 msgstr "Kurulum kontrolü başarılı: tablolar, roller ve yetkiler hazır."
-
-msgid ""
-"Installation issues detected: some tables/roles/capabilities are missing."
-msgstr ""
-"Kurulum eksikleri tespit edildi: bazı tablo/rol/yetkiler oluşturulmamış."
 
 msgid "Recheck"
 msgstr "Yeniden Kontrol Et"
@@ -366,7 +374,7 @@ msgid "All Statuses"
 msgstr "Tüm Durumlar"
 
 msgid "Search customer…"
-msgstr "Müşteri ara…"
+msgstr "Müüşteri ara…"
 
 msgid "Cancel Appointment"
 msgstr "Randevuyu İptal Et"
@@ -405,7 +413,7 @@ msgid "Provider"
 msgstr "Uzman"
 
 msgid "Customer"
-msgstr "Müşteri"
+msgstr "Kullanıcı"
 
 msgid "New Provider"
 msgstr "Yeni Uzman"
@@ -738,9 +746,6 @@ msgstr "Randevuyu Yeniden Planla"
 msgid "New Date & Time"
 msgstr "Yeni Tarih & Saat"
 
-msgid "ERT Appointment"
-msgstr "ERT Randevu"
-
 msgid "Please enable JavaScript to use the appointment booking system."
 msgstr "Rezervasyon sistemini kullanmak için JavaScript'i etkinleştirin."
 
@@ -759,18 +764,8 @@ msgstr "Randevularınız yükleniyor…"
 msgid "Appointment #%d not found."
 msgstr "#%d numaralı randevu bulunamadı."
 
-msgid "Field \"%s\" is required."
-msgstr "\"%s\" alanı zorunludur."
-
 msgid "Department not found."
 msgstr "Bölüm bulunamadı."
-
-msgid ""
-"Cannot delete department with assigned providers. Reassign or delete "
-"providers first."
-msgstr ""
-"Atanmış sağlayıcıları olan bölüm silinemez. Önce sağlayıcıları yeniden "
-"atayın veya silin."
 
 msgid "Name is required."
 msgstr "Ad zorunludur."
@@ -801,9 +796,6 @@ msgstr "Geçersiz veri."
 
 msgid "settings must be an object."
 msgstr "settings bir nesne olmalıdır."
-
-msgid "wp_mail failed to deliver email to \"%s\"."
-msgstr "\"%s\" adresine e-posta gönderilemedi."
 
 msgid "Full Name"
 msgstr "Ad Soyad"
@@ -869,7 +861,7 @@ msgid "Quick Template Combos"
 msgstr "Hızlı Şablon Kombinasyonları"
 
 msgid "Create Customer + Admin Email"
-msgstr "Müşteri + Yönetici E-postası Oluştur"
+msgstr "Kullanıcı + Yönetici E-postası Oluştur"
 
 msgid "Template Group"
 msgstr "Şablon Grubu"
@@ -1068,3 +1060,180 @@ msgstr "Personel özellikleri Pro sürümde aktiftir."
 
 msgid "Staff member management is available in Pro."
 msgstr "Personel yönetimi Pro sürümde aktiftir."
+
+msgid "Activate"
+msgstr "Aktive Et"
+
+msgid "Deactivate"
+msgstr "Devre Dışı Bırak"
+
+msgid "Inactive"
+msgstr "Pasif"
+
+msgid "Admin"
+msgstr "Yönetici"
+
+msgid "SMS"
+msgstr "SMS"
+
+msgid "PRO"
+msgstr "PRO"
+
+msgid "All Departments"
+msgstr "Tüm Departmanlar"
+
+msgid "Any department"
+msgstr "Herhangi bir departman"
+
+msgid "Any provider"
+msgstr "Herhangi bir personel"
+
+msgid "Select Department/Service"
+msgstr "Departman/Hizmet Seçin"
+
+msgid "Select Person"
+msgstr "Personel Seçin"
+
+msgid "Select a provider or departmentâ¦"
+msgstr "Bir personel veya departman seçinâ¦"
+
+msgid "Select a date to see available times."
+msgstr "Müsait saatleri görmek için tarih seçin."
+
+msgid "Text Area"
+msgstr "Metin Alanı"
+
+msgid "Undo Confirm"
+msgstr "Onayı Geri Al"
+
+msgid "Filter"
+msgstr "Filtrele"
+
+msgid "Find an Appointment"
+msgstr "Randevu Ara"
+
+msgid "Available Slots"
+msgstr "Müsait Slotlar"
+
+msgid "No available slots found for the selected filters."
+msgstr "Seçilen filtreler için müsait slot bulunamadı."
+
+msgid "Enable Search Widget"
+msgstr "Arama Widget'ını Etkinleştir"
+
+msgid "Show a search panel above the booking form so customers can filter by date, department or provider before picking a slot."
+msgstr "Rezervasyon formunun üzerinde arama paneli gösterir; müşteriler slot seçmeden önce tarih, departman veya personele göre filtreleyebilir."
+
+msgid "Appointment confirmed."
+msgstr "Randevu onaylandı."
+
+msgid "Appointment cancelled."
+msgstr "Randevu iptal edildi."
+
+msgid "Appointment moved back to pending."
+msgstr "Randevu beklemede durumuna alındı."
+
+msgid "Appointment Completed"
+msgstr "Randevu Tamamlandı"
+
+msgid "Payments"
+msgstr "Ödemeler"
+
+msgid "Paid Appointments"
+msgstr "Ücretli Randevular"
+
+msgid "Refunded"
+msgstr "İade Edildi"
+
+msgid "Refunded Amount"
+msgstr "İade Tutarı"
+
+msgid "No payment records found."
+msgstr "Ödeme kaydı bulunamadı."
+
+msgid "Payment Status"
+msgstr "Ödeme Durumu"
+
+msgid "Amount"
+msgstr "Tutar"
+
+msgid "Gateway"
+msgstr "Ödeme Altyapısı"
+
+msgid "Provider Assignment"
+msgstr "Personel Ataması"
+
+msgid "Auto-assign (internal, not shown to customer)"
+msgstr "Otomatik ata (dahili, müşteriye gösterilmez)"
+
+msgid "None (no provider stored â department booking only)"
+msgstr "Yok (personel kaydedilmez â yalnızca departman rezervasyonu)"
+
+msgid "The provider with the earliest available slot is assigned internally. Customers never see the provider name."
+msgstr "En erken müsait slotu olan personel dahili olarak atanır. Müşteriler personel adını görmez."
+
+msgid "No provider is stored. Slot conflict checking is skipped. Suitable for service/room bookings without individual staff."
+msgstr "Personel kaydedilmez. Slot çakışma kontrolü atlanır. Personelsiz hizmet/oda rezervasyonları için uygundur."
+
+msgid "Customer selects a provider then picks a date and time. No department step. Best for solo practitioners."
+msgstr "Müşteri önce personeli seçer, ardından tarih ve saat seçer. Departman adımı yoktur. Tek kişilik işletmeler için idealdir."
+
+msgid "Customer goes straight to date/time selection. No department or provider step. Best for single-resource businesses."
+msgstr "Müşteri doğrudan tarih/saat seçimine geçer. Departman veya personel adımı yoktur. Tek kaynaklı işletmeler için idealdir."
+
+msgid "Customer selects a department/service only. The system finds available slots across all providers in that department. Pro required."
+msgstr "Müşteri yalnızca departman/hizmet seçer. Sistem, o departmandaki tüm personeller arasında müsait slotları bulur. Pro gerektirir."
+
+msgid "Customer selects a department first then a provider. Full selection flow. Pro required."
+msgstr "Müşteri önce departmanı, ardından personeli seçer. Tam seçim akışı. Pro gerektirir."
+
+msgid "Installation issues detected: some tables/roles/capabilities are missing."
+msgstr "Kurulum sorunları tespit edildi: bazı tablolar/roller/yetkiler eksik."
+
+msgid "License"
+msgstr "Lisans"
+
+msgid "License Active"
+msgstr "Lisans Aktif"
+
+msgid "License Invalid"
+msgstr "Lisans Geçersiz"
+
+msgid "No Active License"
+msgstr "Aktif Lisans Yok"
+
+msgid "License Key"
+msgstr "Lisans Anahtarı"
+
+msgid "Expires"
+msgstr "Son Tarih"
+
+msgid "Lifetime"
+msgstr "Ömür Boyu"
+
+msgid "Activated"
+msgstr "Aktifleştirme Tarihi"
+
+msgid "Deactivate License"
+msgstr "Lisansı Devre Dışı Bırak"
+
+msgid "I already have a license key"
+msgstr "Zaten bir lisans anahtarım var"
+
+msgid "Enter the key you received by email after purchase."
+msgstr "Satın alma sonrası e-posta ile aldığınız anahtarı girin."
+
+msgid "Activate License"
+msgstr "Lisansı Aktive Et"
+
+msgid "Get a license"
+msgstr "Lisans alın"
+
+msgid "Purchase once â receive your key by email immediately."
+msgstr "Tek seferlik satın alın â anahtar hemen e-posta ile gelir."
+
+msgid "Buy License"
+msgstr "Lisans Satın Al"
+
+msgid "License key will be sent to your email."
+msgstr "Lisans anahtarı e-posta adresinize gönderilecektir."

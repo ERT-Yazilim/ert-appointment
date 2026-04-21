@@ -28,6 +28,13 @@ export default defineConfig(({ mode }) => ({
         'admin':    resolve(__dirname, 'assets/js/admin/main.js'),
       },
       output: {
+        // WordPress compatible format - IIFE instead of ES modules
+        /* format: 'iife',
+        name: (chunkName) => {
+          if (chunkName === 'admin') return 'ERTAdminApp';
+          if (chunkName === 'frontend') return 'ERTFrontendApp';
+          return chunkName;
+        }, */
         // Predictable names for wp_enqueue_script.
         entryFileNames: '[name].js',
         chunkFileNames: 'chunks/[name]-[hash].js',

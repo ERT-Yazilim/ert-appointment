@@ -1,10 +1,10 @@
 # Russian translation for ERT Appointment
 msgid ""
 msgstr ""
-"Project-Id-Version: ERT Appointment 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/ert-appointment/issues\n"
-"POT-Creation-Date: 2025-06-01 00:00+0000\n"
-"PO-Revision-Date: 2025-06-01 00:00+0000\n"
+"Project-Id-Version: ERT Appointment 1.0.3\n"
+"Report-Msgid-Bugs-To: https://github.com/ertyazilim/ert-appointment/issues\n"
+"POT-Creation-Date: 2026-04-20 00:00+0000\n"
+"PO-Revision-Date: 2026-04-20 00:00+0000\n"
 "Last-Translator: ERT Appointment Team\n"
 "Language-Team: Russian\n"
 "Language: ru_RU\n"
@@ -13,50 +13,56 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: ert-appointment\n"
 
+msgid "Appointment Booking by ERT"
+msgstr "Бронирование встреч ERT"
+
+msgid "A powerful, extensible appointment booking system for WordPress. Manage working hours, custom forms and email notifications."
+msgstr "Мощная, расширяемая система бронирования встреч для WordPress. Управляйте рабочими часами, пользовательскими формами и уведомлениями по электронной почте."
+
 msgid "Dashboard"
-msgstr ""
+msgstr "Панель управления"
 
 msgid "Appointments"
-msgstr ""
+msgstr "Встречи"
 
 msgid "Departments"
-msgstr ""
+msgstr "Отделы"
 
 msgid "Providers"
 msgstr "Персонал"
 
 msgid "Forms"
-msgstr ""
+msgstr "Формы"
 
 msgid "Working Hours"
-msgstr ""
+msgstr "Рабочие часы"
 
 msgid "Notifications"
-msgstr ""
+msgstr "Уведомления"
 
 msgid "Reports"
-msgstr ""
+msgstr "Отчеты"
 
 msgid "Settings"
-msgstr ""
+msgstr "Настройки"
 
 msgid "Save"
-msgstr ""
+msgstr "Сохранить"
 
 msgid "Cancel"
 msgstr "Отмена"
 
 msgid "Edit"
-msgstr ""
+msgstr "Редактировать"
 
 msgid "Delete"
-msgstr ""
+msgstr "Удалить"
 
 msgid "Confirm"
-msgstr ""
+msgstr "Подтвердить"
 
 msgid "Close"
-msgstr ""
+msgstr "Закрыть"
 
 msgid "Back"
 msgstr "Назад"
@@ -65,31 +71,31 @@ msgid "Next"
 msgstr "Далее"
 
 msgid "Prev"
-msgstr ""
+msgstr "Предыдущий"
 
 msgid "Apply"
-msgstr ""
+msgstr "Применить"
 
 msgid "Select"
-msgstr ""
+msgstr "Выбрать"
 
 msgid "Loading…"
 msgstr "Загрузка…"
 
 msgid "Saved."
-msgstr ""
+msgstr "Сохранено."
 
 msgid "An error occurred."
-msgstr ""
+msgstr "Произошла ошибка."
 
 msgid "Are you sure you want to delete this item?"
-msgstr ""
+msgstr "Вы уверены, что хотите удалить этот элемент?"
 
 msgid "Are you sure you want to cancel this appointment?"
-msgstr ""
+msgstr "Вы уверены, что хотите отменить эту встречу?"
 
 msgid "Name"
-msgstr ""
+msgstr "Имя"
 
 msgid "Email"
 msgstr "Электронная почта"
@@ -98,96 +104,96 @@ msgid "Phone"
 msgstr "Телефон"
 
 msgid "Description"
-msgstr ""
+msgstr "Описание"
 
 msgid "Status"
-msgstr ""
+msgstr "Статус"
 
 msgid "Actions"
-msgstr ""
+msgstr "Действия"
 
 msgid "Date"
-msgstr ""
+msgstr "Дата"
 
 msgid "Time"
-msgstr ""
+msgstr "Время"
 
 msgid "Date & Time"
-msgstr ""
+msgstr "Дата и время"
 
 msgid "Day"
-msgstr ""
+msgstr "День"
 
 msgid "Notes"
-msgstr "Заметки"
+msgstr "Примечания"
 
 msgid "Type"
-msgstr ""
+msgstr "Тип"
 
 msgid "Duration"
-msgstr ""
+msgstr "Продолжительность"
 
 msgid "Page"
-msgstr ""
+msgstr "Страница"
 
 msgid "General"
-msgstr ""
+msgstr "Общие"
 
 msgid "Payment"
-msgstr ""
+msgstr "Оплата"
 
 msgid "Integrations"
-msgstr ""
+msgstr "Интеграции"
 
 msgid "Appointment Duration (minutes)"
-msgstr "Appointment Duration (minutes)"
+msgstr "Продолжительность встречи (минуты)"
 
 msgid "Early Arrival Time (minutes)"
-msgstr "Early Arrival Time (minutes)"
+msgstr "Время раннего прибытия (минуты)"
 
 msgid "Gap Between Appointments (minutes)"
-msgstr "Gap Between Appointments (minutes)"
+msgstr "Интервал между встречами (минуты)"
 
 msgid "Arrival Buffer (minutes)"
-msgstr ""
+msgstr "Буфер прибытия (минуты)"
 
 msgid "Booking Start Date"
-msgstr ""
+msgstr "Дата начала бронирования"
 
 msgid "Booking End Date"
-msgstr ""
+msgstr "Дата окончания бронирования"
 
 msgid "Arrival Reminder"
-msgstr ""
+msgstr "Напоминание о прибытии"
 
 msgid "Appointment Location"
-msgstr ""
+msgstr "Место встречи"
 
 msgid "Booking Form Intro"
-msgstr ""
+msgstr "Вступление формы бронирования"
 
 msgid "Booking Form Intro Box Color"
-msgstr ""
+msgstr "Цвет рамки вступления формы бронирования"
 
 msgid "Post Booking Instructions"
-msgstr ""
+msgstr "Инструкции после бронирования"
 
 msgid "Post Booking Instructions Box Color"
-msgstr ""
+msgstr "Цвет рамки инструкций после бронирования"
 
 msgid "Allow General Booking"
-msgstr ""
+msgstr "Разрешить общее бронирование"
 
 msgid "Note"
-msgstr ""
+msgstr "Примечание"
 
 msgid "Note: Please arrive at least %d minutes before your appointment."
-msgstr ""
+msgstr "Примечание: Пожалуйста, прибывайте как минимум за %d минут до вашей встречи."
 
 msgid ""
 "Note: Please be in front of %1$s at least %2$d minutes before your "
 "appointment."
-msgstr ""
+msgstr "Примечание: Пожалуйста, будьте перед %1$s как минимум за %2$d минут до вашей встречи."
 
 msgid "Booking Cutoff (hours)"
 msgstr "Booking Cutoff (hours)"
@@ -196,28 +202,28 @@ msgid "How many hours before the appointment the booking window closes."
 msgstr "How many hours before the appointment the booking window closes."
 
 msgid "Maximum Advance (days)"
-msgstr ""
+msgstr "Максимальное заблаговременное бронирование (дни)"
 
 msgid "Auto-confirm bookings"
-msgstr ""
+msgstr "Автоподтверждение бронирований"
 
 msgid "Currency"
-msgstr ""
+msgstr "Валюта"
 
 msgid "Require payment to confirm"
-msgstr ""
+msgstr "Требовать оплату для подтверждения"
 
 msgid "Payment Amount"
-msgstr ""
+msgstr "Сумма оплаты"
 
 msgid "Payment Gateway"
-msgstr ""
+msgstr "Платежный шлюз"
 
 msgid "Settings saved."
-msgstr ""
+msgstr "Настройки сохранены."
 
 msgid "Message"
-msgstr ""
+msgstr "Сообщение"
 
 #, fuzzy
 msgid "Select Department"
@@ -1058,13 +1064,67 @@ msgid "Some bulk operations failed."
 msgstr "Некоторые массовые операции завершились с ошибкой."
 
 msgid "Department features are available in Pro."
-msgstr "Department features are available in Pro."
+msgstr "Функции отделов доступны в Pro."
 
 msgid "Departments management is available in Pro."
-msgstr "Departments management is available in Pro."
+msgstr "Управление отделами доступно в Pro."
 
 msgid "Staff member features are available in Pro."
-msgstr "Staff member features are available in Pro."
+msgstr "Функции сотрудников доступны в Pro."
 
 msgid "Staff member management is available in Pro."
-msgstr "Staff member management is available in Pro."
+msgstr "Управление сотрудниками доступно в Pro."
+
+msgid "License"
+msgstr "Лицензия"
+
+msgid "License Active"
+msgstr "Лицензия активна"
+
+msgid "License Invalid"
+msgstr "Лицензия недействительна"
+
+msgid "No Active License"
+msgstr "Нет активной лицензии"
+
+msgid "Plan"
+msgstr "План"
+
+msgid "License Key"
+msgstr "Ключ лицензии"
+
+msgid "Expires"
+msgstr "Истекает"
+
+msgid "Lifetime"
+msgstr "Пожизненный"
+
+msgid "Activated"
+msgstr "Активирован"
+
+msgid "Deactivate License"
+msgstr "Деактивировать лицензию"
+
+msgid "I already have a license key"
+msgstr "У меня уже есть ключ лицензии"
+
+msgid "Enter the key you received by email after purchase."
+msgstr "Введите ключ, который вы получили по электронной почте после покупки."
+
+msgid "Activate License"
+msgstr "Активировать лицензию"
+
+msgid "or"
+msgstr "или"
+
+msgid "Get a license"
+msgstr "Получить лицензию"
+
+msgid "Purchase once - receive your key by email immediately."
+msgstr "Купите один раз - получите ключ по электронной почте немедленно."
+
+msgid "Buy License"
+msgstr "Купить лицензию"
+
+msgid "License key will be sent to your email."
+msgstr "Ключ лицензии будет отправлен на вашу электронную почту."

@@ -82,6 +82,12 @@ final class Assets {
 		);
 
 		wp_localize_script( 'erta-admin', 'ertaAdminData', $this->adminConfig() );
+
+		// type="module" — Vite ES module için zorunlu.
+		$admin_js_url = esc_url( ERTA_URL . 'assets/dist/admin.js?ver=' . ERTA_VERSION );
+		add_action( 'admin_footer', static function () use ( $admin_js_url ): void {
+			echo '<script type="module" src="' . $admin_js_url . '"></script>' . "\n";
+		} );
 	}
 
 	// -------------------------------------------------------------------------
@@ -272,6 +278,7 @@ final class Assets {
 			'reports'                 => __( 'Reports', 'ert-appointment' ),
 			'settings'                => __( 'Settings', 'ert-appointment' ),
 			'proBadge'                => __( 'PRO', 'ert-appointment' ),
+			'appointmentBookingByErt' => __( 'ERT Appointment', 'ert-appointment'),
 
 			// ── Actions ────────────────────────────────────────────────────
 			'save'                    => __( 'Save', 'ert-appointment' ),
@@ -604,6 +611,25 @@ final class Assets {
 			'paymentStatus'    => __( 'Payment Status', 'ert-appointment' ),
 			'amount'           => __( 'Amount', 'ert-appointment' ),
 			'gateway'          => __( 'Gateway', 'ert-appointment' ),
+
+			// ── License (Pro) ──────────────────────────────────────────────
+			// LicensePage.vue, window.ertaProLicenseI18n'i önce, bunu fallback olarak okur.
+			'license'           => __( 'License', 'ert-appointment' ),
+			'licenseActive'     => __( 'License Active', 'ert-appointment' ),
+			'licenseInvalid'    => __( 'License Invalid', 'ert-appointment' ),
+			'noActiveLicense'   => __( 'No Active License', 'ert-appointment' ),
+			'licenseKey'        => __( 'License Key', 'ert-appointment' ),
+			'expires'           => __( 'Expires', 'ert-appointment' ),
+			'lifetime'          => __( 'Lifetime', 'ert-appointment' ),
+			'activated'         => __( 'Activated', 'ert-appointment' ),
+			'deactivateLicense' => __( 'Deactivate License', 'ert-appointment' ),
+			'haveKey'           => __( 'I already have a license key', 'ert-appointment' ),
+			'haveKeyDesc'       => __( 'Enter the key you received by email after purchase.', 'ert-appointment' ),
+			'activateLicense'   => __( 'Activate License', 'ert-appointment' ),
+			'getLicense'        => __( 'Get a license', 'ert-appointment' ),
+			'getLicenseDesc'    => __( 'Purchase once — receive your key by email immediately.', 'ert-appointment' ),
+			'buyLicense'        => __( 'Buy License', 'ert-appointment' ),
+			'keyByEmail'        => __( 'License key will be sent to your email.', 'ert-appointment' ),
 
 			// ── Misc ───────────────────────────────────────────────────────
 			'myPanel'                 => __( 'My Panel', 'ert-appointment' ),
