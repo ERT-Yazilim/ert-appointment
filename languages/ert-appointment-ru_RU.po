@@ -13,941 +13,146 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: ert-appointment\n"
 
-msgid "Appointment Booking by ERT"
-msgstr "Бронирование встреч ERT"
+msgid "1h Reminder"
+msgstr "Напоминание за 1ч"
+
+msgid "24h Reminder"
+msgstr "Напоминание за 24ч"
+
+msgid "A confirmation email has been sent to you."
+msgstr "Вам отправлено письмо с подтверждением."
 
 msgid "A powerful, extensible appointment booking system for WordPress. Manage working hours, custom forms and email notifications."
 msgstr "Мощная, расширяемая система бронирования встреч для WordPress. Управляйте рабочими часами, пользовательскими формами и уведомлениями по электронной почте."
 
-msgid "Dashboard"
-msgstr "Панель управления"
+msgid "Accept online payments via PayTR."
+msgstr "Принимайте онлайн-платежи через PayTR."
 
-msgid "Appointments"
-msgstr "Встречи"
+msgid "Access Token"
+msgstr "Access Token"
 
-msgid "Departments"
-msgstr "Отделы"
-
-msgid "Providers"
-msgstr "Персонал"
-
-msgid "Forms"
-msgstr "Формы"
-
-msgid "Working Hours"
-msgstr "Рабочие часы"
-
-msgid "Notifications"
-msgstr "Уведомления"
-
-msgid "Reports"
-msgstr "Отчеты"
-
-msgid "Settings"
-msgstr "Настройки"
-
-msgid "Save"
-msgstr "Сохранить"
-
-msgid "Cancel"
-msgstr "Отмена"
-
-msgid "Edit"
-msgstr "Редактировать"
-
-msgid "Delete"
-msgstr "Удалить"
-
-msgid "Confirm"
-msgstr "Подтвердить"
-
-msgid "Close"
-msgstr "Закрыть"
-
-msgid "Back"
-msgstr "Назад"
-
-msgid "Next"
-msgstr "Далее"
-
-msgid "Prev"
-msgstr "Предыдущий"
-
-msgid "Apply"
-msgstr "Применить"
-
-msgid "Select"
-msgstr "Выбрать"
-
-msgid "Loading…"
-msgstr "Загрузка…"
-
-msgid "Saved."
-msgstr "Сохранено."
-
-msgid "An error occurred."
-msgstr "Произошла ошибка."
-
-msgid "Are you sure you want to delete this item?"
-msgstr "Вы уверены, что хотите удалить этот элемент?"
-
-msgid "Are you sure you want to cancel this appointment?"
-msgstr "Вы уверены, что хотите отменить эту встречу?"
-
-msgid "Name"
-msgstr "Имя"
-
-msgid "Email"
-msgstr "Электронная почта"
-
-msgid "Phone"
-msgstr "Телефон"
-
-msgid "Description"
-msgstr "Описание"
-
-msgid "Status"
-msgstr "Статус"
+msgid "Account ID"
+msgstr "ID аккаунта"
 
 msgid "Actions"
 msgstr "Действия"
 
-msgid "Date"
-msgstr "Дата"
+msgid "Activate"
+msgstr "Активировать"
 
-msgid "Time"
-msgstr "Время"
+msgid "Activate License"
+msgstr "Активировать лицензию"
 
-msgid "Date & Time"
-msgstr "Дата и время"
+msgid "Activated"
+msgstr "Активирован"
 
-msgid "Day"
-msgstr "День"
+msgid "Active"
+msgstr "Активный"
 
-msgid "Notes"
-msgstr "Примечания"
-
-msgid "Type"
-msgstr "Тип"
-
-msgid "Duration"
-msgstr "Продолжительность"
-
-msgid "Page"
-msgstr "Страница"
-
-msgid "General"
-msgstr "Общие"
-
-msgid "Payment"
-msgstr "Оплата"
-
-msgid "Integrations"
-msgstr "Интеграции"
-
-msgid "Appointment Duration (minutes)"
-msgstr "Продолжительность встречи (минуты)"
-
-msgid "Early Arrival Time (minutes)"
-msgstr "Время раннего прибытия (минуты)"
-
-msgid "Gap Between Appointments (minutes)"
-msgstr "Интервал между встречами (минуты)"
-
-msgid "Arrival Buffer (minutes)"
-msgstr "Буфер прибытия (минуты)"
-
-msgid "Booking Start Date"
-msgstr "Дата начала бронирования"
-
-msgid "Booking End Date"
-msgstr "Дата окончания бронирования"
-
-msgid "Arrival Reminder"
-msgstr "Напоминание о прибытии"
-
-msgid "Appointment Location"
-msgstr "Место встречи"
-
-msgid "Booking Form Intro"
-msgstr "Вступление формы бронирования"
-
-msgid "Booking Form Intro Box Color"
-msgstr "Цвет рамки вступления формы бронирования"
-
-msgid "Post Booking Instructions"
-msgstr "Инструкции после бронирования"
-
-msgid "Post Booking Instructions Box Color"
-msgstr "Цвет рамки инструкций после бронирования"
-
-msgid "Allow General Booking"
-msgstr "Разрешить общее бронирование"
-
-msgid "Note"
-msgstr "Примечание"
-
-msgid "Note: Please arrive at least %d minutes before your appointment."
-msgstr "Примечание: Пожалуйста, прибывайте как минимум за %d минут до вашей встречи."
-
-msgid ""
-"Note: Please be in front of %1$s at least %2$d minutes before your "
-"appointment."
-msgstr "Примечание: Пожалуйста, будьте перед %1$s как минимум за %2$d минут до вашей встречи."
-
-msgid "Booking Cutoff (hours)"
-msgstr "Booking Cutoff (hours)"
-
-msgid "How many hours before the appointment the booking window closes."
-msgstr "How many hours before the appointment the booking window closes."
-
-msgid "Maximum Advance (days)"
-msgstr "Максимальное заблаговременное бронирование (дни)"
-
-msgid "Auto-confirm bookings"
-msgstr "Автоподтверждение бронирований"
-
-msgid "Currency"
-msgstr "Валюта"
-
-msgid "Require payment to confirm"
-msgstr "Требовать оплату для подтверждения"
-
-msgid "Payment Amount"
-msgstr "Сумма оплаты"
-
-msgid "Payment Gateway"
-msgstr "Платежный шлюз"
-
-msgid "Settings saved."
-msgstr "Настройки сохранены."
-
-msgid "Message"
-msgstr "Сообщение"
-
-#, fuzzy
-msgid "Select Department"
-msgstr "Выберите отдел"
-
-#, fuzzy
-msgid "Select Provider"
-msgstr "Выберите специалиста"
-
-msgid "Installation Checklist"
-msgstr ""
-
-msgid "Ready"
-msgstr ""
-
-msgid "Missing"
-msgstr ""
-
-msgid "Installation check passed: tables, roles and capabilities are ready."
-msgstr ""
-
-msgid ""
-"Installation issues detected: some tables/roles/capabilities are missing."
-msgstr ""
-
-msgid "Recheck"
-msgstr ""
-
-msgid "Repair Now"
-msgstr ""
-
-msgid "This area is available in Pro version."
-msgstr ""
-
-msgid "This tab can be edited in Pro version."
-msgstr ""
-
-#, fuzzy
-msgid "Please select a scope item first."
-msgstr "Пожалуйста, выберите отдел, если тип — Подразделение."
-
-msgid "OAuth Client ID"
-msgstr ""
-
-msgid "OAuth Client Secret"
-msgstr ""
-
-msgid "Account ID"
-msgstr ""
-
-msgid "Client ID"
-msgstr ""
-
-msgid "Client Secret"
-msgstr ""
-
-msgid "Merchant ID"
-msgstr ""
-
-msgid "Merchant Key"
-msgstr ""
-
-msgid "Merchant Salt"
-msgstr ""
-
-msgid "TRY — Turkish Lira"
-msgstr ""
-
-msgid "USD — US Dollar"
-msgstr ""
-
-msgid "EUR — Euro"
-msgstr ""
-
-msgid "GBP — Pound"
-msgstr ""
-
-msgid "Stripe"
-msgstr ""
-
-msgid "PayPal"
-msgstr ""
-
-msgid "PayTR"
-msgstr ""
-
-msgid "İyzico"
-msgstr ""
-
-msgid "PayTR Merchant ID"
-msgstr ""
-
-msgid "PayTR Merchant Key"
-msgstr ""
-
-msgid "PayTR Merchant Salt"
-msgstr ""
-
-msgid "PayTR Test Mode"
-msgstr ""
-
-msgid "Stripe Secret Key"
-msgstr ""
-
-msgid "Stripe Webhook Secret"
-msgstr ""
-
-msgid "İyzico API Key"
-msgstr ""
-
-msgid "İyzico Secret Key"
-msgstr ""
-
-msgid "İyzico Sandbox"
-msgstr ""
-
-#, fuzzy
-msgid "Zoom"
-msgstr "Присоединиться к Zoom"
-
-msgid "Google connection failed."
-msgstr ""
-
-msgid "Pending"
-msgstr ""
-
-msgid "Confirmed"
-msgstr ""
-
-msgid "Cancelled"
-msgstr ""
-
-msgid "Completed"
-msgstr ""
-
-msgid "Paid"
-msgstr ""
-
-msgid "Appointment"
-msgstr ""
-
-msgid "New Appointment"
-msgstr ""
-
-msgid "No appointments found."
-msgstr ""
-
-msgid "All Statuses"
-msgstr ""
-
-msgid "Search customer…"
-msgstr ""
-
-msgid "Cancel Appointment"
-msgstr ""
-
-msgid "Reason for cancellation…"
-msgstr ""
-
-msgid "Today's Appointments"
-msgstr ""
-
-msgid "Upcoming Appointments"
-msgstr ""
-
-msgid "No upcoming appointments."
-msgstr ""
-
-msgid "This Month"
-msgstr ""
-
-msgid "Department"
-msgstr ""
-
-msgid "New Department"
-msgstr ""
+msgid "Add Break"
+msgstr "Добавить перерыв"
 
 msgid "Add Department"
-msgstr ""
+msgstr "Добавить отдел"
 
-msgid "Edit Department"
-msgstr ""
+msgid "Add Field"
+msgstr "Добавить поле"
 
-msgid "No departments found."
-msgstr ""
-
-msgid "Provider"
-msgstr "Специалист"
-
-msgid "Customer"
-msgstr "Клиент"
-
-msgid "New Provider"
-msgstr "Новый специалист"
+msgid "Add Option"
+msgstr "Добавить вариант"
 
 msgid "Add Provider"
 msgstr "Добавить специалиста"
 
-msgid "Edit Provider"
-msgstr "Изменить специалиста"
-
-msgid "No providers found."
-msgstr "Сотрудники не найдены."
-
-msgid "New Form"
-msgstr ""
-
-msgid "Edit Form"
-msgstr ""
-
-msgid "No forms found."
-msgstr ""
-
-msgid "Form Name"
-msgstr ""
-
-msgid "Fields"
-msgstr ""
-
-msgid "Add Field"
-msgstr ""
-
-msgid "Field Label"
-msgstr ""
-
-msgid "Field ID"
-msgstr ""
-
-msgid "Placeholder"
-msgstr ""
-
-msgid "Required"
-msgstr ""
-
-msgid "Help Text"
-msgstr ""
-
-msgid "Optional help text shown below the field…"
-msgstr ""
-
-msgid "Options"
-msgstr ""
-
-msgid "Option Label"
-msgstr ""
-
-msgid "Option Value"
-msgstr ""
-
-msgid "Add Option"
-msgstr ""
-
-msgid "Preview"
-msgstr ""
-
-msgid "No fields added yet."
-msgstr ""
-
-msgid "Untitled Field"
-msgstr ""
-
-msgid "Global"
-msgstr ""
-
-msgid "Scope"
-msgstr ""
-
-msgid "Edit Scope"
-msgstr ""
-
-msgid "These hours apply to all providers by default."
-msgstr ""
-
-msgid "These hours override the global hours for this department."
-msgstr ""
-
-msgid "These hours override department and global hours for this provider."
-msgstr ""
-
-msgid "Set the days and hours when appointments can be booked."
-msgstr ""
-
-msgid "Breaks block off time within working hours (e.g. lunch)."
-msgstr ""
-
-msgid "Special days override regular hours for a specific date."
-msgstr ""
-
-msgid "Breaks"
-msgstr ""
-
-msgid "Special Days"
-msgstr ""
-
-msgid "Closed"
-msgstr ""
-
-msgid "Every Day"
-msgstr ""
-
-msgid "Break Name"
-msgstr ""
-
-msgid "New Break"
-msgstr ""
-
-msgid "Add Break"
-msgstr ""
-
-msgid "No breaks defined."
-msgstr ""
-
-msgid "Special Day Name"
-msgstr ""
-
 msgid "Add Special Day"
-msgstr ""
-
-msgid "No special days defined."
-msgstr ""
-
-msgid "Custom Hours"
-msgstr ""
-
-msgid "Calendar"
-msgstr ""
-
-msgid "Callback URL"
-msgstr ""
-
-msgid "Connected"
-msgstr ""
-
-msgid "Not connected"
-msgstr ""
-
-msgid "Configured"
-msgstr ""
-
-msgid "Not configured"
-msgstr ""
-
-msgid "Connect Google Account"
-msgstr ""
-
-msgid "Google Calendar"
-msgstr ""
-
-msgid "Connected as"
-msgstr "Подключено как"
-
-msgid "Sync appointments to provider Google Calendars automatically."
-msgstr "Автоматически синхронизируйте записи с Google Календарём специалиста."
-
-msgid "Create OAuth 2.0 credentials in Google Cloud Console."
-msgstr "Создайте учётные данные OAuth 2.0 в Google Cloud Console."
-
-msgid "Add this URI to your Google OAuth allowed redirect URIs."
-msgstr "Добавьте этот URI в разрешённые URI перенаправления Google OAuth."
-
-msgid "Could not get Google auth URL. Check credentials and try again."
-msgstr "Не удалось получить URL авторизации Google. Проверьте учётные данные."
-
-msgid "Automatically create Zoom meetings for confirmed appointments."
-msgstr "Автоматически создавайте встречи Zoom для подтверждённых записей."
-
-msgid "Accept online payments via PayTR."
-msgstr "Принимайте онлайн-платежи через PayTR."
-
-msgid "Disconnect"
-msgstr ""
-
-msgid "Test Connection"
-msgstr ""
-
-msgid "Connection successful."
-msgstr ""
-
-msgid "Connection failed. Check your credentials."
-msgstr ""
-
-msgid "Auto-create Zoom meetings"
-msgstr ""
-
-msgid "Automatically create a Zoom meeting when an appointment is confirmed."
-msgstr ""
-
-msgid "Test / Sandbox Mode"
-msgstr ""
-
-msgid "Subject"
-msgstr ""
-
-msgid "Body"
-msgstr ""
-
-msgid "Active"
-msgstr ""
-
-msgid "Event"
-msgstr ""
-
-msgid "Channel"
-msgstr ""
-
-msgid "Recipient"
-msgstr ""
-
-msgid "No notification templates found."
-msgstr ""
-
-msgid "Available Placeholders"
-msgstr ""
-
-msgid "Click to insert"
-msgstr ""
-
-msgid "Use the placeholders above to personalise the message."
-msgstr ""
-
-msgid "Enter email subject…"
-msgstr "Введите тему письма…"
-
-msgid "Total Appointments"
-msgstr ""
-
-msgid "Cancellation Rate"
-msgstr ""
-
-msgid "Revenue"
-msgstr ""
-
-msgid "Top Providers"
-msgstr ""
-
-msgid "Detailed analytics are available with ERT Appointment Pro."
-msgstr ""
-
-msgid "Pro Feature"
-msgstr ""
-
-msgid "Upgrade to Pro"
-msgstr ""
-
-msgid "Select a Department"
-msgstr "Выберите отдел"
-
-msgid "Select a Provider"
-msgstr "Выберите специалиста"
-
-msgid "Choose a Date"
-msgstr "Выберите дату"
-
-msgid "Choose a Time"
-msgstr "Выберите время"
-
-msgid "Your Details"
-msgstr "Ваши данные"
-
-msgid "Book Now"
-msgstr "Записаться"
-
-msgid "Submit"
-msgstr ""
-
-msgid "Your appointment has been booked!"
-msgstr "Вы успешно записались!"
-
-msgid "A confirmation email has been sent to you."
-msgstr ""
-
-msgid "Book Another Appointment"
-msgstr ""
-
-msgid "Book Again"
-msgstr ""
-
-msgid "Go to Payment"
-msgstr ""
-
-msgid "Complete Payment"
-msgstr ""
-
-msgid "Redirecting to payment…"
-msgstr ""
-
-msgid "No available slots on this day."
-msgstr "В этот день нет доступных слотов."
-
-msgid "Something went wrong. Please try again."
-msgstr "Что-то пошло не так. Попробуйте снова."
-
-msgid "This slot is no longer available. Please choose another."
-msgstr "Этот слот больше недоступен. Выберите другой."
-
-msgid "This field is required."
-msgstr "Это поле обязательно."
-
-msgid "Please enter a valid email address."
-msgstr "Введите корректный адрес электронной почты."
-
-msgid "My Appointments"
-msgstr ""
-
-msgid "Upcoming"
-msgstr ""
-
-msgid "Past"
-msgstr ""
-
-msgid "You have no appointments."
-msgstr ""
-
-msgid "Reschedule"
-msgstr "Перенести"
-
-msgid "Reschedule Appointment"
-msgstr ""
-
-msgid "New Date & Time"
-msgstr ""
-
-msgid "ERT Appointment"
-msgstr ""
-
-msgid "Please enable JavaScript to use the appointment booking system."
-msgstr ""
-
-msgid "Loading booking form…"
-msgstr ""
-
-msgid "Please %s to view and manage your appointments."
-msgstr ""
-
-msgid "log in"
-msgstr ""
-
-msgid "Loading your appointments…"
-msgstr ""
-
-msgid "Appointment #%d not found."
-msgstr ""
-
-msgid "Field \"%s\" is required."
-msgstr ""
-
-msgid "Department not found."
-msgstr ""
-
-msgid ""
-"Cannot delete department with assigned providers. Reassign or delete "
-"providers first."
-msgstr ""
-
-msgid "Name is required."
-msgstr ""
-
-msgid "Invalid status."
-msgstr ""
-
-msgid "Provider not found."
-msgstr ""
-
-msgid "Invalid user_id."
-msgstr ""
-
-msgid "Invalid email address."
-msgstr ""
-
-msgid "Invalid event."
-msgstr ""
-
-msgid "Invalid channel."
-msgstr ""
-
-msgid "Invalid recipient."
-msgstr ""
-
-msgid "Invalid payload."
-msgstr ""
-
-msgid "settings must be an object."
-msgstr ""
-
-msgid "wp_mail failed to deliver email to \"%s\"."
-msgstr ""
-
-msgid "Full Name"
-msgstr ""
-
-msgid "Email Address"
-msgstr ""
-
-msgid "Phone Number"
-msgstr ""
-
-msgid "Select Date"
-msgstr ""
-
-msgid "Date and time selector – renders the booking calendar widget"
-msgstr ""
-
-msgid "This feature requires ERT Appointment Pro."
-msgstr "Эта функция требует ERT Appointment Pro."
-
-msgid "Appointment: %s"
-msgstr "Запись: %s"
-
-msgid "Join Zoom"
-msgstr "Присоединиться к Zoom"
-
-msgid "Password"
-msgstr "Пароль"
-
-msgid "Host link"
-msgstr "Ссылка организатора"
-
-msgid "Managed by"
-msgstr "Управляется"
-
-msgid "Your appointment is confirmed – {{appointment_date}}"
-msgstr "Ваша запись подтверждена – {{appointment_date}}"
-
-msgid "Your appointment has been cancelled"
-msgstr "Ваша запись отменена"
-
-msgid "Your appointment has been rescheduled – {{appointment_date}}"
-msgstr "Ваша запись перенесена – {{appointment_date}}"
-
-msgid "Reminder: Your appointment is tomorrow"
-msgstr "Напоминание: ваша запись завтра"
-
-msgid "Your booking request has been received"
-msgstr "Ваша заявка на запись принята"
-
-msgid "New appointment booked – {{customer_name}}"
-msgstr "Новая запись – {{customer_name}}"
-
-msgid "Appointment cancelled – {{customer_name}}"
-msgstr "Запись отменена – {{customer_name}}"
-
-msgid "My Panel"
-msgstr ""
-
-msgid "Add Template"
-msgstr "Добавить шаблон"
-
-msgid "Quick Template Combos"
-msgstr "Быстрые комбинации шаблонов"
-
-msgid "Create Customer + Admin Email"
-msgstr "Создать письмо клиенту + админу"
-
-msgid "Template Group"
-msgstr "Группа шаблона"
-
-msgid "Template Channel"
-msgstr "Канал шаблона"
-
-msgid "Template Recipient"
-msgstr "Получатель шаблона"
-
-msgid "New Booking (Pending)"
-msgstr ""
-
-msgid "Booking Confirmed"
-msgstr ""
-
-msgid "Booking Cancelled"
-msgstr ""
-
-msgid "Booking Rescheduled"
-msgstr ""
-
-msgid "No-Show Marked"
-msgstr ""
-
-msgid "Reminder"
-msgstr ""
-
-msgid "24h Reminder"
-msgstr ""
-
-msgid "1h Reminder"
-msgstr ""
-
-msgid "Waitlist Slot Available"
-msgstr ""
-
-msgid "Staff"
-msgstr "Персонал"
-
-msgid "Staff Member"
-msgstr "Специалист"
-
-msgid "New Staff Member"
-msgstr "Новый специалист"
+msgstr "Добавить особый день"
 
 msgid "Add Staff Member"
 msgstr "Добавить специалиста"
 
-msgid "Edit Staff Member"
-msgstr "Изменить специалиста"
+msgid "Add Template"
+msgstr "Добавить шаблон"
 
-msgid "No staff members found."
-msgstr "Сотрудники не найдены."
+msgid "Add this URI to your Google OAuth allowed redirect URIs."
+msgstr "Добавьте этот URI в разрешённые URI перенаправления Google OAuth."
 
-msgid "Please select a department when type is Unit."
-msgstr "Пожалуйста, выберите отдел, если тип — Подразделение."
+msgid "Admin"
+msgstr "Администратор"
 
-msgid "Individual"
-msgstr "Индивидуальный"
+msgid "All Departments"
+msgstr "Все отделы"
 
-msgid "Unit"
-msgstr "Подразделение"
+msgid "All Statuses"
+msgstr "Все статусы"
 
-msgid "Booking Block Settings"
-msgstr "Booking Block Settings"
+msgid "Allow General Booking"
+msgstr "Разрешить общее бронирование"
 
-msgid "Form"
-msgstr "Form"
+msgid "Amount"
+msgstr "Сумма"
 
-msgid "Booking Mode Override"
-msgstr "Booking Mode Override"
+msgid "An error occurred."
+msgstr "Произошла ошибка."
+
+msgid "Any department"
+msgstr "Любой отдел"
+
+msgid "Any provider"
+msgstr "Любой специалист"
+
+msgid "Apply"
+msgstr "Применить"
+
+msgid "Appointment"
+msgstr "Запись"
+
+msgid "Appointment #%d not found."
+msgstr "Запись #%d не найдена."
+
+msgid "Appointment Booking by ERT"
+msgstr "Бронирование встреч ERT"
+
+msgid "Appointment Booking by ERT — Pro"
+msgstr "Бронирование записей ERT — Pro"
+
+msgid "Appointment Completed"
+msgstr "Запись завершена"
+
+msgid "Appointment Duration (minutes)"
+msgstr "Продолжительность встречи (минуты)"
+
+msgid "Appointment Location"
+msgstr "Место встречи"
+
+msgid "Appointment cancelled – {{customer_name}}"
+msgstr "Запись отменена – {{customer_name}}"
+
+msgid "Appointment cancelled."
+msgstr "Запись отменена."
+
+msgid "Appointment confirmed."
+msgstr "Запись подтверждена."
+
+msgid "Appointment moved back to pending."
+msgstr "Запись возвращена в ожидание."
+
+msgid "Appointment: %s"
+msgstr "Запись: %s"
+
+msgid "Appointments"
+msgstr "Встречи"
+
+msgid "Are you sure you want to cancel this appointment?"
+msgstr "Вы уверены, что хотите отменить эту встречу?"
+
+msgid "Are you sure you want to delete this item?"
+msgstr "Вы уверены, что хотите удалить этот элемент?"
+
+msgid "Arrival Buffer (minutes)"
+msgstr "Буфер прибытия (минуты)"
+
+msgid "Arrival Reminder"
+msgstr "Напоминание о прибытии"
 
 msgid "Auto (Global/Scope Resolution)"
 msgstr "Auto (Global/Scope Resolution)"
@@ -955,86 +160,86 @@ msgstr "Auto (Global/Scope Resolution)"
 msgid "Auto (from plugin settings)"
 msgstr "Auto (from plugin settings)"
 
-msgid "Selected form:"
-msgstr "Selected form:"
+msgid "Auto-assign (internal, not shown to customer)"
+msgstr "Автоназначение (внутреннее, не видно клиенту)"
 
-msgid "Selected form: automatic resolution (global/department/provider)."
-msgstr "Selected form: automatic resolution (global/department/provider)."
+msgid "Auto-confirm bookings"
+msgstr "Автоподтверждение бронирований"
 
-msgid "Booking Mode"
-msgstr "Booking Mode"
+msgid "Auto-create Zoom meetings"
+msgstr "Автоматически создавать встречи Zoom"
 
-msgid "General booking (no department, no provider)"
-msgstr "General booking (no department, no provider)"
+msgid "Automatically create Zoom meetings for confirmed appointments."
+msgstr "Автоматически создавайте встречи Zoom для подтверждённых записей."
 
-msgid "Department-based (without provider selection)"
-msgstr "Department-based (without provider selection)"
+msgid "Automatically create a Zoom meeting when an appointment is confirmed."
+msgstr "Автоматически создаёт встречу Zoom при подтверждении записи."
 
-msgid "Department-based (with provider selection)"
-msgstr "Department-based (with provider selection)"
+msgid "Available Placeholders"
+msgstr "Доступные заполнители"
 
-msgid "Provider-based (without department step)"
-msgstr "Provider-based (without department step)"
+msgid "Available Slots"
+msgstr "Доступные слоты"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Body"
+msgstr "Тело письма"
+
+msgid "Book Again"
+msgstr "Записаться снова"
+
+msgid "Book Another Appointment"
+msgstr "Записаться ещё раз"
+
+msgid "Book Now"
+msgstr "Записаться"
+
+msgid "Booking Block Settings"
+msgstr "Booking Block Settings"
 
 msgid "Booking Button Text"
 msgstr "Booking Button Text"
 
-msgid "SMS (Twilio / NetGSM)"
-msgstr "SMS (Twilio / NetGSM)"
+msgid "Booking Cancelled"
+msgstr "Запись отменена"
 
-msgid "Configure SMS provider credentials for notification templates."
-msgstr "Configure SMS provider credentials for notification templates."
+msgid "Booking Confirmed"
+msgstr "Запись подтверждена"
 
-msgid "SMS Provider"
-msgstr "SMS Provider"
+msgid "Booking Cutoff (hours)"
+msgstr "Booking Cutoff (hours)"
 
-msgid "Twilio Account SID"
-msgstr "Twilio Account SID"
+msgid "Booking End Date"
+msgstr "Дата окончания бронирования"
 
-msgid "Twilio Auth Token"
-msgstr "Twilio Auth Token"
+msgid "Booking Form Intro"
+msgstr "Вступление формы бронирования"
 
-msgid "Twilio From Number"
-msgstr "Twilio From Number"
+msgid "Booking Form Intro Box Color"
+msgstr "Цвет рамки вступления формы бронирования"
 
-msgid "NetGSM Usercode"
-msgstr "NetGSM Usercode"
+msgid "Booking Mode"
+msgstr "Booking Mode"
 
-msgid "NetGSM Password"
-msgstr "NetGSM Password"
+msgid "Booking Mode Override"
+msgstr "Booking Mode Override"
 
-msgid "NetGSM Header"
-msgstr "NetGSM Header"
+msgid "Booking Rescheduled"
+msgstr "Запись перенесена"
 
-msgid "WhatsApp (Meta Cloud API)"
-msgstr "WhatsApp (Meta Cloud API)"
+msgid "Booking Start Date"
+msgstr "Дата начала бронирования"
 
-msgid "Send WhatsApp notifications via Meta Cloud API in Pro version."
-msgstr "Send WhatsApp notifications via Meta Cloud API in Pro version."
+msgid "Break Name"
+msgstr "Название перерыва"
 
-msgid "WhatsApp Provider"
-msgstr "WhatsApp Provider"
+msgid "Breaks"
+msgstr "Перерывы"
 
-msgid "Phone Number ID"
-msgstr "Phone Number ID"
-
-msgid "Access Token"
-msgstr "Access Token"
-
-msgid "Graph API Version"
-msgstr "Graph API Version"
-
-msgid "WhatsApp"
-msgstr "WhatsApp"
-
-msgid "Buy PRO"
-msgstr "Купить PRO"
-
-msgid "Slot Capacity"
-msgstr "Вместимость слота"
-
-msgid "Maximum number of appointments allowed at the same slot start time."
-msgstr "Максимальное количество записей, разрешённых на одно и то же время начала слота."
+msgid "Breaks block off time within working hours (e.g. lunch)."
+msgstr "Перерывы блокируют время в рабочие часы (например, обед)."
 
 msgid "Bulk Actions"
 msgstr "Массовые действия"
@@ -1042,38 +247,359 @@ msgstr "Массовые действия"
 msgid "Bulk Confirm"
 msgstr "Массовое подтверждение"
 
-msgid "Bulk Reject"
-msgstr "Массовый отказ"
-
 msgid "Bulk Delete"
 msgstr "Массовое удаление"
 
-msgid "Pending Approval"
-msgstr "Ожидают подтверждения"
+msgid "Bulk Reject"
+msgstr "Массовый отказ"
 
-msgid "Latest Appointments"
-msgstr "Последние записи"
+msgid "Buy License"
+msgstr "Купить лицензию"
 
-msgid "Free"
-msgstr "Бесплатно"
+msgid "Buy PRO"
+msgstr "Купить PRO"
+
+msgid "Calendar"
+msgstr "Календарь"
+
+msgid "Callback URL"
+msgstr "URL обратного вызова"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Cancel Appointment"
+msgstr "Отменить запись"
+
+msgid "Cancellation Rate"
+msgstr "Уровень отмен"
+
+msgid "Cancelled"
+msgstr "Отменено"
+
+msgid "Channel"
+msgstr "Канал"
+
+msgid "Choose a Date"
+msgstr "Выберите дату"
+
+msgid "Choose a Time"
+msgstr "Выберите время"
+
+msgid "Click to insert"
+msgstr "Нажмите для вставки"
+
+msgid "Client ID"
+msgstr "Идентификатор клиента"
+
+msgid "Client Secret"
+msgstr "Секрет клиента"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Closed"
+msgstr "Закрыто"
+
+msgid "Complete Payment"
+msgstr "Завершить оплату"
+
+msgid "Completed"
+msgstr "Завершено"
+
+msgid "Configure SMS provider credentials for notification templates."
+msgstr "Configure SMS provider credentials for notification templates."
+
+msgid "Configured"
+msgstr "Настроено"
+
+msgid "Confirm"
+msgstr "Подтвердить"
+
+msgid "Confirmed"
+msgstr "Подтверждено"
+
+msgid "Connect Google Account"
+msgstr "Подключить аккаунт Google"
+
+msgid "Connected"
+msgstr "Подключено"
+
+msgid "Connected as"
+msgstr "Подключено как"
+
+msgid "Connection failed. Check your credentials."
+msgstr "Ошибка подключения. Проверьте учётные данные."
+
+msgid "Connection successful."
+msgstr "Подключение успешно."
+
+msgid "Could not get Google auth URL. Check credentials and try again."
+msgstr "Не удалось получить URL авторизации Google. Проверьте учётные данные."
+
+msgid "Create Customer + Admin Email"
+msgstr "Создать письмо клиенту + админу"
+
+msgid "Create OAuth 2.0 credentials in Google Cloud Console."
+msgstr "Создайте учётные данные OAuth 2.0 в Google Cloud Console."
+
+msgid "Currency"
+msgstr "Валюта"
+
+msgid "Custom Hours"
+msgstr "Нестандартные часы"
+
+msgid "Customer"
+msgstr "Клиент"
+
+msgid "Customer goes straight to date/time selection. No department or provider step. Best for single-resource businesses."
+msgstr "Клиент сразу переходит к выбору даты/времени. Без шага выбора отдела или специалиста. Лучше всего для бизнеса с одним ресурсом."
+
+msgid "Customer selects a department first then a provider. Full selection flow. Pro required."
+msgstr "Клиент сначала выбирает отдел, затем специалиста. Полный процесс выбора. Требуется Pro."
+
+msgid "Customer selects a department/service only. The system finds available slots across all providers in that department. Pro required."
+msgstr "Клиент выбирает только отдел/услугу. Система находит свободные слоты у всех специалистов отдела. Требуется Pro."
+
+msgid "Customer selects a provider then picks a date and time. No department step. Best for solo practitioners."
+msgstr "Клиент выбирает специалиста, затем дату и время. Без шага выбора отдела. Лучше всего для частных специалистов."
+
+msgid "Dashboard"
+msgstr "Панель управления"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Date & Time"
+msgstr "Дата и время"
+
+msgid "Date and time selector – renders the booking calendar widget"
+msgstr "Выбор даты и времени – отображает виджет календаря бронирования"
+
+msgid "Day"
+msgstr "День"
+
+msgid "Deactivate"
+msgstr "Деактивировать"
+
+msgid "Deactivate License"
+msgstr "Деактивировать лицензию"
+
+msgid "Delete"
+msgstr "Удалить"
 
 msgid "Deleted."
 msgstr "Удалено."
 
-msgid "Some bulk operations failed."
-msgstr "Некоторые массовые операции завершились с ошибкой."
+msgid "Department"
+msgstr "Отдел"
 
 msgid "Department features are available in Pro."
 msgstr "Функции отделов доступны в Pro."
 
+msgid "Department not found."
+msgstr "Отдел не найден."
+
+msgid "Department-based (with provider selection)"
+msgstr "Department-based (with provider selection)"
+
+msgid "Department-based (without provider selection)"
+msgstr "Department-based (without provider selection)"
+
+msgid "Departments"
+msgstr "Отделы"
+
 msgid "Departments management is available in Pro."
 msgstr "Управление отделами доступно в Pro."
 
-msgid "Staff member features are available in Pro."
-msgstr "Функции сотрудников доступны в Pro."
+msgid "Description"
+msgstr "Описание"
 
-msgid "Staff member management is available in Pro."
-msgstr "Управление сотрудниками доступно в Pro."
+msgid "Detailed analytics are available with ERT Appointment Pro."
+msgstr "Подробная аналитика доступна в ERT Appointment Pro."
+
+msgid "Disconnect"
+msgstr "Отключить"
+
+msgid "Duration"
+msgstr "Продолжительность"
+
+msgid "ERT Appointment"
+msgstr "ERT Записи"
+
+msgid "ERT Appointment Booking Pro"
+msgstr "ERT Бронирование записей Pro"
+
+msgid "ERT Appointments"
+msgstr "ERT Записи"
+
+msgid "EUR — Euro"
+msgstr "EUR — Евро"
+
+msgid "Early Arrival Time (minutes)"
+msgstr "Время раннего прибытия (минуты)"
+
+msgid "Edit"
+msgstr "Редактировать"
+
+msgid "Edit Department"
+msgstr "Редактировать отдел"
+
+msgid "Edit Form"
+msgstr "Редактировать форму"
+
+msgid "Edit Provider"
+msgstr "Изменить специалиста"
+
+msgid "Edit Scope"
+msgstr "Редактировать область"
+
+msgid "Edit Staff Member"
+msgstr "Изменить специалиста"
+
+msgid "Email"
+msgstr "Электронная почта"
+
+msgid "Email Address"
+msgstr "Адрес электронной почты"
+
+msgid "Enable Search Widget"
+msgstr "Включить виджет поиска"
+
+msgid "Enter email subject…"
+msgstr "Введите тему письма…"
+
+msgid "Enter the key you received by email after purchase."
+msgstr "Введите ключ, который вы получили по электронной почте после покупки."
+
+msgid "Event"
+msgstr "Событие"
+
+msgid "Every Day"
+msgstr "Каждый день"
+
+msgid "Expires"
+msgstr "Истекает"
+
+msgid "Field ID"
+msgstr "ID поля"
+
+msgid "Field Label"
+msgstr "Метка поля"
+
+msgid "Fields"
+msgstr "Поля"
+
+msgid "Filter"
+msgstr "Фильтровать"
+
+msgid "Find an Appointment"
+msgstr "Найти запись"
+
+msgid "Form"
+msgstr "Form"
+
+msgid "Form Name"
+msgstr "Название формы"
+
+msgid "Forms"
+msgstr "Формы"
+
+msgid "Free"
+msgstr "Бесплатно"
+
+msgid "Full Name"
+msgstr "Полное имя"
+
+msgid "GBP — Pound"
+msgstr "GBP — Фунт стерлингов"
+
+msgid "Gap Between Appointments (minutes)"
+msgstr "Интервал между встречами (минуты)"
+
+msgid "Gateway"
+msgstr "Платёжный шлюз"
+
+msgid "General"
+msgstr "Общие"
+
+msgid "General booking (no department, no provider)"
+msgstr "General booking (no department, no provider)"
+
+msgid "Get a license"
+msgstr "Получить лицензию"
+
+msgid "Global"
+msgstr "Глобальный"
+
+msgid "Go to Payment"
+msgstr "Перейти к оплате"
+
+msgid "Google Calendar"
+msgstr "Google Календарь"
+
+msgid "Google connection failed."
+msgstr "Ошибка подключения к Google."
+
+msgid "Graph API Version"
+msgstr "Graph API Version"
+
+msgid "Help Text"
+msgstr "Текст подсказки"
+
+msgid "Host link"
+msgstr "Ссылка организатора"
+
+msgid "How many hours before the appointment the booking window closes."
+msgstr "How many hours before the appointment the booking window closes."
+
+msgid "I already have a license key"
+msgstr "У меня уже есть ключ лицензии"
+
+msgid "Inactive"
+msgstr "Неактивный"
+
+msgid "Individual"
+msgstr "Индивидуальный"
+
+msgid "Installation Checklist"
+msgstr "Чеклист установки"
+
+msgid "Installation check passed: tables, roles and capabilities are ready."
+msgstr "Проверка установки пройдена: таблицы, роли и возможности готовы."
+
+msgid "Installation issues detected: some tables/roles/capabilities are missing."
+msgstr "Обнаружены проблемы установки: некоторые таблицы/роли/возможности отсутствуют."
+
+msgid "Integrations"
+msgstr "Интеграции"
+
+msgid "Invalid channel."
+msgstr "Недействительный канал."
+
+msgid "Invalid email address."
+msgstr "Недействительный адрес электронной почты."
+
+msgid "Invalid event."
+msgstr "Недействительное событие."
+
+msgid "Invalid payload."
+msgstr "Недействительные данные."
+
+msgid "Invalid recipient."
+msgstr "Недействительный получатель."
+
+msgid "Invalid status."
+msgstr "Недействительный статус."
+
+msgid "Invalid user_id."
+msgstr "Недействительный ID пользователя."
+
+msgid "Join Zoom"
+msgstr "Присоединиться к Zoom"
+
+msgid "Latest Appointments"
+msgstr "Последние записи"
 
 msgid "License"
 msgstr "Лицензия"
@@ -1084,47 +610,638 @@ msgstr "Лицензия активна"
 msgid "License Invalid"
 msgstr "Лицензия недействительна"
 
-msgid "No Active License"
-msgstr "Нет активной лицензии"
-
-msgid "Plan"
-msgstr "План"
-
 msgid "License Key"
 msgstr "Ключ лицензии"
 
-msgid "Expires"
-msgstr "Истекает"
+msgid "License key will be sent to your email."
+msgstr "Ключ лицензии будет отправлен на вашу электронную почту."
 
 msgid "Lifetime"
 msgstr "Пожизненный"
 
-msgid "Activated"
-msgstr "Активирован"
+msgid "Loading booking form…"
+msgstr "Загрузка формы бронирования…"
 
-msgid "Deactivate License"
-msgstr "Деактивировать лицензию"
+msgid "Loading your appointments…"
+msgstr "Загрузка ваших записей…"
 
-msgid "I already have a license key"
-msgstr "У меня уже есть ключ лицензии"
+msgid "Loading…"
+msgstr "Загрузка…"
 
-msgid "Enter the key you received by email after purchase."
-msgstr "Введите ключ, который вы получили по электронной почте после покупки."
+msgid "Managed by"
+msgstr "Управляется"
 
-msgid "Activate License"
-msgstr "Активировать лицензию"
+msgid "Maximum Advance (days)"
+msgstr "Максимальное заблаговременное бронирование (дни)"
 
-msgid "or"
-msgstr "или"
+msgid "Maximum number of appointments allowed at the same slot start time."
+msgstr "Максимальное количество записей, разрешённых на одно и то же время начала слота."
 
-msgid "Get a license"
-msgstr "Получить лицензию"
+msgid "Merchant ID"
+msgstr "ID продавца"
+
+msgid "Merchant Key"
+msgstr "Ключ продавца"
+
+msgid "Merchant Salt"
+msgstr "Salt продавца"
+
+msgid "Message"
+msgstr "Сообщение"
+
+msgid "Missing"
+msgstr "Отсутствует"
+
+msgid "My Appointments"
+msgstr "Мои записи"
+
+msgid "My Panel"
+msgstr "Мой раздел"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Name is required."
+msgstr "Имя обязательно."
+
+msgid "NetGSM Header"
+msgstr "NetGSM Header"
+
+msgid "NetGSM Password"
+msgstr "NetGSM Password"
+
+msgid "NetGSM Usercode"
+msgstr "NetGSM Usercode"
+
+msgid "New Appointment"
+msgstr "Новая запись"
+
+msgid "New Booking (Pending)"
+msgstr "Новое бронирование (Ожидание)"
+
+msgid "New Break"
+msgstr "Новый перерыв"
+
+msgid "New Date & Time"
+msgstr "Новая дата и время"
+
+msgid "New Department"
+msgstr "Новый отдел"
+
+msgid "New Form"
+msgstr "Новая форма"
+
+msgid "New Provider"
+msgstr "Новый специалист"
+
+msgid "New Staff Member"
+msgstr "Новый специалист"
+
+msgid "New appointment booked – {{customer_name}}"
+msgstr "Новая запись – {{customer_name}}"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "No Active License"
+msgstr "Нет активной лицензии"
+
+msgid "No appointments found."
+msgstr "Записи не найдены."
+
+msgid "No available slots found for the selected filters."
+msgstr "Нет доступных слотов для выбранных фильтров."
+
+msgid "No available slots on this day."
+msgstr "В этот день нет доступных слотов."
+
+msgid "No breaks defined."
+msgstr "Перерывы не определены."
+
+msgid "No departments found."
+msgstr "Отделы не найдены."
+
+msgid "No fields added yet."
+msgstr "Поля ещё не добавлены."
+
+msgid "No forms found."
+msgstr "Формы не найдены."
+
+msgid "No notification templates found."
+msgstr "Шаблоны уведомлений не найдены."
+
+msgid "No payment records found."
+msgstr "Записи об оплате не найдены."
+
+msgid "No provider is stored. Slot conflict checking is skipped. Suitable for service/room bookings without individual staff."
+msgstr "Специалист не сохраняется. Проверка конфликтов слотов пропускается. Подходит для бронирования услуг/комнат без конкретного сотрудника."
+
+msgid "No providers found."
+msgstr "Сотрудники не найдены."
+
+msgid "No special days defined."
+msgstr "Особые дни не определены."
+
+msgid "No staff members found."
+msgstr "Сотрудники не найдены."
+
+msgid "No upcoming appointments."
+msgstr "Предстоящих записей нет."
+
+msgid "No-Show Marked"
+msgstr "Отмечено как неявка"
+
+msgid "None (no provider stored — department booking only)"
+msgstr "Нет (специалист не сохраняется — только бронирование отдела)"
+
+msgid "Not configured"
+msgstr "Не настроено"
+
+msgid "Not connected"
+msgstr "Не подключено"
+
+msgid "Note"
+msgstr "Примечание"
+
+msgid "Note: Please arrive at least %d minutes before your appointment."
+msgstr "Примечание: Пожалуйста, прибывайте как минимум за %d минут до вашей встречи."
+
+msgid "Notes"
+msgstr "Примечания"
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "OAuth Client ID"
+msgstr "OAuth Client ID"
+
+msgid "OAuth Client Secret"
+msgstr "OAuth Client Secret"
+
+msgid "Option Label"
+msgstr "Метка варианта"
+
+msgid "Option Value"
+msgstr "Значение варианта"
+
+msgid "Optional help text shown below the field…"
+msgstr "Необязательный текст подсказки под полем…"
+
+msgid "Options"
+msgstr "Варианты"
+
+msgid "PRO"
+msgstr "PRO"
+
+msgid "Page"
+msgstr "Страница"
+
+msgid "Paid"
+msgstr "Оплачено"
+
+msgid "Paid Appointments"
+msgstr "Платные записи"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Past"
+msgstr "Прошедшие"
+
+msgid "PayPal"
+msgstr "PayPal"
+
+msgid "PayTR"
+msgstr "PayTR"
+
+msgid "PayTR Merchant ID"
+msgstr "PayTR ID продавца"
+
+msgid "PayTR Merchant Key"
+msgstr "PayTR ключ продавца"
+
+msgid "PayTR Merchant Salt"
+msgstr "PayTR salt продавца"
+
+msgid "PayTR Test Mode"
+msgstr "Тестовый режим PayTR"
+
+msgid "Payment"
+msgstr "Оплата"
+
+msgid "Payment Amount"
+msgstr "Сумма оплаты"
+
+msgid "Payment Gateway"
+msgstr "Платежный шлюз"
+
+msgid "Payment Status"
+msgstr "Статус оплаты"
+
+msgid "Payments"
+msgstr "Платежи"
+
+msgid "Pending"
+msgstr "Ожидание"
+
+msgid "Pending Approval"
+msgstr "Ожидают подтверждения"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "Phone Number"
+msgstr "Номер телефона"
+
+msgid "Phone Number ID"
+msgstr "Phone Number ID"
+
+msgid "Placeholder"
+msgstr "Заполнитель"
+
+msgid "Plan"
+msgstr "План"
+
+msgid "Please %s to view and manage your appointments."
+msgstr "Пожалуйста, %s для просмотра и управления записями."
+
+msgid "Please enable JavaScript to use the appointment booking system."
+msgstr "Пожалуйста, включите JavaScript для использования системы бронирования."
+
+msgid "Please enter a valid email address."
+msgstr "Введите корректный адрес электронной почты."
+
+msgid "Please select a department when type is Unit."
+msgstr "Пожалуйста, выберите отдел, если тип — Подразделение."
+
+msgid "Please select a scope item first."
+msgstr "Пожалуйста, выберите отдел, если тип — Подразделение."
+
+msgid "Post Booking Instructions"
+msgstr "Инструкции после бронирования"
+
+msgid "Post Booking Instructions Box Color"
+msgstr "Цвет рамки инструкций после бронирования"
+
+msgid "Prev"
+msgstr "Предыдущий"
+
+msgid "Preview"
+msgstr "Предпросмотр"
+
+msgid "Pro Feature"
+msgstr "Функция Pro"
+
+msgid "Provider"
+msgstr "Специалист"
+
+msgid "Provider Assignment"
+msgstr "Назначение специалиста"
+
+msgid "Provider not found."
+msgstr "Специалист не найден."
+
+msgid "Provider-based (without department step)"
+msgstr "Provider-based (without department step)"
+
+msgid "Providers"
+msgstr "Персонал"
 
 msgid "Purchase once - receive your key by email immediately."
 msgstr "Купите один раз - получите ключ по электронной почте немедленно."
 
-msgid "Buy License"
-msgstr "Купить лицензию"
+msgid "Purchase once — receive your key by email immediately."
+msgstr "Купите один раз — получите ключ на почту немедленно."
 
-msgid "License key will be sent to your email."
-msgstr "Ключ лицензии будет отправлен на вашу электронную почту."
+msgid "Quick Template Combos"
+msgstr "Быстрые комбинации шаблонов"
+
+msgid "Ready"
+msgstr "Готово"
+
+msgid "Reason for cancellation…"
+msgstr "Причина отмены…"
+
+msgid "Recheck"
+msgstr "Перепроверить"
+
+msgid "Recipient"
+msgstr "Получатель"
+
+msgid "Redirecting to payment…"
+msgstr "Перенаправление к оплате…"
+
+msgid "Refunded"
+msgstr "Возвращено"
+
+msgid "Refunded Amount"
+msgstr "Сумма возврата"
+
+msgid "Reminder"
+msgstr "Напоминание"
+
+msgid "Reminder: Your appointment is tomorrow"
+msgstr "Напоминание: ваша запись завтра"
+
+msgid "Repair Now"
+msgstr "Исправить сейчас"
+
+msgid "Reports"
+msgstr "Отчеты"
+
+msgid "Require payment to confirm"
+msgstr "Требовать оплату для подтверждения"
+
+msgid "Required"
+msgstr "Обязательно"
+
+msgid "Reschedule"
+msgstr "Перенести"
+
+msgid "Reschedule Appointment"
+msgstr "Перенести запись"
+
+msgid "Revenue"
+msgstr "Выручка"
+
+msgid "SMS"
+msgstr "СМС"
+
+msgid "SMS (Twilio / NetGSM)"
+msgstr "SMS (Twilio / NetGSM)"
+
+msgid "SMS Provider"
+msgstr "SMS Provider"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Saved."
+msgstr "Сохранено."
+
+msgid "Scope"
+msgstr "Область"
+
+msgid "Search customer…"
+msgstr "Искать клиента…"
+
+msgid "Select"
+msgstr "Выбрать"
+
+msgid "Select Date"
+msgstr "Выберите дату"
+
+msgid "Select Department"
+msgstr "Выберите отдел"
+
+msgid "Select Department/Service"
+msgstr "Выберите отдел/услугу"
+
+msgid "Select Person"
+msgstr "Выберите специалиста"
+
+msgid "Select Provider"
+msgstr "Выберите специалиста"
+
+msgid "Select a Department"
+msgstr "Выберите отдел"
+
+msgid "Select a Provider"
+msgstr "Выберите специалиста"
+
+msgid "Select a date to see available times."
+msgstr "Выберите дату для просмотра доступного времени."
+
+msgid "Select a provider or department…"
+msgstr "Выберите специалиста или отдел…"
+
+msgid "Selected form:"
+msgstr "Selected form:"
+
+msgid "Selected form: automatic resolution (global/department/provider)."
+msgstr "Selected form: automatic resolution (global/department/provider)."
+
+msgid "Send WhatsApp notifications via Meta Cloud API in Pro version."
+msgstr "Send WhatsApp notifications via Meta Cloud API in Pro version."
+
+msgid "Set the days and hours when appointments can be booked."
+msgstr "Установите дни и часы, когда можно записываться."
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Settings saved."
+msgstr "Настройки сохранены."
+
+msgid "Show a search panel above the booking form so customers can filter by date, department or provider before picking a slot."
+msgstr "Отображает панель поиска над формой бронирования, чтобы клиенты могли фильтровать по дате, отделу или специалисту."
+
+msgid "Slot Capacity"
+msgstr "Вместимость слота"
+
+msgid "Some bulk operations failed."
+msgstr "Некоторые массовые операции завершились с ошибкой."
+
+msgid "Something went wrong. Please try again."
+msgstr "Что-то пошло не так. Попробуйте снова."
+
+msgid "Special Day Name"
+msgstr "Название особого дня"
+
+msgid "Special Days"
+msgstr "Особые дни"
+
+msgid "Special days override regular hours for a specific date."
+msgstr "Особые дни переопределяют обычное расписание для конкретной даты."
+
+msgid "Staff"
+msgstr "Персонал"
+
+msgid "Staff Member"
+msgstr "Специалист"
+
+msgid "Staff member features are available in Pro."
+msgstr "Функции сотрудников доступны в Pro."
+
+msgid "Staff member management is available in Pro."
+msgstr "Управление сотрудниками доступно в Pro."
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Stripe"
+msgstr "Stripe"
+
+msgid "Stripe Secret Key"
+msgstr "Секретный ключ Stripe"
+
+msgid "Stripe Webhook Secret"
+msgstr "Секрет вебхука Stripe"
+
+msgid "Subject"
+msgstr "Тема"
+
+msgid "Submit"
+msgstr "Отправить"
+
+msgid "Sync appointments to provider Google Calendars automatically."
+msgstr "Автоматически синхронизируйте записи с Google Календарём специалиста."
+
+msgid "TRY — Turkish Lira"
+msgstr "TRY — Турецкая лира"
+
+msgid "Template Channel"
+msgstr "Канал шаблона"
+
+msgid "Template Group"
+msgstr "Группа шаблона"
+
+msgid "Template Recipient"
+msgstr "Получатель шаблона"
+
+msgid "Test / Sandbox Mode"
+msgstr "Тестовый / Sandbox режим"
+
+msgid "Test Connection"
+msgstr "Проверить соединение"
+
+msgid "Text Area"
+msgstr "Текстовая область"
+
+msgid "The provider with the earliest available slot is assigned internally. Customers never see the provider name."
+msgstr "Специалист с ближайшим свободным слотом назначается внутренне. Клиенты никогда не видят имя специалиста."
+
+msgid "These hours apply to all providers by default."
+msgstr "Эти часы применяются ко всем специалистам по умолчанию."
+
+msgid "These hours override department and global hours for this provider."
+msgstr "Эти часы заменяют часы отдела и глобальные часы для данного специалиста."
+
+msgid "These hours override the global hours for this department."
+msgstr "Эти часы заменяют глобальные часы для данного отдела."
+
+msgid "This Month"
+msgstr "Этот месяц"
+
+msgid "This area is available in Pro version."
+msgstr "Этот раздел доступен в версии Pro."
+
+msgid "This feature requires ERT Appointment Pro."
+msgstr "Эта функция требует ERT Appointment Pro."
+
+msgid "This field is required."
+msgstr "Это поле обязательно."
+
+msgid "This slot is no longer available. Please choose another."
+msgstr "Этот слот больше недоступен. Выберите другой."
+
+msgid "This tab can be edited in Pro version."
+msgstr "Эта вкладка доступна для редактирования в версии Pro."
+
+msgid "Time"
+msgstr "Время"
+
+msgid "Today's Appointments"
+msgstr "Записи на сегодня"
+
+msgid "Top Providers"
+msgstr "Лучшие специалисты"
+
+msgid "Total Appointments"
+msgstr "Всего записей"
+
+msgid "Twilio Account SID"
+msgstr "Twilio Account SID"
+
+msgid "Twilio Auth Token"
+msgstr "Twilio Auth Token"
+
+msgid "Twilio From Number"
+msgstr "Twilio From Number"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "USD — US Dollar"
+msgstr "USD — Доллар США"
+
+msgid "Undo Confirm"
+msgstr "Отменить подтверждение"
+
+msgid "Unit"
+msgstr "Подразделение"
+
+msgid "Untitled Field"
+msgstr "Поле без названия"
+
+msgid "Upcoming"
+msgstr "Предстоящие"
+
+msgid "Upcoming Appointments"
+msgstr "Предстоящие записи"
+
+msgid "Upgrade to Pro"
+msgstr "Обновиться до Pro"
+
+msgid "Use the placeholders above to personalise the message."
+msgstr "Используйте заполнители выше для персонализации сообщения."
+
+msgid "Waitlist Slot Available"
+msgstr "Место в листе ожидания доступно"
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "WhatsApp (Meta Cloud API)"
+msgstr "WhatsApp (Meta Cloud API)"
+
+msgid "WhatsApp Provider"
+msgstr "WhatsApp Provider"
+
+msgid "Working Hours"
+msgstr "Рабочие часы"
+
+msgid "You have no appointments."
+msgstr "У вас нет записей."
+
+msgid "Your Details"
+msgstr "Ваши данные"
+
+msgid "Your appointment has been booked!"
+msgstr "Вы успешно записались!"
+
+msgid "Your appointment has been cancelled"
+msgstr "Ваша запись отменена"
+
+msgid "Your appointment has been rescheduled – {{appointment_date}}"
+msgstr "Ваша запись перенесена – {{appointment_date}}"
+
+msgid "Your appointment is confirmed – {{appointment_date}}"
+msgstr "Ваша запись подтверждена – {{appointment_date}}"
+
+msgid "Your booking request has been received"
+msgstr "Ваша заявка на запись принята"
+
+msgid "Zoom"
+msgstr "Присоединиться к Zoom"
+
+msgid "log in"
+msgstr "войти"
+
+msgid "or"
+msgstr "или"
+
+msgid "settings must be an object."
+msgstr "Настройки должны быть объектом."
+
+msgid "İyzico"
+msgstr "İyzico"
+
+msgid "İyzico API Key"
+msgstr "API ключ İyzico"
+
+msgid "İyzico Sandbox"
+msgstr "İyzico Sandbox"
+
+msgid "İyzico Secret Key"
+msgstr "Секретный ключ İyzico"

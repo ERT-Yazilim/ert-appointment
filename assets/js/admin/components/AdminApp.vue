@@ -3,7 +3,7 @@
 
     <!-- Sidebar nav -->
     <nav class="erta-sidebar">
-      <div class="erta-sidebar__brand">📅 {{ t('appointmentBookingByErt') }}</div>
+      <div class="erta-sidebar__brand">📅 ERT Appointment</div>
       <ul class="erta-nav">
         <li v-for="item in allNavItems" :key="item.page">
           <a v-if="item.externalUrl"

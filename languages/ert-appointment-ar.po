@@ -13,933 +13,146 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: ert-appointment\n"
 
-msgid "Appointment Booking by ERT"
-msgstr "حجز مواعيد بواسطة ERT"
+msgid "1h Reminder"
+msgstr "تذكير بعد ساعة"
+
+msgid "24h Reminder"
+msgstr "تذكير بعد 24 ساعة"
+
+msgid "A confirmation email has been sent to you."
+msgstr "تم إرسال بريد إلكتروني للتأكيد."
 
 msgid "A powerful, extensible appointment booking system for WordPress. Manage working hours, custom forms and email notifications."
 msgstr "نظام حجز مواعيد قوي وقابل للتوسيع لووردبريس. إدارة الأقسام، مقدمي الخدمة، ساعات العمل، النماذج المخصصة وإشعارات البريد الإلكتروني."
 
-msgid "Dashboard"
-msgstr "لوحة التحكم"
+msgid "Accept online payments via PayTR."
+msgstr "قبول المدفوعات الإلكترونية عبر PayTR."
 
-msgid "Appointments"
-msgstr "المواعيد"
+msgid "Access Token"
+msgstr "Access Token"
 
-msgid "Departments"
-msgstr "الأقسام"
-
-msgid "Providers"
-msgstr "الموظفون"
-
-msgid "Forms"
-msgstr "النماذج"
-
-msgid "Working Hours"
-msgstr "ساعات العمل"
-
-msgid "Notifications"
-msgstr "الإشعارات"
-
-msgid "Reports"
-msgstr "التقارير"
-
-msgid "Settings"
-msgstr "الإعدادات"
-
-msgid "Save"
-msgstr "حفظ"
-
-msgid "Cancel"
-msgstr "إلغاء"
-
-msgid "Edit"
-msgstr "تحرير"
-
-msgid "Delete"
-msgstr "حذف"
-
-msgid "Confirm"
-msgstr "تأكيد"
-
-msgid "Close"
-msgstr "إغلاق"
-
-msgid "Back"
-msgstr "رجوع"
-
-msgid "Next"
-msgstr "التالي"
-
-msgid "Prev"
-msgstr "السابق"
-
-msgid "Apply"
-msgstr "تطبيق"
-
-msgid "Select"
-msgstr "اختيار"
-
-msgid "Loading…"
-msgstr "جارٍ التحميل…"
-
-msgid "Saved."
-msgstr "تم الحفظ."
-
-msgid "An error occurred."
-msgstr "حدث خطأ."
-
-msgid "Are you sure you want to delete this item?"
-msgstr "هل أنت متأكد من أنك تريد حذف هذا العنصر؟"
-
-msgid "Are you sure you want to cancel this appointment?"
-msgstr "هل أنت متأكد من أنك تريد إلغاء هذا الموعد؟"
-
-msgid "Name"
-msgstr "الاسم"
-
-msgid "Phone"
-msgstr "الهاتف"
-
-msgid "Description"
-msgstr "الوصف"
-
-msgid "Status"
-msgstr "الحالة"
+msgid "Account ID"
+msgstr "معرف الحساب"
 
 msgid "Actions"
 msgstr "الإجراءات"
 
-msgid "Date"
-msgstr "التاريخ"
+msgid "Activate"
+msgstr "تفعيل"
 
-msgid "Time"
-msgstr "الوقت"
+msgid "Activate License"
+msgstr "تفعيل الترخيص"
 
-msgid "Date & Time"
-msgstr "التاريخ والوقت"
+msgid "Activated"
+msgstr "مفعل"
 
-msgid "Day"
-msgstr "اليوم"
+msgid "Active"
+msgstr "نشط"
 
-msgid "Notes"
-msgstr "ملاحظات"
-
-msgid "Type"
-msgstr "النوع"
-
-msgid "Duration"
-msgstr "المدة"
-
-msgid "Page"
-msgstr "الصفحة"
-
-msgid "General"
-msgstr "عام"
-
-msgid "Payment"
-msgstr "الدفع"
-
-msgid "Integrations"
-msgstr "التكاملات"
-
-msgid "Appointment Duration (minutes)"
-msgstr "مدة الموعد (دقائق)"
-
-msgid "Early Arrival Time (minutes)"
-msgstr "وقت الوصول المبكر (دقائق)"
-
-msgid "Gap Between Appointments (minutes)"
-msgstr "الفجوة بين المواعيد (دقائق)"
-
-msgid "Arrival Buffer (minutes)"
-msgstr ""
-
-msgid "Booking Start Date"
-msgstr ""
-
-msgid "Booking End Date"
-msgstr ""
-
-msgid "Arrival Reminder"
-msgstr ""
-
-msgid "Appointment Location"
-msgstr ""
-
-msgid "Booking Form Intro"
-msgstr ""
-
-msgid "Booking Form Intro Box Color"
-msgstr ""
-
-msgid "Post Booking Instructions"
-msgstr ""
-
-msgid "Post Booking Instructions Box Color"
-msgstr ""
-
-msgid "Allow General Booking"
-msgstr ""
-
-msgid "Note"
-msgstr "نظام حجز مواعيد قوي وقابل للتوسيع لووردبريس. إدارة ساعات العمل، النماذج المخصصة وإشعارات البريد الإلكتروني."
-
-msgid "Note: Please arrive at least %d minutes before your appointment."
-msgstr "Nizam hjz mwaid qwy waqabil lil-tawsi lil-wirdbriss. Idarat sat al-amal, al-nawam al-mukhasasa wa-ishar al-briad al-iliktruni."
-
-msgid "Booking Cutoff (hours)"
-msgstr "Booking Cutoff (hours)"
-
-msgid "How many hours before the appointment the booking window closes."
-msgstr "How many hours before the appointment the booking window closes."
-
-msgid "Maximum Advance (days)"
-msgstr ""
-
-msgid "Auto-confirm bookings"
-msgstr ""
-
-msgid "Currency"
-msgstr ""
-
-msgid "Require payment to confirm"
-msgstr ""
-
-msgid "Payment Amount"
-msgstr ""
-
-msgid "Payment Gateway"
-msgstr ""
-
-msgid "Settings saved."
-msgstr ""
-
-msgid "Message"
-msgstr ""
-
-#, fuzzy
-msgid "Select Department"
-msgstr "اختر القسم"
-
-#, fuzzy
-msgid "Select Provider"
-msgstr "اختر مقدم الخدمة"
-
-msgid "Installation Checklist"
-msgstr ""
-
-msgid "Ready"
-msgstr ""
-
-msgid "Missing"
-msgstr ""
-
-msgid "Installation check passed: tables, roles and capabilities are ready."
-msgstr ""
-
-msgid ""
-"Installation issues detected: some tables/roles/capabilities are missing."
-msgstr ""
-
-msgid "Recheck"
-msgstr ""
-
-msgid "Repair Now"
-msgstr ""
-
-msgid "This area is available in Pro version."
-msgstr ""
-
-msgid "This tab can be edited in Pro version."
-msgstr ""
-
-#, fuzzy
-msgid "Please select a scope item first."
-msgstr "يرجى اختيار قسم عندما يكون النوع وحدة."
-
-msgid "OAuth Client ID"
-msgstr ""
-
-msgid "OAuth Client Secret"
-msgstr ""
-
-msgid "Account ID"
-msgstr ""
-
-msgid "Client ID"
-msgstr ""
-
-msgid "Client Secret"
-msgstr ""
-
-msgid "Merchant ID"
-msgstr ""
-
-msgid "Merchant Key"
-msgstr ""
-
-msgid "Merchant Salt"
-msgstr ""
-
-msgid "TRY — Turkish Lira"
-msgstr ""
-
-msgid "USD — US Dollar"
-msgstr ""
-
-msgid "EUR — Euro"
-msgstr ""
-
-msgid "GBP — Pound"
-msgstr ""
-
-msgid "Stripe"
-msgstr ""
-
-msgid "PayPal"
-msgstr ""
-
-msgid "PayTR"
-msgstr ""
-
-msgid "İyzico"
-msgstr ""
-
-msgid "PayTR Merchant ID"
-msgstr ""
-
-msgid "PayTR Merchant Key"
-msgstr ""
-
-msgid "PayTR Merchant Salt"
-msgstr ""
-
-msgid "PayTR Test Mode"
-msgstr ""
-
-msgid "Stripe Secret Key"
-msgstr ""
-
-msgid "Stripe Webhook Secret"
-msgstr ""
-
-msgid "İyzico API Key"
-msgstr ""
-
-msgid "İyzico Secret Key"
-msgstr ""
-
-msgid "İyzico Sandbox"
-msgstr ""
-
-#, fuzzy
-msgid "Zoom"
-msgstr "الانضمام إلى Zoom"
-
-msgid "Google connection failed."
-msgstr ""
-
-msgid "Pending"
-msgstr ""
-
-msgid "Confirmed"
-msgstr ""
-
-msgid "Cancelled"
-msgstr ""
-
-msgid "Completed"
-msgstr ""
-
-msgid "Paid"
-msgstr ""
-
-msgid "Appointment"
-msgstr ""
-
-msgid "New Appointment"
-msgstr ""
-
-msgid "No appointments found."
-msgstr ""
-
-msgid "All Statuses"
-msgstr ""
-
-msgid "Search customer…"
-msgstr ""
-
-msgid "Cancel Appointment"
-msgstr ""
-
-msgid "Reason for cancellation…"
-msgstr ""
-
-msgid "Today's Appointments"
-msgstr ""
-
-msgid "Upcoming Appointments"
-msgstr ""
-
-msgid "No upcoming appointments."
-msgstr ""
-
-msgid "This Month"
-msgstr ""
-
-msgid "Department"
-msgstr ""
-
-msgid "New Department"
-msgstr ""
+msgid "Add Break"
+msgstr "إضافة استراحة"
 
 msgid "Add Department"
-msgstr ""
+msgstr "إضافة قسم"
 
-msgid "Edit Department"
-msgstr ""
+msgid "Add Field"
+msgstr "إضافة حقل"
 
-msgid "No departments found."
-msgstr ""
-
-msgid "Provider"
-msgstr "الخبير"
-
-msgid "Customer"
-msgstr "العميل"
-
-msgid "New Provider"
-msgstr "خبير جديد"
+msgid "Add Option"
+msgstr "إضافة خيار"
 
 msgid "Add Provider"
 msgstr "إضافة خبير"
 
-msgid "Edit Provider"
-msgstr "تعديل الخبير"
-
-msgid "No providers found."
-msgstr "لم يتم العثور على موظفين."
-
-msgid "New Form"
-msgstr ""
-
-msgid "Edit Form"
-msgstr ""
-
-msgid "No forms found."
-msgstr ""
-
-msgid "Form Name"
-msgstr ""
-
-msgid "Fields"
-msgstr ""
-
-msgid "Add Field"
-msgstr ""
-
-msgid "Field Label"
-msgstr ""
-
-msgid "Field ID"
-msgstr ""
-
-msgid "Placeholder"
-msgstr ""
-
-msgid "Required"
-msgstr ""
-
-msgid "Help Text"
-msgstr ""
-
-msgid "Optional help text shown below the field…"
-msgstr ""
-
-msgid "Options"
-msgstr ""
-
-msgid "Option Label"
-msgstr ""
-
-msgid "Option Value"
-msgstr ""
-
-msgid "Add Option"
-msgstr ""
-
-msgid "Preview"
-msgstr ""
-
-msgid "No fields added yet."
-msgstr ""
-
-msgid "Untitled Field"
-msgstr ""
-
-msgid "Global"
-msgstr ""
-
-msgid "Scope"
-msgstr ""
-
-msgid "Edit Scope"
-msgstr ""
-
-msgid "These hours apply to all providers by default."
-msgstr ""
-
-msgid "These hours override the global hours for this department."
-msgstr ""
-
-msgid "These hours override department and global hours for this provider."
-msgstr ""
-
-msgid "Set the days and hours when appointments can be booked."
-msgstr ""
-
-msgid "Breaks block off time within working hours (e.g. lunch)."
-msgstr ""
-
-msgid "Special days override regular hours for a specific date."
-msgstr ""
-
-msgid "Breaks"
-msgstr ""
-
-msgid "Special Days"
-msgstr ""
-
-msgid "Closed"
-msgstr ""
-
-msgid "Every Day"
-msgstr ""
-
-msgid "Break Name"
-msgstr ""
-
-msgid "New Break"
-msgstr ""
-
-msgid "Add Break"
-msgstr ""
-
-msgid "No breaks defined."
-msgstr ""
-
-msgid "Special Day Name"
-msgstr ""
-
 msgid "Add Special Day"
-msgstr ""
-
-msgid "No special days defined."
-msgstr ""
-
-msgid "Custom Hours"
-msgstr ""
-
-msgid "Calendar"
-msgstr ""
-
-msgid "Callback URL"
-msgstr ""
-
-msgid "Connected"
-msgstr ""
-
-msgid "Not connected"
-msgstr ""
-
-msgid "Configured"
-msgstr ""
-
-msgid "Not configured"
-msgstr ""
-
-msgid "Connect Google Account"
-msgstr ""
-
-msgid "Google Calendar"
-msgstr ""
-
-msgid "Connected as"
-msgstr "متصل كـ"
-
-msgid "Sync appointments to provider Google Calendars automatically."
-msgstr "مزامنة المواعيد تلقائياً مع تقويم Google للمزود."
-
-msgid "Create OAuth 2.0 credentials in Google Cloud Console."
-msgstr "أنشئ بيانات اعتماد OAuth 2.0 في Google Cloud Console."
-
-msgid "Add this URI to your Google OAuth allowed redirect URIs."
-msgstr "أضف هذا URI إلى عناوين إعادة التوجيه المسموح بها في Google OAuth."
-
-msgid "Could not get Google auth URL. Check credentials and try again."
-msgstr "تعذر الحصول على رابط مصادقة Google. تحقق من بيانات الاعتماد."
-
-msgid "Automatically create Zoom meetings for confirmed appointments."
-msgstr "إنشاء اجتماعات Zoom تلقائياً للمواعيد المؤكدة."
-
-msgid "Accept online payments via PayTR."
-msgstr "قبول المدفوعات الإلكترونية عبر PayTR."
-
-msgid "Disconnect"
-msgstr ""
-
-msgid "Test Connection"
-msgstr ""
-
-msgid "Connection successful."
-msgstr ""
-
-msgid "Connection failed. Check your credentials."
-msgstr ""
-
-msgid "Auto-create Zoom meetings"
-msgstr ""
-
-msgid "Automatically create a Zoom meeting when an appointment is confirmed."
-msgstr ""
-
-msgid "Test / Sandbox Mode"
-msgstr ""
-
-msgid "Subject"
-msgstr ""
-
-msgid "Body"
-msgstr ""
-
-msgid "Active"
-msgstr ""
-
-msgid "Event"
-msgstr ""
-
-msgid "Channel"
-msgstr ""
-
-msgid "Recipient"
-msgstr ""
-
-msgid "No notification templates found."
-msgstr ""
-
-msgid "Available Placeholders"
-msgstr ""
-
-msgid "Click to insert"
-msgstr ""
-
-msgid "Use the placeholders above to personalise the message."
-msgstr ""
-
-msgid "Enter email subject…"
-msgstr "أدخل موضوع البريد الإلكتروني…"
-
-msgid "Total Appointments"
-msgstr ""
-
-msgid "Cancellation Rate"
-msgstr ""
-
-msgid "Revenue"
-msgstr ""
-
-msgid "Top Providers"
-msgstr ""
-
-msgid "Detailed analytics are available with ERT Appointment Pro."
-msgstr ""
-
-msgid "Pro Feature"
-msgstr ""
-
-msgid "Upgrade to Pro"
-msgstr ""
-
-msgid "Select a Department"
-msgstr "اختر القسم"
-
-msgid "Select a Provider"
-msgstr "اختر مقدم الخدمة"
-
-msgid "Choose a Date"
-msgstr "اختر تاريخاً"
-
-msgid "Choose a Time"
-msgstr "اختر وقتاً"
-
-msgid "Your Details"
-msgstr "بياناتك"
-
-msgid "Book Now"
-msgstr "احجز الآن"
-
-msgid "Submit"
-msgstr ""
-
-msgid "Your appointment has been booked!"
-msgstr "تم حجز موعدك!"
-
-msgid "A confirmation email has been sent to you."
-msgstr ""
-
-msgid "Book Another Appointment"
-msgstr ""
-
-msgid "Book Again"
-msgstr ""
-
-msgid "Go to Payment"
-msgstr ""
-
-msgid "Complete Payment"
-msgstr ""
-
-msgid "Redirecting to payment…"
-msgstr ""
-
-msgid "No available slots on this day."
-msgstr "لا توجد مواعيد متاحة في هذا اليوم."
-
-msgid "Something went wrong. Please try again."
-msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
-
-msgid "This slot is no longer available. Please choose another."
-msgstr "هذا الموعد لم يعد متاحاً. يرجى اختيار آخر."
-
-msgid "This field is required."
-msgstr "هذا الحقل مطلوب."
-
-msgid "Please enter a valid email address."
-msgstr "يرجى إدخال بريد إلكتروني صحيح."
-
-msgid "My Appointments"
-msgstr ""
-
-msgid "Upcoming"
-msgstr ""
-
-msgid "Past"
-msgstr ""
-
-msgid "You have no appointments."
-msgstr ""
-
-msgid "Reschedule"
-msgstr "إعادة الجدولة"
-
-msgid "Reschedule Appointment"
-msgstr ""
-
-msgid "New Date & Time"
-msgstr ""
-
-msgid "ERT Appointment"
-msgstr ""
-
-msgid "Please enable JavaScript to use the appointment booking system."
-msgstr ""
-
-msgid "Loading booking form…"
-msgstr ""
-
-msgid "Please %s to view and manage your appointments."
-msgstr ""
-
-msgid "log in"
-msgstr ""
-
-msgid "Loading your appointments…"
-msgstr ""
-
-msgid "Appointment #%d not found."
-msgstr ""
-
-msgid "Field \"%s\" is required."
-msgstr ""
-
-msgid "Department not found."
-msgstr ""
-
-msgid ""
-"Cannot delete department with assigned providers. Reassign or delete "
-"providers first."
-msgstr ""
-
-msgid "Name is required."
-msgstr ""
-
-msgid "Invalid status."
-msgstr ""
-
-msgid "Provider not found."
-msgstr ""
-
-msgid "Invalid user_id."
-msgstr ""
-
-msgid "Invalid email address."
-msgstr ""
-
-msgid "Invalid event."
-msgstr ""
-
-msgid "Invalid channel."
-msgstr ""
-
-msgid "Invalid recipient."
-msgstr ""
-
-msgid "Invalid payload."
-msgstr ""
-
-msgid "settings must be an object."
-msgstr ""
-
-msgid "wp_mail failed to deliver email to \"%s\"."
-msgstr ""
-
-msgid "Full Name"
-msgstr ""
-
-msgid "Email Address"
-msgstr ""
-
-msgid "Phone Number"
-msgstr ""
-
-msgid "Select Date"
-msgstr ""
-
-msgid "Date and time selector – renders the booking calendar widget"
-msgstr ""
-
-msgid "This feature requires ERT Appointment Pro."
-msgstr " هذه الميزة تتطلب ERT Appointment Pro."
-
-msgid "Appointment: %s"
-msgstr "موعد: %s"
-
-msgid "Join Zoom"
-msgstr "الانضمام إلى Zoom"
-
-msgid "Password"
-msgstr "كلمة المرور"
-
-msgid "Host link"
-msgstr "رابط المضيف"
-
-msgid "Managed by"
-msgstr "تتم إدارته بواسطة"
-
-msgid "Your appointment is confirmed – {{appointment_date}}"
-msgstr "تم تأكيد موعدك – {{appointment_date}}"
-
-msgid "Your appointment has been cancelled"
-msgstr "تم إلغاء موعدك"
-
-msgid "Your appointment has been rescheduled – {{appointment_date}}"
-msgstr "تم إعادة جدولة موعدك – {{appointment_date}}"
-
-msgid "Reminder: Your appointment is tomorrow"
-msgstr "تذكير: موعدك غداً"
-
-msgid "Your booking request has been received"
-msgstr "تم استلام طلب الحجز"
-
-msgid "New appointment booked – {{customer_name}}"
-msgstr "موعد جديد محجوز – {{customer_name}}"
-
-msgid "Appointment cancelled – {{customer_name}}"
-msgstr "تم إلغاء الموعد – {{customer_name}}"
-
-msgid "My Panel"
-msgstr ""
-
-msgid "Add Template"
-msgstr "إضافة قالب"
-
-msgid "Quick Template Combos"
-msgstr "قوالب سريعة جاهزة"
-
-msgid "Create Customer + Admin Email"
-msgstr "إنشاء بريد العميل + المدير"
-
-msgid "Template Group"
-msgstr "مجموعة القالب"
-
-msgid "Template Channel"
-msgstr "قناة القالب"
-
-msgid "Template Recipient"
-msgstr "مستلم القالب"
-
-msgid "New Booking (Pending)"
-msgstr ""
-
-msgid "Booking Confirmed"
-msgstr ""
-
-msgid "Booking Cancelled"
-msgstr ""
-
-msgid "Booking Rescheduled"
-msgstr ""
-
-msgid "No-Show Marked"
-msgstr ""
-
-msgid "Reminder"
-msgstr ""
-
-msgid "24h Reminder"
-msgstr ""
-
-msgid "1h Reminder"
-msgstr ""
-
-msgid "Waitlist Slot Available"
-msgstr ""
-
-msgid "Staff"
-msgstr "الموظفون"
-
-msgid "Staff Member"
-msgstr "الخبير"
-
-msgid "New Staff Member"
-msgstr "خبير جديد"
+msgstr "إضافة يوم خاص"
 
 msgid "Add Staff Member"
 msgstr "إضافة خبير"
 
-msgid "Edit Staff Member"
-msgstr "تعديل الخبير"
+msgid "Add Template"
+msgstr "إضافة قالب"
 
-msgid "No staff members found."
-msgstr "لم يتم العثور على موظفين."
+msgid "Add this URI to your Google OAuth allowed redirect URIs."
+msgstr "أضف هذا URI إلى عناوين إعادة التوجيه المسموح بها في Google OAuth."
 
-msgid "Please select a department when type is Unit."
-msgstr "يرجى اختيار قسم عندما يكون النوع وحدة."
+msgid "Admin"
+msgstr "مدير"
 
-msgid "Individual"
-msgstr "فردي"
+msgid "All Departments"
+msgstr "جميع الأقسام"
 
-msgid "Unit"
-msgstr "وحدة"
+msgid "All Statuses"
+msgstr "جميع الحالات"
 
-msgid "Booking Block Settings"
-msgstr "Booking Block Settings"
+msgid "Allow General Booking"
+msgstr "السماح بالحجز العام"
 
-msgid "Form"
-msgstr "Form"
+msgid "Amount"
+msgstr "المبلغ"
 
-msgid "Booking Mode Override"
-msgstr "Booking Mode Override"
+msgid "An error occurred."
+msgstr "حدث خطأ."
+
+msgid "Any department"
+msgstr "أي قسم"
+
+msgid "Any provider"
+msgstr "أي موظف"
+
+msgid "Apply"
+msgstr "تطبيق"
+
+msgid "Appointment"
+msgstr "موعد"
+
+msgid "Appointment #%d not found."
+msgstr "الموعد #%d غير موجود."
+
+msgid "Appointment Booking by ERT"
+msgstr "حجز مواعيد بواسطة ERT"
+
+msgid "Appointment Booking by ERT — Pro"
+msgstr "حجز المواعيد بواسطة ERT — Pro"
+
+msgid "Appointment Completed"
+msgstr "اكتمل الموعد"
+
+msgid "Appointment Duration (minutes)"
+msgstr "مدة الموعد (دقائق)"
+
+msgid "Appointment Location"
+msgstr "موقع الموعد"
+
+msgid "Appointment cancelled – {{customer_name}}"
+msgstr "تم إلغاء الموعد – {{customer_name}}"
+
+msgid "Appointment cancelled."
+msgstr "تم إلغاء الموعد."
+
+msgid "Appointment confirmed."
+msgstr "تم تأكيد الموعد."
+
+msgid "Appointment moved back to pending."
+msgstr "تم إعادة الموعد إلى الانتظار."
+
+msgid "Appointment: %s"
+msgstr "موعد: %s"
+
+msgid "Appointments"
+msgstr "المواعيد"
+
+msgid "Are you sure you want to cancel this appointment?"
+msgstr "هل أنت متأكد من أنك تريد إلغاء هذا الموعد؟"
+
+msgid "Are you sure you want to delete this item?"
+msgstr "هل أنت متأكد من أنك تريد حذف هذا العنصر؟"
+
+msgid "Arrival Buffer (minutes)"
+msgstr "وقت الوصول المبكر (دقائق)"
+
+msgid "Arrival Reminder"
+msgstr "تذكير بالوصول"
 
 msgid "Auto (Global/Scope Resolution)"
 msgstr "Auto (Global/Scope Resolution)"
@@ -947,86 +160,86 @@ msgstr "Auto (Global/Scope Resolution)"
 msgid "Auto (from plugin settings)"
 msgstr "Auto (from plugin settings)"
 
-msgid "Selected form:"
-msgstr "Selected form:"
+msgid "Auto-assign (internal, not shown to customer)"
+msgstr "تعيين تلقائي (داخلي، غير مرئي للعميل)"
 
-msgid "Selected form: automatic resolution (global/department/provider)."
-msgstr "Selected form: automatic resolution (global/department/provider)."
+msgid "Auto-confirm bookings"
+msgstr "تأكيد الحجوزات تلقائياً"
 
-msgid "Booking Mode"
-msgstr "Booking Mode"
+msgid "Auto-create Zoom meetings"
+msgstr "إنشاء اجتماعات Zoom تلقائياً"
 
-msgid "General booking (no department, no provider)"
-msgstr "General booking (no department, no provider)"
+msgid "Automatically create Zoom meetings for confirmed appointments."
+msgstr "إنشاء اجتماعات Zoom تلقائياً للمواعيد المؤكدة."
 
-msgid "Department-based (without provider selection)"
-msgstr "Department-based (without provider selection)"
+msgid "Automatically create a Zoom meeting when an appointment is confirmed."
+msgstr "إنشاء اجتماع Zoom تلقائياً عند تأكيد الموعد."
 
-msgid "Department-based (with provider selection)"
-msgstr "Department-based (with provider selection)"
+msgid "Available Placeholders"
+msgstr "العناصر النائبة المتاحة"
 
-msgid "Provider-based (without department step)"
-msgstr "Provider-based (without department step)"
+msgid "Available Slots"
+msgstr "المواعيد المتاحة"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Body"
+msgstr "نص الرسالة"
+
+msgid "Book Again"
+msgstr "احجز مرة أخرى"
+
+msgid "Book Another Appointment"
+msgstr "احجز موعداً آخر"
+
+msgid "Book Now"
+msgstr "احجز الآن"
+
+msgid "Booking Block Settings"
+msgstr "Booking Block Settings"
 
 msgid "Booking Button Text"
 msgstr "Booking Button Text"
 
-msgid "SMS (Twilio / NetGSM)"
-msgstr "SMS (Twilio / NetGSM)"
+msgid "Booking Cancelled"
+msgstr "تم إلغاء الحجز"
 
-msgid "Configure SMS provider credentials for notification templates."
-msgstr "Configure SMS provider credentials for notification templates."
+msgid "Booking Confirmed"
+msgstr "تم تأكيد الحجز"
 
-msgid "SMS Provider"
-msgstr "SMS Provider"
+msgid "Booking Cutoff (hours)"
+msgstr "Booking Cutoff (hours)"
 
-msgid "Twilio Account SID"
-msgstr "Twilio Account SID"
+msgid "Booking End Date"
+msgstr "تاريخ انتهاء الحجز"
 
-msgid "Twilio Auth Token"
-msgstr "Twilio Auth Token"
+msgid "Booking Form Intro"
+msgstr "مقدمة نموذج الحجز"
 
-msgid "Twilio From Number"
-msgstr "Twilio From Number"
+msgid "Booking Form Intro Box Color"
+msgstr "لون صندوق مقدمة النموذج"
 
-msgid "NetGSM Usercode"
-msgstr "NetGSM Usercode"
+msgid "Booking Mode"
+msgstr "Booking Mode"
 
-msgid "NetGSM Password"
-msgstr "NetGSM Password"
+msgid "Booking Mode Override"
+msgstr "Booking Mode Override"
 
-msgid "NetGSM Header"
-msgstr "NetGSM Header"
+msgid "Booking Rescheduled"
+msgstr "تمت إعادة جدولة الحجز"
 
-msgid "WhatsApp (Meta Cloud API)"
-msgstr "WhatsApp (Meta Cloud API)"
+msgid "Booking Start Date"
+msgstr "تاريخ بدء الحجز"
 
-msgid "Send WhatsApp notifications via Meta Cloud API in Pro version."
-msgstr "Send WhatsApp notifications via Meta Cloud API in Pro version."
+msgid "Break Name"
+msgstr "اسم الاستراحة"
 
-msgid "WhatsApp Provider"
-msgstr "WhatsApp Provider"
+msgid "Breaks"
+msgstr "الاستراحات"
 
-msgid "Phone Number ID"
-msgstr "Phone Number ID"
-
-msgid "Access Token"
-msgstr "Access Token"
-
-msgid "Graph API Version"
-msgstr "Graph API Version"
-
-msgid "WhatsApp"
-msgstr "WhatsApp"
-
-msgid "Buy PRO"
-msgstr "شراء PRO"
-
-msgid "Slot Capacity"
-msgstr "سعة الفترة"
-
-msgid "Maximum number of appointments allowed at the same slot start time."
-msgstr "الحد الأقصى لعدد المواعيد المسموح بها في نفس وقت بداية الفترة."
+msgid "Breaks block off time within working hours (e.g. lunch)."
+msgstr "الاستراحات تحجب وقتاً خلال ساعات العمل (مثل الغداء)."
 
 msgid "Bulk Actions"
 msgstr "إجراءات جماعية"
@@ -1034,38 +247,359 @@ msgstr "إجراءات جماعية"
 msgid "Bulk Confirm"
 msgstr "تأكيد جماعي"
 
-msgid "Bulk Reject"
-msgstr "رفض جماعي"
-
 msgid "Bulk Delete"
 msgstr "حذف جماعي"
 
-msgid "Pending Approval"
-msgstr "بانتظار الموافقة"
+msgid "Bulk Reject"
+msgstr "رفض جماعي"
 
-msgid "Latest Appointments"
-msgstr "أحدث المواعيد"
+msgid "Buy License"
+msgstr "شراء ترخيص"
 
-msgid "Free"
-msgstr "مجاني"
+msgid "Buy PRO"
+msgstr "شراء PRO"
+
+msgid "Calendar"
+msgstr "التقويم"
+
+msgid "Callback URL"
+msgstr "رابط Callback"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Cancel Appointment"
+msgstr "إلغاء الموعد"
+
+msgid "Cancellation Rate"
+msgstr "معدل الإلغاء"
+
+msgid "Cancelled"
+msgstr "ملغى"
+
+msgid "Channel"
+msgstr "القناة"
+
+msgid "Choose a Date"
+msgstr "اختر تاريخاً"
+
+msgid "Choose a Time"
+msgstr "اختر وقتاً"
+
+msgid "Click to insert"
+msgstr "انقر للإدراج"
+
+msgid "Client ID"
+msgstr "معرف العميل"
+
+msgid "Client Secret"
+msgstr "مفتاح العميل السري"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Closed"
+msgstr "مغلق"
+
+msgid "Complete Payment"
+msgstr "إتمام الدفع"
+
+msgid "Completed"
+msgstr "مكتمل"
+
+msgid "Configure SMS provider credentials for notification templates."
+msgstr "Configure SMS provider credentials for notification templates."
+
+msgid "Configured"
+msgstr "مُهيَّأ"
+
+msgid "Confirm"
+msgstr "تأكيد"
+
+msgid "Confirmed"
+msgstr "مؤكد"
+
+msgid "Connect Google Account"
+msgstr "ربط حساب Google"
+
+msgid "Connected"
+msgstr "متصل"
+
+msgid "Connected as"
+msgstr "متصل كـ"
+
+msgid "Connection failed. Check your credentials."
+msgstr "فشل الاتصال. تحقق من بيانات الاعتماد."
+
+msgid "Connection successful."
+msgstr "تم الاتصال بنجاح."
+
+msgid "Could not get Google auth URL. Check credentials and try again."
+msgstr "تعذر الحصول على رابط مصادقة Google. تحقق من بيانات الاعتماد."
+
+msgid "Create Customer + Admin Email"
+msgstr "إنشاء بريد العميل + المدير"
+
+msgid "Create OAuth 2.0 credentials in Google Cloud Console."
+msgstr "أنشئ بيانات اعتماد OAuth 2.0 في Google Cloud Console."
+
+msgid "Currency"
+msgstr "العملة"
+
+msgid "Custom Hours"
+msgstr "ساعات مخصصة"
+
+msgid "Customer"
+msgstr "العميل"
+
+msgid "Customer goes straight to date/time selection. No department or provider step. Best for single-resource businesses."
+msgstr "يختار العميل التاريخ/الوقت مباشرة. بدون خطوة القسم أو الموظف. الأفضل للأعمال ذات المورد الواحد."
+
+msgid "Customer selects a department first then a provider. Full selection flow. Pro required."
+msgstr "يختار العميل القسم ثم الموظف. تدفق اختيار كامل. يتطلب Pro."
+
+msgid "Customer selects a department/service only. The system finds available slots across all providers in that department. Pro required."
+msgstr "يختار العميل القسم/الخدمة فقط. يجد النظام المواعيد المتاحة. يتطلب Pro."
+
+msgid "Customer selects a provider then picks a date and time. No department step. Best for solo practitioners."
+msgstr "يختار العميل الموظف ثم التاريخ والوقت. بدون خطوة القسم. الأفضل للممارسين المستقلين."
+
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Date & Time"
+msgstr "التاريخ والوقت"
+
+msgid "Date and time selector – renders the booking calendar widget"
+msgstr "منتقي التاريخ والوقت – يعرض أداة تقويم الحجز"
+
+msgid "Day"
+msgstr "اليوم"
+
+msgid "Deactivate"
+msgstr "إلغاء التفعيل"
+
+msgid "Deactivate License"
+msgstr "إلغاء تفعيل الترخيص"
+
+msgid "Delete"
+msgstr "حذف"
 
 msgid "Deleted."
 msgstr "تم الحذف."
 
-msgid "Some bulk operations failed."
-msgstr "فشلت بعض العمليات الجماعية."
+msgid "Department"
+msgstr "القسم"
 
 msgid "Department features are available in Pro."
 msgstr "ميزات الأقسام متوفرة في النسخة الاحترافية."
 
+msgid "Department not found."
+msgstr "القسم غير موجود."
+
+msgid "Department-based (with provider selection)"
+msgstr "Department-based (with provider selection)"
+
+msgid "Department-based (without provider selection)"
+msgstr "Department-based (without provider selection)"
+
+msgid "Departments"
+msgstr "الأقسام"
+
 msgid "Departments management is available in Pro."
 msgstr "إدارة الأقسام متوفرة في النسخة الاحترافية."
 
-msgid "Staff member features are available in Pro."
-msgstr "ميزات أعضاء الفريق متوفرة في النسخة الاحترافية."
+msgid "Description"
+msgstr "الوصف"
 
-msgid "Staff member management is available in Pro."
-msgstr "إدارة أعضاء الفريق متوفرة في النسخة الاحترافية."
+msgid "Detailed analytics are available with ERT Appointment Pro."
+msgstr "التحليلات التفصيلية متاحة مع ERT Appointment Pro."
+
+msgid "Disconnect"
+msgstr "قطع الاتصال"
+
+msgid "Duration"
+msgstr "المدة"
+
+msgid "ERT Appointment"
+msgstr "حجز مواعيد ERT"
+
+msgid "ERT Appointment Booking Pro"
+msgstr "حجز مواعيد ERT Pro"
+
+msgid "ERT Appointments"
+msgstr "مواعيد ERT"
+
+msgid "EUR — Euro"
+msgstr "EUR — يورو"
+
+msgid "Early Arrival Time (minutes)"
+msgstr "وقت الوصول المبكر (دقائق)"
+
+msgid "Edit"
+msgstr "تحرير"
+
+msgid "Edit Department"
+msgstr "تعديل القسم"
+
+msgid "Edit Form"
+msgstr "تعديل النموذج"
+
+msgid "Edit Provider"
+msgstr "تعديل الخبير"
+
+msgid "Edit Scope"
+msgstr "تعديل النطاق"
+
+msgid "Edit Staff Member"
+msgstr "تعديل الخبير"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Email Address"
+msgstr "عنوان البريد الإلكتروني"
+
+msgid "Enable Search Widget"
+msgstr "تفعيل أداة البحث"
+
+msgid "Enter email subject…"
+msgstr "أدخل موضوع البريد الإلكتروني…"
+
+msgid "Enter the key you received by email after purchase."
+msgstr "أدخل المفتاح الذي استلمته عبر البريد الإلكتروني بعد الشراء."
+
+msgid "Event"
+msgstr "الحدث"
+
+msgid "Every Day"
+msgstr "كل يوم"
+
+msgid "Expires"
+msgstr "تنتهي"
+
+msgid "Field ID"
+msgstr "معرف الحقل"
+
+msgid "Field Label"
+msgstr "تسمية الحقل"
+
+msgid "Fields"
+msgstr "الحقول"
+
+msgid "Filter"
+msgstr "تصفية"
+
+msgid "Find an Appointment"
+msgstr "البحث عن موعد"
+
+msgid "Form"
+msgstr "Form"
+
+msgid "Form Name"
+msgstr "اسم النموذج"
+
+msgid "Forms"
+msgstr "النماذج"
+
+msgid "Free"
+msgstr "مجاني"
+
+msgid "Full Name"
+msgstr "الاسم الكامل"
+
+msgid "GBP — Pound"
+msgstr "GBP — جنيه إسترليني"
+
+msgid "Gap Between Appointments (minutes)"
+msgstr "الفجوة بين المواعيد (دقائق)"
+
+msgid "Gateway"
+msgstr "بوابة الدفع"
+
+msgid "General"
+msgstr "عام"
+
+msgid "General booking (no department, no provider)"
+msgstr "General booking (no department, no provider)"
+
+msgid "Get a license"
+msgstr "احصل على ترخيص"
+
+msgid "Global"
+msgstr "عام"
+
+msgid "Go to Payment"
+msgstr "الانتقال إلى الدفع"
+
+msgid "Google Calendar"
+msgstr "تقويم Google"
+
+msgid "Google connection failed."
+msgstr "فشل الاتصال بـ Google."
+
+msgid "Graph API Version"
+msgstr "Graph API Version"
+
+msgid "Help Text"
+msgstr "نص المساعدة"
+
+msgid "Host link"
+msgstr "رابط المضيف"
+
+msgid "How many hours before the appointment the booking window closes."
+msgstr "How many hours before the appointment the booking window closes."
+
+msgid "I already have a license key"
+msgstr "لدي بالفعل مفتاح ترخيص"
+
+msgid "Inactive"
+msgstr "غير نشط"
+
+msgid "Individual"
+msgstr "فردي"
+
+msgid "Installation Checklist"
+msgstr "قائمة التثبيت"
+
+msgid "Installation check passed: tables, roles and capabilities are ready."
+msgstr "اجتاز فحص التثبيت: الجداول والأدوار والصلاحيات جاهزة."
+
+msgid "Installation issues detected: some tables/roles/capabilities are missing."
+msgstr "تم اكتشاف مشاكل في التثبيت: بعض الجداول/الأدوار/الصلاحيات مفقودة."
+
+msgid "Integrations"
+msgstr "التكاملات"
+
+msgid "Invalid channel."
+msgstr "قناة غير صالحة."
+
+msgid "Invalid email address."
+msgstr "عنوان بريد إلكتروني غير صالح."
+
+msgid "Invalid event."
+msgstr "حدث غير صالح."
+
+msgid "Invalid payload."
+msgstr "بيانات غير صالحة."
+
+msgid "Invalid recipient."
+msgstr "مستلم غير صالح."
+
+msgid "Invalid status."
+msgstr "حالة غير صالحة."
+
+msgid "Invalid user_id."
+msgstr "معرف مستخدم غير صالح."
+
+msgid "Join Zoom"
+msgstr "الانضمام إلى Zoom"
+
+msgid "Latest Appointments"
+msgstr "أحدث المواعيد"
 
 msgid "License"
 msgstr "الترخيص"
@@ -1076,50 +610,638 @@ msgstr "الترخيص نشط"
 msgid "License Invalid"
 msgstr "الترخيص غير صالح"
 
-msgid "No Active License"
-msgstr "لا يوجد ترخيص نشط"
-
-msgid "Email"
-msgstr "البريد الإلكتروني"
-
-msgid "Plan"
-msgstr "الخطة"
-
 msgid "License Key"
 msgstr "مفتاح الترخيص"
 
-msgid "Expires"
-msgstr "تنتهي"
+msgid "License key will be sent to your email."
+msgstr "سيتم إرسال مفتاح الترخيص إلى بريدك الإلكتروني."
 
 msgid "Lifetime"
 msgstr "مدى الحياة"
 
-msgid "Activated"
-msgstr "مفعل"
+msgid "Loading booking form…"
+msgstr "جارٍ تحميل نموذج الحجز…"
 
-msgid "Deactivate License"
-msgstr "إلغاء تفعيل الترخيص"
+msgid "Loading your appointments…"
+msgstr "جارٍ تحميل مواعيدك…"
 
-msgid "I already have a license key"
-msgstr "لدي بالفعل مفتاح ترخيص"
+msgid "Loading…"
+msgstr "جارٍ التحميل…"
 
-msgid "Enter the key you received by email after purchase."
-msgstr "أدخل المفتاح الذي استلمته عبر البريد الإلكتروني بعد الشراء."
+msgid "Managed by"
+msgstr "تتم إدارته بواسطة"
 
-msgid "Activate License"
-msgstr "تفعيل الترخيص"
+msgid "Maximum Advance (days)"
+msgstr "الحد الأقصى للحجز المسبق (أيام)"
 
-msgid "or"
-msgstr "أو"
+msgid "Maximum number of appointments allowed at the same slot start time."
+msgstr "الحد الأقصى لعدد المواعيد المسموح بها في نفس وقت بداية الفترة."
 
-msgid "Get a license"
-msgstr "احصل على ترخيص"
+msgid "Merchant ID"
+msgstr "معرف التاجر"
+
+msgid "Merchant Key"
+msgstr "مفتاح التاجر"
+
+msgid "Merchant Salt"
+msgstr "Salt التاجر"
+
+msgid "Message"
+msgstr "الرسالة"
+
+msgid "Missing"
+msgstr "مفقود"
+
+msgid "My Appointments"
+msgstr "مواعيدي"
+
+msgid "My Panel"
+msgstr "لوحتي"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Name is required."
+msgstr "الاسم مطلوب."
+
+msgid "NetGSM Header"
+msgstr "NetGSM Header"
+
+msgid "NetGSM Password"
+msgstr "NetGSM Password"
+
+msgid "NetGSM Usercode"
+msgstr "NetGSM Usercode"
+
+msgid "New Appointment"
+msgstr "موعد جديد"
+
+msgid "New Booking (Pending)"
+msgstr "حجز جديد (قيد الانتظار)"
+
+msgid "New Break"
+msgstr "استراحة جديدة"
+
+msgid "New Date & Time"
+msgstr "تاريخ ووقت جديد"
+
+msgid "New Department"
+msgstr "قسم جديد"
+
+msgid "New Form"
+msgstr "نموذج جديد"
+
+msgid "New Provider"
+msgstr "خبير جديد"
+
+msgid "New Staff Member"
+msgstr "خبير جديد"
+
+msgid "New appointment booked – {{customer_name}}"
+msgstr "موعد جديد محجوز – {{customer_name}}"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "No Active License"
+msgstr "لا يوجد ترخيص نشط"
+
+msgid "No appointments found."
+msgstr "لم يتم العثور على مواعيد."
+
+msgid "No available slots found for the selected filters."
+msgstr "لا توجد مواعيد متاحة للفلاتر المحددة."
+
+msgid "No available slots on this day."
+msgstr "لا توجد مواعيد متاحة في هذا اليوم."
+
+msgid "No breaks defined."
+msgstr "لا توجد استراحات محددة."
+
+msgid "No departments found."
+msgstr "لم يتم العثور على أقسام."
+
+msgid "No fields added yet."
+msgstr "لم تتم إضافة حقول بعد."
+
+msgid "No forms found."
+msgstr "لم يتم العثور على نماذج."
+
+msgid "No notification templates found."
+msgstr "لم يتم العثور على قوالب إشعارات."
+
+msgid "No payment records found."
+msgstr "لم يتم العثور على سجلات دفع."
+
+msgid "No provider is stored. Slot conflict checking is skipped. Suitable for service/room bookings without individual staff."
+msgstr "لا يتم تخزين موظف. يتم تخطي فحص تعارض المواعيد. مناسب لحجوزات الخدمة/الغرف بدون موظف محدد."
+
+msgid "No providers found."
+msgstr "لم يتم العثور على موظفين."
+
+msgid "No special days defined."
+msgstr "لا توجد أيام خاصة محددة."
+
+msgid "No staff members found."
+msgstr "لم يتم العثور على موظفين."
+
+msgid "No upcoming appointments."
+msgstr "لا توجد مواعيد قادمة."
+
+msgid "No-Show Marked"
+msgstr "مُسجَّل كغائب"
+
+msgid "None (no provider stored — department booking only)"
+msgstr "لا أحد (لا يتم تخزين موظف — حجز القسم فقط)"
+
+msgid "Not configured"
+msgstr "غير مُهيَّأ"
+
+msgid "Not connected"
+msgstr "غير متصل"
+
+msgid "Note"
+msgstr "نظام حجز مواعيد قوي وقابل للتوسيع لووردبريس. إدارة ساعات العمل، النماذج المخصصة وإشعارات البريد الإلكتروني."
+
+msgid "Note: Please arrive at least %d minutes before your appointment."
+msgstr "Nizam hjz mwaid qwy waqabil lil-tawsi lil-wirdbriss. Idarat sat al-amal, al-nawam al-mukhasasa wa-ishar al-briad al-iliktruni."
+
+msgid "Notes"
+msgstr "ملاحظات"
+
+msgid "Notifications"
+msgstr "الإشعارات"
+
+msgid "OAuth Client ID"
+msgstr "معرف عميل OAuth"
+
+msgid "OAuth Client Secret"
+msgstr "مفتاح عميل OAuth السري"
+
+msgid "Option Label"
+msgstr "تسمية الخيار"
+
+msgid "Option Value"
+msgstr "قيمة الخيار"
+
+msgid "Optional help text shown below the field…"
+msgstr "نص مساعدة اختياري يظهر أسفل الحقل…"
+
+msgid "Options"
+msgstr "الخيارات"
+
+msgid "PRO"
+msgstr "PRO"
+
+msgid "Page"
+msgstr "الصفحة"
+
+msgid "Paid"
+msgstr "مدفوع"
+
+msgid "Paid Appointments"
+msgstr "المواعيد المدفوعة"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Past"
+msgstr "الماضية"
+
+msgid "PayPal"
+msgstr "PayPal"
+
+msgid "PayTR"
+msgstr "PayTR"
+
+msgid "PayTR Merchant ID"
+msgstr "معرف تاجر PayTR"
+
+msgid "PayTR Merchant Key"
+msgstr "مفتاح تاجر PayTR"
+
+msgid "PayTR Merchant Salt"
+msgstr "Salt تاجر PayTR"
+
+msgid "PayTR Test Mode"
+msgstr "وضع اختبار PayTR"
+
+msgid "Payment"
+msgstr "الدفع"
+
+msgid "Payment Amount"
+msgstr "مبلغ الدفع"
+
+msgid "Payment Gateway"
+msgstr "بوابة الدفع"
+
+msgid "Payment Status"
+msgstr "حالة الدفع"
+
+msgid "Payments"
+msgstr "المدفوعات"
+
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+msgid "Pending Approval"
+msgstr "بانتظار الموافقة"
+
+msgid "Phone"
+msgstr "الهاتف"
+
+msgid "Phone Number"
+msgstr "رقم الهاتف"
+
+msgid "Phone Number ID"
+msgstr "Phone Number ID"
+
+msgid "Placeholder"
+msgstr "عنصر نائب"
+
+msgid "Plan"
+msgstr "الخطة"
+
+msgid "Please %s to view and manage your appointments."
+msgstr "يرجى %s لعرض مواعيدك وإدارتها."
+
+msgid "Please enable JavaScript to use the appointment booking system."
+msgstr "يرجى تفعيل JavaScript لاستخدام نظام حجز المواعيد."
+
+msgid "Please enter a valid email address."
+msgstr "يرجى إدخال بريد إلكتروني صحيح."
+
+msgid "Please select a department when type is Unit."
+msgstr "يرجى اختيار قسم عندما يكون النوع وحدة."
+
+msgid "Please select a scope item first."
+msgstr "يرجى اختيار قسم عندما يكون النوع وحدة."
+
+msgid "Post Booking Instructions"
+msgstr "تعليمات ما بعد الحجز"
+
+msgid "Post Booking Instructions Box Color"
+msgstr "لون صندوق تعليمات ما بعد الحجز"
+
+msgid "Prev"
+msgstr "السابق"
+
+msgid "Preview"
+msgstr "معاينة"
+
+msgid "Pro Feature"
+msgstr "ميزة Pro"
+
+msgid "Provider"
+msgstr "الخبير"
+
+msgid "Provider Assignment"
+msgstr "تعيين الموظف"
+
+msgid "Provider not found."
+msgstr "الموظف غير موجود."
+
+msgid "Provider-based (without department step)"
+msgstr "Provider-based (without department step)"
+
+msgid "Providers"
+msgstr "الموظفون"
 
 msgid "Purchase once - receive your key by email immediately."
 msgstr "اشتر مرة واحدة - استلم مفتاحك عبر البريد الإلكتروني فوراً."
 
-msgid "Buy License"
-msgstr "شراء ترخيص"
+msgid "Purchase once — receive your key by email immediately."
+msgstr "اشترِ مرة واحدة — احصل على مفتاحك عبر البريد الإلكتروني فوراً."
 
-msgid "License key will be sent to your email."
-msgstr "سيتم إرسال مفتاح الترخيص إلى بريدك الإلكتروني."
+msgid "Quick Template Combos"
+msgstr "قوالب سريعة جاهزة"
+
+msgid "Ready"
+msgstr "جاهز"
+
+msgid "Reason for cancellation…"
+msgstr "سبب الإلغاء…"
+
+msgid "Recheck"
+msgstr "إعادة الفحص"
+
+msgid "Recipient"
+msgstr "المستلم"
+
+msgid "Redirecting to payment…"
+msgstr "جارٍ التحويل إلى الدفع…"
+
+msgid "Refunded"
+msgstr "مُسترَد"
+
+msgid "Refunded Amount"
+msgstr "المبلغ المسترد"
+
+msgid "Reminder"
+msgstr "تذكير"
+
+msgid "Reminder: Your appointment is tomorrow"
+msgstr "تذكير: موعدك غداً"
+
+msgid "Repair Now"
+msgstr "إصلاح الآن"
+
+msgid "Reports"
+msgstr "التقارير"
+
+msgid "Require payment to confirm"
+msgstr "يتطلب الدفع للتأكيد"
+
+msgid "Required"
+msgstr "مطلوب"
+
+msgid "Reschedule"
+msgstr "إعادة الجدولة"
+
+msgid "Reschedule Appointment"
+msgstr "إعادة جدولة الموعد"
+
+msgid "Revenue"
+msgstr "الإيرادات"
+
+msgid "SMS"
+msgstr "رسالة قصيرة"
+
+msgid "SMS (Twilio / NetGSM)"
+msgstr "SMS (Twilio / NetGSM)"
+
+msgid "SMS Provider"
+msgstr "SMS Provider"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Saved."
+msgstr "تم الحفظ."
+
+msgid "Scope"
+msgstr "النطاق"
+
+msgid "Search customer…"
+msgstr "البحث عن عميل…"
+
+msgid "Select"
+msgstr "اختيار"
+
+msgid "Select Date"
+msgstr "اختر التاريخ"
+
+msgid "Select Department"
+msgstr "اختر القسم"
+
+msgid "Select Department/Service"
+msgstr "اختر القسم/الخدمة"
+
+msgid "Select Person"
+msgstr "اختر الشخص"
+
+msgid "Select Provider"
+msgstr "اختر مقدم الخدمة"
+
+msgid "Select a Department"
+msgstr "اختر القسم"
+
+msgid "Select a Provider"
+msgstr "اختر مقدم الخدمة"
+
+msgid "Select a date to see available times."
+msgstr "اختر تاريخاً لرؤية الأوقات المتاحة."
+
+msgid "Select a provider or department…"
+msgstr "اختر موظفاً أو قسماً…"
+
+msgid "Selected form:"
+msgstr "Selected form:"
+
+msgid "Selected form: automatic resolution (global/department/provider)."
+msgstr "Selected form: automatic resolution (global/department/provider)."
+
+msgid "Send WhatsApp notifications via Meta Cloud API in Pro version."
+msgstr "Send WhatsApp notifications via Meta Cloud API in Pro version."
+
+msgid "Set the days and hours when appointments can be booked."
+msgstr "حدد الأيام والساعات التي يمكن فيها حجز المواعيد."
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Settings saved."
+msgstr "تم حفظ الإعدادات."
+
+msgid "Show a search panel above the booking form so customers can filter by date, department or provider before picking a slot."
+msgstr "يعرض لوحة بحث فوق نموذج الحجز حتى يتمكن العملاء من التصفية حسب التاريخ أو القسم أو الموظف."
+
+msgid "Slot Capacity"
+msgstr "سعة الفترة"
+
+msgid "Some bulk operations failed."
+msgstr "فشلت بعض العمليات الجماعية."
+
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+
+msgid "Special Day Name"
+msgstr "اسم اليوم الخاص"
+
+msgid "Special Days"
+msgstr "الأيام الخاصة"
+
+msgid "Special days override regular hours for a specific date."
+msgstr "تتجاوز الأيام الخاصة الساعات العادية لتاريخ معين."
+
+msgid "Staff"
+msgstr "الموظفون"
+
+msgid "Staff Member"
+msgstr "الخبير"
+
+msgid "Staff member features are available in Pro."
+msgstr "ميزات أعضاء الفريق متوفرة في النسخة الاحترافية."
+
+msgid "Staff member management is available in Pro."
+msgstr "إدارة أعضاء الفريق متوفرة في النسخة الاحترافية."
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Stripe"
+msgstr "Stripe"
+
+msgid "Stripe Secret Key"
+msgstr "مفتاح Stripe السري"
+
+msgid "Stripe Webhook Secret"
+msgstr "مفتاح Webhook السري لـ Stripe"
+
+msgid "Subject"
+msgstr "الموضوع"
+
+msgid "Submit"
+msgstr "إرسال"
+
+msgid "Sync appointments to provider Google Calendars automatically."
+msgstr "مزامنة المواعيد تلقائياً مع تقويم Google للمزود."
+
+msgid "TRY — Turkish Lira"
+msgstr "TRY — ليرة تركية"
+
+msgid "Template Channel"
+msgstr "قناة القالب"
+
+msgid "Template Group"
+msgstr "مجموعة القالب"
+
+msgid "Template Recipient"
+msgstr "مستلم القالب"
+
+msgid "Test / Sandbox Mode"
+msgstr "وضع الاختبار / Sandbox"
+
+msgid "Test Connection"
+msgstr "اختبار الاتصال"
+
+msgid "Text Area"
+msgstr "منطقة نصية"
+
+msgid "The provider with the earliest available slot is assigned internally. Customers never see the provider name."
+msgstr "يتم تعيين الموظف الذي لديه أقرب موعد متاح داخلياً. لا يرى العملاء اسم الموظف أبداً."
+
+msgid "These hours apply to all providers by default."
+msgstr "تنطبق هذه الساعات على جميع الموظفين افتراضياً."
+
+msgid "These hours override department and global hours for this provider."
+msgstr "تتجاوز هذه الساعات ساعات القسم والساعات العامة لهذا الموظف."
+
+msgid "These hours override the global hours for this department."
+msgstr "تتجاوز هذه الساعات الساعات العامة لهذا القسم."
+
+msgid "This Month"
+msgstr "هذا الشهر"
+
+msgid "This area is available in Pro version."
+msgstr "هذا القسم متاح في النسخة Pro."
+
+msgid "This feature requires ERT Appointment Pro."
+msgstr " هذه الميزة تتطلب ERT Appointment Pro."
+
+msgid "This field is required."
+msgstr "هذا الحقل مطلوب."
+
+msgid "This slot is no longer available. Please choose another."
+msgstr "هذا الموعد لم يعد متاحاً. يرجى اختيار آخر."
+
+msgid "This tab can be edited in Pro version."
+msgstr "يمكن تعديل هذه التبويبة في النسخة Pro."
+
+msgid "Time"
+msgstr "الوقت"
+
+msgid "Today's Appointments"
+msgstr "مواعيد اليوم"
+
+msgid "Top Providers"
+msgstr "أفضل الموظفين"
+
+msgid "Total Appointments"
+msgstr "إجمالي المواعيد"
+
+msgid "Twilio Account SID"
+msgstr "Twilio Account SID"
+
+msgid "Twilio Auth Token"
+msgstr "Twilio Auth Token"
+
+msgid "Twilio From Number"
+msgstr "Twilio From Number"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "USD — US Dollar"
+msgstr "USD — دولار أمريكي"
+
+msgid "Undo Confirm"
+msgstr "التراجع عن التأكيد"
+
+msgid "Unit"
+msgstr "وحدة"
+
+msgid "Untitled Field"
+msgstr "حقل بلا عنوان"
+
+msgid "Upcoming"
+msgstr "القادمة"
+
+msgid "Upcoming Appointments"
+msgstr "المواعيد القادمة"
+
+msgid "Upgrade to Pro"
+msgstr "الترقية إلى Pro"
+
+msgid "Use the placeholders above to personalise the message."
+msgstr "استخدم العناصر النائبة أعلاه لتخصيص الرسالة."
+
+msgid "Waitlist Slot Available"
+msgstr "موعد قائمة الانتظار متاح"
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "WhatsApp (Meta Cloud API)"
+msgstr "WhatsApp (Meta Cloud API)"
+
+msgid "WhatsApp Provider"
+msgstr "WhatsApp Provider"
+
+msgid "Working Hours"
+msgstr "ساعات العمل"
+
+msgid "You have no appointments."
+msgstr "لا توجد لديك مواعيد."
+
+msgid "Your Details"
+msgstr "بياناتك"
+
+msgid "Your appointment has been booked!"
+msgstr "تم حجز موعدك!"
+
+msgid "Your appointment has been cancelled"
+msgstr "تم إلغاء موعدك"
+
+msgid "Your appointment has been rescheduled – {{appointment_date}}"
+msgstr "تم إعادة جدولة موعدك – {{appointment_date}}"
+
+msgid "Your appointment is confirmed – {{appointment_date}}"
+msgstr "تم تأكيد موعدك – {{appointment_date}}"
+
+msgid "Your booking request has been received"
+msgstr "تم استلام طلب الحجز"
+
+msgid "Zoom"
+msgstr "الانضمام إلى Zoom"
+
+msgid "log in"
+msgstr "تسجيل الدخول"
+
+msgid "or"
+msgstr "أو"
+
+msgid "settings must be an object."
+msgstr "يجب أن تكون الإعدادات كائناً."
+
+msgid "İyzico"
+msgstr "İyzico"
+
+msgid "İyzico API Key"
+msgstr "مفتاح API لـ İyzico"
+
+msgid "İyzico Sandbox"
+msgstr "İyzico Sandbox"
+
+msgid "İyzico Secret Key"
+msgstr "مفتاح İyzico السري"

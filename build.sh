@@ -150,7 +150,7 @@ if [[ -n "$VERSION_ARG" ]]; then
 else
     VERSION=$(grep -m1 '^ \* Version:' "${ROOT_DIR}/${MAIN_FILE}" \
         | sed 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
-    [[ -n "$VERSION" ]] || die "Sürüm okunamadı. './build.sh 1.0.3' şeklinde geçin."
+    [[ -n "$VERSION" ]] || die "Sürüm okunamadı. './build.sh 1.0.0' şeklinde geçin."
     step "Sürüm (header'dan): ${VERSION}"
 fi
 

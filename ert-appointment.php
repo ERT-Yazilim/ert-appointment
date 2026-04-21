@@ -84,19 +84,19 @@ register_deactivation_hook(__FILE__, static function (): void {
     $installer->deactivate();
 });
 
-
-/* add_action('plugins_loaded', function (): void {
+// Textdomain — init hook'unda yükle (WP 6.7+ gereksinimi).
+add_action('init', function (): void {
 	load_plugin_textdomain(
 		'ert-appointment',
 		false,
 		dirname(plugin_basename(__FILE__)) . '/languages'
 	);
-}, 0); */
+});
 
 // Boot the plugin.
 add_action('plugins_loaded', function (): void {
     \ERTAppointment\Plugin::getInstance(ERTA_FILE);
-}, 1);
+}, 0);
 
 add_filter('plugin_action_links_' . ERTA_BASENAME, function (array $links): array {
     if (apply_filters('erta_is_pro_active', false)) {

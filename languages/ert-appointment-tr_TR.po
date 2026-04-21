@@ -13,6 +13,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "X-Domain: ert-appointment\n"
 
+
 msgid "Appointment Booking by ERT"
 msgstr "ERT Yazılım Randevu Sistemi"
 
@@ -584,8 +585,7 @@ msgid "Add this URI to your Google OAuth allowed redirect URIs."
 msgstr "Bu URI'yi Google OAuth izin verilen yönlendirme URI'lerine ekleyin."
 
 msgid "Could not get Google auth URL. Check credentials and try again."
-msgstr ""
-"Google auth URL alınamadı. Kimlik bilgilerini kontrol edip tekrar deneyin."
+msgstr "Google kimlik doğrulama URL'si alınamadı. Kimlik bilgilerini kontrol edip tekrar deneyin."
 
 msgid "Automatically create Zoom meetings for confirmed appointments."
 msgstr "Onaylanan randevular için otomatik Zoom toplantısı oluşturun."
@@ -1237,3 +1237,192 @@ msgstr "Lisans Satın Al"
 
 msgid "License key will be sent to your email."
 msgstr "Lisans anahtarı e-posta adresinize gönderilecektir."
+
+msgid "Appointment not found."
+msgstr "Randevu bulunamadı."
+
+msgid "Appointment could not be deleted."
+msgstr "Randevu silinemedi."
+
+msgid "Delete failed."
+msgstr "Silme işlemi başarısız."
+
+msgid "Failed to save appointment to database."
+msgstr "Randevu veritabanına kaydedilemedi."
+
+msgid "No appointment IDs provided."
+msgstr "Randevu ID'si belirtilmedi."
+
+msgid "Invalid bulk action."
+msgstr "Geçersiz toplu işlem."
+
+msgid "Cancelled by bulk action."
+msgstr "Toplu işlemle iptal edildi."
+
+msgid "No form found for this scope."
+msgstr "Bu kapsam için form bulunamadı."
+
+msgid "Form ID is required."
+msgstr "Form ID'si zorunludur."
+
+msgid "Invalid date format. Use YYYY-MM-DD."
+msgstr "Geçersiz tarih formatı. YYYY-MM-DD kullanın."
+
+msgid "Invalid start_datetime format. Use ISO 8601 (e.g. 2024-04-01T09:00:00)."
+msgstr "Geçersiz start_datetime formatı. ISO 8601 kullanın (örn. 2024-04-01T09:00:00)."
+
+msgid "new_start_datetime is required."
+msgstr "new_start_datetime zorunludur."
+
+#, php-format
+msgid "You do not have permission to %s this appointment."
+msgstr "Bu randevuyu %s etme yetkiniz yok."
+
+msgid "This appointment cannot be rescheduled."
+msgstr "Bu randevu yeniden planlanamaz."
+
+msgid "This appointment cannot be rescheduled because no provider was selected."
+msgstr "Bu randevu yeniden planlanamaz çünkü personel seçilmemiş."
+
+msgid "The selected time slot is no longer available. Please choose another."
+msgstr "Seçilen zaman dilimi artık müsait değil. Lütfen başka bir seçin."
+
+msgid "Cannot delete department with assigned providers. Reassign or delete providers first."
+msgstr "Personel atanmış bir departman silinemez. Önce personeli yeniden atayın veya silin."
+
+msgid "Department is required when type is unit."
+msgstr "Tür birim olduğunda departman zorunludur."
+
+msgid "Department-based availability requires the Pro add-on."
+msgstr "Departmana dayalı müsaitlik Pro eklentisi gerektirir."
+
+msgid "Selected channel is available in Pro version only."
+msgstr "Seçilen kanal yalnızca Pro sürümünde mevcuttur."
+
+msgid "This channel is available in Pro version."
+msgstr "Bu kanal Pro sürümünde mevcuttur."
+
+msgid "Providers management is available in Pro."
+msgstr "Personel yönetimi Pro sürümünde mevcuttur."
+
+msgid "No Show"
+msgstr "Gelmedi"
+
+msgid "Rescheduled"
+msgstr "Yeniden Planlandı"
+
+msgid "Waitlisted"
+msgstr "Bekleme Listesinde"
+
+msgid "Past Appointments"
+msgstr "Geçmiş Randevular"
+
+msgid "Not Required"
+msgstr "Gerekli Değil"
+
+msgid "s Appointments"
+msgstr "Randevu"
+
+msgid "Customer full name"
+msgstr "Müşteri adı soyadı"
+
+msgid "Customer email address"
+msgstr "Müşteri e-posta adresi"
+
+msgid "Customer phone number"
+msgstr "Müşteri telefon numarası"
+
+msgid "Customer manage appointment URL"
+msgstr "Müşterinin randevu yönetim URL'si"
+
+msgid "Appointment date"
+msgstr "Randevu tarihi"
+
+msgid "Appointment time"
+msgstr "Randevu saati"
+
+msgid "Appointment Provider"
+msgstr "Randevu personeli"
+
+msgid "Appointment notes"
+msgstr "Randevu notları"
+
+msgid "Cancellation reason"
+msgstr "İptal nedeni"
+
+msgid "Admin appointment detail URL"
+msgstr "Yönetici randevu detay URL'si"
+
+msgid "Booking page URL"
+msgstr "Rezervasyon sayfası URL'si"
+
+msgid "Website name"
+msgstr "Web sitesi adı"
+
+msgid "Website URL"
+msgstr "Web sitesi URL'si"
+
+msgid "Extra instructions shown after booking"
+msgstr "Rezervasyon sonrası gösterilen ek talimatlar"
+
+msgid "Resolved appointment location (global/department/provider)"
+msgstr "Çözümlenen randevu konumu (global/departman/personel)"
+
+msgid "Human-friendly arrival reminder text"
+msgstr "Varış hatırlatma metni"
+
+#, php-format
+msgid "Location: %s"
+msgstr "Konum: %s"
+
+#, php-format
+msgid "You should arrive at least %d minutes before your appointment."
+msgstr "Randevunuzdan en az %d dakika önce gelmeniz gerekmektedir."
+
+#, php-format
+msgid "You should be at %1$s at least %2$d minutes before your appointment."
+msgstr "Randevunuzdan en az %2$d dakika önce %1$s'de olmanız gerekmektedir."
+
+#, php-format
+msgid "Note: Please be in front of %1$s at least %2$d minutes before your appointment."
+msgstr "Not: Lütfen randevunuzdan en az %2$d dakika önce %1$s karşısında bulunun."
+
+msgid "Minutes to arrive early"
+msgstr "Erken varış süresi (dakika)"
+
+msgid "Provider / unit name"
+msgstr "Personel / birim adı"
+
+msgid "ERT Appointment requires PHP 8.1 or higher."
+msgstr "ERT Randevu eklentisi PHP 8.1 veya üstünü gerektirir."
+
+msgid "ERT Appointment requires WordPress 6.2 or higher."
+msgstr "ERT Randevu eklentisi WordPress 6.2 veya üstünü gerektirir."
+
+msgid "Select a provider or department…"
+msgstr "Bir personel veya departman seçin…"
+
+msgid "None (no provider stored — department booking only)"
+msgstr "Yok (personel kaydedilmez — yalnızca departman rezervasyonu)"
+
+msgid "Purchase once — receive your key by email immediately."
+msgstr "Tek seferlik satın alın — anahtar hemen e-posta ile gelir."
+
+#, php-format
+msgid "Cannot cancel an appointment with status \"%s\"."
+msgstr "\"%s\" durumundaki bir randevu iptal edilemez."
+
+#, php-format
+msgid "Cannot undo confirmation for an appointment with status \"%s\"."
+msgstr "\"%s\" durumundaki bir randevunun onayı geri alınamaz."
+
+#, php-format
+msgid "Field \"%s\" is required."
+msgstr "\"%s\" alanı zorunludur."
+
+msgid "Field \"resolved_provider_id\" is required."
+msgstr "\"resolved_provider_id\" alanı zorunludur."
+
+#, php-format
+msgid "wp_mail failed to deliver email to \"%s\"."
+msgstr "\"%s\" adresine e-posta gönderilemedi."

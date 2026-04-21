@@ -278,7 +278,6 @@ final class Assets {
 			'reports'                 => __( 'Reports', 'ert-appointment' ),
 			'settings'                => __( 'Settings', 'ert-appointment' ),
 			'proBadge'                => __( 'PRO', 'ert-appointment' ),
-			'appointmentBookingByErt' => __( 'ERT Appointment', 'ert-appointment'),
 
 			// ── Actions ────────────────────────────────────────────────────
 			'save'                    => __( 'Save', 'ert-appointment' ),
@@ -621,7 +620,6 @@ final class Assets {
 			'licenseKey'        => __( 'License Key', 'ert-appointment' ),
 			'expires'           => __( 'Expires', 'ert-appointment' ),
 			'lifetime'          => __( 'Lifetime', 'ert-appointment' ),
-			'activated'         => __( 'Activated', 'ert-appointment' ),
 			'deactivateLicense' => __( 'Deactivate License', 'ert-appointment' ),
 			'haveKey'           => __( 'I already have a license key', 'ert-appointment' ),
 			'haveKeyDesc'       => __( 'Enter the key you received by email after purchase.', 'ert-appointment' ),

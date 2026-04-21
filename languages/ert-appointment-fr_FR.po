@@ -13,944 +13,146 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: ert-appointment\n"
 
-msgid "Appointment Booking by ERT"
-msgstr "Réservation de Rendez-vous par ERT"
+msgid "1h Reminder"
+msgstr "Rappel 1h"
+
+msgid "24h Reminder"
+msgstr "Rappel 24h"
+
+msgid "A confirmation email has been sent to you."
+msgstr "Un e-mail de confirmation vous a été envoyé."
 
 msgid "A powerful, extensible appointment booking system for WordPress. Manage working hours, custom forms and email notifications."
 msgstr "Un système de réservation de rendez-vous puissant et extensible pour WordPress. Gérez les heures de travail, les formulaires personnalisés et les notifications par e-mail."
 
-msgid "Dashboard"
-msgstr "Tableau de Bord"
+msgid "Accept online payments via PayTR."
+msgstr "Acceptez les paiements en ligne via PayTR."
 
-msgid "Appointments"
-msgstr "Rendez-vous"
+msgid "Access Token"
+msgstr "Access Token"
 
-msgid "Departments"
-msgstr "Départements"
-
-msgid "Providers"
-msgstr "Personnel"
-
-msgid "Forms"
-msgstr "Formulaires"
-
-msgid "Working Hours"
-msgstr "Heures de Travail"
-
-msgid "Notifications"
-msgstr "Notifications"
-
-msgid "Reports"
-msgstr "Rapports"
-
-msgid "Settings"
-msgstr "Paramètres"
-
-msgid "Save"
-msgstr "Enregistrer"
-
-msgid "Cancel"
-msgstr "Annuler"
-
-msgid "Edit"
-msgstr "Modifier"
-
-msgid "Delete"
-msgstr "Supprimer"
-
-msgid "Confirm"
-msgstr "Confirmer"
-
-msgid "Close"
-msgstr "Fermer"
-
-msgid "Back"
-msgstr "Retour"
-
-msgid "Next"
-msgstr "Suivant"
-
-msgid "Prev"
-msgstr "Précédent"
-
-msgid "Apply"
-msgstr "Appliquer"
-
-msgid "Select"
-msgstr "Sélectionner"
-
-msgid "Loading…"
-msgstr "Chargement…"
-
-msgid "Saved."
-msgstr "Enregistré."
-
-msgid "An error occurred."
-msgstr "Une erreur est survenue."
-
-msgid "Are you sure you want to delete this item?"
-msgstr "Êtes-vous sûr de vouloir supprimer cet élément ?"
-
-msgid "Are you sure you want to cancel this appointment?"
-msgstr "Êtes-vous sûr de vouloir annuler ce rendez-vous ?"
-
-msgid "Name"
-msgstr "Nom"
-
-msgid "Email"
-msgstr "E-mail"
-
-msgid "Phone"
-msgstr "Téléphone"
-
-msgid "Description"
-msgstr "Description"
-
-msgid "Status"
-msgstr "Statut"
+msgid "Account ID"
+msgstr "ID de compte"
 
 msgid "Actions"
 msgstr "Actions"
 
-msgid "Date"
-msgstr "Date"
+msgid "Activate"
+msgstr "Activer"
 
-msgid "Time"
-msgstr "Heure"
+msgid "Activate License"
+msgstr "Activer la licence"
 
-msgid "Date & Time"
-msgstr "Date et Heure"
+msgid "Activated"
+msgstr "Activée"
 
-msgid "Day"
-msgstr "Jour"
+msgid "Active"
+msgstr "Actif"
 
-msgid "Notes"
-msgstr "Notes"
-
-msgid "Type"
-msgstr "Type"
-
-msgid "Duration"
-msgstr "Durée"
-
-msgid "Page"
-msgstr "Page"
-
-msgid "General"
-msgstr "Général"
-
-msgid "Payment"
-msgstr "Paiement"
-
-msgid "Integrations"
-msgstr "Intégrations"
-
-msgid "Appointment Duration (minutes)"
-msgstr "Appointment Duration (minutes)"
-
-msgid "Early Arrival Time (minutes)"
-msgstr "Early Arrival Time (minutes)"
-
-msgid "Gap Between Appointments (minutes)"
-msgstr "Gap Between Appointments (minutes)"
-
-msgid "Arrival Buffer (minutes)"
-msgstr ""
-
-msgid "Booking Start Date"
-msgstr ""
-
-msgid "Booking End Date"
-msgstr ""
-
-msgid "Arrival Reminder"
-msgstr ""
-
-msgid "Appointment Location"
-msgstr ""
-
-msgid "Booking Form Intro"
-msgstr ""
-
-msgid "Booking Form Intro Box Color"
-msgstr ""
-
-msgid "Post Booking Instructions"
-msgstr ""
-
-msgid "Post Booking Instructions Box Color"
-msgstr ""
-
-msgid "Allow General Booking"
-msgstr ""
-
-msgid "Note"
-msgstr ""
-
-msgid "Note: Please arrive at least %d minutes before your appointment."
-msgstr ""
-
-msgid ""
-"Note: Please be in front of %1$s at least %2$d minutes before your "
-"appointment."
-msgstr ""
-
-msgid "Booking Cutoff (hours)"
-msgstr "Booking Cutoff (hours)"
-
-msgid "How many hours before the appointment the booking window closes."
-msgstr "How many hours before the appointment the booking window closes."
-
-msgid "Maximum Advance (days)"
-msgstr ""
-
-msgid "Auto-confirm bookings"
-msgstr ""
-
-msgid "Currency"
-msgstr ""
-
-msgid "Require payment to confirm"
-msgstr ""
-
-msgid "Payment Amount"
-msgstr ""
-
-msgid "Payment Gateway"
-msgstr ""
-
-msgid "Settings saved."
-msgstr ""
-
-msgid "Message"
-msgstr ""
-
-#, fuzzy
-msgid "Select Department"
-msgstr "Sélectionner un département"
-
-#, fuzzy
-msgid "Select Provider"
-msgstr "Sélectionner un prestataire"
-
-msgid "Installation Checklist"
-msgstr ""
-
-msgid "Ready"
-msgstr ""
-
-msgid "Missing"
-msgstr ""
-
-msgid "Installation check passed: tables, roles and capabilities are ready."
-msgstr ""
-
-msgid ""
-"Installation issues detected: some tables/roles/capabilities are missing."
-msgstr ""
-
-msgid "Recheck"
-msgstr ""
-
-msgid "Repair Now"
-msgstr ""
-
-msgid "This area is available in Pro version."
-msgstr ""
-
-msgid "This tab can be edited in Pro version."
-msgstr ""
-
-#, fuzzy
-msgid "Please select a scope item first."
-msgstr "Veuillez sélectionner un département lorsque le type est Unité."
-
-msgid "OAuth Client ID"
-msgstr ""
-
-msgid "OAuth Client Secret"
-msgstr ""
-
-msgid "Account ID"
-msgstr ""
-
-msgid "Client ID"
-msgstr ""
-
-msgid "Client Secret"
-msgstr ""
-
-msgid "Merchant ID"
-msgstr ""
-
-msgid "Merchant Key"
-msgstr ""
-
-msgid "Merchant Salt"
-msgstr ""
-
-msgid "TRY — Turkish Lira"
-msgstr ""
-
-msgid "USD — US Dollar"
-msgstr ""
-
-msgid "EUR — Euro"
-msgstr ""
-
-msgid "GBP — Pound"
-msgstr ""
-
-msgid "Stripe"
-msgstr ""
-
-msgid "PayPal"
-msgstr ""
-
-msgid "PayTR"
-msgstr ""
-
-msgid "İyzico"
-msgstr ""
-
-msgid "PayTR Merchant ID"
-msgstr ""
-
-msgid "PayTR Merchant Key"
-msgstr ""
-
-msgid "PayTR Merchant Salt"
-msgstr ""
-
-msgid "PayTR Test Mode"
-msgstr ""
-
-msgid "Stripe Secret Key"
-msgstr ""
-
-msgid "Stripe Webhook Secret"
-msgstr ""
-
-msgid "İyzico API Key"
-msgstr ""
-
-msgid "İyzico Secret Key"
-msgstr ""
-
-msgid "İyzico Sandbox"
-msgstr ""
-
-#, fuzzy
-msgid "Zoom"
-msgstr "Rejoindre Zoom"
-
-msgid "Google connection failed."
-msgstr ""
-
-msgid "Pending"
-msgstr ""
-
-msgid "Confirmed"
-msgstr ""
-
-msgid "Cancelled"
-msgstr ""
-
-msgid "Completed"
-msgstr ""
-
-msgid "Paid"
-msgstr ""
-
-msgid "Appointment"
-msgstr ""
-
-msgid "New Appointment"
-msgstr ""
-
-msgid "No appointments found."
-msgstr ""
-
-msgid "All Statuses"
-msgstr ""
-
-msgid "Search customer…"
-msgstr ""
-
-msgid "Cancel Appointment"
-msgstr ""
-
-msgid "Reason for cancellation…"
-msgstr ""
-
-msgid "Today's Appointments"
-msgstr ""
-
-msgid "Upcoming Appointments"
-msgstr ""
-
-msgid "No upcoming appointments."
-msgstr ""
-
-msgid "This Month"
-msgstr ""
-
-msgid "Department"
-msgstr ""
-
-msgid "New Department"
-msgstr ""
+msgid "Add Break"
+msgstr "Ajouter une pause"
 
 msgid "Add Department"
-msgstr ""
+msgstr "Ajouter un département"
 
-msgid "Edit Department"
-msgstr ""
+msgid "Add Field"
+msgstr "Ajouter un champ"
 
-msgid "No departments found."
-msgstr ""
-
-msgid "Provider"
-msgstr "Spécialiste"
-
-msgid "Customer"
-msgstr "Client"
-
-msgid "New Provider"
-msgstr "Nouveau spécialiste"
+msgid "Add Option"
+msgstr "Ajouter une option"
 
 msgid "Add Provider"
 msgstr "Ajouter un spécialiste"
 
-msgid "Edit Provider"
-msgstr "Modifier le spécialiste"
-
-msgid "No providers found."
-msgstr "Aucun membre du personnel trouvé."
-
-msgid "New Form"
-msgstr ""
-
-msgid "Edit Form"
-msgstr ""
-
-msgid "No forms found."
-msgstr ""
-
-msgid "Form Name"
-msgstr ""
-
-msgid "Fields"
-msgstr ""
-
-msgid "Add Field"
-msgstr ""
-
-msgid "Field Label"
-msgstr ""
-
-msgid "Field ID"
-msgstr ""
-
-msgid "Placeholder"
-msgstr ""
-
-msgid "Required"
-msgstr ""
-
-msgid "Help Text"
-msgstr ""
-
-msgid "Optional help text shown below the field…"
-msgstr ""
-
-msgid "Options"
-msgstr ""
-
-msgid "Option Label"
-msgstr ""
-
-msgid "Option Value"
-msgstr ""
-
-msgid "Add Option"
-msgstr ""
-
-msgid "Preview"
-msgstr ""
-
-msgid "No fields added yet."
-msgstr ""
-
-msgid "Untitled Field"
-msgstr ""
-
-msgid "Global"
-msgstr ""
-
-msgid "Scope"
-msgstr ""
-
-msgid "Edit Scope"
-msgstr ""
-
-msgid "These hours apply to all providers by default."
-msgstr ""
-
-msgid "These hours override the global hours for this department."
-msgstr ""
-
-msgid "These hours override department and global hours for this provider."
-msgstr ""
-
-msgid "Set the days and hours when appointments can be booked."
-msgstr ""
-
-msgid "Breaks block off time within working hours (e.g. lunch)."
-msgstr ""
-
-msgid "Special days override regular hours for a specific date."
-msgstr ""
-
-msgid "Breaks"
-msgstr ""
-
-msgid "Special Days"
-msgstr ""
-
-msgid "Closed"
-msgstr ""
-
-msgid "Every Day"
-msgstr ""
-
-msgid "Break Name"
-msgstr ""
-
-msgid "New Break"
-msgstr ""
-
-msgid "Add Break"
-msgstr ""
-
-msgid "No breaks defined."
-msgstr ""
-
-msgid "Special Day Name"
-msgstr ""
-
 msgid "Add Special Day"
-msgstr ""
-
-msgid "No special days defined."
-msgstr ""
-
-msgid "Custom Hours"
-msgstr ""
-
-msgid "Calendar"
-msgstr ""
-
-msgid "Callback URL"
-msgstr ""
-
-msgid "Connected"
-msgstr ""
-
-msgid "Not connected"
-msgstr ""
-
-msgid "Configured"
-msgstr ""
-
-msgid "Not configured"
-msgstr ""
-
-msgid "Connect Google Account"
-msgstr ""
-
-msgid "Google Calendar"
-msgstr ""
-
-msgid "Connected as"
-msgstr "Connecté en tant que"
-
-msgid "Sync appointments to provider Google Calendars automatically."
-msgstr "Synchronisez automatiquement les rendez-vous avec Google Agenda."
-
-msgid "Create OAuth 2.0 credentials in Google Cloud Console."
-msgstr "Créez des identifiants OAuth 2.0 dans Google Cloud Console."
-
-msgid "Add this URI to your Google OAuth allowed redirect URIs."
-msgstr "Ajoutez cet URI aux URI de redirection autorisés dans Google OAuth."
-
-msgid "Could not get Google auth URL. Check credentials and try again."
-msgstr ""
-"Impossible d'obtenir l'URL d'authentification Google. Vérifiez les "
-"identifiants."
-
-msgid "Automatically create Zoom meetings for confirmed appointments."
-msgstr ""
-"Créez automatiquement des réunions Zoom pour les rendez-vous confirmés."
-
-msgid "Accept online payments via PayTR."
-msgstr "Acceptez les paiements en ligne via PayTR."
-
-msgid "Disconnect"
-msgstr ""
-
-msgid "Test Connection"
-msgstr ""
-
-msgid "Connection successful."
-msgstr ""
-
-msgid "Connection failed. Check your credentials."
-msgstr ""
-
-msgid "Auto-create Zoom meetings"
-msgstr ""
-
-msgid "Automatically create a Zoom meeting when an appointment is confirmed."
-msgstr ""
-
-msgid "Test / Sandbox Mode"
-msgstr ""
-
-msgid "Subject"
-msgstr ""
-
-msgid "Body"
-msgstr ""
-
-msgid "Active"
-msgstr ""
-
-msgid "Event"
-msgstr ""
-
-msgid "Channel"
-msgstr ""
-
-msgid "Recipient"
-msgstr ""
-
-msgid "No notification templates found."
-msgstr ""
-
-msgid "Available Placeholders"
-msgstr ""
-
-msgid "Click to insert"
-msgstr ""
-
-msgid "Use the placeholders above to personalise the message."
-msgstr ""
-
-msgid "Enter email subject…"
-msgstr "Saisir l'objet de l'e-mail…"
-
-msgid "Total Appointments"
-msgstr ""
-
-msgid "Cancellation Rate"
-msgstr ""
-
-msgid "Revenue"
-msgstr ""
-
-msgid "Top Providers"
-msgstr ""
-
-msgid "Detailed analytics are available with ERT Appointment Pro."
-msgstr ""
-
-msgid "Pro Feature"
-msgstr ""
-
-msgid "Upgrade to Pro"
-msgstr ""
-
-msgid "Select a Department"
-msgstr "Sélectionner un département"
-
-msgid "Select a Provider"
-msgstr "Sélectionner un prestataire"
-
-msgid "Choose a Date"
-msgstr "Choisir une date"
-
-msgid "Choose a Time"
-msgstr "Choisir une heure"
-
-msgid "Your Details"
-msgstr "Vos coordonnées"
-
-msgid "Book Now"
-msgstr "Réserver maintenant"
-
-msgid "Submit"
-msgstr ""
-
-msgid "Your appointment has been booked!"
-msgstr "Votre rendez-vous a été réservé !"
-
-msgid "A confirmation email has been sent to you."
-msgstr ""
-
-msgid "Book Another Appointment"
-msgstr ""
-
-msgid "Book Again"
-msgstr ""
-
-msgid "Go to Payment"
-msgstr ""
-
-msgid "Complete Payment"
-msgstr ""
-
-msgid "Redirecting to payment…"
-msgstr ""
-
-msgid "No available slots on this day."
-msgstr "Aucun créneau disponible ce jour."
-
-msgid "Something went wrong. Please try again."
-msgstr "Une erreur est survenue. Veuillez réessayer."
-
-msgid "This slot is no longer available. Please choose another."
-msgstr "Ce créneau n'est plus disponible. Veuillez en choisir un autre."
-
-msgid "This field is required."
-msgstr "Ce champ est obligatoire."
-
-msgid "Please enter a valid email address."
-msgstr "Veuillez saisir une adresse e-mail valide."
-
-msgid "My Appointments"
-msgstr ""
-
-msgid "Upcoming"
-msgstr ""
-
-msgid "Past"
-msgstr ""
-
-msgid "You have no appointments."
-msgstr ""
-
-msgid "Reschedule"
-msgstr "Reprogrammer"
-
-msgid "Reschedule Appointment"
-msgstr ""
-
-msgid "New Date & Time"
-msgstr ""
-
-msgid "ERT Appointment"
-msgstr ""
-
-msgid "Please enable JavaScript to use the appointment booking system."
-msgstr ""
-
-msgid "Loading booking form…"
-msgstr ""
-
-msgid "Please %s to view and manage your appointments."
-msgstr ""
-
-msgid "log in"
-msgstr ""
-
-msgid "Loading your appointments…"
-msgstr ""
-
-msgid "Appointment #%d not found."
-msgstr ""
-
-msgid "Field \"%s\" is required."
-msgstr ""
-
-msgid "Department not found."
-msgstr ""
-
-msgid ""
-"Cannot delete department with assigned providers. Reassign or delete "
-"providers first."
-msgstr ""
-
-msgid "Name is required."
-msgstr ""
-
-msgid "Invalid status."
-msgstr ""
-
-msgid "Provider not found."
-msgstr ""
-
-msgid "Invalid user_id."
-msgstr ""
-
-msgid "Invalid email address."
-msgstr ""
-
-msgid "Invalid event."
-msgstr ""
-
-msgid "Invalid channel."
-msgstr ""
-
-msgid "Invalid recipient."
-msgstr ""
-
-msgid "Invalid payload."
-msgstr ""
-
-msgid "settings must be an object."
-msgstr ""
-
-msgid "wp_mail failed to deliver email to \"%s\"."
-msgstr ""
-
-msgid "Full Name"
-msgstr ""
-
-msgid "Email Address"
-msgstr ""
-
-msgid "Phone Number"
-msgstr ""
-
-msgid "Select Date"
-msgstr ""
-
-msgid "Date and time selector – renders the booking calendar widget"
-msgstr ""
-
-msgid "This feature requires ERT Appointment Pro."
-msgstr "Cette fonctionnalité nécessite ERT Appointment Pro."
-
-msgid "Appointment: %s"
-msgstr "Rendez-vous : %s"
-
-msgid "Join Zoom"
-msgstr "Rejoindre Zoom"
-
-msgid "Password"
-msgstr "Mot de passe"
-
-msgid "Host link"
-msgstr "Lien hôte"
-
-msgid "Managed by"
-msgstr "Géré par"
-
-msgid "Your appointment is confirmed – {{appointment_date}}"
-msgstr "Votre rendez-vous est confirmé – {{appointment_date}}"
-
-msgid "Your appointment has been cancelled"
-msgstr "Votre rendez-vous a été annulé"
-
-msgid "Your appointment has been rescheduled – {{appointment_date}}"
-msgstr "Votre rendez-vous a été reporté – {{appointment_date}}"
-
-msgid "Reminder: Your appointment is tomorrow"
-msgstr "Rappel : Votre rendez-vous est demain"
-
-msgid "Your booking request has been received"
-msgstr "Votre demande de réservation a été reçue"
-
-msgid "New appointment booked – {{customer_name}}"
-msgstr "Nouveau rendez-vous réservé – {{customer_name}}"
-
-msgid "Appointment cancelled – {{customer_name}}"
-msgstr "Rendez-vous annulé – {{customer_name}}"
-
-msgid "My Panel"
-msgstr ""
-
-msgid "Add Template"
-msgstr "Ajouter un modèle"
-
-msgid "Quick Template Combos"
-msgstr "Combinaisons rapides de modèles"
-
-msgid "Create Customer + Admin Email"
-msgstr "Créer l’e-mail client + admin"
-
-msgid "Template Group"
-msgstr "Groupe de modèles"
-
-msgid "Template Channel"
-msgstr "Canal du modèle"
-
-msgid "Template Recipient"
-msgstr "Destinataire du modèle"
-
-msgid "New Booking (Pending)"
-msgstr ""
-
-msgid "Booking Confirmed"
-msgstr ""
-
-msgid "Booking Cancelled"
-msgstr ""
-
-msgid "Booking Rescheduled"
-msgstr ""
-
-msgid "No-Show Marked"
-msgstr ""
-
-msgid "Reminder"
-msgstr ""
-
-msgid "24h Reminder"
-msgstr ""
-
-msgid "1h Reminder"
-msgstr ""
-
-msgid "Waitlist Slot Available"
-msgstr ""
-
-msgid "Staff"
-msgstr "Personnel"
-
-msgid "Staff Member"
-msgstr "Spécialiste"
-
-msgid "New Staff Member"
-msgstr "Nouveau spécialiste"
+msgstr "Ajouter un jour spécial"
 
 msgid "Add Staff Member"
 msgstr "Ajouter un spécialiste"
 
-msgid "Edit Staff Member"
-msgstr "Modifier le spécialiste"
+msgid "Add Template"
+msgstr "Ajouter un modèle"
 
-msgid "No staff members found."
-msgstr "Aucun membre du personnel trouvé."
+msgid "Add this URI to your Google OAuth allowed redirect URIs."
+msgstr "Ajoutez cet URI aux URI de redirection autorisés dans Google OAuth."
 
-msgid "Please select a department when type is Unit."
-msgstr "Veuillez sélectionner un département lorsque le type est Unité."
+msgid "Admin"
+msgstr "Administrateur"
 
-msgid "Individual"
-msgstr "Individuel"
+msgid "All Departments"
+msgstr "Tous les départements"
 
-msgid "Unit"
-msgstr "Unité"
+msgid "All Statuses"
+msgstr "Tous les statuts"
 
-msgid "Booking Block Settings"
-msgstr "Booking Block Settings"
+msgid "Allow General Booking"
+msgstr "Autoriser la réservation générale"
 
-msgid "Form"
-msgstr "Form"
+msgid "Amount"
+msgstr "Montant"
 
-msgid "Booking Mode Override"
-msgstr "Booking Mode Override"
+msgid "An error occurred."
+msgstr "Une erreur est survenue."
+
+msgid "Any department"
+msgstr "N'importe quel département"
+
+msgid "Any provider"
+msgstr "N'importe quel prestataire"
+
+msgid "Apply"
+msgstr "Appliquer"
+
+msgid "Appointment"
+msgstr "Rendez-vous"
+
+msgid "Appointment #%d not found."
+msgstr "Rendez-vous #%d introuvable."
+
+msgid "Appointment Booking by ERT"
+msgstr "Réservation de Rendez-vous par ERT"
+
+msgid "Appointment Booking by ERT — Pro"
+msgstr "Réservation de rendez-vous par ERT — Pro"
+
+msgid "Appointment Completed"
+msgstr "Rendez-vous terminé"
+
+msgid "Appointment Duration (minutes)"
+msgstr "Appointment Duration (minutes)"
+
+msgid "Appointment Location"
+msgstr "Lieu du rendez-vous"
+
+msgid "Appointment cancelled – {{customer_name}}"
+msgstr "Rendez-vous annulé – {{customer_name}}"
+
+msgid "Appointment cancelled."
+msgstr "Rendez-vous annulé."
+
+msgid "Appointment confirmed."
+msgstr "Rendez-vous confirmé."
+
+msgid "Appointment moved back to pending."
+msgstr "Rendez-vous remis en attente."
+
+msgid "Appointment: %s"
+msgstr "Rendez-vous : %s"
+
+msgid "Appointments"
+msgstr "Rendez-vous"
+
+msgid "Are you sure you want to cancel this appointment?"
+msgstr "Êtes-vous sûr de vouloir annuler ce rendez-vous ?"
+
+msgid "Are you sure you want to delete this item?"
+msgstr "Êtes-vous sûr de vouloir supprimer cet élément ?"
+
+msgid "Arrival Buffer (minutes)"
+msgstr "Marge d'arrivée (minutes)"
+
+msgid "Arrival Reminder"
+msgstr "Rappel d'arrivée"
 
 msgid "Auto (Global/Scope Resolution)"
 msgstr "Auto (Global/Scope Resolution)"
@@ -958,86 +160,86 @@ msgstr "Auto (Global/Scope Resolution)"
 msgid "Auto (from plugin settings)"
 msgstr "Auto (from plugin settings)"
 
-msgid "Selected form:"
-msgstr "Selected form:"
+msgid "Auto-assign (internal, not shown to customer)"
+msgstr "Attribution automatique (interne, non visible par le client)"
 
-msgid "Selected form: automatic resolution (global/department/provider)."
-msgstr "Selected form: automatic resolution (global/department/provider)."
+msgid "Auto-confirm bookings"
+msgstr "Confirmer les réservations automatiquement"
 
-msgid "Booking Mode"
-msgstr "Booking Mode"
+msgid "Auto-create Zoom meetings"
+msgstr "Créer des réunions Zoom automatiquement"
 
-msgid "General booking (no department, no provider)"
-msgstr "General booking (no department, no provider)"
+msgid "Automatically create Zoom meetings for confirmed appointments."
+msgstr ""
 
-msgid "Department-based (without provider selection)"
-msgstr "Department-based (without provider selection)"
+msgid "Automatically create a Zoom meeting when an appointment is confirmed."
+msgstr "Crée automatiquement une réunion Zoom lorsqu'un rendez-vous est confirmé."
 
-msgid "Department-based (with provider selection)"
-msgstr "Department-based (with provider selection)"
+msgid "Available Placeholders"
+msgstr "Espaces réservés disponibles"
 
-msgid "Provider-based (without department step)"
-msgstr "Provider-based (without department step)"
+msgid "Available Slots"
+msgstr "Créneaux disponibles"
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Body"
+msgstr "Corps"
+
+msgid "Book Again"
+msgstr "Réserver à nouveau"
+
+msgid "Book Another Appointment"
+msgstr "Prendre un autre rendez-vous"
+
+msgid "Book Now"
+msgstr "Réserver maintenant"
+
+msgid "Booking Block Settings"
+msgstr "Booking Block Settings"
 
 msgid "Booking Button Text"
 msgstr "Booking Button Text"
 
-msgid "SMS (Twilio / NetGSM)"
-msgstr "SMS (Twilio / NetGSM)"
+msgid "Booking Cancelled"
+msgstr "Réservation annulée"
 
-msgid "Configure SMS provider credentials for notification templates."
-msgstr "Configure SMS provider credentials for notification templates."
+msgid "Booking Confirmed"
+msgstr "Réservation confirmée"
 
-msgid "SMS Provider"
-msgstr "SMS Provider"
+msgid "Booking Cutoff (hours)"
+msgstr "Booking Cutoff (hours)"
 
-msgid "Twilio Account SID"
-msgstr "Twilio Account SID"
+msgid "Booking End Date"
+msgstr "Date de fin de réservation"
 
-msgid "Twilio Auth Token"
-msgstr "Twilio Auth Token"
+msgid "Booking Form Intro"
+msgstr "Introduction du formulaire"
 
-msgid "Twilio From Number"
-msgstr "Twilio From Number"
+msgid "Booking Form Intro Box Color"
+msgstr "Couleur de la boîte d'introduction"
 
-msgid "NetGSM Usercode"
-msgstr "NetGSM Usercode"
+msgid "Booking Mode"
+msgstr "Booking Mode"
 
-msgid "NetGSM Password"
-msgstr "NetGSM Password"
+msgid "Booking Mode Override"
+msgstr "Booking Mode Override"
 
-msgid "NetGSM Header"
-msgstr "NetGSM Header"
+msgid "Booking Rescheduled"
+msgstr "Réservation reprogrammée"
 
-msgid "WhatsApp (Meta Cloud API)"
-msgstr "WhatsApp (Meta Cloud API)"
+msgid "Booking Start Date"
+msgstr "Date de début de réservation"
 
-msgid "Send WhatsApp notifications via Meta Cloud API in Pro version."
-msgstr "Send WhatsApp notifications via Meta Cloud API in Pro version."
+msgid "Break Name"
+msgstr "Nom de la pause"
 
-msgid "WhatsApp Provider"
-msgstr "WhatsApp Provider"
+msgid "Breaks"
+msgstr "Pauses"
 
-msgid "Phone Number ID"
-msgstr "Phone Number ID"
-
-msgid "Access Token"
-msgstr "Access Token"
-
-msgid "Graph API Version"
-msgstr "Graph API Version"
-
-msgid "WhatsApp"
-msgstr "WhatsApp"
-
-msgid "Buy PRO"
-msgstr "Acheter PRO"
-
-msgid "Slot Capacity"
-msgstr "Capacité du créneau"
-
-msgid "Maximum number of appointments allowed at the same slot start time."
-msgstr "Nombre maximal de rendez-vous autorisés au même horaire de début du créneau."
+msgid "Breaks block off time within working hours (e.g. lunch)."
+msgstr "Les pauses bloquent du temps dans les heures de travail (ex. déjeuner)."
 
 msgid "Bulk Actions"
 msgstr "Actions groupées"
@@ -1045,38 +247,359 @@ msgstr "Actions groupées"
 msgid "Bulk Confirm"
 msgstr "Confirmer en lot"
 
-msgid "Bulk Reject"
-msgstr "Refuser en lot"
-
 msgid "Bulk Delete"
 msgstr "Supprimer en lot"
 
-msgid "Pending Approval"
-msgstr "En attente d'approbation"
+msgid "Bulk Reject"
+msgstr "Refuser en lot"
 
-msgid "Latest Appointments"
-msgstr "Derniers rendez-vous"
+msgid "Buy License"
+msgstr "Acheter une licence"
 
-msgid "Free"
-msgstr "Gratuit"
+msgid "Buy PRO"
+msgstr "Acheter PRO"
+
+msgid "Calendar"
+msgstr "Calendrier"
+
+msgid "Callback URL"
+msgstr "URL de rappel"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Cancel Appointment"
+msgstr "Annuler le rendez-vous"
+
+msgid "Cancellation Rate"
+msgstr "Taux d'annulation"
+
+msgid "Cancelled"
+msgstr "Annulé"
+
+msgid "Channel"
+msgstr "Canal"
+
+msgid "Choose a Date"
+msgstr "Choisir une date"
+
+msgid "Choose a Time"
+msgstr "Choisir une heure"
+
+msgid "Click to insert"
+msgstr "Cliquer pour insérer"
+
+msgid "Client ID"
+msgstr "ID client"
+
+msgid "Client Secret"
+msgstr "Secret client"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Closed"
+msgstr "Fermé"
+
+msgid "Complete Payment"
+msgstr "Finaliser le paiement"
+
+msgid "Completed"
+msgstr "Terminé"
+
+msgid "Configure SMS provider credentials for notification templates."
+msgstr "Configure SMS provider credentials for notification templates."
+
+msgid "Configured"
+msgstr "Configuré"
+
+msgid "Confirm"
+msgstr "Confirmer"
+
+msgid "Confirmed"
+msgstr "Confirmé"
+
+msgid "Connect Google Account"
+msgstr "Connecter un compte Google"
+
+msgid "Connected"
+msgstr "Connecté"
+
+msgid "Connected as"
+msgstr "Connecté en tant que"
+
+msgid "Connection failed. Check your credentials."
+msgstr "Échec de connexion. Vérifiez vos identifiants."
+
+msgid "Connection successful."
+msgstr "Connexion réussie."
+
+msgid "Could not get Google auth URL. Check credentials and try again."
+msgstr ""
+
+msgid "Create Customer + Admin Email"
+msgstr "Créer l’e-mail client + admin"
+
+msgid "Create OAuth 2.0 credentials in Google Cloud Console."
+msgstr "Créez des identifiants OAuth 2.0 dans Google Cloud Console."
+
+msgid "Currency"
+msgstr "Devise"
+
+msgid "Custom Hours"
+msgstr "Heures personnalisées"
+
+msgid "Customer"
+msgstr "Client"
+
+msgid "Customer goes straight to date/time selection. No department or provider step. Best for single-resource businesses."
+msgstr "Le client passe directement à la sélection de date/heure. Pas d'étape département ou prestataire. Idéal pour les entreprises à ressource unique."
+
+msgid "Customer selects a department first then a provider. Full selection flow. Pro required."
+msgstr "Le client sélectionne d'abord un département puis un prestataire. Flux complet. Pro requis."
+
+msgid "Customer selects a department/service only. The system finds available slots across all providers in that department. Pro required."
+msgstr "Le client sélectionne uniquement le département/service. Le système trouve les créneaux disponibles chez tous les prestataires. Pro requis."
+
+msgid "Customer selects a provider then picks a date and time. No department step. Best for solo practitioners."
+msgstr "Le client sélectionne d'abord un prestataire puis choisit date et heure. Pas d'étape département. Idéal pour les praticiens indépendants."
+
+msgid "Dashboard"
+msgstr "Tableau de Bord"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Date & Time"
+msgstr "Date et Heure"
+
+msgid "Date and time selector – renders the booking calendar widget"
+msgstr "Sélecteur de date et heure – affiche le widget de calendrier de réservation"
+
+msgid "Day"
+msgstr "Jour"
+
+msgid "Deactivate"
+msgstr "Désactiver"
+
+msgid "Deactivate License"
+msgstr "Désactiver la licence"
+
+msgid "Delete"
+msgstr "Supprimer"
 
 msgid "Deleted."
 msgstr "Supprimé."
 
-msgid "Some bulk operations failed."
-msgstr "Certaines opérations groupées ont échoué."
+msgid "Department"
+msgstr "Département"
 
 msgid "Department features are available in Pro."
 msgstr "Les fonctionnalités des départements sont disponibles dans la version Pro."
 
+msgid "Department not found."
+msgstr "Département introuvable."
+
+msgid "Department-based (with provider selection)"
+msgstr "Department-based (with provider selection)"
+
+msgid "Department-based (without provider selection)"
+msgstr "Department-based (without provider selection)"
+
+msgid "Departments"
+msgstr "Départements"
+
 msgid "Departments management is available in Pro."
 msgstr "La gestion des départements est disponible dans la version Pro."
 
-msgid "Staff member features are available in Pro."
-msgstr "Les fonctionnalités des membres du personnel sont disponibles dans la version Pro."
+msgid "Description"
+msgstr "Description"
 
-msgid "Staff member management is available in Pro."
-msgstr "La gestion des membres du personnel est disponible dans la version Pro."
+msgid "Detailed analytics are available with ERT Appointment Pro."
+msgstr "Les analyses détaillées sont disponibles avec ERT Appointment Pro."
+
+msgid "Disconnect"
+msgstr "Déconnecter"
+
+msgid "Duration"
+msgstr "Durée"
+
+msgid "ERT Appointment"
+msgstr "ERT Rendez-vous"
+
+msgid "ERT Appointment Booking Pro"
+msgstr "ERT Réservation de Rendez-vous Pro"
+
+msgid "ERT Appointments"
+msgstr "ERT Rendez-vous"
+
+msgid "EUR — Euro"
+msgstr "EUR — Euro"
+
+msgid "Early Arrival Time (minutes)"
+msgstr "Early Arrival Time (minutes)"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Edit Department"
+msgstr "Modifier le département"
+
+msgid "Edit Form"
+msgstr "Modifier le formulaire"
+
+msgid "Edit Provider"
+msgstr "Modifier le spécialiste"
+
+msgid "Edit Scope"
+msgstr "Modifier la portée"
+
+msgid "Edit Staff Member"
+msgstr "Modifier le spécialiste"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Email Address"
+msgstr "Adresse e-mail"
+
+msgid "Enable Search Widget"
+msgstr "Activer le widget de recherche"
+
+msgid "Enter email subject…"
+msgstr "Saisir l'objet de l'e-mail…"
+
+msgid "Enter the key you received by email after purchase."
+msgstr "Entrez la clé que vous avez reçue par e-mail après l'achat."
+
+msgid "Event"
+msgstr "Événement"
+
+msgid "Every Day"
+msgstr "Chaque jour"
+
+msgid "Expires"
+msgstr "Date d'expiration"
+
+msgid "Field ID"
+msgstr "ID du champ"
+
+msgid "Field Label"
+msgstr "Libellé du champ"
+
+msgid "Fields"
+msgstr "Champs"
+
+msgid "Filter"
+msgstr "Filtrer"
+
+msgid "Find an Appointment"
+msgstr "Trouver un rendez-vous"
+
+msgid "Form"
+msgstr "Form"
+
+msgid "Form Name"
+msgstr "Nom du formulaire"
+
+msgid "Forms"
+msgstr "Formulaires"
+
+msgid "Free"
+msgstr "Gratuit"
+
+msgid "Full Name"
+msgstr "Nom complet"
+
+msgid "GBP — Pound"
+msgstr "GBP — Livre sterling"
+
+msgid "Gap Between Appointments (minutes)"
+msgstr "Gap Between Appointments (minutes)"
+
+msgid "Gateway"
+msgstr "Passerelle de paiement"
+
+msgid "General"
+msgstr "Général"
+
+msgid "General booking (no department, no provider)"
+msgstr "General booking (no department, no provider)"
+
+msgid "Get a license"
+msgstr "Obtenir une licence"
+
+msgid "Global"
+msgstr "Global"
+
+msgid "Go to Payment"
+msgstr "Aller au paiement"
+
+msgid "Google Calendar"
+msgstr "Google Agenda"
+
+msgid "Google connection failed."
+msgstr "Échec de connexion à Google."
+
+msgid "Graph API Version"
+msgstr "Graph API Version"
+
+msgid "Help Text"
+msgstr "Texte d'aide"
+
+msgid "Host link"
+msgstr "Lien hôte"
+
+msgid "How many hours before the appointment the booking window closes."
+msgstr "How many hours before the appointment the booking window closes."
+
+msgid "I already have a license key"
+msgstr "J'ai déjà une clé de licence"
+
+msgid "Inactive"
+msgstr "Inactif"
+
+msgid "Individual"
+msgstr "Individuel"
+
+msgid "Installation Checklist"
+msgstr "Liste de contrôle d'installation"
+
+msgid "Installation check passed: tables, roles and capabilities are ready."
+msgstr "Vérification d'installation réussie : tables, rôles et capacités sont prêts."
+
+msgid "Installation issues detected: some tables/roles/capabilities are missing."
+msgstr "Problèmes d'installation détectés : certaines tables/rôles/capacités manquent."
+
+msgid "Integrations"
+msgstr "Intégrations"
+
+msgid "Invalid channel."
+msgstr "Canal invalide."
+
+msgid "Invalid email address."
+msgstr "Adresse e-mail invalide."
+
+msgid "Invalid event."
+msgstr "Événement invalide."
+
+msgid "Invalid payload."
+msgstr "Charge utile invalide."
+
+msgid "Invalid recipient."
+msgstr "Destinataire invalide."
+
+msgid "Invalid status."
+msgstr "Statut invalide."
+
+msgid "Invalid user_id."
+msgstr "ID utilisateur invalide."
+
+msgid "Join Zoom"
+msgstr "Rejoindre Zoom"
+
+msgid "Latest Appointments"
+msgstr "Derniers rendez-vous"
 
 msgid "License"
 msgstr "Licence"
@@ -1087,47 +610,638 @@ msgstr "Licence activée"
 msgid "License Invalid"
 msgstr "Licence invalide"
 
-msgid "No Active License"
-msgstr "Aucune licence active"
-
-msgid "Plan"
-msgstr "Plan"
-
 msgid "License Key"
 msgstr "Clé de licence"
 
-msgid "Expires"
-msgstr "Date d'expiration"
+msgid "License key will be sent to your email."
+msgstr "La clé de licence sera envoyée à votre adresse e-mail."
 
 msgid "Lifetime"
 msgstr "Durée de vie"
 
-msgid "Activated"
-msgstr "Activée"
+msgid "Loading booking form…"
+msgstr "Chargement du formulaire de réservation…"
 
-msgid "Deactivate License"
-msgstr "Désactiver la licence"
+msgid "Loading your appointments…"
+msgstr "Chargement de vos rendez-vous…"
 
-msgid "I already have a license key"
-msgstr "J'ai déjà une clé de licence"
+msgid "Loading…"
+msgstr "Chargement…"
 
-msgid "Enter the key you received by email after purchase."
-msgstr "Entrez la clé que vous avez reçue par e-mail après l'achat."
+msgid "Managed by"
+msgstr "Géré par"
 
-msgid "Activate License"
-msgstr "Activer la licence"
+msgid "Maximum Advance (days)"
+msgstr "Délai maximum (jours)"
 
-msgid "or"
-msgstr "ou"
+msgid "Maximum number of appointments allowed at the same slot start time."
+msgstr "Nombre maximal de rendez-vous autorisés au même horaire de début du créneau."
 
-msgid "Get a license"
-msgstr "Obtenir une licence"
+msgid "Merchant ID"
+msgstr "ID marchand"
+
+msgid "Merchant Key"
+msgstr "Clé marchand"
+
+msgid "Merchant Salt"
+msgstr "Salt marchand"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Missing"
+msgstr "Manquant"
+
+msgid "My Appointments"
+msgstr "Mes rendez-vous"
+
+msgid "My Panel"
+msgstr "Mon panneau"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Name is required."
+msgstr "Le nom est requis."
+
+msgid "NetGSM Header"
+msgstr "NetGSM Header"
+
+msgid "NetGSM Password"
+msgstr "NetGSM Password"
+
+msgid "NetGSM Usercode"
+msgstr "NetGSM Usercode"
+
+msgid "New Appointment"
+msgstr "Nouveau rendez-vous"
+
+msgid "New Booking (Pending)"
+msgstr "Nouvelle réservation (En attente)"
+
+msgid "New Break"
+msgstr "Nouvelle pause"
+
+msgid "New Date & Time"
+msgstr "Nouvelle date et heure"
+
+msgid "New Department"
+msgstr "Nouveau département"
+
+msgid "New Form"
+msgstr "Nouveau formulaire"
+
+msgid "New Provider"
+msgstr "Nouveau spécialiste"
+
+msgid "New Staff Member"
+msgstr "Nouveau spécialiste"
+
+msgid "New appointment booked – {{customer_name}}"
+msgstr "Nouveau rendez-vous réservé – {{customer_name}}"
+
+msgid "Next"
+msgstr "Suivant"
+
+msgid "No Active License"
+msgstr "Aucune licence active"
+
+msgid "No appointments found."
+msgstr "Aucun rendez-vous trouvé."
+
+msgid "No available slots found for the selected filters."
+msgstr "Aucun créneau disponible pour les filtres sélectionnés."
+
+msgid "No available slots on this day."
+msgstr "Aucun créneau disponible ce jour."
+
+msgid "No breaks defined."
+msgstr "Aucune pause définie."
+
+msgid "No departments found."
+msgstr "Aucun département trouvé."
+
+msgid "No fields added yet."
+msgstr "Aucun champ ajouté pour l'instant."
+
+msgid "No forms found."
+msgstr "Aucun formulaire trouvé."
+
+msgid "No notification templates found."
+msgstr "Aucun modèle de notification trouvé."
+
+msgid "No payment records found."
+msgstr "Aucun enregistrement de paiement trouvé."
+
+msgid "No provider is stored. Slot conflict checking is skipped. Suitable for service/room bookings without individual staff."
+msgstr "Aucun prestataire n'est enregistré. La vérification des conflits de créneaux est ignorée. Adapté aux réservations de services/salles sans personnel individuel."
+
+msgid "No providers found."
+msgstr "Aucun membre du personnel trouvé."
+
+msgid "No special days defined."
+msgstr "Aucun jour spécial défini."
+
+msgid "No staff members found."
+msgstr "Aucun membre du personnel trouvé."
+
+msgid "No upcoming appointments."
+msgstr "Aucun rendez-vous à venir."
+
+msgid "No-Show Marked"
+msgstr "Marqué comme absent"
+
+msgid "None (no provider stored — department booking only)"
+msgstr "Aucun (pas de prestataire enregistré — réservation de département uniquement)"
+
+msgid "Not configured"
+msgstr "Non configuré"
+
+msgid "Not connected"
+msgstr "Non connecté"
+
+msgid "Note"
+msgstr "Note"
+
+msgid "Note: Please arrive at least %d minutes before your appointment."
+msgstr "Note : Veuillez arriver au moins %d minutes avant votre rendez-vous."
+
+msgid "Notes"
+msgstr "Notes"
+
+msgid "Notifications"
+msgstr "Notifications"
+
+msgid "OAuth Client ID"
+msgstr "ID client OAuth"
+
+msgid "OAuth Client Secret"
+msgstr "Secret client OAuth"
+
+msgid "Option Label"
+msgstr "Libellé d'option"
+
+msgid "Option Value"
+msgstr "Valeur d'option"
+
+msgid "Optional help text shown below the field…"
+msgstr "Texte d'aide facultatif affiché sous le champ…"
+
+msgid "Options"
+msgstr "Options"
+
+msgid "PRO"
+msgstr "PRO"
+
+msgid "Page"
+msgstr "Page"
+
+msgid "Paid"
+msgstr "Payé"
+
+msgid "Paid Appointments"
+msgstr "Rendez-vous payés"
+
+msgid "Password"
+msgstr "Mot de passe"
+
+msgid "Past"
+msgstr "Passé"
+
+msgid "PayPal"
+msgstr "PayPal"
+
+msgid "PayTR"
+msgstr "PayTR"
+
+msgid "PayTR Merchant ID"
+msgstr "ID marchand PayTR"
+
+msgid "PayTR Merchant Key"
+msgstr "Clé marchand PayTR"
+
+msgid "PayTR Merchant Salt"
+msgstr "Salt marchand PayTR"
+
+msgid "PayTR Test Mode"
+msgstr "Mode test PayTR"
+
+msgid "Payment"
+msgstr "Paiement"
+
+msgid "Payment Amount"
+msgstr "Montant du paiement"
+
+msgid "Payment Gateway"
+msgstr "Passerelle de paiement"
+
+msgid "Payment Status"
+msgstr "Statut du paiement"
+
+msgid "Payments"
+msgstr "Paiements"
+
+msgid "Pending"
+msgstr "En attente"
+
+msgid "Pending Approval"
+msgstr "En attente d'approbation"
+
+msgid "Phone"
+msgstr "Téléphone"
+
+msgid "Phone Number"
+msgstr "Numéro de téléphone"
+
+msgid "Phone Number ID"
+msgstr "Phone Number ID"
+
+msgid "Placeholder"
+msgstr "Espace réservé"
+
+msgid "Plan"
+msgstr "Plan"
+
+msgid "Please %s to view and manage your appointments."
+msgstr "Veuillez %s pour voir et gérer vos rendez-vous."
+
+msgid "Please enable JavaScript to use the appointment booking system."
+msgstr "Veuillez activer JavaScript pour utiliser le système de réservation."
+
+msgid "Please enter a valid email address."
+msgstr "Veuillez saisir une adresse e-mail valide."
+
+msgid "Please select a department when type is Unit."
+msgstr "Veuillez sélectionner un département lorsque le type est Unité."
+
+msgid "Please select a scope item first."
+msgstr "Veuillez sélectionner un département lorsque le type est Unité."
+
+msgid "Post Booking Instructions"
+msgstr "Instructions post-réservation"
+
+msgid "Post Booking Instructions Box Color"
+msgstr "Couleur de la boîte d'instructions post-réservation"
+
+msgid "Prev"
+msgstr "Précédent"
+
+msgid "Preview"
+msgstr "Aperçu"
+
+msgid "Pro Feature"
+msgstr "Fonctionnalité Pro"
+
+msgid "Provider"
+msgstr "Spécialiste"
+
+msgid "Provider Assignment"
+msgstr "Attribution de prestataire"
+
+msgid "Provider not found."
+msgstr "Prestataire introuvable."
+
+msgid "Provider-based (without department step)"
+msgstr "Provider-based (without department step)"
+
+msgid "Providers"
+msgstr "Personnel"
 
 msgid "Purchase once - receive your key by email immediately."
 msgstr "Achetez une fois - recevez votre clé par e-mail immédiatement."
 
-msgid "Buy License"
-msgstr "Acheter une licence"
+msgid "Purchase once — receive your key by email immediately."
+msgstr "Achetez une fois – recevez votre clé par e-mail immédiatement."
 
-msgid "License key will be sent to your email."
-msgstr "La clé de licence sera envoyée à votre adresse e-mail."
+msgid "Quick Template Combos"
+msgstr "Combinaisons rapides de modèles"
+
+msgid "Ready"
+msgstr "Prêt"
+
+msgid "Reason for cancellation…"
+msgstr "Raison d'annulation…"
+
+msgid "Recheck"
+msgstr "Revérifier"
+
+msgid "Recipient"
+msgstr "Destinataire"
+
+msgid "Redirecting to payment…"
+msgstr "Redirection vers le paiement…"
+
+msgid "Refunded"
+msgstr "Remboursé"
+
+msgid "Refunded Amount"
+msgstr "Montant remboursé"
+
+msgid "Reminder"
+msgstr "Rappel"
+
+msgid "Reminder: Your appointment is tomorrow"
+msgstr "Rappel : Votre rendez-vous est demain"
+
+msgid "Repair Now"
+msgstr "Réparer maintenant"
+
+msgid "Reports"
+msgstr "Rapports"
+
+msgid "Require payment to confirm"
+msgstr "Paiement requis pour confirmer"
+
+msgid "Required"
+msgstr "Obligatoire"
+
+msgid "Reschedule"
+msgstr "Reprogrammer"
+
+msgid "Reschedule Appointment"
+msgstr "Reprogrammer le rendez-vous"
+
+msgid "Revenue"
+msgstr "Revenus"
+
+msgid "SMS"
+msgstr "SMS"
+
+msgid "SMS (Twilio / NetGSM)"
+msgstr "SMS (Twilio / NetGSM)"
+
+msgid "SMS Provider"
+msgstr "SMS Provider"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Saved."
+msgstr "Enregistré."
+
+msgid "Scope"
+msgstr "Portée"
+
+msgid "Search customer…"
+msgstr "Rechercher un client…"
+
+msgid "Select"
+msgstr "Sélectionner"
+
+msgid "Select Date"
+msgstr "Sélectionner une date"
+
+msgid "Select Department"
+msgstr "Sélectionner un département"
+
+msgid "Select Department/Service"
+msgstr "Sélectionner un département/service"
+
+msgid "Select Person"
+msgstr "Sélectionner une personne"
+
+msgid "Select Provider"
+msgstr "Sélectionner un prestataire"
+
+msgid "Select a Department"
+msgstr "Sélectionner un département"
+
+msgid "Select a Provider"
+msgstr "Sélectionner un prestataire"
+
+msgid "Select a date to see available times."
+msgstr "Sélectionnez une date pour voir les horaires disponibles."
+
+msgid "Select a provider or department…"
+msgstr "Sélectionner un prestataire ou un département…"
+
+msgid "Selected form:"
+msgstr "Selected form:"
+
+msgid "Selected form: automatic resolution (global/department/provider)."
+msgstr "Selected form: automatic resolution (global/department/provider)."
+
+msgid "Send WhatsApp notifications via Meta Cloud API in Pro version."
+msgstr "Send WhatsApp notifications via Meta Cloud API in Pro version."
+
+msgid "Set the days and hours when appointments can be booked."
+msgstr "Définissez les jours et heures auxquels les rendez-vous peuvent être pris."
+
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid "Settings saved."
+msgstr "Paramètres enregistrés."
+
+msgid "Show a search panel above the booking form so customers can filter by date, department or provider before picking a slot."
+msgstr "Affiche un panneau de recherche au-dessus du formulaire de réservation pour que les clients puissent filtrer par date, département ou prestataire."
+
+msgid "Slot Capacity"
+msgstr "Capacité du créneau"
+
+msgid "Some bulk operations failed."
+msgstr "Certaines opérations groupées ont échoué."
+
+msgid "Something went wrong. Please try again."
+msgstr "Une erreur est survenue. Veuillez réessayer."
+
+msgid "Special Day Name"
+msgstr "Nom du jour spécial"
+
+msgid "Special Days"
+msgstr "Jours spéciaux"
+
+msgid "Special days override regular hours for a specific date."
+msgstr "Les jours spéciaux remplacent les heures régulières pour une date spécifique."
+
+msgid "Staff"
+msgstr "Personnel"
+
+msgid "Staff Member"
+msgstr "Spécialiste"
+
+msgid "Staff member features are available in Pro."
+msgstr "Les fonctionnalités des membres du personnel sont disponibles dans la version Pro."
+
+msgid "Staff member management is available in Pro."
+msgstr "La gestion des membres du personnel est disponible dans la version Pro."
+
+msgid "Status"
+msgstr "Statut"
+
+msgid "Stripe"
+msgstr "Stripe"
+
+msgid "Stripe Secret Key"
+msgstr "Clé secrète Stripe"
+
+msgid "Stripe Webhook Secret"
+msgstr "Secret webhook Stripe"
+
+msgid "Subject"
+msgstr "Objet"
+
+msgid "Submit"
+msgstr "Soumettre"
+
+msgid "Sync appointments to provider Google Calendars automatically."
+msgstr "Synchronisez automatiquement les rendez-vous avec Google Agenda."
+
+msgid "TRY — Turkish Lira"
+msgstr "TRY — Livre turque"
+
+msgid "Template Channel"
+msgstr "Canal du modèle"
+
+msgid "Template Group"
+msgstr "Groupe de modèles"
+
+msgid "Template Recipient"
+msgstr "Destinataire du modèle"
+
+msgid "Test / Sandbox Mode"
+msgstr "Mode test / sandbox"
+
+msgid "Test Connection"
+msgstr "Tester la connexion"
+
+msgid "Text Area"
+msgstr "Zone de texte"
+
+msgid "The provider with the earliest available slot is assigned internally. Customers never see the provider name."
+msgstr "Le prestataire avec le créneau disponible le plus proche est attribué en interne. Les clients ne voient jamais le nom du prestataire."
+
+msgid "These hours apply to all providers by default."
+msgstr "Ces heures s'appliquent à tous les prestataires par défaut."
+
+msgid "These hours override department and global hours for this provider."
+msgstr "Ces heures remplacent les heures du département et globales pour ce prestataire."
+
+msgid "These hours override the global hours for this department."
+msgstr "Ces heures remplacent les heures globales pour ce département."
+
+msgid "This Month"
+msgstr "Ce mois"
+
+msgid "This area is available in Pro version."
+msgstr "Cette zone est disponible dans la version Pro."
+
+msgid "This feature requires ERT Appointment Pro."
+msgstr "Cette fonctionnalité nécessite ERT Appointment Pro."
+
+msgid "This field is required."
+msgstr "Ce champ est obligatoire."
+
+msgid "This slot is no longer available. Please choose another."
+msgstr "Ce créneau n'est plus disponible. Veuillez en choisir un autre."
+
+msgid "This tab can be edited in Pro version."
+msgstr "Cet onglet peut être modifié dans la version Pro."
+
+msgid "Time"
+msgstr "Heure"
+
+msgid "Today's Appointments"
+msgstr "Rendez-vous d'aujourd'hui"
+
+msgid "Top Providers"
+msgstr "Meilleurs prestataires"
+
+msgid "Total Appointments"
+msgstr "Total des rendez-vous"
+
+msgid "Twilio Account SID"
+msgstr "Twilio Account SID"
+
+msgid "Twilio Auth Token"
+msgstr "Twilio Auth Token"
+
+msgid "Twilio From Number"
+msgstr "Twilio From Number"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "USD — US Dollar"
+msgstr "USD — Dollar américain"
+
+msgid "Undo Confirm"
+msgstr "Annuler la confirmation"
+
+msgid "Unit"
+msgstr "Unité"
+
+msgid "Untitled Field"
+msgstr "Champ sans titre"
+
+msgid "Upcoming"
+msgstr "À venir"
+
+msgid "Upcoming Appointments"
+msgstr "Prochains rendez-vous"
+
+msgid "Upgrade to Pro"
+msgstr "Passer à Pro"
+
+msgid "Use the placeholders above to personalise the message."
+msgstr "Utilisez les espaces réservés ci-dessus pour personnaliser le message."
+
+msgid "Waitlist Slot Available"
+msgstr "Créneau de liste d'attente disponible"
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "WhatsApp (Meta Cloud API)"
+msgstr "WhatsApp (Meta Cloud API)"
+
+msgid "WhatsApp Provider"
+msgstr "WhatsApp Provider"
+
+msgid "Working Hours"
+msgstr "Heures de Travail"
+
+msgid "You have no appointments."
+msgstr "Vous n'avez aucun rendez-vous."
+
+msgid "Your Details"
+msgstr "Vos coordonnées"
+
+msgid "Your appointment has been booked!"
+msgstr "Votre rendez-vous a été réservé !"
+
+msgid "Your appointment has been cancelled"
+msgstr "Votre rendez-vous a été annulé"
+
+msgid "Your appointment has been rescheduled – {{appointment_date}}"
+msgstr "Votre rendez-vous a été reporté – {{appointment_date}}"
+
+msgid "Your appointment is confirmed – {{appointment_date}}"
+msgstr "Votre rendez-vous est confirmé – {{appointment_date}}"
+
+msgid "Your booking request has been received"
+msgstr "Votre demande de réservation a été reçue"
+
+msgid "Zoom"
+msgstr "Rejoindre Zoom"
+
+msgid "log in"
+msgstr "se connecter"
+
+msgid "or"
+msgstr "ou"
+
+msgid "settings must be an object."
+msgstr "Les paramètres doivent être un objet."
+
+msgid "İyzico"
+msgstr "İyzico"
+
+msgid "İyzico API Key"
+msgstr "Clé API İyzico"
+
+msgid "İyzico Sandbox"
+msgstr "İyzico Sandbox"
+
+msgid "İyzico Secret Key"
+msgstr "Clé secrète İyzico"
