@@ -572,7 +572,7 @@ const scope = ref('global');
 const scopeId = ref(0);
 const departments = ref([]);
 const providers = ref([]);
-const buyProUrl   = window.ertaAdminData?.buyProUrl ?? 'https://www.ertyazilim.com/ert-appointment-pro/#buy';
+const buyProUrl   = window.ertaAdminData?.buyProUrl ?? 'https://www.ertyazilim.com/magaza/appointment-booking-pro';
 
 // Integration state
 const googleConnected  = ref(false);

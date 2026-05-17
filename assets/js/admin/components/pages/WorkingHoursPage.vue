@@ -194,7 +194,7 @@ import { useAdminApi } from '../../composables/useAdminApi.js';
 const api = useAdminApi();
 const t   = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
 const isPro = window.ertaAdminData?.isPro ?? false;
-const buyProUrl   = window.ertaAdminData?.buyProUrl ?? 'https://www.ertyazilim.com/ert-appointment-pro/#buy';
+const buyProUrl   = window.ertaAdminData?.buyProUrl ?? 'https://www.ertyazilim.com/magaza/appointment-booking-pro';
 
 // ── State ──────────────────────────────────────────────────────────────────
 const scope      = ref('global');

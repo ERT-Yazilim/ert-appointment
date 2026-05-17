@@ -55,7 +55,7 @@ import { ref, computed, defineAsyncComponent, markRaw } from 'vue';
 const props = defineProps({ page: { type: String, default: 'erta-dashboard' } });
 
 const isPro       = window.ertaAdminData?.isPro ?? false;
-const buyProUrl   = window.ertaAdminData?.buyProUrl ?? 'https://www.ertyazilim.com/ert-appointment-pro/#buy';
+const buyProUrl   = window.ertaAdminData?.buyProUrl ?? 'https://www.ertyazilim.com/magaza/appointment-booking-pro';
 const t           = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
 const currentPage = ref(props.page);
 

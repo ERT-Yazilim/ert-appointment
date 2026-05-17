@@ -152,7 +152,7 @@ final class Assets {
 		return array(
 			'restUrl'    => esc_url_raw( rest_url( 'erta/v1/' ) ),
 			'adminUrl'   => admin_url( 'admin.php' ),
-			'buyProUrl'  => 'https://www.ertyazilim.com/ert-appointment-pro/#buy',
+			'buyProUrl'  => 'https://www.ertyazilim.com/magaza/appointment-booking-pro',
 			'nonce'      => wp_create_nonce( 'wp_rest' ),
 			'dateFormat' => get_option( 'date_format', 'Y-m-d' ),
 			'timeFormat' => get_option( 'time_format', 'H:i' ),

@@ -3,7 +3,7 @@
  * Plugin Name:       Appointment Booking by ERT
  * Plugin URI:        https://www.ertyazilim.com/ert-appointment/
  * Description:       A powerful, extensible appointment booking system for WordPress. Manage working hours, custom forms and email notifications.
- * Version:           1.0.1
+ * Version:           1.0.3
  * Requires at least: 6.2
  * Requires PHP:      8.1
  * Author:            ERT
@@ -42,7 +42,7 @@ if (version_compare(get_bloginfo('version'), '6.2', '<')) {
 }
 
 // Plugin constants.
-define('ERTA_VERSION', '1.0.1');
+define('ERTA_VERSION', '1.0.3');
 define('ERTA_FILE', __FILE__);
 define('ERTA_PATH', plugin_dir_path(__FILE__));
 define('ERTA_URL', plugin_dir_url(__FILE__));
@@ -84,15 +84,6 @@ register_deactivation_hook(__FILE__, static function (): void {
     $installer->deactivate();
 });
 
-// Textdomain — init hook'unda yükle (WP 6.7+ gereksinimi).
-add_action('init', function (): void {
-	load_plugin_textdomain(
-		'ert-appointment',
-		false,
-		dirname(plugin_basename(__FILE__)) . '/languages'
-	);
-});
-
 // Boot the plugin.
 add_action('plugins_loaded', function (): void {
     \ERTAppointment\Plugin::getInstance(ERTA_FILE);
@@ -103,7 +94,7 @@ add_filter('plugin_action_links_' . ERTA_BASENAME, function (array $links): arra
         return $links;
     }
 
-    $buyProLink = '<a href="' . esc_url('https://www.ertyazilim.com/ert-appointment-pro/#buy') . '" target="_blank" rel="noopener noreferrer" style="font-weight:600;">'
+    $buyProLink = '<a href="' . esc_url('https://www.ertyazilim.com/magaza/appointment-booking-pro') . '" target="_blank" rel="noopener noreferrer" style="font-weight:600;">'
         . esc_html__('Buy PRO', 'ert-appointment')
         . '</a>';
 
@@ -117,7 +108,7 @@ add_filter('plugin_row_meta', function (array $meta, string $pluginFile): array 
         return $meta;
     }
 
-    $meta[] = '<a href="' . esc_url('https://www.ertyazilim.com/ert-appointment-pro/#buy') . '" target="_blank" rel="noopener noreferrer">'
+    $meta[] = '<a href="' . esc_url('https://www.ertyazilim.com/magaza/appointment-booking-pro') . '" target="_blank" rel="noopener noreferrer">'
         . esc_html__('Buy PRO', 'ert-appointment')
         . '</a>';
 

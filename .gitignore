@@ -35,6 +35,7 @@ dist/
 build/
 *.min.js
 *.min.css
+.build-cache/
 
 # Composer
 composer.lock
@@ -53,4 +54,3 @@ wp-content/plugins/*/
 # Virtual environments
 venv/
 repomix-output.xml
-.build-cache/*

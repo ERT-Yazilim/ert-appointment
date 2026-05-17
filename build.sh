@@ -134,11 +134,13 @@ EXCLUDES=(
     "*.map"
     "scripts"
     "docs"
+    ".build-cache"
     "test-results"
     "WPORG_PRECHECK.md"
     "repomix-output.xml"
     "repomix-output.md"
     "repomix-generator.php"
+    "repomix-generator.bat"
     "*.docx"
     "*.html"
 )
