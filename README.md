@@ -14,7 +14,23 @@ WordPress için randevu rezervasyon eklentisi. Bölümler (departmanlar), sağla
 
 ---
 
-## 1.0.1 Öne Çıkan Güncellemeler
+## Changelog
+
+### 1.0.4
+
+- Initial WordPress.org submission release
+- WordPress 7.0+ script loading compatibility improvements
+- Admin page module bootstrap error fixes
+
+### 1.0.3
+
+- Added licence management page inside the ERT Appointments dashboard
+- Added search widget above booking form (date/provider/department filtering)
+- Added booking mode settings and provider assignment modes for department flows
+- Expanded multilingual coverage and completed missing translation gaps
+- Fixed WordPress 6.7+ textdomain loading notice and SPA refresh/module loading issues
+
+### 1.0.1
 
 - Mode-bazlı booking akışı: `general`, `department_no_provider`, `department_with_provider`, `provider_only`
 - Form bazlı gönderim butonu metni override desteği (`Booking Button Text`)
@@ -22,6 +38,13 @@ WordPress için randevu rezervasyon eklentisi. Bölümler (departmanlar), sağla
 - Pro WhatsApp provider (Meta Cloud API) eklendi
 - Lite tarafta SMS/WhatsApp kanalları görünür fakat seçim/gönderim Pro ile aktif
 - WordPress.org release ve assets süreç dokümanları eklendi (`docs/wporg-*.md`)
+
+### 1.0.0
+
+- Initial public release
+- Smart slot generation with working hours, breaks, buffers, and booking windows
+- Drag-and-drop custom form builder with six field types
+- Full REST API, shortcode support, and multilingual translations
 
 ---
 
