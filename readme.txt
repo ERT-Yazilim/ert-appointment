@@ -2,8 +2,8 @@
 Contributors: ERT
 Tags: appointment, booking, scheduling, reservation, calendar
 Requires at least: 6.2
-Tested up to: 6.9
-Stable tag: 1.0.3
+Tested up to: 7.0
+Stable tag: 1.0.4
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -177,11 +177,11 @@ The plugin is not explicitly tested on WordPress multisite. Standard single-site
 = Where can I get support? =
 
 * Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/ert-appointment/)
-* Documentation: [ertyazilim.com/docs](https://www.ertyazilim.com/docs/)
+* Documentation: [ertyazilim.com/docs/ert-appointment](https://www.ertyazilim.com/docs/ert-appointment)
 
 == Screenshots ==
 
-1. **Booking widget — Step 1** Provider and time slot selection with calendar
+1. **Booking widget — Step 1** Time slot selection with calendar
 2. **Booking widget — Step 2** Customer details form and booking summary
 3. **Booking confirmed** Success screen with appointment details and manage link
 4. **Admin dashboard** Appointment list with status badges and quick-action buttons
@@ -192,6 +192,11 @@ The plugin is not explicitly tested on WordPress multisite. Standard single-site
 9. **Mobile booking** Fully responsive booking experience on a phone screen
 
 == Changelog ==
+
+= 1.0.4 — 2026-05-28 =
+* Updated admin/frontend script loading to match current WordPress script API behavior
+* Fixed WordPress 7.0+ warning: unsupported `type` key in script args
+* Fixed admin page runtime failure (`Cannot use import statement outside a module`) by enforcing module script output for plugin bundles
 
 = 1.0.3 — 2026-05-17 =
 * Added licence management page — Pro licence key activation directly inside the ERT Appointments dashboard
@@ -230,6 +235,9 @@ The plugin is not explicitly tested on WordPress multisite. Standard single-site
 * PHP 8.1+ with strict types, PSR-4 autoloading and PHPUnit test suite
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Improves WordPress 7.0+ compatibility for script loading and fixes admin page module bootstrap errors. No database migration required.
 
 = 1.0.3 =
 Adds search widget, booking mode settings, licence management dashboard and multilingual improvements. The department and provider management features are now part of the Pro add-on. No database migration required — simply update and activate.

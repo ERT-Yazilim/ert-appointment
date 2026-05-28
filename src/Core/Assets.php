@@ -45,12 +45,9 @@ final class Assets {
 			ERTA_VERSION
 		);
 
-		wp_enqueue_script(
+		$this->enqueueModuleScript(
 			'erta-frontend',
-			ERTA_URL . 'assets/dist/frontend.js',
-			array(),
-			ERTA_VERSION,
-			true
+			ERTA_URL . 'assets/dist/frontend.js'
 		);
 
 		wp_localize_script( 'erta-frontend', 'ertaData', $this->frontendConfig() );
@@ -75,54 +72,49 @@ final class Assets {
 			ERTA_VERSION
 		);
 
-		wp_enqueue_script(
+		$this->enqueueModuleScript(
 			'erta-admin',
-			ERTA_URL . 'assets/dist/admin.js',
-			array(),
-			ERTA_VERSION,
-			true
+			ERTA_URL . 'assets/dist/admin.js'
 		);
 
 		wp_localize_script( 'erta-admin', 'ertaAdminData', $this->adminConfig() );
+	}
 
-		// type="module" -- Vite ES module için zorunlu.
-		// WordPress standards compliance: use wp_register_script with proper attributes
-		wp_register_script(
-			'erta-admin-module',
-			ERTA_URL . 'assets/dist/admin.js',
+	/**
+	 * Enqueues a Vite bundle as a module script without using unsupported args keys.
+	 */
+	private function enqueueModuleScript( string $handle, string $src ): void {
+		wp_enqueue_script(
+			$handle,
+			$src,
 			array(),
 			ERTA_VERSION,
 			array(
-				'type' => 'module',
-				'strategy' => 'defer'
+				'in_footer' => true,
+				'strategy'  => 'defer',
 			)
 		);
-		wp_enqueue_script( 'erta-admin-module' );
+
+		wp_script_add_data( $handle, 'type', 'module' );
 	}
 
-	// -------------------------------------------------------------------------
-	// Filter
-	// -------------------------------------------------------------------------
 	/**
-	 * script_loader_tag filtresi ile Vite bundle'larını ES module olarak işaretler.
-	 *
-	 * @param string $tag    Orijinal script tag'i.
-	 * @param string $handle Script handle adı.
-	 * @param string $src    Script kaynak URL'si.
-	 *
-	 * @return string Düzenlenmiş script tag'i.
+	 * Safety net for environments where script data type is stripped or ignored.
 	 */
 	public function filterScriptTag( string $tag, string $handle, string $src ): string {
 		if ( $handle !== 'erta-admin' && $handle !== 'erta-frontend' ) {
 			return $tag;
 		}
 
-		// Zaten type attribute'u varsa module'a çevir.
-		if ( str_contains( $tag, 'type=' ) ) {
-			return (string) preg_replace( '/type=("|\')[^"\']+("|\')/', 'type="module"', $tag );
+		if ( str_contains( $tag, 'type="module"' ) || str_contains( $tag, "type='module'" ) ) {
+			return $tag;
 		}
 
-		// Aksi halde type="module" ekle.
+		if ( str_contains( $tag, 'type=' ) ) {
+			$updated = preg_replace( '/\stype=("|\')[^"\']*("|\')/', ' type="module"', $tag, 1 );
+			return is_string( $updated ) ? $updated : $tag;
+		}
+
 		return str_replace( '<script ', '<script type="module" ', $tag );
 	}
 
