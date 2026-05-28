@@ -237,7 +237,7 @@ The plugin is not explicitly tested on WordPress multisite. Standard single-site
 == Upgrade Notice ==
 
 = 1.0.4 =
-Improves WordPress 7.0+ compatibility for script loading and fixes admin page module bootstrap errors. No database migration required.
+Initial WordPress.org submission release. Includes WordPress 7.0+ script loading compatibility improvements and admin module bootstrap fixes.
 
 = 1.0.3 =
 Adds search widget, booking mode settings, licence management dashboard and multilingual improvements. The department and provider management features are now part of the Pro add-on. No database migration required — simply update and activate.
