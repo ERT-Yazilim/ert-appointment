@@ -6,6 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.0.4] — 2026-05-28
+
+### Changed
+- Script enqueue pipeline for admin and frontend bundles was aligned with current WordPress script API expectations.
+- ES module bundle loading now uses a unified helper path for both `erta-admin` and `erta-frontend` handles.
+
+### Fixed
+- WordPress 7.0+ warning for unsupported `wp_register_script()` args key (`type`) was removed.
+- Admin SPA bootstrap reliability improved by enforcing `type="module"` for plugin handles via script data + tag-level safety fallback.
+- `Cannot use import statement outside a module` runtime error on plugin admin pages was fixed.
+
+---
+
 ## [1.0.3] — 2026-05-17
 
 ### Added

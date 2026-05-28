@@ -1,7 +1,7 @@
 # ERT Appointment — WordPress.org Gönderim Kontrol Listesi
 
-**Sürüm:** 1.0.3
-**Tarih:** 2026-05-17
+**Sürüm:** 1.0.4
+**Tarih:** 2026-05-28
 **Plugin Adı:** Appointment Booking by ERT
 
 ---
@@ -14,12 +14,12 @@ Tüm kritik kontroller geçti. Plugin WordPress.org'a gönderime hazırdır.
 
 ---
 
-## 🔄 v1.0.3'e Güncellenen Kontroller
+## 🔄 v1.0.4'e Güncellenen Kontroller
 
 **Önceki taramadan farklılıklar:**
-- Sürüm 1.0.1 → **1.0.3** güncellendi
+- Sürüm 1.0.3 → **1.0.4** güncellendi
 - Debug kod kaldırıldı (fonksiyonlar, localStorage, console calls)
-- CHANGELOG.md v1.0.3 entry eklendi
+- CHANGELOG.md v1.0.4 entry eklendi
 - Build yeniden derlenmiş
 - Kontrol listesi tamamen güncellendi
 
@@ -29,12 +29,12 @@ Tüm kritik kontroller geçti. Plugin WordPress.org'a gönderime hazırdır.
 
 | Kaynak | Değer | Durum |
 |--------|-------|-------|
-| Plugin header (`Version`) | 1.0.3 | ✅ |
-| `ERTA_VERSION` constant | 1.0.3 | ✅ |
-| `readme.txt` (Stable tag) | 1.0.3 | ✅ |
-| `CHANGELOG.md` | v1.0.3 entry | ✅ |
+| Plugin header (`Version`) | 1.0.4 | ✅ |
+| `ERTA_VERSION` constant | 1.0.4 | ✅ |
+| `readme.txt` (Stable tag) | 1.0.4 | ✅ |
+| `CHANGELOG.md` | v1.0.4 entry | ✅ |
 | Plugin name | Appointment Booking by ERT | ✅ |
-| ZIP file: `dist/ert-appointment-v1.0.3.zip` | v1.0.3 | ✅ |
+| ZIP file: `dist/ert-appointment-v1.0.4.zip` | v1.0.4 | ✅ |
 
 ---
 
@@ -53,7 +53,7 @@ Tüm kritik kontroller geçti. Plugin WordPress.org'a gönderime hazırdır.
 ## ✅ Teknik Gereksinimler
 
 ### Zorunlu Kontroller
-- [x] Plugin header mevcut (`Version: 1.0.3`, `Requires at least: 6.2`, `Requires PHP: 8.1`, `Text Domain: ert-appointment`)
+- [x] Plugin header mevcut (`Version: 1.0.4`, `Requires at least: 6.2`, `Requires PHP: 8.1`, `Text Domain: ert-appointment`)
 - [x] `readme.txt` mevcut ve WordPress.org formatında
 - [x] Lisans: GPL v2 or later
 - [x] `uninstall.php` WP_UNINSTALL_PLUGIN kontrol ile başlıyor
@@ -76,7 +76,7 @@ Tüm kritik kontroller geçti. Plugin WordPress.org'a gönderime hazırdır.
 
 ## 📦 Paketleme
 
-- [x] ZIP dosyası: `dist/ert-appointment-v1.0.3.zip` (guncel)
+- [x] ZIP dosyası: `dist/ert-appointment-v1.0.4.zip` (guncel)
 - [x] `node_modules` dışlanmış
 - [x] `tests/`, `.git/`, `.venv/` dışlanmış
 - [x] Build config dışlanmış (`package.json`, `vite.config.js`, `build.sh`)
@@ -108,7 +108,7 @@ Tüm kritik kontroller geçti. Plugin WordPress.org'a gönderime hazırdır.
 |-------|---------|-------|
 | `ert-appointment.php` | Header tutarlılığı | ✅ |
 | `readme.txt` | Format ve sürüm | ✅ |
-| `CHANGELOG.md` | 1.0.3 entry | ✅ |
+| `CHANGELOG.md` | 1.0.4 entry | ✅ |
 | `uninstall.php` | Security | ✅ |
 | `src/**/*.php` | Code quality | ✅ |
 | `assets/js/**/*.js` | Debug cleanup | ✅ |
@@ -126,7 +126,7 @@ Tüm kritik kontroller geçti. Plugin WordPress.org'a gönderime hazırdır.
 - [x] readme.txt valid format
 - [x] Paketleme kontrolleri pass
 - [x] Build dosyaları güncellenmiş
-- [x] ZIP dosyası v1.0.3 hazır
+- [x] ZIP dosyası v1.0.4 hazır
 
 **Sonuç:** WordPress.org'a gönderime HAZIR ✅
 
@@ -142,15 +142,15 @@ Tüm kritik kontroller geçti. Plugin WordPress.org'a gönderime hazırdır.
 ## 📌 SVN Gönderim Adımları
 
 1. **docs/wporg-svn-publish.md** adımlarını takip et
-2. ZIP dosyası: `dist/ert-appointment-v1.0.3.zip`
-3. Trunk → tags/1.0.3 yapısı
+2. ZIP dosyası: `dist/ert-appointment-v1.0.4.zip`
+3. Trunk → tags/1.0.4 yapısı
 4. readme.txt ve changelog otomatik parse edilir
 
 ---
 
 ## 🔗 Bağlantılar & Notlar
 
-- **Plugin URI:** https://www.ertyazilim.com/ert-appointment/
+- **Plugin URI:** https://www.ertyazilim.com/magaza/wordpress-icin-randevu-rezervasyon-sistemi/
 - **Author:** ERT
 - **Pro Minimum Version:** 1.0.1
 - **WP Min:** 6.2+

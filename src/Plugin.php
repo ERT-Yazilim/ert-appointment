@@ -282,8 +282,6 @@ final class Plugin {
 
 		$hooks->add( 'wp_enqueue_scripts', array( $assets, 'enqueueFrontend' ) );
 		$hooks->add( 'admin_enqueue_scripts', array( $assets, 'enqueueAdmin' ) );
-
-		// Script tag'lerine type="module" ekle (Vite ES module output'u için).
 		$hooks->filter( 'script_loader_tag', array( $assets, 'filterScriptTag' ), 10, 3 );
 
 		// WP-Cron: send due reminders (24h and 1h before appointment).
