@@ -54,3 +54,5 @@ wp-content/plugins/*/
 # Virtual environments
 venv/
 repomix-output.xml
+WPORG_PRECHECK.md
+docs/wporg-release-checklist.md
