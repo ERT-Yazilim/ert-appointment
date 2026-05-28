@@ -49,10 +49,8 @@ wp-content/plugins/*/
 !wp-content/plugins/ert-appointment/
 
 # Documentation
-# docs/
+docs/
 
 # Virtual environments
 venv/
 repomix-output.xml
-WPORG_PRECHECK.md
-docs/wporg-release-checklist.md
