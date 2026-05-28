@@ -54,3 +54,6 @@ docs/
 # Virtual environments
 venv/
 repomix-output.xml
+.cursorrules
+repomix-generator.bat
+repomix-generator.php
