@@ -25,6 +25,7 @@ WordPress için randevu rezervasyon eklentisi. Bölümler (departmanlar), sağla
 - Fixed payments header date filters collapsing into a narrow stacked layout
 - Restored Pro licence page navigation and rendering inside the admin SPA
 - Settings integration cards now use the available page width and flow into responsive multi-column layouts
+- Resolved Plugin Checker admin-script compliance issues by removing manual footer script output and relying on enqueued module scripts
 - WordPress 7.0+ script loading compatibility improvements
 - Admin page module bootstrap error fixes
 

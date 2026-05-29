@@ -89,6 +89,26 @@ add_action('plugins_loaded', function (): void {
     \ERTAppointment\Plugin::getInstance(ERTA_FILE);
 }, 0);
 
+// Final fallback: keep Vite bundles as ES modules even if other filters alter tags later.
+add_filter('script_loader_tag', static function (string $tag, string $handle, string $src): string {
+    $moduleHandles = array('erta-admin', 'erta-frontend', 'erta-pro-admin', 'erta-admin-module');
+
+    if (!in_array($handle, $moduleHandles, true)) {
+        return $tag;
+    }
+
+    if (str_contains($tag, 'type="module"') || str_contains($tag, "type='module'")) {
+        return $tag;
+    }
+
+    if (str_contains($tag, 'type=')) {
+        $updated = preg_replace('/\stype=("|\')[^"\']*("|\')/', ' type="module"', $tag, 1);
+        return is_string($updated) ? $updated : $tag;
+    }
+
+    return str_replace('<script ', '<script type="module" ', $tag);
+}, 99999, 3);
+
 add_filter('plugin_action_links_' . ERTA_BASENAME, function (array $links): array {
     if (apply_filters('erta_is_pro_active', false)) {
         return $links;

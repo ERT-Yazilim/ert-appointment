@@ -24,6 +24,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - WordPress 7.0+ warning for unsupported `wp_register_script()` args key (`type`) was removed.
 - Admin SPA bootstrap reliability improved by enforcing `type="module"` for plugin handles via script data + tag-level safety fallback.
 - `Cannot use import statement outside a module` runtime error on plugin admin pages was fixed.
+- License page feedback messages (e.g. activation failures) now render as styled alert boxes instead of plain text lines.
+- Plugin Checker admin-script compliance errors were resolved by removing manual `admin_footer` script output and keeping admin bundle loading in `wp_enqueue_script()` flow.
 - Reports screen now surfaces API errors instead of silently showing empty data states.
 - Reports header PRO badge visibility was corrected for Pro-active environments.
 - Payments header date filters no longer collapse into a narrow stacked layout on wide screens.

@@ -14,7 +14,13 @@
       </div>
 
       <!-- Mesaj -->
-      <div v-if="message" :class="['erta-notice', `erta-notice--${message.type}`]">
+      <div
+        v-if="message"
+        :class="[
+          'erta-alert',
+          message.type === 'error' ? 'erta-alert--error' : (message.type === 'success' ? 'erta-alert--success' : 'erta-alert--info')
+        ]"
+      >
         {{ message.text }}
       </div>
 
@@ -77,6 +83,15 @@
           <div class="erta-license-col">
             <h3>{{ t('haveKey') }}</h3>
             <p class="description">{{ t('haveKeyDesc') }}</p>
+            <input
+              v-model="customerEmail"
+              type="email"
+              class="regular-text"
+              placeholder="you@example.com"
+              style="width:100%;margin-bottom:10px;"
+              autocomplete="email"
+              spellcheck="false"
+            />
             <input
               v-model="licenseKey"
               type="text"
@@ -161,6 +176,7 @@ const t = (k) => strings[k] ?? k;
 const loading    = ref(true);
 const saving     = ref(false);
 const licenseKey = ref('');
+const customerEmail = ref('');
 const message    = ref(null);
 const status     = ref({
   is_valid:     false,
@@ -210,9 +226,11 @@ async function activate() {
   try {
     const res = await api('license/activate', 'POST', {
       license_key: licenseKey.value.trim(),
+      customer_email: customerEmail.value.trim(),
     });
     message.value = { type: 'success', text: res.message };
     licenseKey.value = '';
+    customerEmail.value = '';
     await loadStatus();
   } catch (e) {
     message.value = { type: 'error', text: e.message };

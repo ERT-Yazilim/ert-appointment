@@ -70,8 +70,6 @@ final class Assets {
 			return;
 		}
 
-		$admin_js_url = esc_url( ERTA_URL . 'assets/dist/admin.js?ver=' . ERTA_VERSION );
-
 		wp_enqueue_style(
 			'erta-admin',
 			ERTA_URL . 'assets/css/admin.css',
@@ -79,45 +77,55 @@ final class Assets {
 			ERTA_VERSION
 		);
 
-		$this->enqueueModuleScript(
-			'erta-admin',
-			ERTA_URL . 'assets/dist/admin.js'
-		);
+		$this->enqueueAdminLoaderScript();
 
 		wp_localize_script( 'erta-admin', 'ertaAdminData', $this->adminConfig() );
+	}
 
-		add_action( 'admin_footer', static function () use ( $admin_js_url ): void {
-			echo '<script type="module" src="' . $admin_js_url . '"></script>' . "\n";
-		} );
+	/**
+	 * Enqueues an admin loader script that dynamically imports the Vite module.
+	 * This avoids environments that strip type="module" from script tags.
+	 */
+	private function enqueueAdminLoaderScript(): void {
+		wp_register_script(
+			'erta-admin',
+			ERTA_URL . 'assets/js/admin-loader.js',
+			array(),
+			ERTA_VERSION,
+			true
+		);
+
+		wp_enqueue_script( 'erta-admin' );
+
+		$moduleUrl = esc_url_raw( ERTA_URL . 'assets/dist/admin.js?ver=' . ERTA_VERSION );
+		wp_add_inline_script(
+			'erta-admin',
+			'window.ertaAdminModuleUrl = ' . wp_json_encode( $moduleUrl ) . ';',
+			'before'
+		);
 	}
 
 	/**
 	 * Enqueues a Vite bundle as a module script without using unsupported args keys.
 	 */
 	private function enqueueModuleScript( string $handle, string $src ): void {
-		wp_enqueue_script(
+		wp_register_script(
 			$handle,
 			$src,
 			array(),
 			ERTA_VERSION,
-			array(
-				'in_footer' => true,
-				'strategy'  => 'defer',
-			)
+			true
 		);
 
 		wp_script_add_data( $handle, 'type', 'module' );
+		wp_enqueue_script( $handle );
 	}
 
 	/**
 	 * Safety net for environments where script data type is stripped or ignored.
 	 */
 	public function filterScriptTag( string $tag, string $handle, string $src ): string {
-		if ( $handle === 'erta-admin' ) {
-			return '';
-		}
-
-		if ( $handle !== 'erta-frontend' ) {
+		if ( ! in_array( $handle, array( 'erta-admin', 'erta-frontend', 'erta-pro-admin', 'erta-admin-module' ), true ) ) {
 			return $tag;
 		}
 

@@ -283,6 +283,8 @@ final class Plugin {
 		$hooks->add( 'wp_enqueue_scripts', array( $assets, 'enqueueFrontend' ) );
 		$hooks->add( 'admin_enqueue_scripts', array( $assets, 'enqueueAdmin' ) );
 		$hooks->filter( 'script_loader_tag', array( $assets, 'filterScriptTag' ), 10, 3 );
+		// Run again at very high priority so late filters cannot downgrade module scripts.
+		$hooks->filter( 'script_loader_tag', array( $assets, 'filterScriptTag' ), 9999, 3 );
 
 		// WP-Cron: send due reminders (24h and 1h before appointment).
 		$hooks->add( 'erta_send_reminders', function (): void {
