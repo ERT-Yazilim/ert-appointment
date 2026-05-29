@@ -17,8 +17,8 @@
         <option value="">{{ t('allDepartments') }}</option>
         <option v-for="d in departments" :key="d.id" :value="d.id">{{ d.name }}</option>
       </select>
-      <input class="erta-input" type="date" v-model="filters.date_from" @change="load" />
-      <input class="erta-input" type="date" v-model="filters.date_to"   @change="load" />
+      <input class="erta-input" type="date" :lang="dateInputLang" v-model="filters.date_from" @change="load" />
+      <input class="erta-input" type="date" :lang="dateInputLang" v-model="filters.date_to"   @change="load" />
     </div>
 
     <div v-if="loading" class="erta-loading"><span class="erta-spinner"></span></div>
@@ -126,6 +126,7 @@ import { useAdminApi } from '../../composables/useAdminApi.js';
 
 const api = useAdminApi();
 const t   = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
+const dateInputLang = window.ertaAdminData?.dateInputLang || window.ertaAdminData?.locale || undefined;
 const isPro = window.ertaAdminData?.isPro ?? false;
 
 const loading      = ref(true);

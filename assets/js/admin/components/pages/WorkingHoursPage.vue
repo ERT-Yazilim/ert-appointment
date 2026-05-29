@@ -152,6 +152,7 @@
             <div class="erta-special-card__row">
               <input
                 type="date"
+                :lang="dateInputLang"
                 class="erta-input erta-input--date"
                 v-model="sd.date"
               />
@@ -193,6 +194,7 @@ import { useAdminApi } from '../../composables/useAdminApi.js';
 
 const api = useAdminApi();
 const t   = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
+const dateInputLang = window.ertaAdminData?.dateInputLang || window.ertaAdminData?.locale || undefined;
 const isPro = window.ertaAdminData?.isPro ?? false;
 const buyProUrl   = window.ertaAdminData?.buyProUrl ?? 'https://www.ertyazilim.com/magaza/appointment-booking-pro';
 

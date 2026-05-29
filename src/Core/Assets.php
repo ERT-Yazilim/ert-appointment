@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Core;
 
+use ERTAppointment\Settings\SettingsManager;
+
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 /**
@@ -13,6 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * Admin: Separate Vue admin panel bundle.
  */
 final class Assets {
+	public function __construct(
+		private readonly SettingsManager $settings
+	) {}
 
 	// -------------------------------------------------------------------------
 	// Frontend
@@ -65,6 +70,8 @@ final class Assets {
 			return;
 		}
 
+		$admin_js_url = esc_url( ERTA_URL . 'assets/dist/admin.js?ver=' . ERTA_VERSION );
+
 		wp_enqueue_style(
 			'erta-admin',
 			ERTA_URL . 'assets/css/admin.css',
@@ -78,6 +85,10 @@ final class Assets {
 		);
 
 		wp_localize_script( 'erta-admin', 'ertaAdminData', $this->adminConfig() );
+
+		add_action( 'admin_footer', static function () use ( $admin_js_url ): void {
+			echo '<script type="module" src="' . $admin_js_url . '"></script>' . "\n";
+		} );
 	}
 
 	/**
@@ -102,7 +113,11 @@ final class Assets {
 	 * Safety net for environments where script data type is stripped or ignored.
 	 */
 	public function filterScriptTag( string $tag, string $handle, string $src ): string {
-		if ( $handle !== 'erta-admin' && $handle !== 'erta-frontend' ) {
+		if ( $handle === 'erta-admin' ) {
+			return '';
+		}
+
+		if ( $handle !== 'erta-frontend' ) {
 			return $tag;
 		}
 
@@ -132,6 +147,7 @@ final class Assets {
 			'siteUrl'    => get_site_url(),
 			'dateFormat' => get_option( 'date_format', 'Y-m-d' ),
 			'timeFormat' => get_option( 'time_format', 'H:i' ),
+			'dateInputLang' => $this->resolveDateInputLang(),
 			'locale'     => determine_locale(),
 			'i18n'       => $this->frontendI18n(),
 		);
@@ -148,10 +164,35 @@ final class Assets {
 			'nonce'      => wp_create_nonce( 'wp_rest' ),
 			'dateFormat' => get_option( 'date_format', 'Y-m-d' ),
 			'timeFormat' => get_option( 'time_format', 'H:i' ),
+			'dateInputLang' => $this->resolveDateInputLang(),
 			'locale'     => determine_locale(),
 			'isPro'      => $this->isProActive(),
 			'i18n'       => $this->adminI18n(),
 		);
+	}
+
+	private function resolveDateInputLang(): string {
+		$mode = sanitize_key( (string) $this->settings->getGlobal( 'date_input_format_mode', 'auto' ) );
+
+		if ( $mode === 'dmy' ) {
+			return 'en-GB';
+		}
+
+		if ( $mode === 'mdy' ) {
+			return 'en-US';
+		}
+
+		if ( $mode === 'ymd' ) {
+			return 'sv-SE';
+		}
+
+		$locale = str_replace( '_', '-', determine_locale() );
+
+		if ( $locale === '' ) {
+			return 'en-US';
+		}
+
+		return $locale;
 	}
 
 	// -------------------------------------------------------------------------
@@ -340,6 +381,12 @@ final class Assets {
 			'currencyGBP'             => __( 'GBP — Pound', 'ert-appointment' ),
 			'bookingStartDate'        => __( 'Booking Start Date', 'ert-appointment' ),
 			'bookingEndDate'          => __( 'Booking End Date', 'ert-appointment' ),
+			'dateInputFormat'         => __( 'Date Input Format', 'ert-appointment' ),
+			'dateInputFormatAuto'     => __( 'Auto (follow site language)', 'ert-appointment' ),
+			'dateInputFormatDmy'      => __( 'Day / Month / Year', 'ert-appointment' ),
+			'dateInputFormatMdy'      => __( 'Month / Day / Year', 'ert-appointment' ),
+			'dateInputFormatYmd'      => __( 'Year / Month / Day', 'ert-appointment' ),
+			'dateInputFormatHint'     => __( 'Controls how date pickers are shown in admin and booking search filters.', 'ert-appointment' ),
 			'arrivalReminder'         => __( 'Arrival Reminder', 'ert-appointment' ),
 			'appointmentLocation'     => __( 'Appointment Location', 'ert-appointment' ),
 			'bookingFormIntro'        => __( 'Booking Form Intro', 'ert-appointment' ),

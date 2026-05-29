@@ -41,6 +41,7 @@ final class SettingsApiController {
 		'arrival_buffer',
 		'booking_start_date',
 		'booking_end_date',
+		'date_input_format_mode',
 		'show_arrival_reminder',
 		'booking_mode',
 		'dept_provider_assignment_mode',

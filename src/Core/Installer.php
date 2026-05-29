@@ -569,6 +569,7 @@ final class Installer {
 			'currency'                 => 'USD',
 			'currency_symbol'          => '$',
 			'date_format'              => 'Y-m-d',
+			'date_input_format_mode'   => 'auto',
 			'time_format'              => 'H:i',
 			'remove_data_on_uninstall' => false,
 		);

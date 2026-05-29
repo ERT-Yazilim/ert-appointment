@@ -180,11 +180,21 @@
         </div>
         <div class="erta-form-row">
           <label>{{ t('bookingStartDate') }}</label>
-          <input class="erta-input" type="date" v-model="form.booking_start_date" />
+          <input class="erta-input" type="date" :lang="dateInputLang" v-model="form.booking_start_date" />
         </div>
         <div class="erta-form-row">
           <label>{{ t('bookingEndDate') }}</label>
-          <input class="erta-input" type="date" v-model="form.booking_end_date" />
+          <input class="erta-input" type="date" :lang="dateInputLang" v-model="form.booking_end_date" />
+        </div>
+        <div class="erta-form-row">
+          <label>{{ t('dateInputFormat') }}</label>
+          <select class="erta-input" v-model="form.date_input_format_mode">
+            <option value="auto">{{ t('dateInputFormatAuto') }}</option>
+            <option value="dmy">{{ t('dateInputFormatDmy') }}</option>
+            <option value="mdy">{{ t('dateInputFormatMdy') }}</option>
+            <option value="ymd">{{ t('dateInputFormatYmd') }}</option>
+          </select>
+          <span class="erta-form-hint">{{ t('dateInputFormatHint') }}</span>
         </div>
         <div class="erta-form-row">
           <label>{{ t('arrivalReminder') }}</label>
@@ -582,6 +592,7 @@ const zoomTestResult   = ref(null);  // null | 'ok' | 'fail'
 const restUrl          = window.ertaAdminData?.restUrl ?? '/wp-json/erta/v1/';
 const nonce            = window.ertaAdminData?.nonce   ?? '';
 const isPro            = Boolean(window.ertaAdminData?.isPro);
+const dateInputLang    = window.ertaAdminData?.dateInputLang || window.ertaAdminData?.locale || undefined;
 const bookingModeHints = {
   provider_only:            t('bookingModeProviderHint'),
   general:                  t('bookingModeGeneralHint'),
@@ -642,6 +653,7 @@ const defaultForm = {
   whatsapp_api_version: 'v21.0',
   booking_start_date: '',
   booking_end_date: '',
+  date_input_format_mode: 'auto',
   arrival_buffer: 0,
   booking_mode: 'department_with_provider',
   show_arrival_reminder: false,

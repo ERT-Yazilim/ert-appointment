@@ -182,7 +182,7 @@ final class Plugin {
 
 		$this->container->singleton(
 			Assets::class,
-			fn() => new Assets()
+			fn( Container $c ) => new Assets( $c->make( SettingsManager::class ) )
 		);
 
 		$this->container->singleton(

@@ -42,6 +42,7 @@
         <input
           class="erta-input erta-input--compact"
           type="date"
+          :lang="dateInputLang"
           v-model="filterDate"
           :min="todayStr"
           @change="loadSlots"
@@ -112,6 +113,7 @@ const emit = defineEmits([
 
 const api     = useApi();
 const t       = (k) => window.ertaData?.i18n?.[k] ?? k;
+const dateInputLang = window.ertaData?.dateInputLang || window.ertaData?.locale || undefined;
 
 const filterDeptId     = ref(null);
 const filterProviderId = ref(null);
