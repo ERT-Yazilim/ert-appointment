@@ -2,7 +2,7 @@
 <template>
   <div class="erta-page">
     <div class="erta-page-header">
-      <h1 class="erta-page-title">{{ t('reports') }} <span class="erta-pro-badge">PRO</span></h1>
+      <h1 class="erta-page-title">{{ t('reports') }} <span v-if="!isPro" class="erta-pro-badge">PRO</span></h1>
     </div>
     <div v-if="!isPro" class="erta-pro-upgrade-card">
       <h3>{{ t('proFeature') }}</h3>
@@ -11,11 +11,12 @@
     </div>
     <template v-else>
       <div style="display:flex;gap:12px;margin-bottom:20px;align-items:center">
-        <input class="erta-input" type="date" v-model="from" style="width:160px" />
+        <input class="erta-input" type="date" :lang="dateInputLang" v-model="from" style="width:160px" />
         <span>—</span>
-        <input class="erta-input" type="date" v-model="to" style="width:160px" />
+        <input class="erta-input" type="date" :lang="dateInputLang" v-model="to" style="width:160px" />
         <button class="erta-btn erta-btn--primary" @click="load">{{ t('apply') }}</button>
       </div>
+      <div v-if="error" class="erta-alert erta-alert--error" style="margin-bottom:12px">{{ error }}</div>
       <div v-if="loading" class="erta-loading"><span class="erta-spinner"></span></div>
       <template v-else-if="report">
         <div class="erta-stats-grid">
@@ -43,15 +44,24 @@
 import { ref, onMounted } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
 const api = useAdminApi(); const t = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
+const dateInputLang = window.ertaAdminData?.dateInputLang || window.ertaAdminData?.locale || undefined;
 const isPro = window.ertaAdminData?.isPro ?? false;
 const currency = window.ertaAdminData?.currency ?? 'TRY';
 const loading = ref(false); const report = ref(null);
+const error = ref('');
 const from = ref(new Date(new Date().setDate(1)).toISOString().slice(0,10));
 const to   = ref(new Date().toISOString().slice(0,10));
 onMounted(() => { if (isPro) load(); });
 async function load() {
+  error.value = '';
   loading.value = true;
-  const { data } = await api.getReports({ from: from.value, to: to.value });
-  report.value = data; loading.value = false;
+  const { data, error: apiError } = await api.getReports({ from: from.value, to: to.value });
+  if (apiError) {
+    report.value = null;
+    error.value = apiError;
+  } else {
+    report.value = data;
+  }
+  loading.value = false;
 }
 </script>

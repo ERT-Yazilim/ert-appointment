@@ -14,6 +14,7 @@
         <input
           class="erta-input"
           type="date"
+          :lang="dateInputLang"
           v-model="from"
           @change="load"
         />
@@ -21,6 +22,7 @@
         <input
           class="erta-input"
           type="date"
+          :lang="dateInputLang"
           v-model="to"
           @change="load"
         />
@@ -105,6 +107,7 @@ import { useAdminApi } from '../../composables/useAdminApi.js';
 
 const api     = useAdminApi();
 const t       = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
+const dateInputLang = window.ertaAdminData?.dateInputLang || window.ertaAdminData?.locale || undefined;
 const fmt     = window.ertaAdminData?.dateFormat ?? 'Y-m-d';
 const currency = window.ertaAdminData?.currency ?? 'TRY';
 
