@@ -54,7 +54,11 @@ repomix-output.xml
 .cursorrules
 repomix-generator.bat
 repomix-generator.php
-build.sh
+
+# Local build/deploy helper scripts
+build*.sh
+build*.bat
+deploy*.bat
 
 # Virtual environments
 venv/
