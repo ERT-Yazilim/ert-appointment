@@ -343,6 +343,8 @@
         <div v-if="!isPro" class="erta-alert erta-alert--info">{{ t('proOnlyArea') }}</div>
         <fieldset :disabled="!isPro" class="erta-fieldset-reset" :class="{ 'erta-pro-gate': !isPro }">
 
+        <div class="erta-integrations-grid">
+
         <!-- ── Google Calendar ──────────────────────────────────────────── -->
         <div class="erta-integration-card">
           <div class="erta-integration-card__header">
@@ -563,6 +565,8 @@
               <code class="erta-code-block">{{ restUrl }}payment/webhook/paytr</code>
             </div>
           </div>
+        </div>
+
         </div>
 
         </fieldset>

@@ -55,6 +55,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
   margin-bottom: 24px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--erta-gray-200);
@@ -62,8 +64,39 @@
 
 .erta-page-title { font-size: 1.4rem; font-weight: 700; color: var(--erta-gray-800); margin: 0; }
 
+.erta-page-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-left: auto;
+  justify-content: flex-end;
+}
+
+.erta-page-actions > * {
+  flex: 0 0 auto;
+}
+
+.erta-page-actions .erta-input {
+  width: 170px;
+  min-width: 170px;
+}
+
+.erta-date-sep {
+  color: var(--erta-gray-500);
+  font-weight: 600;
+}
+
 /* ── Stats cards (dashboard) ─────────────────────────────────────────────── */
 .erta-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+/* Payments page uses .erta-stat-grid class name. Keep both for compatibility. */
+.erta-stat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 16px;
@@ -841,12 +874,18 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
 .erta-badge--scope { background: #e0e7ff; color: #3730a3; }
 
 /* ── Integration Cards ───────────────────────────────────────────────────── */
+.erta-integrations-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
 .erta-integration-card {
   border: 1.5px solid var(--erta-gray-200);
   border-radius: var(--erta-radius);
-  margin-bottom: 20px;
   overflow: hidden;
   background: #fff;
+  height: 100%;
 }
 
 .erta-integration-card__header {
@@ -889,6 +928,18 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
 
 .erta-integration-ok  { font-size: .85rem; color: var(--erta-success); font-weight: 500; }
 .erta-integration-err { font-size: .85rem; color: var(--erta-danger);  font-weight: 500; }
+
+@media (min-width: 1100px) {
+  .erta-integrations-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1600px) {
+  .erta-integrations-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 
 .erta-code-block {
   display: inline-block;

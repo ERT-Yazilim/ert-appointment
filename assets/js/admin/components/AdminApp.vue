@@ -74,7 +74,10 @@ const coreNavItems = [
   // The entry is included here so clicking "erta-payments" in the WP admin
   // sidebar (added by ProPlugin::registerAdminPages) renders the correct Vue
   // component rather than falling back to the Dashboard.
-  ...(isPro ? [{ page: 'erta-payments', icon: '💳', label: t('payments') }] : []),
+  ...(isPro ? [
+    { page: 'erta-payments', icon: '💳', label: t('payments') },
+    { page: 'erta-license', icon: '🔑', label: t('license') },
+  ] : []),
 ];
 
 // ── Pro page injection ──────────────────────────────────────────────────────
@@ -103,7 +106,7 @@ const pages = {
 
 // Pro komponentlerini merge et.
 for (const p of proPages) {
-  if (!pages[p.page] && p.component) {
+  if (p.component) {
     pages[p.page] = markRaw(p.component);
   }
 }
