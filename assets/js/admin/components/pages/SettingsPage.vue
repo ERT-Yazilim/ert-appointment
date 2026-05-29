@@ -180,11 +180,21 @@
         </div>
         <div class="erta-form-row">
           <label>{{ t('bookingStartDate') }}</label>
-          <input class="erta-input" type="date" :lang="dateInputLang" v-model="form.booking_start_date" />
+          <DateField
+            v-model="form.booking_start_date"
+            :mode="form.date_input_format_mode || dateInputFormatMode"
+            :locale="adminLocale"
+            input-class="erta-input"
+          />
         </div>
         <div class="erta-form-row">
           <label>{{ t('bookingEndDate') }}</label>
-          <input class="erta-input" type="date" :lang="dateInputLang" v-model="form.booking_end_date" />
+          <DateField
+            v-model="form.booking_end_date"
+            :mode="form.date_input_format_mode || dateInputFormatMode"
+            :locale="adminLocale"
+            input-class="erta-input"
+          />
         </div>
         <div class="erta-form-row">
           <label>{{ t('dateInputFormat') }}</label>
@@ -566,6 +576,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
+import DateField from '../common/DateField.vue';
 
 const api       = useAdminApi();
 const t         = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
@@ -592,7 +603,8 @@ const zoomTestResult   = ref(null);  // null | 'ok' | 'fail'
 const restUrl          = window.ertaAdminData?.restUrl ?? '/wp-json/erta/v1/';
 const nonce            = window.ertaAdminData?.nonce   ?? '';
 const isPro            = Boolean(window.ertaAdminData?.isPro);
-const dateInputLang    = window.ertaAdminData?.dateInputLang || window.ertaAdminData?.locale || undefined;
+const dateInputFormatMode = window.ertaAdminData?.dateInputFormatMode || 'auto';
+const adminLocale      = window.ertaAdminData?.locale || 'en-US';
 const bookingModeHints = {
   provider_only:            t('bookingModeProviderHint'),
   general:                  t('bookingModeGeneralHint'),

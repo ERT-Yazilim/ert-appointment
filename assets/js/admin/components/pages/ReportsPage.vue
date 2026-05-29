@@ -11,9 +11,9 @@
     </div>
     <template v-else>
       <div style="display:flex;gap:12px;margin-bottom:20px;align-items:center">
-        <input class="erta-input" type="date" :lang="dateInputLang" v-model="from" style="width:160px" />
+        <DateField v-model="from" :mode="dateInputFormatMode" :locale="adminLocale" input-class="erta-input" />
         <span>—</span>
-        <input class="erta-input" type="date" :lang="dateInputLang" v-model="to" style="width:160px" />
+        <DateField v-model="to" :mode="dateInputFormatMode" :locale="adminLocale" input-class="erta-input" />
         <button class="erta-btn erta-btn--primary" @click="load">{{ t('apply') }}</button>
       </div>
       <div v-if="error" class="erta-alert erta-alert--error" style="margin-bottom:12px">{{ error }}</div>
@@ -43,8 +43,10 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
+import DateField from '../common/DateField.vue';
 const api = useAdminApi(); const t = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
-const dateInputLang = window.ertaAdminData?.dateInputLang || window.ertaAdminData?.locale || undefined;
+const dateInputFormatMode = window.ertaAdminData?.dateInputFormatMode || 'auto';
+const adminLocale = window.ertaAdminData?.locale || 'en-US';
 const isPro = window.ertaAdminData?.isPro ?? false;
 const currency = window.ertaAdminData?.currency ?? 'TRY';
 const loading = ref(false); const report = ref(null);

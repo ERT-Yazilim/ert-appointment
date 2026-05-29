@@ -11,19 +11,19 @@
     <div class="erta-page-header">
       <h1 class="erta-page-title">{{ t('payments') }}</h1>
       <div class="erta-page-actions">
-        <input
-          class="erta-input"
-          type="date"
-          :lang="dateInputLang"
+        <DateField
           v-model="from"
+          :mode="dateInputFormatMode"
+          :locale="adminLocale"
+          input-class="erta-input"
           @change="load"
         />
         <span class="erta-date-sep">—</span>
-        <input
-          class="erta-input"
-          type="date"
-          :lang="dateInputLang"
+        <DateField
           v-model="to"
+          :mode="dateInputFormatMode"
+          :locale="adminLocale"
+          input-class="erta-input"
           @change="load"
         />
       </div>
@@ -104,10 +104,12 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
+import DateField from '../common/DateField.vue';
 
 const api     = useAdminApi();
 const t       = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
-const dateInputLang = window.ertaAdminData?.dateInputLang || window.ertaAdminData?.locale || undefined;
+const dateInputFormatMode = window.ertaAdminData?.dateInputFormatMode || 'auto';
+const adminLocale = window.ertaAdminData?.locale || 'en-US';
 const fmt     = window.ertaAdminData?.dateFormat ?? 'Y-m-d';
 const currency = window.ertaAdminData?.currency ?? 'TRY';
 

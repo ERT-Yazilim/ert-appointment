@@ -150,11 +150,11 @@
             class="erta-special-card"
           >
             <div class="erta-special-card__row">
-              <input
-                type="date"
-                :lang="dateInputLang"
-                class="erta-input erta-input--date"
+              <DateField
                 v-model="sd.date"
+                :mode="dateInputFormatMode"
+                :locale="adminLocale"
+                input-class="erta-input erta-input--date"
               />
               <input
                 class="erta-input"
@@ -191,10 +191,12 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
+import DateField from '../common/DateField.vue';
 
 const api = useAdminApi();
 const t   = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
-const dateInputLang = window.ertaAdminData?.dateInputLang || window.ertaAdminData?.locale || undefined;
+const dateInputFormatMode = window.ertaAdminData?.dateInputFormatMode || 'auto';
+const adminLocale = window.ertaAdminData?.locale || 'en-US';
 const isPro = window.ertaAdminData?.isPro ?? false;
 const buyProUrl   = window.ertaAdminData?.buyProUrl ?? 'https://www.ertyazilim.com/magaza/appointment-booking-pro';
 

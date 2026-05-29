@@ -147,6 +147,7 @@ final class Assets {
 			'siteUrl'    => get_site_url(),
 			'dateFormat' => get_option( 'date_format', 'Y-m-d' ),
 			'timeFormat' => get_option( 'time_format', 'H:i' ),
+			'dateInputFormatMode' => $this->resolveDateInputFormatMode(),
 			'dateInputLang' => $this->resolveDateInputLang(),
 			'locale'     => determine_locale(),
 			'i18n'       => $this->frontendI18n(),
@@ -164,6 +165,7 @@ final class Assets {
 			'nonce'      => wp_create_nonce( 'wp_rest' ),
 			'dateFormat' => get_option( 'date_format', 'Y-m-d' ),
 			'timeFormat' => get_option( 'time_format', 'H:i' ),
+			'dateInputFormatMode' => $this->resolveDateInputFormatMode(),
 			'dateInputLang' => $this->resolveDateInputLang(),
 			'locale'     => determine_locale(),
 			'isPro'      => $this->isProActive(),
@@ -171,8 +173,18 @@ final class Assets {
 		);
 	}
 
-	private function resolveDateInputLang(): string {
+	private function resolveDateInputFormatMode(): string {
 		$mode = sanitize_key( (string) $this->settings->getGlobal( 'date_input_format_mode', 'auto' ) );
+
+		if ( in_array( $mode, array( 'auto', 'dmy', 'mdy', 'ymd' ), true ) ) {
+			return $mode;
+		}
+
+		return 'auto';
+	}
+
+	private function resolveDateInputLang(): string {
+		$mode = $this->resolveDateInputFormatMode();
 
 		if ( $mode === 'dmy' ) {
 			return 'en-GB';
