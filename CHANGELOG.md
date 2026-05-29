@@ -6,16 +6,29 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.0.4] — 2026-05-28
+## [1.0.4] — 2026-05-29
+
+### Added
+- New shared setting: **Date Input Format** in Settings → General.
+- Date input format modes: `auto` (follow site language), `dmy`, `mdy`, `ymd`.
+- Locale-aware `dateInputLang` config is now exposed to both admin (`ertaAdminData`) and frontend (`ertaData`) bundles.
 
 ### Changed
 - Script enqueue pipeline for admin and frontend bundles was aligned with current WordPress script API expectations.
 - ES module bundle loading now uses a unified helper path for both `erta-admin` and `erta-frontend` handles.
+- All date inputs now consume shared locale configuration instead of hard-coded language values.
+- Reports and payments date range filters now use the same locale-driven date input behavior.
 
 ### Fixed
 - WordPress 7.0+ warning for unsupported `wp_register_script()` args key (`type`) was removed.
 - Admin SPA bootstrap reliability improved by enforcing `type="module"` for plugin handles via script data + tag-level safety fallback.
 - `Cannot use import statement outside a module` runtime error on plugin admin pages was fixed.
+- Reports screen now surfaces API errors instead of silently showing empty data states.
+- Reports header PRO badge visibility was corrected for Pro-active environments.
+
+### Migration Notes
+- New setting key: `date_input_format_mode`.
+- Existing installs default to `auto`; no manual migration step is required.
 
 ---
 
