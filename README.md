@@ -18,7 +18,10 @@ WordPress için randevu rezervasyon eklentisi. Bölümler (departmanlar), sağla
 
 ### 1.0.4
 
-- Initial WordPress.org submission release
+- Added shared **Date Input Format** setting (Auto / DMY / MDY / YMD)
+- Date inputs now follow selected locale/format setting across admin and booking search filters
+- Reports screen now shows API errors instead of silent empty states
+- Fixed PRO badge visibility on reports header for Pro-active environments
 - WordPress 7.0+ script loading compatibility improvements
 - Admin page module bootstrap error fixes
 
