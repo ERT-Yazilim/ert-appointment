@@ -198,6 +198,9 @@ The plugin is not explicitly tested on WordPress multisite. Standard single-site
 * Date inputs now follow selected locale/format setting across admin and booking search filters
 * Reports screen now shows API errors instead of silent empty states
 * Fixed PRO badge visibility on reports header for Pro-active environments
+* Fixed payments header date filters collapsing into a narrow stacked layout
+* Restored Pro licence page navigation and rendering inside the admin SPA
+* Settings integration cards now use the available page width and flow into responsive multi-column layouts
 * Updated admin/frontend script loading to match current WordPress script API behavior
 * Fixed WordPress 7.0+ warning: unsupported `type` key in script args
 * Fixed admin page runtime failure (`Cannot use import statement outside a module`) by enforcing module script output for plugin bundles
@@ -241,7 +244,7 @@ The plugin is not explicitly tested on WordPress multisite. Standard single-site
 == Upgrade Notice ==
 
 = 1.0.4 =
-Adds shared Date Input Format setting for locale-aware date pickers (Auto/DMY/MDY/YMD), improves reports error visibility, and includes WordPress 7.0+ script loading compatibility fixes.
+Adds shared Date Input Format setting for locale-aware date pickers (Auto/DMY/MDY/YMD), restores the Pro licence page in the admin SPA, improves payments/settings admin layouts, and includes WordPress 7.0+ script loading compatibility fixes.
 
 = 1.0.3 =
 Adds search widget, booking mode settings, licence management dashboard and multilingual improvements. The department and provider management features are now part of the Pro add-on. No database migration required — simply update and activate.

@@ -22,6 +22,9 @@ WordPress için randevu rezervasyon eklentisi. Bölümler (departmanlar), sağla
 - Date inputs now follow selected locale/format setting across admin and booking search filters
 - Reports screen now shows API errors instead of silent empty states
 - Fixed PRO badge visibility on reports header for Pro-active environments
+- Fixed payments header date filters collapsing into a narrow stacked layout
+- Restored Pro licence page navigation and rendering inside the admin SPA
+- Settings integration cards now use the available page width and flow into responsive multi-column layouts
 - WordPress 7.0+ script loading compatibility improvements
 - Admin page module bootstrap error fixes
 

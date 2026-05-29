@@ -119,7 +119,12 @@
 
     <div v-if="loading" class="erta-loading"><span class="erta-spinner"></span></div>
 
-    <form v-else class="erta-settings-form" @submit.prevent="save">
+    <form
+      v-else
+      class="erta-settings-form"
+      :class="{ 'erta-settings-form--wide': activeTab === 'integrations' }"
+      @submit.prevent="save"
+    >
 
       <!-- General -->
       <template v-if="activeTab === 'general'">

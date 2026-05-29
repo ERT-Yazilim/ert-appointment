@@ -18,6 +18,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - ES module bundle loading now uses a unified helper path for both `erta-admin` and `erta-frontend` handles.
 - All date inputs now consume shared locale configuration instead of hard-coded language values.
 - Reports and payments date range filters now use the same locale-driven date input behavior.
+- Settings → Integrations cards now expand to the available admin content width and flow into responsive multi-column layouts on larger screens.
 
 ### Fixed
 - WordPress 7.0+ warning for unsupported `wp_register_script()` args key (`type`) was removed.
@@ -25,6 +26,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - `Cannot use import statement outside a module` runtime error on plugin admin pages was fixed.
 - Reports screen now surfaces API errors instead of silently showing empty data states.
 - Reports header PRO badge visibility was corrected for Pro-active environments.
+- Payments header date filters no longer collapse into a narrow stacked layout on wide screens.
+- Pro licence page navigation/rendering inside the admin SPA was restored.
 
 ### Migration Notes
 - New setting key: `date_input_format_mode`.
