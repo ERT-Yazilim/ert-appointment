@@ -375,7 +375,7 @@ msgid "All Statuses"
 msgstr "Tüm Durumlar"
 
 msgid "Search customer…"
-msgstr "Müüşteri ara…"
+msgstr "Müşteri ara…"
 
 msgid "Cancel Appointment"
 msgstr "Randevuyu İptal Et"

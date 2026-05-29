@@ -3,7 +3,7 @@
         'name' => 'ert-appointment/ert-appointment',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '25f63f11c7f114f93bf7a2e9da5367c32643723e',
+        'reference' => '2c7f073855cd5d49b531cc5514b1f67a53ae7696',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'ert-appointment/ert-appointment' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '25f63f11c7f114f93bf7a2e9da5367c32643723e',
+            'reference' => '2c7f073855cd5d49b531cc5514b1f67a53ae7696',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
