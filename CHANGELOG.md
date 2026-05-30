@@ -25,6 +25,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - Admin SPA bootstrap reliability improved by enforcing `type="module"` for plugin handles via script data + tag-level safety fallback.
 - `Cannot use import statement outside a module` runtime error on plugin admin pages was fixed.
 - License page feedback messages (e.g. activation failures) now render as styled alert boxes instead of plain text lines.
+- Added backward-compatible `.erta-notice`/`.erta-notice--*` style aliases so legacy notice markup renders with the same visual treatment as `.erta-alert` blocks.
+- License page plan display now prefers `plan_label` from Pro status payload and falls back to the raw `plan` slug when needed.
 - Plugin Checker admin-script compliance errors were resolved by removing manual `admin_footer` script output and keeping admin bundle loading in `wp_enqueue_script()` flow.
 - Reports screen now surfaces API errors instead of silently showing empty data states.
 - Reports header PRO badge visibility was corrected for Pro-active environments.

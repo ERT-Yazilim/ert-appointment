@@ -16,10 +16,7 @@
       <!-- Mesaj -->
       <div
         v-if="message"
-        :class="[
-          'erta-alert',
-          message.type === 'error' ? 'erta-alert--error' : (message.type === 'success' ? 'erta-alert--success' : 'erta-alert--info')
-        ]"
+        :class="['erta-notice', `erta-notice--${message.type}`]"
       >
         {{ message.text }}
       </div>
@@ -42,7 +39,7 @@
           </tr>
           <tr>
             <th>{{ t('plan') }}</th>
-            <td>{{ capitalize(status.license.plan) }}</td>
+            <td>{{ status.license.plan_label || status.license.plan }}</td>
           </tr>
           <tr>
             <th>{{ t('licenseKey') }}</th>
@@ -252,11 +249,6 @@ async function deactivate() {
   } finally {
     saving.value = false;
   }
-}
-
-// ── Helpers ───────────────────────────────────────────────────────────────
-function capitalize(str) {
-  return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
 }
 
 onMounted(loadStatus);
