@@ -9,8 +9,11 @@
 <template>
   <div class="erta-page">
     <div class="erta-page-header">
-      <h1 class="erta-page-title">{{ t('payments') }}</h1>
-      <div class="erta-page-actions">
+      <h1 class="erta-page-title">
+        {{ t('payments') }}
+        <span v-if="!isPro" class="erta-pro-badge">PRO</span>
+      </h1>
+      <div v-if="isPro" class="erta-page-actions">
         <DateField
           v-model="from"
           :mode="dateInputFormatMode"
@@ -29,6 +32,13 @@
       </div>
     </div>
 
+    <div v-if="!isPro" class="erta-pro-upgrade-card">
+      <h3>{{ t('proFeature') }}</h3>
+      <p>{{ t('paymentsProDesc') }}</p>
+      <a href="https://www.ertyazilim.com/magaza/appointment-booking-pro" target="_blank" class="erta-btn erta-btn--primary">{{ t('upgradeToPro') }}</a>
+    </div>
+
+    <template v-else>
     <div v-if="error" class="erta-alert erta-alert--error">{{ error }}</div>
     <div v-if="loading" class="erta-loading"><span class="erta-spinner"></span></div>
 
@@ -98,6 +108,7 @@
         </button>
       </div>
     </template>
+    </template>
   </div>
 </template>
 
@@ -108,6 +119,7 @@ import DateField from '../common/DateField.vue';
 
 const api     = useAdminApi();
 const t       = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
+const isPro   = window.ertaAdminData?.isPro ?? false;
 const dateInputFormatMode = window.ertaAdminData?.dateInputFormatMode || 'auto';
 const adminLocale = window.ertaAdminData?.locale || 'en-US';
 const fmt     = window.ertaAdminData?.dateFormat ?? 'Y-m-d';
@@ -127,7 +139,7 @@ const now  = new Date();
 const from = ref(`${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`);
 const to   = ref(now.toISOString().slice(0, 10));
 
-onMounted(load);
+onMounted(() => { if (isPro) load(); });
 
 async function load() {
   loading.value = true;

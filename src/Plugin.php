@@ -239,7 +239,8 @@ final class Plugin {
 		$this->container->singleton(
 			\ERTAppointment\Api\Controllers\AdminProviderApiController::class,
 			fn( Container $c ) => new \ERTAppointment\Api\Controllers\AdminProviderApiController(
-				$c->make( ProviderRepository::class )
+				$c->make( ProviderRepository::class ),
+				$c->make( DepartmentRepository::class )
 			)
 		);
 

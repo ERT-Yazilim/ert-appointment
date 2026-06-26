@@ -35,6 +35,7 @@ final class AdminMenu {
 			'erta-working-hours' => __( 'Working Hours', 'ert-appointment' ),
 			'erta-notifications' => __( 'Notifications', 'ert-appointment' ),
 			'erta-reports'       => __( 'Reports', 'ert-appointment' ),
+			'erta-payments'      => __( 'Payments', 'ert-appointment' ),
 			'erta-settings'      => __( 'Settings', 'ert-appointment' ),
 		);
 
