@@ -662,6 +662,9 @@ msgstr "En İyi Sağlayıcılar"
 msgid "Detailed analytics are available with ERT Appointment Pro."
 msgstr "Detaylı analitikler ERT Appointment Pro ile kullanılabilir."
 
+msgid "Payment history and revenue tracking are available with ERT Appointment Pro."
+msgstr "Ödeme geçmişi ve gelir takibi ERT Appointment Pro ile kullanılabilir."
+
 msgid "Pro Feature"
 msgstr "Pro Özelliği"
 
