@@ -667,6 +667,7 @@ final class Assets {
 			'revenue'                 => __( 'Revenue', 'ert-appointment' ),
 			'topProviders'            => __( 'Top Providers', 'ert-appointment' ),
 			'reportsProDesc'          => __( 'Detailed analytics are available with ERT Appointment Pro.', 'ert-appointment' ),
+			'paymentsProDesc'         => __( 'Payment history and revenue tracking are available with ERT Appointment Pro.', 'ert-appointment' ),
 			'proFeature'              => __( 'Pro Feature', 'ert-appointment' ),
 			'upgradeToPro'            => __( 'Upgrade to Pro', 'ert-appointment' ),
 
