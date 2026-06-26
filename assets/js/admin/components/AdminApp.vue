@@ -68,14 +68,10 @@ const coreNavItems = [
   { page: 'erta-forms',         icon: '📝', label: t('forms')          },
   { page: 'erta-working-hours', icon: '🕐', label: t('workingHours')  },
   { page: 'erta-notifications', icon: '🔔', label: t('notifications') },
-  { page: 'erta-reports',       icon: '📈', label: t('reports'),       pro: true },
+  { page: 'erta-reports',       icon: '📈', label: t('reports'),       proBadgeOnly: true },
+  { page: 'erta-payments',      icon: '💳', label: t('payments'),      proBadgeOnly: true },
   { page: 'erta-settings',      icon: '⚙️',  label: t('settings')      },
-  // Pro: Payments — shown only when Pro is active (injected via ertaAdminProPages).
-  // The entry is included here so clicking "erta-payments" in the WP admin
-  // sidebar (added by ProPlugin::registerAdminPages) renders the correct Vue
-  // component rather than falling back to the Dashboard.
   ...(isPro ? [
-    { page: 'erta-payments', icon: '💳', label: t('payments') },
     { page: 'erta-license', icon: '🔑', label: t('license') },
   ] : []),
 ];

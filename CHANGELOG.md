@@ -6,14 +6,36 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.0.5] — 2026-06-26
+
+### Added
+
+- **Payments page** is now visible in Lite installations with a PRO upgrade notice, consistent with the Departments and Providers pages. Previously the page was hidden entirely in Lite.
+- `paymentsProDesc` i18n key added with Turkish translation.
+
+### Changed
+
+- **Date inputs** in admin (Settings booking date range, Reports filter, Payments filter, Working Hours special days) now render as native browser date pickers (`type="date"`) instead of plain text fields. The previous locale-aware text parsing logic has been removed in favour of the browser's built-in calendar picker.
+- **Reports** nav item changed from `pro: true` (redirected to Settings in Lite) to `proBadgeOnly: true` so the page opens and shows its own PRO upgrade card — matching the pattern used by Departments and Providers.
+- **Payments** nav item moved from the Pro-only nav spread to the core nav list (`proBadgeOnly: true`), making it always visible in the sidebar.
+
+### Fixed
+
+- Providers admin API (`GET /erta/v1/admin/providers`) returned HTTP 500 because `AdminProviderApiController` was registered in the DI container with only `ProviderRepository`, omitting the required `DepartmentRepository` constructor argument.
+- Payments admin page (`?page=erta-payments`) returned "access denied" on browser refresh in Lite installations because the WordPress submenu page was only registered when a valid Pro licence was present. The slug is now registered unconditionally in `AdminMenu.php`.
+
+---
+
 ## [1.0.4] — 2026-05-29
 
 ### Added
+
 - New shared setting: **Date Input Format** in Settings → General.
 - Date input format modes: `auto` (follow site language), `dmy`, `mdy`, `ymd`.
 - Locale-aware `dateInputLang` config is now exposed to both admin (`ertaAdminData`) and frontend (`ertaData`) bundles.
 
 ### Changed
+
 - Script enqueue pipeline for admin and frontend bundles was aligned with current WordPress script API expectations.
 - ES module bundle loading now uses a unified helper path for both `erta-admin` and `erta-frontend` handles.
 - All date inputs now consume shared locale configuration instead of hard-coded language values.
@@ -21,6 +43,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - Settings → Integrations cards now expand to the available admin content width and flow into responsive multi-column layouts on larger screens.
 
 ### Fixed
+
 - WordPress 7.0+ warning for unsupported `wp_register_script()` args key (`type`) was removed.
 - Admin SPA bootstrap reliability improved by enforcing `type="module"` for plugin handles via script data + tag-level safety fallback.
 - `Cannot use import statement outside a module` runtime error on plugin admin pages was fixed.
@@ -34,6 +57,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - Pro licence page navigation/rendering inside the admin SPA was restored.
 
 ### Migration Notes
+
 - New setting key: `date_input_format_mode`.
 - Existing installs default to `auto`; no manual migration step is required.
 
@@ -42,6 +66,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 ## [1.0.3] — 2026-05-17
 
 ### Added
+
 - Licence management page — Pro licence key can now be activated directly from the ERT Appointments dashboard without navigating to a separate admin page.
 - Search widget above the booking form — customers can filter by date, provider or department before selecting a time slot. Enabled via Settings → Booking → Enable Search Widget.
 - Booking mode setting in Settings page with four selectable modes:
@@ -54,18 +79,21 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - Multilingual coverage expanded: 6 languages (TR, DE, FR, ES, AR, RU) updated with full translations for all new features and existing gaps filled.
 
 ### Changed
+
 - Department and provider CRUD management moved to Pro add-on. Lite retains read-only department/provider display for backwards compatibility with existing data.
 - Licence page rendered inside the main ERT Appointments SPA dashboard (`erta-license` slug registered as a hidden WordPress submenu to prevent 403 on page refresh).
 - `admin.js` now injected via `admin_footer` with `type="module"` directly — avoids WordPress script API timing issues with ES module output.
 - Textdomain loading moved to `init` hook to comply with WordPress 6.7+ requirements and eliminate `_load_textdomain_just_in_time` notice.
 
 ### Fixed
+
 - 403 error on page refresh for SPA sub-routes (`erta-license`, `erta-payments`) — resolved by registering them as hidden submenus via `add_submenu_page`.
 - `admin.js` loaded without `type="module"` attribute, causing Vue SPA to fail silently — resolved with direct `admin_footer` echo.
 - Pro i18n strings not appearing in the Licence page — `ertaProLicenseI18n` was attached to an unenqueued handle; switched to `admin_head` direct echo injection.
 - Key name mismatch between PHP `$i18n_data` array and Vue `t()` calls (`haveLicenseKey` vs `haveKey`, `keySentByEmail` vs `keyByEmail`) — keys aligned to Vue.
 
 ### Pro (tracked here for reference)
+
 - `$license` undefined in `registerHooks()` — parameter now passed explicitly: `registerHooks(LicenseClient $license)`.
 - `LicensePage` PHP page removed; licence UI fully moved into Vue SPA.
 - Pro sidebar nav item (`erta-license`) injected via `wp_add_inline_script` before `admin.js` — guaranteed load order.
@@ -75,6 +103,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 ## [1.0.1] — 2026-03-08
 
 ### Added
+
 - QA tooling: `scripts/run-live-test-and-report.ps1` — one-command manual test + markdown report generation.
 - QA tooling: `scripts/fill-live-test-report.ps1` — produce a completed live test report from JSON output.
 - Documentation: one-page live test report template (`docs/live-booking-mode-test-report.md`).
@@ -85,6 +114,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - Form-level booking button text override.
 
 ### Changed
+
 - Booking flow converted to mode-based architecture: `general`, `department_no_provider`, `department_with_provider`, `provider_only`.
 - Frontend step orchestration updated — step visibility (department/provider) calculated dynamically from selected mode.
 - Personless modes (`general`, `department_no_provider`) now aggregate calendar/slot data across the full provider set.
@@ -98,6 +128,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - POT/PO language sources synchronised with new SMS/WhatsApp integration strings.
 
 ### Fixed
+
 - Silent default-provider assignment in general/date-first booking flows.
 - Infinite loading/flicker risk in multi-host mount scenarios on the same page.
 - Potential key collisions in merged slot lists.
