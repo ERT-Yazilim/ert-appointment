@@ -432,6 +432,8 @@ final class Assets {
 			'dateInputFormatYmd'      => __( 'Year / Month / Day', 'ert-appointment' ),
 			'dateInputFormatHint'     => __( 'Controls how date pickers are shown in admin and booking search filters.', 'ert-appointment' ),
 			'arrivalReminder'         => __( 'Arrival Reminder', 'ert-appointment' ),
+			'removeDataOnUninstall'   => __( 'Delete all data when the plugin is deleted', 'ert-appointment' ),
+			'removeDataOnUninstallHint' => __( 'When enabled, deleting the plugin from the Plugins screen permanently removes its appointments, forms, settings and tables. Deactivating never deletes data.', 'ert-appointment' ),
 			'appointmentLocation'     => __( 'Appointment Location', 'ert-appointment' ),
 			'bookingFormIntro'        => __( 'Booking Form Intro', 'ert-appointment' ),
 			'bookingFormIntroColor'   => __( 'Booking Form Intro Box Color', 'ert-appointment' ),
