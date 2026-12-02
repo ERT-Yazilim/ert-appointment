@@ -1,6 +1,8 @@
 <?php declare(strict_types=1);
 namespace ERTAppointment\Domain\Form;
 
+defined( 'ABSPATH' ) || exit;
+
 final class Form {
 
 	public function __construct(

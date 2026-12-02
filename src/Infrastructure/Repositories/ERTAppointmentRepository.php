@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Infrastructure\Repositories;
 
+defined( 'ABSPATH' ) || exit;
+
 use function esc_sql;
 use function sanitize_key;
 use function esc_html__;

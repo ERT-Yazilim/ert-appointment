@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- block editor form list intentionally reads plugin-owned custom table.
 
 /**

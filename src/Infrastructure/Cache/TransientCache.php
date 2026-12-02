@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Infrastructure\Cache;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Thin wrapper around WordPress transients with in-process request cache.
  *

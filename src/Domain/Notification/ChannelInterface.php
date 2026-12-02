@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Domain\Notification;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Contract for notification delivery channels.
  * Implementations: EmailChannel (lite), SmsChannel (pro).

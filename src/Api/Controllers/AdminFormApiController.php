@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Api\Controllers;
 
+defined( 'ABSPATH' ) || exit;
+
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- admin form endpoints intentionally query plugin-owned custom form table.
 
 use WP_REST_Request;

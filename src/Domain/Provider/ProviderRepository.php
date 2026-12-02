@@ -1,6 +1,8 @@
 <?php declare(strict_types=1);
 namespace ERTAppointment\Domain\Provider;
 
+defined( 'ABSPATH' ) || exit;
+
 interface ProviderRepository {
 
 	/** @return list<Provider> */

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Domain\Schedule;
 
+defined( 'ABSPATH' ) || exit;
+
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- availability calculation intentionally reads plugin-owned custom tables.
 
 use DateTimeImmutable;
@@ -451,9 +453,16 @@ final class AvailabilityService {
 	// -------------------------------------------------------------------------
 
 	private function resolveSlotCapacity( int $providerId, string $dateStr, ResolvedConfig $config ): int {
-		$capacity = max( 1, (int) $config->slotCapacity() );
-		$enabled  = (bool) apply_filters( 'erta_enable_slot_capacity', false, $providerId, $dateStr, $capacity );
-		return $enabled ? $capacity : 1;
+		/**
+		 * Filters how many appointments may share one slot start time.
+		 * Core books one appointment per slot; add-ons may raise this.
+		 *
+		 * @param int            $capacity   Default 1.
+		 * @param int            $providerId Provider being queried.
+		 * @param string         $dateStr    Date (Y-m-d).
+		 * @param ResolvedConfig $config     Effective settings for the request.
+		 */
+		return max( 1, (int) apply_filters( 'erta_slot_capacity', 1, $providerId, $dateStr, $config ) );
 	}
 
 	private function isWithinBookingWindow( DateTimeImmutable $date, ResolvedConfig $config ): bool {

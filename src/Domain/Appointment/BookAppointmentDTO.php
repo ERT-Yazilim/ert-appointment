@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Domain\Appointment;
 
+defined( 'ABSPATH' ) || exit;
+
 use DateTimeImmutable;
 
 /**

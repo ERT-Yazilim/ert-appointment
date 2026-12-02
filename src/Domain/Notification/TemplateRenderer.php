@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Domain\Notification;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Renders notification templates by replacing {{placeholder}} tokens
  * with their context values.

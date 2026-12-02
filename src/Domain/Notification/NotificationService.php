@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Domain\Notification;
 
+defined( 'ABSPATH' ) || exit;
+
 use ERTAppointment\Domain\Appointment\Appointment;
 use ERTAppointment\Settings\SettingsManager;
 

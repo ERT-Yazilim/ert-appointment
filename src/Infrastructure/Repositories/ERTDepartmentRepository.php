@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Infrastructure\Repositories;
 
+defined( 'ABSPATH' ) || exit;
+
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- repository performs intentional reads on plugin-owned custom tables.
 
 use ERTAppointment\Domain\Department\DepartmentRepository;

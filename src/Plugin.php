@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment;
 
+defined( 'ABSPATH' ) || exit;
+
 use ERTAppointment\Admin\AdminMenu;
 use ERTAppointment\Core\Assets;
 use ERTAppointment\Core\Blocks;
@@ -226,13 +228,6 @@ final class Plugin {
 			fn( Container $c ) => new \ERTAppointment\Api\Controllers\SettingsApiController(
 				$c->make( \ERTAppointment\Settings\SettingsManager::class ),
 				$c->make( Installer::class )
-			)
-		);
-
-		$this->container->singleton(
-			\ERTAppointment\Api\Controllers\AdminDepartmentApiController::class,
-			fn( Container $c ) => new \ERTAppointment\Api\Controllers\AdminDepartmentApiController(
-				$c->make( DepartmentRepository::class )
 			)
 		);
 
