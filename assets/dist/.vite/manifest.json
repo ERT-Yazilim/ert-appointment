@@ -15,7 +15,7 @@
     "name": "useAdminApi"
   },
   "assets/js/admin/components/pages/AppointmentsPage.vue": {
-    "file": "chunks/AppointmentsPage-BcZDyZAl.js",
+    "file": "chunks/AppointmentsPage-SOnkzCiu.js",
     "name": "AppointmentsPage",
     "src": "assets/js/admin/components/pages/AppointmentsPage.vue",
     "isDynamicEntry": true,
@@ -35,7 +35,7 @@
     ]
   },
   "assets/js/admin/components/pages/FormsPage.vue": {
-    "file": "chunks/FormsPage-DD3ltqQ0.js",
+    "file": "chunks/FormsPage-PuBUOFyj.js",
     "name": "FormsPage",
     "src": "assets/js/admin/components/pages/FormsPage.vue",
     "isDynamicEntry": true,
@@ -54,18 +54,8 @@
       "_useAdminApi-nPjc7s45.js"
     ]
   },
-  "assets/js/admin/components/pages/ProvidersPage.vue": {
-    "file": "chunks/ProvidersPage-rv_d2jSC.js",
-    "name": "ProvidersPage",
-    "src": "assets/js/admin/components/pages/ProvidersPage.vue",
-    "isDynamicEntry": true,
-    "imports": [
-      "_pinia-LVEZ2z_s.js",
-      "_useAdminApi-nPjc7s45.js"
-    ]
-  },
   "assets/js/admin/components/pages/SettingsPage.vue": {
-    "file": "chunks/SettingsPage-AEV-t4Wt.js",
+    "file": "chunks/SettingsPage-CCR3JxXv.js",
     "name": "SettingsPage",
     "src": "assets/js/admin/components/pages/SettingsPage.vue",
     "isDynamicEntry": true,
@@ -77,7 +67,7 @@
     ]
   },
   "assets/js/admin/components/pages/WorkingHoursPage.vue": {
-    "file": "chunks/WorkingHoursPage-DJtNVuX8.js",
+    "file": "chunks/WorkingHoursPage-BlCX5d8Y.js",
     "name": "WorkingHoursPage",
     "src": "assets/js/admin/components/pages/WorkingHoursPage.vue",
     "isDynamicEntry": true,
@@ -98,7 +88,6 @@
     "dynamicImports": [
       "assets/js/admin/components/pages/DashboardPage.vue",
       "assets/js/admin/components/pages/AppointmentsPage.vue",
-      "assets/js/admin/components/pages/ProvidersPage.vue",
       "assets/js/admin/components/pages/FormsPage.vue",
       "assets/js/admin/components/pages/WorkingHoursPage.vue",
       "assets/js/admin/components/pages/NotificationsPage.vue",

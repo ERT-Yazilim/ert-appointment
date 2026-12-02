@@ -18,7 +18,7 @@
         <select class="erta-input" v-model="scope" @change="onScopeChanged">
           <option value="global">{{ t('global') }}</option>
           <option v-if="hasDepartments" value="department">{{ t('department') }}</option>
-          <option value="provider">{{ t('provider') }}</option>
+          <option v-if="hasProviders" value="provider">{{ t('provider') }}</option>
         </select>
 
         <select
@@ -280,7 +280,8 @@ const departments = ref([]);
 const providers = ref([]);
 const isPro            = Boolean(window.ertaAdminData?.isPro);
 const hasDepartments   = Boolean(window.ertaAdminData?.features?.departments);
-const bookingModes     = window.ertaAdminData?.bookingModes ?? ['provider_only', 'general'];
+const hasProviders = Boolean(window.ertaAdminData?.features?.providers);
+const bookingModes     = window.ertaAdminData?.bookingModes ?? ['general'];
 const extensions       = useExtensions();
 const dateInputFormatMode = window.ertaAdminData?.dateInputFormatMode || 'auto';
 const adminLocale      = window.ertaAdminData?.locale || 'en-US';
@@ -327,7 +328,7 @@ const defaultForm = {
   booking_end_date: '',
   date_input_format_mode: 'auto',
   arrival_buffer: 0,
-  booking_mode: 'provider_only',
+  booking_mode: 'general',
   show_arrival_reminder: false,
   appointment_location: '',
   booking_form_intro: '',
@@ -406,7 +407,7 @@ function normalizeBooleanSettings() {
 async function loadScopeEntities() {
   const [deptRes, provRes] = await Promise.all([
     hasDepartments ? api.listDepartments() : Promise.resolve({ data: [] }),
-    api.listProviders(),
+    hasProviders ? api.listProviders() : Promise.resolve({ data: [] }),
   ]);
 
   departments.value = deptRes.data?.items ?? deptRes.data ?? [];
@@ -418,7 +419,7 @@ function parseScopeFromUrl() {
   const nextScope = params.get('scope');
   const nextScopeId = Number(params.get('scope_id') || 0);
 
-  if ((nextScope === 'department' && hasDepartments) || nextScope === 'provider' || nextScope === 'global') {
+  if ((nextScope === 'department' && hasDepartments) || (nextScope === 'provider' && hasProviders) || nextScope === 'global') {
     scope.value = nextScope;
   }
 

@@ -23,7 +23,7 @@
         <select class="erta-input erta-input--narrow" v-model="scope" @change="loadScope">
           <option value="global">{{ t('global') }}</option>
           <option v-if="hasDepartments" value="department">{{ t('department') }}</option>
-          <option value="provider">{{ t('provider') }}</option>
+          <option v-if="hasProviders" value="provider">{{ t('provider') }}</option>
         </select>
         <label v-if="scope !== 'global'" class="erta-form-label">{{ t('selectScopeItem') }}</label>
         <select
@@ -195,6 +195,7 @@ const t   = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
 const dateInputFormatMode = window.ertaAdminData?.dateInputFormatMode || 'auto';
 const adminLocale = window.ertaAdminData?.locale || 'en-US';
 const hasDepartments = Boolean(window.ertaAdminData?.features?.departments);
+const hasProviders = Boolean(window.ertaAdminData?.features?.providers);
 
 // ── State ──────────────────────────────────────────────────────────────────
 const scope      = ref('global');
@@ -238,7 +239,7 @@ onMounted(async () => {
 });
 
 watch(scope, async () => {
-  if (!hasDepartments && scope.value === 'department') {
+  if ((!hasDepartments && scope.value === 'department') || (!hasProviders && scope.value === 'provider')) {
     scope.value = 'global';
     return;
   }
@@ -251,7 +252,7 @@ watch(scope, async () => {
 async function loadScopeItems() {
   loadingScopeItems.value = true;
 
-  if (!hasDepartments && scope.value === 'department') {
+  if ((!hasDepartments && scope.value === 'department') || (!hasProviders && scope.value === 'provider')) {
     scope.value = 'global';
   }
 

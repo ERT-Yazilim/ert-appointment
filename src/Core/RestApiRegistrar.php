@@ -14,7 +14,6 @@ use ERTAppointment\Api\Controllers\FormApiController;
 use ERTAppointment\Api\Controllers\ProviderApiController;
 use ERTAppointment\Api\Controllers\WorkingHoursApiController;
 use ERTAppointment\Api\Controllers\SettingsApiController;
-use ERTAppointment\Api\Controllers\AdminProviderApiController;
 use ERTAppointment\Api\Controllers\AdminFormApiController;
 use ERTAppointment\Api\Controllers\NotificationTemplateApiController;
 use ERTAppointment\Container;
@@ -38,7 +37,6 @@ final class RestApiRegistrar {
 				$this->registerProviderRoutes();
 				$this->registerWorkingHoursRoutes();
 				$this->registerAdminSettingsRoutes();
-				$this->registerAdminProviderRoutes();
 				$this->registerAdminFormRoutes();
 				$this->registerAdminNotificationRoutes();
 
@@ -332,109 +330,6 @@ final class RestApiRegistrar {
 				'methods'             => 'POST',
 				'callback'            => fn( $req ) => $ctrl()->repair( $req ),
 				'permission_callback' => $admin,
-			)
-		);
-	}
-
-	// ── Admin: Providers ───────────────────────────────────────────────────
-
-	private function registerAdminProviderRoutes(): void {
-		$admin = fn() => current_user_can( 'erta_manage_all' );
-		$ctrl  = fn() => $this->container->make( AdminProviderApiController::class );
-
-		register_rest_route(
-			'erta/v1',
-			'/admin/providers',
-			array(
-				array(
-					'methods'             => 'GET',
-					'callback'            => fn( $req ) => $ctrl()->index( $req ),
-					'permission_callback' => $admin,
-				),
-				array(
-					'methods'             => 'POST',
-					'callback'            => fn( $req ) => $ctrl()->create( $req ),
-					'permission_callback' => $admin,
-				),
-			)
-		);
-
-		register_rest_route(
-			'erta/v1',
-			'/admin/providers/(?P<id>\d+)',
-			array(
-				array(
-					'methods'             => 'PUT',
-					'callback'            => fn( $req ) => $ctrl()->update( $req ),
-					'permission_callback' => $admin,
-					'args'                => array(
-						'id' => array(
-							'required' => true,
-							'type'     => 'integer',
-						),
-					),
-				),
-				array(
-					'methods'             => 'DELETE',
-					'callback'            => fn( $req ) => $ctrl()->delete( $req ),
-					'permission_callback' => $admin,
-					'args'                => array(
-						'id' => array(
-							'required' => true,
-							'type'     => 'integer',
-						),
-					),
-				),
-			)
-		);
-
-		// User assignment sub-resource.
-		register_rest_route(
-			'erta/v1',
-			'/admin/providers/(?P<id>\d+)/users',
-			array(
-				array(
-					'methods'             => 'GET',
-					'callback'            => fn( $req ) => $ctrl()->listUsers( $req ),
-					'permission_callback' => $admin,
-					'args'                => array(
-						'id' => array(
-							'required' => true,
-							'type'     => 'integer',
-						),
-					),
-				),
-				array(
-					'methods'             => 'POST',
-					'callback'            => fn( $req ) => $ctrl()->assignUser( $req ),
-					'permission_callback' => $admin,
-					'args'                => array(
-						'id' => array(
-							'required' => true,
-							'type'     => 'integer',
-						),
-					),
-				),
-			)
-		);
-
-		register_rest_route(
-			'erta/v1',
-			'/admin/providers/(?P<id>\d+)/users/(?P<user_id>\d+)',
-			array(
-				'methods'             => 'DELETE',
-				'callback'            => fn( $req ) => $ctrl()->removeUser( $req ),
-				'permission_callback' => $admin,
-				'args'                => array(
-					'id'      => array(
-						'required' => true,
-						'type'     => 'integer',
-					),
-					'user_id' => array(
-						'required' => true,
-						'type'     => 'integer',
-					),
-				),
 			)
 		);
 	}
