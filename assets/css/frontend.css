@@ -201,9 +201,14 @@
   cursor: not-allowed;
 }
 
+/* Mark today subtly: a full outline looked like a selection, even when
+   today itself cannot be booked. */
 .erta-calendar-cell--today {
-  outline: 2px solid var(--erta-pro-primary);
-  outline-offset: 1px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--erta-pro-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 /* ── Slots ───────────────────────────────────────────────────────────────── */
