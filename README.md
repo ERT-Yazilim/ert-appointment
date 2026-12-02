@@ -1,297 +1,121 @@
-# ERT Appointment — Lite
+# Appointment Booking by ERT
 
-WordPress için randevu rezervasyon eklentisi. Bölümler (departmanlar), sağlayıcılar (doktor, uzman, birim vb.) ve özelleştirilebilir formlarla tam özellikli rezervasyon sistemi.
+Self-hosted appointment booking for WordPress: working hours, time slots, custom booking forms and email notifications.
 
----
+This is the free plugin published on WordPress.org (slug `ert-appointment`). The user-facing description, FAQ and changelog are in [`readme.txt`](readme.txt). This file is for developers.
 
-## Gereksinimler
+## Requirements
 
-| Gereksinim | Minimum |
+| | Minimum |
 |---|---|
-| WordPress | 6.2+ |
-| PHP | 8.1+ |
-| MySQL | 5.7+ / MariaDB 10.3+ |
+| WordPress | 6.2 |
+| PHP | 8.1 |
+| MySQL / MariaDB | 5.7 / 10.3 |
+| Node.js (build only) | 18 |
 
----
+## Scope of the free plugin
 
-## Changelog
+The free plugin provides one booking flow: a single shared calendar (`general` booking mode). The customer picks a date and time slot, then fills in the form.
 
-### 1.0.4
+Staff, departments, the other three booking flows (`provider_only`, `department_no_provider`, `department_with_provider`), payments, integrations, reports and the staff panel are provided by the separate **ERT Appointment Pro** add-on. Pro plugs into the extension points listed below; the free plugin contains no locked or trial code.
 
-- Added shared **Date Input Format** setting (Auto / DMY / MDY / YMD)
-- Date inputs now follow selected locale/format setting across admin and booking search filters
-- Reports screen now shows API errors instead of silent empty states
-- Fixed PRO badge visibility on reports header for Pro-active environments
-- Fixed payments header date filters collapsing into a narrow stacked layout
-- Restored Pro licence page navigation and rendering inside the admin SPA
-- Settings integration cards now use the available page width and flow into responsive multi-column layouts
-- Resolved Plugin Checker admin-script compliance issues by removing manual footer script output and relying on enqueued module scripts
-- WordPress 7.0+ script loading compatibility improvements
-- Admin page module bootstrap error fixes
+## Repository layout
 
-### 1.0.3
+```
+ert-appointment.php        Bootstrap, constants, requirement checks
+uninstall.php              Optional data removal (Settings → General)
+src/                       PHP (PSR-4, namespace ERTAppointment\)
+  Core/                    Plugin wiring, installer, assets, REST registrar, shortcodes, block
+  Api/Controllers/         REST controllers
+  Domain/                  Appointments, schedule/slots, notifications, forms
+  Settings/                SettingsManager (global/department/provider scopes), ResolvedConfig
+  Infrastructure/          Repositories, cache, database helpers
+assets/js/admin/           Vue 3 admin SPA (source)
+assets/js/frontend/        Vue 3 booking widget (source)
+assets/js/blocks/          Block editor script (no build step)
+assets/dist/               Vite build output (git-ignored, shipped in the ZIP)
+languages/                 POT, PO/MO for 6 locales, block JSON translations
+tests/                     PHPUnit
+```
 
-- Added licence management page inside the ERT Appointments dashboard
-- Added search widget above booking form (date/provider/department filtering)
-- Added booking mode settings and provider assignment modes for department flows
-- Expanded multilingual coverage and completed missing translation gaps
-- Fixed WordPress 6.7+ textdomain loading notice and SPA refresh/module loading issues
-
-### 1.0.1
-
-- Mode-bazlı booking akışı: `general`, `department_no_provider`, `department_with_provider`, `provider_only`
-- Form bazlı gönderim butonu metni override desteği (`Booking Button Text`)
-- Bildirim kanal modeli genişletildi: Lite `email`, Pro `sms` ve `whatsapp`
-- Pro WhatsApp provider (Meta Cloud API) eklendi
-- Lite tarafta SMS/WhatsApp kanalları görünür fakat seçim/gönderim Pro ile aktif
-- WordPress.org release ve assets süreç dokümanları eklendi (`docs/wporg-*.md`)
-
-### 1.0.0
-
-- Initial public release
-- Smart slot generation with working hours, breaks, buffers, and booking windows
-- Drag-and-drop custom form builder with six field types
-- Full REST API, shortcode support, and multilingual translations
-
----
-
-## Kurulum
-
-### 1. Dosyaları yükle
+## Development
 
 ```bash
-# ert-appointment/ klasörünü şuraya koy:
-wp-content/plugins/ert-appointment/
+composer install
+npm install
+npm run build        # or: npm run build:watch
+vendor/bin/phpunit --testsuite Unit
 ```
 
-### 2. Bağımlılıkları yükle
+`build.sh` creates the distributable ZIP in `dist/`. It installs production Composer dependencies, compiles translations, and copies the result to the local WordPress plugin folder. That script is git-ignored and not part of the plugin.
 
-```bash
-cd wp-content/plugins/ert-appointment
-composer install --no-dev
-npm install && npm run build
-```
+Known test debt: the Unit suite currently reports 22 errors and 1 failure (mock type mismatches in `SettingsManagerTest`, slot density in `SlotGeneratorTest`). `phpunit.xml` also references a `tests/Integration` directory that does not exist yet.
 
-### 3. WordPress'ten aktive et
+## Shortcodes and block
 
-**Eklentiler → ERT Appointment → Aktive Et**
+| Shortcode | Attributes |
+|---|---|
+| `[erta_booking]` | `form` (form ID). With Pro: `booking_mode`, `department`, `provider`, `lock_department`, `lock_provider`, `general_booking` |
+| `[erta_my_appointments]` | Logged-in customer's appointment history |
 
-Aktifleştirme sırasında veritabanı tabloları otomatik oluşturulur.
+The block `ert-appointment/booking` offers the same options in the block inspector.
 
----
+## REST API (`/wp-json/erta/v1`)
 
-## Yapılandırma
-
-### Genel Ayarlar
-
-**ERT Appointment → Ayarlar → Genel**
-
-| Ayar | Açıklama | Varsayılan |
+| Route | Methods | Access |
 |---|---|---|
-| Randevu süresi (Appointment Duration) | Rezervasyon dilimi dakikası | 30 dk |
-| Buffer (önce) | Randevular arası boşluk | 0 dk |
-| Buffer (sonra) | Randevular arası boşluk | 0 dk |
-| Min. önceden rezervasyon süresi | Randevunun en az kaç saat öncesinden rezervasyon yapılabileceği | 1 saat |
-| Max. ileri tarih | Kaç güne kadar rezervasyon alınır | 60 gün |
-| Otomatik onay | Onay gerektirmeden kabul et | Kapalı |
+| `/availability/slots`, `/availability/calendar` | GET | public |
+| `/providers`, `/providers/{id}`, `/providers/{id}/slots`, `/providers/{id}/calendar` | GET | public |
+| `/forms/{scope}/{scope_id?}` | GET | public |
+| `/appointments` | POST | public (creates a booking) |
+| `/appointments/{id}` | GET / DELETE | owner, assigned staff, or admin / admin |
+| `/appointments/{id}/confirm`, `/unconfirm` | POST | admin or assigned staff |
+| `/appointments/{id}/cancel`, `/reschedule` | POST | customer, assigned staff or admin (checked in the service) |
+| `/my-appointments` | GET | logged-in user |
+| `/provider/appointments` | GET | staff (`erta_view_appointments`), own provider only |
+| `/admin/appointments`, `/admin/appointments/bulk` | GET / POST | `erta_manage_all` |
+| `/admin/settings`, `/admin/settings/repair` | GET, POST | `erta_manage_all` |
+| `/admin/forms`, `/admin/forms/{id}` | GET, POST, PUT, DELETE | `erta_manage_all` |
+| `/admin/notification-templates[...]` | GET, POST, PUT | `erta_manage_all` |
 
-### Bildirim Kanalları
+Authenticated requests need a `wp_rest` nonce in `X-WP-Nonce`.
 
-- Lite: `email`
-- Pro: `sms` (Twilio/NetGSM), `whatsapp` (Meta Cloud API)
-- Not: Lite UI'da SMS/WhatsApp görünebilir; seçim ve gönderim yalnızca Pro aktifken açılır.
+## Extension points
 
-### Çalışma Saatleri
+**Actions:** `erta_loaded`, `erta_activated`, `erta_deactivated`, `erta_rest_api_init` (register add-on routes), `erta_admin_menu_registered`, `erta_appointment_confirmed`, `erta_appointment_unconfirmed`, `erta_appointment_cancelled`, `erta_appointment_rescheduled`, `erta_appointment_completed`, `erta_notification_dispatched`.
 
-**ERT Appointment → Çalışma Saatleri**
+**Filters:**
 
-- **Global**: Tüm sağlayıcılara uygulanan varsayılan saatler
-- **Bölüm bazlı**: Belirli bir departmana özel saatler
-- **Sağlayıcı bazlı**: Bireysel sağlayıcı saatleri
-
-Öncelik sırası: Sağlayıcı > Bölüm > Global
-
----
-
-## Kısa Kodlar (Shortcodes)
-
-### Rezervasyon Formu
-
-```
-[erta_booking]
-[erta_booking department="klinik" provider="5"]
-[erta_booking form="3"]
-```
-
-Mode davranışı:
-
-- `general`: departman/sağlayıcı adımı gerekirse dinamik gösterilir
-- `department_no_provider`: departman var, sağlayıcı adımı yok
-- `department_with_provider`: departman ve sağlayıcı adımları birlikte
-- `provider_only`: sağlayıcı odaklı akış
-
-### Bölüm Listesi
-
-```
-[erta_departments]
-[erta_departments columns="3"]
-```
-
-### Sağlayıcı Listesi
-
-```
-[erta_providers]
-[erta_providers department="5" show_avatar="true"]
-```
-
-### Müşteri Randevularım
-
-```
-[erta_my_appointments]
-```
-
----
-
-## REST API
-
-Tüm endpointler `https://siteniz.com/wp-json/erta/v1/` prefix'ini kullanır.
-
-### Public Endpointler
-
-| Method | Endpoint | Açıklama |
+| Filter | Default | Purpose |
 |---|---|---|
-| GET | `/departments` | Bölüm listesi |
-| GET | `/providers?department_id=` | Sağlayıcı listesi |
-| GET | `/providers/{id}/slots?date=` | Müsait slotlar |
-| GET | `/providers/{id}/calendar?from=&to=` | Takvim görünümü |
-| POST | `/appointments` | Yeni rezervasyon oluştur |
-| GET | `/appointments/{id}` | Rezervasyon detayı |
-| PUT | `/appointments/{id}/cancel` | İptal et |
+| `erta_booking_modes` | `['general']` | Booking flows the site may use |
+| `erta_admin_features` | `providers`/`departments` false | Enables staff/department UI in the admin |
+| `erta_settings_allowed_keys` | core keys | Setting keys the settings API accepts |
+| `erta_notification_channel_keys` | `['email']` | Notification channels with editable templates |
+| `erta_slot_capacity` | `1` | Bookings allowed per slot |
+| `erta_available_slots` | | Final slot list for a provider/date |
+| `erta_template_placeholders`, `erta_available_placeholder_hints` | | Notification placeholders |
+| `erta_email_headers`, `erta_email_html_template` | | Outgoing email |
+| `erta_after_booking_saved`, `erta_before_cancel_notifications` | | Booking lifecycle |
+| `erta_is_pro_active` | `false` | Set by the Pro add-on |
 
-### Admin Endpointler (`erta_manage_all` yetkisi gerekli)
+**Admin UI registry.** Add-ons add screens without shipping code inside this plugin by pushing to `window.ertaAdminExtensions` and dispatching `erta:extensions-changed`:
 
-| Method | Endpoint | Açıklama |
-|---|---|---|
-| GET/POST | `/admin/settings` | Ayarları oku/yaz |
-| GET/POST/PUT/DELETE | `/admin/departments` | Bölüm yönetimi |
-| GET/POST/PUT/DELETE | `/admin/providers` | Sağlayıcı yönetimi |
-| GET/POST/PUT/DELETE | `/admin/forms` | Form yönetimi |
-| GET/POST/PUT | `/admin/notification-templates` | Bildirim şablonları |
-| GET/POST | `/admin/working-hours` | Çalışma saatleri |
-| GET/POST | `/admin/breaks` | Molalar |
-| GET/POST | `/admin/special-days` | Özel günler |
-
----
-
-## Hooks (Filtreler ve Aksiyonlar)
-
-### Aksiyonlar
-
-```php
-// Rezervasyon oluşturulduğunda
-do_action('erta_appointment_created', Appointment $appointment);
-
-// Onaylandığında
-do_action('erta_appointment_confirmed', Appointment $appointment);
-
-// İptal edildiğinde
-do_action('erta_appointment_cancelled', Appointment $appointment);
-
-// Yeniden planlandığında
-do_action('erta_appointment_rescheduled', Appointment $new, Appointment $old);
-
-// Ödemeyle onaylandığında (Pro)
-do_action('erta_appointment_confirmed_by_payment', int $appointmentId);
-```
-
-### Filtreler
-
-```php
-// Bildirim şablonu placeholder değerleri
-add_filter('erta_template_placeholders', function(array $context, Appointment $appt): array {
-    $context['my_key'] = 'değer';
-    return $context;
-}, 10, 2);
-
-// Bildirim editörü placeholder ipuçları
-add_filter('erta_available_placeholder_hints', function(array $hints): array {
-    $hints[] = ['token' => '{{my_key}}', 'description' => 'Açıklama'];
-    return $hints;
+```js
+window.ertaAdminExtensions = window.ertaAdminExtensions || {};
+(window.ertaAdminExtensions.pages = window.ertaAdminExtensions.pages || []).push({
+  page: 'erta-reports', label: 'Reports', icon: '📈', order: 80,
+  mount(el, ctx) { /* render into el */ return () => { /* cleanup */ }; },
 });
-
-// Pro aktif mi?
-$isPro = apply_filters('erta_is_pro_active', false);
-
-// REST API init (Pro eklentisi buraya hook atar)
-do_action('erta_rest_api_init', Container $container);
+document.dispatchEvent(new CustomEvent('erta:extensions-changed'));
 ```
 
----
+Collections: `pages` (sidebar pages), `settingsTabs` (`{ key, label, mount }`), `staffPages` (staff panel screens). See `assets/js/admin/composables/useExtensions.js`.
 
-## Geliştirici Notları
+## Translations
 
-### WP.org Dokümanları
+Text domain `ert-appointment`. To regenerate the POT, extract strings from the PHP files and from `assets/js/blocks/booking-block.js`; admin SPA strings come from `Assets::adminConfig()` and are already in PHP. After editing a PO file, compile the MO file and regenerate the block JSON (`ert-appointment-{locale}-{md5}.json`).
 
-- Release checklist: `docs/wporg-release-checklist.md`
-- SVN publish rehberi: `docs/wporg-svn-publish.md`
-- Assets master checklist: `docs/wporg-assets-master-checklist.md`
-- Assets production order: `docs/wporg-assets-production-order.md`
+## License
 
-### QA / Live Test Quick Start
-
-Tek komutla manuel test + otomatik rapor üretimi:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\run-live-test-and-report.ps1 -Tester "Ad Soyad" -Environment "stage"
-```
-
-Çıktılar `test-results/` altında oluşur:
-
-- `scope-override-YYYYMMDD-HHMMSS.json`
-- `live-report-YYYYMMDD-HHMMSS.md`
-
-### Servis Katmanı
-
-```
-src/
-├── Core/           — Plugin bootstrap, DI container, installer
-├── Domain/         — İş mantığı (Appointment, Provider, Department...)
-│   ├── Appointment/
-│   ├── Department/
-│   ├── Form/
-│   ├── Notification/
-│   ├── Provider/
-│   └── Schedule/
-├── Api/Controllers/ — REST endpoint controller'ları
-├── Settings/        — SettingsManager (scope-aware)
-└── Infrastructure/  — WP implementasyonları (Repository'ler)
-```
-
-### Yeni Gateway Eklemek (Pro)
-
-```php
-// PaymentGatewayInterface'i implemente et
-class MyGateway implements PaymentGatewayInterface {
-    public function getName(): string { return 'my_gateway'; }
-    public function createPaymentUrl(Appointment $a, float $amount, string $currency): string { ... }
-    public function handleWebhook(WP_REST_Request $req): WP_REST_Response { ... }
-}
-
-// ProPlugin'de kayıt et
-add_filter('erta_payment_gateways', function(array $gateways): array {
-    $gateways['my_gateway'] = MyGateway::class;
-    return $gateways;
-});
-```
-
----
-
-## Planlananlar (Roadmap)
-
-- Admin panelden belirli bir gün/saat slotunu manuel olarak kapatma (date+time bazlı blocked slot yönetimi)
-
----
-
-## Lisans
-
-GPLv2 or later
+GPLv2 or later.
