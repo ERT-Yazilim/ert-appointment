@@ -176,6 +176,11 @@ To rebuild them:
 * New: block editor labels are translated.
 * Changed: the free plugin now focuses on a single booking calendar. Staff, departments, payments, integrations and reports are provided by the separate Pro add-on.
 * Changed: Frontend Style settings are available in the free plugin.
+* Fixed: bookings failed in the free plugin when no staff member was set up.
+* Fixed: two customers could book the same time, and a booked time stayed visible for a few minutes.
+* Fixed: Appointment Duration, Booking Cutoff and Maximum Advance settings were not applied on new installs.
+* Fixed: special days showed as open, and active email templates showed as off.
+* Fixed: the Back button on the first booking step and a console error about departments.
 * Fixed: staff users only see and act on their own appointments through the REST API.
 * Fixed: status filter labels and several admin texts were not translated.
 * Improved: translations updated for all six bundled languages.

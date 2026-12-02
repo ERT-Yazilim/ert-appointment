@@ -30,6 +30,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - `GET /appointments/{id}` let any staff user read any appointment; staff are now limited to their provider's appointments.
 - Assigned staff with `erta_manage_own_appointments` can confirm and unconfirm their own appointments.
 - Status filter labels "Rescheduled" and "No Show" were not translated.
+- General-mode bookings without staff were rejected (`resolved_provider_id is required`); the controller now uses the global config for them.
+- `/availability/slots` returned `datetime` as an object, so bookings were parsed as "now". It now returns the same `toArray()` shape as the other slot endpoints.
+- General-mode bookings were not checked against existing ones (double booking) and the `slots_general_*` cache was not cleared after a booking.
+- `ResolvedConfig` preferred installer-seeded keys (`slot_duration`, `minimum_notice`, `maximum_advance`) over the keys the settings screen saves, so those settings had no effect on fresh installs. `max_advance_days` was never enforced; it now limits the calendar.
+- The booking widget requested `/departments` (404) when no add-on provides departments.
+- Booking widget: Back button on the first step, overflowing step numbers in the progress bar, button fonts, today's date looking selected.
+- Admin: leftover Turkish strings, special days always shown as open, template Active toggle showing the wrong state, SMS/WhatsApp templates listed without a channel to send them, unstyled Frontend Style preview, truncated time inputs.
 
 ---
 
