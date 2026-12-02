@@ -6,23 +6,30 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.0.5] — 2026-06-26
+## [1.0.5] — Unreleased (WordPress.org submission)
 
 ### Added
 
-- **Payments page** is now visible in Lite installations with a PRO upgrade notice, consistent with the Departments and Providers pages. Previously the page was hidden entirely in Lite.
-- `paymentsProDesc` i18n key added with Turkish translation.
+- Settings → General: "Delete all data when the plugin is deleted". `uninstall.php` now reads this setting; previously it checked an option that was never written, so data could not be removed.
+- Admin extension registry (`window.ertaAdminExtensions`: `pages`, `settingsTabs`, `staffPages`) and PHP filters `erta_booking_modes`, `erta_admin_features`, `erta_settings_allowed_keys`, `erta_notification_channel_keys`, `erta_slot_capacity`, so add-ons extend the plugin without code inside it.
+- Block editor translations (`wp_set_script_translations` and bundled JSON files).
+- Static previews of Pro screens (blurred skeletons, no Pro code).
 
 ### Changed
 
-- **Date inputs** in admin (Settings booking date range, Reports filter, Payments filter, Working Hours special days) now render as native browser date pickers (`type="date"`) instead of plain text fields. The previous locale-aware text parsing logic has been removed in favour of the browser's built-in calendar picker.
-- **Reports** nav item changed from `pro: true` (redirected to Settings in Lite) to `proBadgeOnly: true` so the page opens and shows its own PRO upgrade card — matching the pattern used by Departments and Providers.
-- **Payments** nav item moved from the Pro-only nav spread to the core nav list (`proBadgeOnly: true`), making it always visible in the sidebar.
+- WordPress.org guideline compliance: all Pro-only code (staff and department management, payments, reports, integrations, staff panel menu, licence page) moved to the Pro add-on. The free plugin offers the `general` booking flow.
+- Frontend Style settings are available in the free plugin.
+- The Vite manifest is no longer emitted (it was a hidden `.vite/` directory and was not used).
+- The admin submenu-hiding CSS uses `wp_add_inline_style` instead of printing `<style>`.
+- `package.json` and `vite.config.js` ship in the ZIP so the compiled assets can be rebuilt.
+- Translations regenerated; all six bundled locales are complete.
 
 ### Fixed
 
-- Providers admin API (`GET /erta/v1/admin/providers`) returned HTTP 500 because `AdminProviderApiController` was registered in the DI container with only `ProviderRepository`, omitting the required `DepartmentRepository` constructor argument.
-- Payments admin page (`?page=erta-payments`) returned "access denied" on browser refresh in Lite installations because the WordPress submenu page was only registered when a valid Pro licence was present. The slug is now registered unconditionally in `AdminMenu.php`.
+- `/provider/appointments` ignored filters and pagination; it now supports the same filters as the admin list.
+- `GET /appointments/{id}` let any staff user read any appointment; staff are now limited to their provider's appointments.
+- Assigned staff with `erta_manage_own_appointments` can confirm and unconfirm their own appointments.
+- Status filter labels "Rescheduled" and "No Show" were not translated.
 
 ---
 

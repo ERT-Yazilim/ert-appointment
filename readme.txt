@@ -1,6 +1,6 @@
 === Appointment Booking by ERT ===
 Contributors: ertyazilim
-Tags: appointment, booking, scheduling, reservation, calendar
+Tags: appointment, booking, scheduling, calendar, reservation
 Requires at least: 6.2
 Tested up to: 7.1
 Stable tag: 1.0.5
@@ -8,250 +8,199 @@ Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A complete appointment booking system for WordPress. Set working hours, build custom forms, and send automated email notifications.
+Self-hosted appointment booking: working hours, time slots, custom booking forms and email notifications. No accounts, no monthly fees.
 
 == Description ==
 
-**Appointment Booking by ERT** gives your WordPress site a professional, fully self-hosted booking system — no monthly fees, no third-party SaaS required.
+**Appointment Booking by ERT** adds a complete, self-hosted booking system to your WordPress site. Visitors pick a free time slot, fill in your form and receive an email confirmation. You manage everything from a modern admin panel inside WordPress.
 
-Customers can browse available slots and book in minutes. You manage everything from a clean, modern admin dashboard.
+Everything runs on your own site: no external account, no third-party booking service and no data leaving your server.
 
-= Free Version (Lite) Includes =
+= What you get =
 
-The free plugin already covers end-to-end booking for many businesses:
+**Booking calendar**
 
-* Booking modes: **Provider Only** and **General**
-* Working hours, breaks, buffers, minimum notice and max advance window
-* Custom booking forms with drag-and-drop field builder
-* Email notifications (confirmation, cancellation, reschedule, reminders)
-* Customer self-service links (cancel/reschedule) and appointment history via `[erta_my_appointments]`
-* Gutenberg booking block and `[erta_booking]` shortcode
-* Built-in multilingual support (TR, DE, FR, ES, AR, RU)
-* REST API endpoints under `/wp-json/erta/v1/`
+* Customers choose a date and an available time slot, then fill in your booking form
+* Slots are generated from your working hours, breaks, slot length and buffer times
+* Minimum notice, maximum advance window and an optional bookable date range
+* Special days: close a date (holiday) or give it custom hours
+* Optional auto-confirm, or approve each request manually
+* Double-booking protection: a slot disappears as soon as it is taken
 
-= Core Features (Lite) =
+**Booking forms**
 
-**Smart Availability Engine**
+* Visual form builder, no code required
+* Field types: text, email, phone, number, select, checkbox, date and textarea
+* Required fields, placeholders, intro text and a custom submit button label
+* Frontend Style options to match the booking form to your theme
 
-* Working hours per day with open/close times
-* Break windows (lunch, meetings, etc.)
-* Pre and post-appointment buffer times
-* Minimum booking notice and maximum advance booking window
-* Special days — mark holidays closed or give specific dates custom hours
-* Slot cache with automatic invalidation on every booking, cancellation or reschedule
+**Email notifications**
 
-**Custom Booking Forms**
+* Editable templates for new booking (pending), confirmed, cancelled, rescheduled, completed and no-show events
+* Automatic reminders 24 hours and 1 hour before the appointment (WP-Cron)
+* Admin notification for new bookings
+* Placeholders such as `{{customer_name}}`, `{{appointment_date}}`, `{{appointment_time}}`, `{{appointment_location}}`, `{{manage_url}}` and `{{site_name}}`
 
-* Drag-and-drop form builder — no code required
-* Field types: Text, Email, Phone, Select, Checkbox, Date, Textarea
-* Assign different forms per scope (global, department, provider)
-* Booking button text override per form
+**Customer self-service**
 
-**Email Notifications**
+* Each confirmation email contains a secure link to view, cancel or reschedule the appointment
+* `[erta_my_appointments]` shows logged-in customers their appointment history
+* Cancellation and rescheduling rules (allowed or not, minimum hours before the appointment)
 
-* Template editor with live placeholder preview
-* Events covered: confirmation, cancellation, reschedule, 24-hour reminder, 1-hour reminder, admin new-booking alert
-* 15+ placeholder tokens: `{{customer_name}}`, `{{date}}`, `{{time}}`, `{{provider}}`, `{{cancel_url}}` and more
-* WP-Cron reminder delivery — no external dependencies
+**Admin panel**
 
-**Appointment Lifecycle**
+* Dashboard with today's, pending and upcoming appointments
+* Appointment list with search, status and date filters, quick confirm/cancel and bulk actions
+* Working hours grid with breaks and special days
+* Settings for slot length, buffers, notice period, date format, location and post-booking instructions
 
-* Statuses: Pending → Confirmed → Completed / Cancelled / No-show / Rescheduled
-* Optional auto-confirm (skip manual approval)
-* Customer self-cancellation with reason field via unique secure link
-* Rescheduling with full audit trail
+**Built for WordPress**
 
-**Admin Dashboard**
+* `[erta_booking]` shortcode and a native block for the block editor
+* Translation-ready, with bundled Turkish, German, French, Spanish, Arabic and Russian translations
+* REST API under `/wp-json/erta/v1/`
+* Action and filter hooks for developers (see the FAQ)
 
-* Appointment list with status badges and date/status filters
-* Quick-action buttons (Confirm, Cancel, No-show, Reschedule)
-* Working hours management grid
-* Notification template editor
+= ERT Appointment Pro (optional) =
 
-**Developer Friendly**
+The free plugin is a complete booking system for a single calendar. If you need more, the separate [ERT Appointment Pro](https://www.ertyazilim.com/magaza/appointment-booking-pro) add-on adds:
 
-* Full REST API at `/wp-json/erta/v1/`
-* Action hooks: `erta_appointment_created`, `erta_appointment_confirmed`, `erta_appointment_cancelled`, `erta_appointment_rescheduled`
-* Filter hooks: `erta_after_booking_saved`, `erta_template_placeholders`, `erta_is_pro_active`
-* `[erta_booking]` shortcode with optional `provider`, `form` attributes
-* `[erta_my_appointments]` — customer appointment history panel
-* Gutenberg booking block with inspector settings
+* Staff and departments, with per-staff working hours, settings and a staff self-service panel
+* Booking flows with department and/or staff selection, plus preselected or locked choices per page
+* Online payments (PayTR, iyzico, Stripe, PayPal) and a payments screen
+* Google Calendar sync and Zoom meetings
+* SMS (Twilio, NetGSM) and WhatsApp notifications
+* Waitlist and reports
 
-**Multilingual**
+Pro is sold separately and is not required: nothing in this plugin is locked or time-limited.
 
-Built-in translations for: 🇹🇷 Turkish · 🇩🇪 German · 🇫🇷 French · 🇪🇸 Spanish · 🇸🇦 Arabic · 🇷🇺 Russian
+= Typical uses =
 
-= Pro Add-on (Optional) =
-
-The free plugin handles everything for solo practitioners and small businesses. The optional **Pro add-on** (available at [ertyazilim.com](https://www.ertyazilim.com/magaza/appointment-booking-pro/)) extends it with:
-
-* **Department management** — group providers into departments/services with their own hours and settings
-* **Provider management** — full create/edit/delete CRUD for staff profiles
-* **Google Calendar sync** — two-way sync per provider via OAuth 2.0 (events created, updated and deleted automatically)
-* **Zoom integration** — auto-create meetings on confirmation; `{{zoom_link}}` and `{{zoom_password}}` placeholders for notifications
-* **Online payments** — PayTR, İyzico, Stripe and PayPal with webhook-secured confirmation flow
-* **SMS notifications** — Twilio (international) and NetGSM (Turkey)
-* **WhatsApp notifications** — Meta Cloud API
-* **Waitlist** — automatic slot-available notification for customers on the waiting list
-* **Advanced reports** — revenue, cancellation rate, daily bookings chart, top providers
-
-= Use Cases =
-
-Healthcare clinics · Beauty salons · Coaching and consulting · Personal training · Tutoring · Legal offices · Veterinary practices · Car service centers
+Consultants and coaches · therapists and clinics · beauty and wellness · tutors and lessons · legal and financial advisors · repair and service bookings · any business with a single appointment calendar
 
 == Installation ==
 
-**From WordPress.org (Recommended)**
-
-1. Go to **Plugins → Add New** in your WordPress admin
-2. Search for **"Appointment Booking by ERT"**
-3. Click **Install Now**, then **Activate**
-4. Navigate to **ERT Appointments** in the admin menu
-5. Configure your working hours under **Working Hours**
-6. Add `[erta_booking]` to any page to display the booking widget
-
-**Manual Installation**
-
-1. Download the ZIP from WordPress.org
-2. Go to **Plugins → Add New → Upload Plugin**
-3. Upload the ZIP and click **Install Now**
-4. Activate the plugin
-
-**First Setup**
-
-1. Go to **ERT Appointments → Working Hours** — set your available days and times
-2. Go to **ERT Appointments → Settings** — configure slot duration, buffer times and booking mode
-3. Go to **ERT Appointments → Forms** — customise the booking form fields
-4. Go to **ERT Appointments → Notifications** — review and edit the email templates
-5. Add `[erta_booking]` to a page and preview the booking experience
+1. In your WordPress admin go to **Plugins → Add New**, search for **Appointment Booking by ERT**, then click **Install Now** and **Activate**.
+2. Open **ERT Appointments → Working Hours** and set the days and hours you accept bookings.
+3. Open **ERT Appointments → Settings** and choose the slot length, buffers and whether bookings are confirmed automatically.
+4. Optionally adjust the booking form under **Forms** and the emails under **Notifications**.
+5. Add the **ERT Appointment Booking** block, or the `[erta_booking]` shortcode, to a page.
+6. Add `[erta_my_appointments]` to a page if logged-in customers should see their appointment history.
 
 == Frequently Asked Questions ==
 
-= Does this plugin require any paid plans or subscriptions? =
+= Do I need an account or a paid plan? =
 
-No. The free plugin is fully functional and requires no external accounts or paid services. The optional Pro add-on (sold separately) adds payment gateways, calendar sync and other advanced integrations.
+No. The plugin works on its own and stores everything in your WordPress database. The Pro add-on is optional.
 
-= Can I use this without creating "departments"? =
+= Does the plugin contact any external service? =
 
-Yes. Departments are a Pro feature. In the free version, the plugin works in **provider-only** or **general** booking mode — customers pick a provider and time slot directly.
+No. The free plugin makes no requests to external servers. Emails are sent with WordPress's own `wp_mail()` function, so they use whatever mail setup your site already has.
 
-= Is the booking form customisable? =
+= Which booking flow does the free version use? =
 
-Yes. The built-in form builder lets you add, remove, reorder and configure fields (text, email, phone, select, checkbox, date, textarea) without writing any code.
+One shared calendar: the customer chooses a date and time, then fills in the form. Booking with staff or department selection is part of ERT Appointment Pro.
 
-= Can each provider have different working hours? =
+= How do I show the booking form? =
 
-Yes. Working hours cascade from global → provider level. Set global defaults, then override specific days per provider.
+Insert the **ERT Appointment Booking** block, or use the shortcode `[erta_booking]`. To show a specific saved form, use `[erta_booking form="ID"]`.
 
-= Does it send automated reminder emails? =
+= Can customers cancel or reschedule themselves? =
 
-Yes. WP-Cron fires 24 hours and 1 hour before each confirmed appointment. The reminder email templates are fully editable under **Notifications**.
+Yes. The confirmation email contains a secure manage link (`{{manage_url}}`). Whether cancelling and rescheduling are allowed, and how many hours in advance, is set under **Settings**.
+
+= Are reminder emails sent automatically? =
+
+Yes. An hourly WP-Cron task sends reminders 24 hours and 1 hour before confirmed appointments. On low-traffic sites, set up a real server cron for reliable timing.
+
+= Emails are not arriving. What can I check? =
+
+The plugin uses `wp_mail()`. If your host does not deliver mail reliably, install an SMTP plugin. The sender name and address can be set under **Settings**.
 
 = Will it work with my theme? =
 
-The booking widget uses its own scoped CSS and is designed to be theme-independent. It inherits your site's base font and colour variables but does not rely on theme styles.
+The booking widget uses its own scoped styles and works with block and classic themes. The **Frontend Style** settings under **Forms** let you match colors and spacing.
 
-= Can customers manage their own appointments? =
+= Is it translated into my language? =
 
-Yes. Customers receive a unique secure link in their confirmation email to view, cancel or reschedule their appointment. The `[erta_my_appointments]` shortcode shows a full appointment history panel when the customer is logged in.
+Turkish, German, French, Spanish, Arabic and Russian translations are bundled. You can help translate the plugin into other languages on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/ert-appointment/).
 
-= What booking modes are supported? =
+= What happens to my data if I delete the plugin? =
 
-**Provider only** (default) — customer picks a provider then date/time. Best for solo practitioners.
-**General** — customer picks date/time directly. No provider selection step.
-**Department without provider** (Pro) — customer picks a department; the system finds available slots across all providers.
-**Department with provider** (Pro) — full department → provider → date/time flow.
+By default, appointments and settings are kept, so you can reinstall without losing anything. To remove all plugin data when the plugin is deleted, enable **Delete all data when the plugin is deleted** under **Settings → General** first.
 
-= Is the plugin GDPR-friendly? =
+= Is it GDPR-friendly? =
 
-Customer data (name, email, phone, form responses) is stored only in your own WordPress database. No data is sent to third-party servers. An `uninstall.php` routine removes all plugin data on deletion.
+Customer details (name, email, phone and form answers) are stored only in your own database and are not sent anywhere else. Mention the booking form in your privacy policy, as you would for any form that collects personal data.
 
-= Is the REST API publicly accessible? =
+= Which hooks are available for developers? =
 
-Public endpoints (slots, booking) are accessible without authentication. Admin endpoints require the `erta_manage_all` capability and a valid WP REST API nonce.
+Actions include `erta_appointment_confirmed`, `erta_appointment_cancelled`, `erta_appointment_rescheduled`, `erta_appointment_completed` and `erta_notification_dispatched`. Filters include `erta_available_slots`, `erta_template_placeholders`, `erta_email_headers`, `erta_email_html_template` and `erta_after_booking_saved`. Add-ons can register REST routes on `erta_rest_api_init`.
 
-= Is it compatible with multisite? =
+= Where is the source code of the JavaScript files? =
 
-The plugin is not explicitly tested on WordPress multisite. Standard single-site installations are fully supported.
+See **Source code and build** below.
 
 = Where can I get support? =
 
-* Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/ert-appointment/)
-* Documentation: [ertyazilim.com/docs/ert-appointment](https://www.ertyazilim.com/docs/ert-appointment)
+Please use the [support forum](https://wordpress.org/support/plugin/ert-appointment/).
+
+== Source code and build ==
+
+The admin panel and booking widget are written in Vue 3. The uncompiled source is included in the plugin under `assets/js/`. The compiled files in `assets/dist/` are built with Vite.
+
+To rebuild them:
+
+1. Install Node.js 18 or newer.
+2. In the plugin folder run `npm install`.
+3. Run `npm run build`.
+
+`package.json` and `vite.config.js` are included in the plugin for this purpose.
 
 == Screenshots ==
 
-1. **Booking widget — Step 1** Time slot selection with calendar
-2. **Booking widget — Step 2** Customer details form and booking summary
-3. **Booking confirmed** Success screen with appointment details and manage link
-4. **Admin dashboard** Appointment list with status badges and quick-action buttons
-5. **Working hours editor** Day-by-day grid with break management
-6. **Form builder** Drag-and-drop field editor with live preview
-7. **Notification editor** Template editor with placeholder tokens and preview
-8. **Settings page** Booking mode, slot duration, buffer times and confirmation mode
-9. **Mobile booking** Fully responsive booking experience on a phone screen
+1. Booking widget: choosing a date and an available time slot.
+2. Booking widget: the customer details form.
+3. Booking confirmation shown to the customer.
+4. Admin dashboard with today's, pending and upcoming appointments.
+5. Appointment list with search, filters and quick actions.
+6. Working hours with breaks and special days.
+7. Form builder with field settings and Frontend Style options.
+8. Notification template editor with placeholders.
+9. Settings: slot length, buffers, notice period and confirmation mode.
 
 == Changelog ==
 
-= 1.0.4 — 2026-05-29 =
-* Added shared Date Input Format setting (Auto / DMY / MDY / YMD)
-* Date inputs now follow selected locale/format setting across admin and booking search filters
-* Reports screen now shows API errors instead of silent empty states
-* Fixed PRO badge visibility on reports header for Pro-active environments
-* Fixed payments header date filters collapsing into a narrow stacked layout
-* Restored Pro licence page navigation and rendering inside the admin SPA
-* Settings integration cards now use the available page width and flow into responsive multi-column layouts
-* Resolved Plugin Checker admin-script compliance issues by removing manual footer script output and relying on enqueued module scripts
-* Updated admin/frontend script loading to match current WordPress script API behavior
-* Fixed WordPress 7.0+ warning: unsupported `type` key in script args
-* Fixed admin page runtime failure (`Cannot use import statement outside a module`) by enforcing module script output for plugin bundles
+= 1.0.5 =
+* New: "Delete all data when the plugin is deleted" setting. Data removal on uninstall now works as documented.
+* New: block editor labels are translated.
+* Changed: the free plugin now focuses on a single booking calendar. Staff, departments, payments, integrations and reports are provided by the separate Pro add-on.
+* Changed: Frontend Style settings are available in the free plugin.
+* Fixed: staff users only see and act on their own appointments through the REST API.
+* Fixed: status filter labels and several admin texts were not translated.
+* Improved: translations updated for all six bundled languages.
+* Improved: Plugin Check compatibility (no inline styles, no hidden build files).
 
-= 1.0.3 — 2026-05-17 =
-* Added licence management page — Pro licence key activation directly inside the ERT Appointments dashboard
-* Added search widget above the booking form — filter by date, provider before selecting a slot
-* Added booking mode setting to Settings page with four modes: Provider Only, General, Department Without Provider (Pro), Department With Provider (Pro)
-* Added provider assignment mode setting for department-based flows (Auto-assign / None)
-* Added `[erta_my_appointments]` shortcode improvements — appointment history with cancel and reschedule links
-* Improved multilingual coverage — 6 languages updated with full translation of new features (TR, DE, FR, ES, AR, RU)
-* Fixed `_load_textdomain_just_in_time` notice on WordPress 6.7+ by moving textdomain loading to `init` hook
-* Fixed 403 on page refresh for SPA sub-pages (erta-license, erta-payments) registered as hidden WordPress submenus
-* Fixed `admin.js` not loading as ES module — switched to `admin_footer` direct injection for reliable `type="module"` output
-* Pro: Department and provider CRUD management moved to Pro add-on
-* Pro: Licence page now renders inside the main ERT Appointments dashboard (no separate admin page)
-* Pro: Fixed `$license` undefined in `registerHooks()` — parameter now passed explicitly
+= 1.0.4 =
+* New: date input format setting (automatic, DMY, MDY, YMD) for admin and booking date pickers.
+* Fixed: script loading on WordPress 7.0 and newer.
+* Improved: admin layout and error messages.
 
-= 1.0.1 — 2026-03-08 =
-* Added mode-based booking flow: general, provider-only, department without provider, department with provider
-* Added WhatsApp notification channel (Meta Cloud API) via Pro add-on
-* Added SMS notification channels: Twilio (international) and NetGSM (Turkey) via Pro add-on
-* Added form-level booking button text override
-* Added 24h and 1h WP-Cron reminder delivery
-* Improved Gutenberg booking block inspector with mode override option
-* Fixed silent default-provider fallback in date-first booking flows
-* Fixed multi-host mount stability and slot list key collisions
+= 1.0.3 =
+* New: date and time search above the booking form.
+* New: `[erta_my_appointments]` appointment history with cancel and reschedule links.
+* Fixed: translation loading notice on WordPress 6.7 and newer.
+* Fixed: 403 error when refreshing some admin pages.
 
-= 1.0.0 — 2026-02-27 =
-* Initial public release
-* Smart slot generation with working hours, breaks, buffers, minimum notice and advance booking window
-* Drag-and-drop custom form builder with six field types
-* Fully customisable email notification templates with 15+ placeholder tokens
-* Special days support — mark holidays or set custom hours for any date
-* Scope-aware settings: global → provider inheritance with per-level overrides
-* `[erta_booking]` shortcode with provider/form attributes
-* Full REST API (14 endpoints) across public and admin namespaces
-* Translations: Turkish, German, French, Spanish, Arabic, Russian
-* PHP 8.1+ with strict types, PSR-4 autoloading and PHPUnit test suite
+= 1.0.1 =
+* New: 24-hour and 1-hour reminder emails.
+* New: custom submit button text per form.
+* Improved: block editor settings.
+
+= 1.0.0 =
+* Initial release.
 
 == Upgrade Notice ==
 
-= 1.0.4 =
-Adds shared Date Input Format setting for locale-aware date pickers (Auto/DMY/MDY/YMD), restores the Pro licence page in the admin SPA, improves payments/settings admin layouts, resolves Plugin Checker admin-script compliance issues, and includes WordPress 7.0+ script loading compatibility fixes.
-
-= 1.0.3 =
-Adds search widget, booking mode settings, licence management dashboard and multilingual improvements. The department and provider management features are now part of the Pro add-on. No database migration required — simply update and activate.
-
-= 1.0.1 =
-Includes mode-based booking flow, WhatsApp/SMS Pro channels, form button text override and Gutenberg block improvements. No manual migration steps required.
-
-= 1.0.0 =
-Initial release. No upgrade steps required.
+= 1.0.5 =
+Adds a working "delete data on uninstall" option and tightens staff access to appointments. Staff and department features now require the Pro add-on.
