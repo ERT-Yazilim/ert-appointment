@@ -13,7 +13,7 @@
         <option value="">{{ t('allStatuses') }}</option>
         <option v-for="s in statuses" :key="s.value" :value="s.value">{{ s.label }}</option>
       </select>
-      <select v-if="isPro" class="erta-input" v-model="filters.department_id" @change="load">
+      <select v-if="hasDepartments" class="erta-input" v-model="filters.department_id" @change="load">
         <option value="">{{ t('allDepartments') }}</option>
         <option v-for="d in departments" :key="d.id" :value="d.id">{{ d.name }}</option>
       </select>
@@ -43,14 +43,14 @@
             <tr>
               <th><input type="checkbox" :checked="allSelected" @change="toggleSelectAll" /></th>
               <th>#</th><th>{{ t('customer') }}</th><th>{{ t('provider') }}</th>
-              <th v-if="isPro">{{ t('department') }}</th>
+              <th v-if="hasDepartments">{{ t('department') }}</th>
               <th>{{ t('datetime') }}</th><th>{{ t('status') }}</th>
               <th>{{ t('payment') }}</th><th>{{ t('actions') }}</th>
             </tr>
           </thead>
           <tbody>
             <tr v-if="!items.length">
-              <td :colspan="isPro ? 9 : 8" class="erta-empty-cell">{{ t('noAppointments') }}</td>
+              <td :colspan="hasDepartments ? 9 : 8" class="erta-empty-cell">{{ t('noAppointments') }}</td>
             </tr>
             <tr v-for="a in items" :key="a.id" :class="{ 'erta-row--selected': selected === a.id }">
               <td><input type="checkbox" :checked="selectedIds.includes(a.id)" @change="toggleRowSelection(a.id)" /></td>
@@ -60,7 +60,7 @@
                 <small>{{ a.customer_email }}</small>
               </td>
               <td>{{ a.provider_name ?? '—' }}</td>
-              <td v-if="isPro">{{ a.department_name ?? '—' }}</td>
+              <td v-if="hasDepartments">{{ a.department_name ?? '—' }}</td>
               <td>{{ fmt(a.start_datetime) }}</td>
               <td><span class="erta-badge" :class="`erta-badge--${a.status}`">{{ a.status_label }}</span></td>
               <td>
@@ -127,7 +127,7 @@ import { useAdminApi } from '../../composables/useAdminApi.js';
 const api = useAdminApi();
 const t   = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
 const dateInputLang = window.ertaAdminData?.dateInputLang || window.ertaAdminData?.locale || undefined;
-const isPro = window.ertaAdminData?.isPro ?? false;
+const hasDepartments = Boolean(window.ertaAdminData?.features?.departments);
 
 const loading      = ref(true);
 const error        = ref(null);
@@ -176,7 +176,7 @@ const detailRows = computed(() => {
 });
 
 onMounted(async () => {
-  if (isPro) {
+  if (hasDepartments) {
     await loadDepartments();
     restoreDepartmentFilterFromUrl();
   }
@@ -206,7 +206,7 @@ async function load() {
 }
 
 function restoreDepartmentFilterFromUrl() {
-  if (!isPro) return;
+  if (!hasDepartments) return;
   const url = new URL(window.location.href);
   const fromQuery = url.searchParams.get('department_id');
   if (fromQuery) {
@@ -215,7 +215,7 @@ function restoreDepartmentFilterFromUrl() {
 }
 
 function syncDepartmentFilterToUrl() {
-  if (!isPro) return;
+  if (!hasDepartments) return;
   const url = new URL(window.location.href);
   if (filters.value.department_id) {
     url.searchParams.set('department_id', String(filters.value.department_id));

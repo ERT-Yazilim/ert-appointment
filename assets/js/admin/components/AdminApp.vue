@@ -5,21 +5,15 @@
     <nav class="erta-sidebar">
       <div class="erta-sidebar__brand">📅 ERT Appointment</div>
       <ul class="erta-nav">
-        <li v-for="item in allNavItems" :key="item.page">
-          <a v-if="item.externalUrl"
-            class="erta-nav__item"
-            :href="item.externalUrl">
-            <span class="erta-nav__icon">{{ item.icon }}</span>
-            {{ item.label }}
-          </a>
-          <button v-else
+        <li v-for="item in navItems" :key="item.page">
+          <button
             class="erta-nav__item"
             :class="{ 'erta-nav__item--active': currentPage === item.page }"
             @click="navigate(item.page)"
           >
             <span class="erta-nav__icon">{{ item.icon }}</span>
             {{ item.label }}
-            <span v-if="(item.pro || item.proBadgeOnly) && !isPro" class="erta-pro-badge">PRO</span>
+            <span v-if="item.upsell" class="erta-pro-badge">PRO</span>
           </button>
         </li>
         <li v-if="!isPro">
@@ -39,83 +33,81 @@
 
     <!-- Content area -->
     <main class="erta-admin-content">
-
-      <component
-        :is="currentComponent"
-        :key="currentPage"
+      <ExtensionHost
+        v-if="current.extension"
+        :key="'ext-' + current.page"
+        :extension="current.extension"
+        :context="extensionCtx"
       />
-
+      <ProUpsellPage
+        v-else-if="current.upsell"
+        :key="'upsell-' + current.page"
+        :variant="current.upsell"
+      />
+      <component
+        v-else
+        :is="current.component"
+        :key="current.page"
+      />
     </main>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, defineAsyncComponent, markRaw } from 'vue';
+import { ref, computed, defineAsyncComponent } from 'vue';
+import ExtensionHost from './common/ExtensionHost.vue';
+import ProUpsellPage from './pages/ProUpsellPage.vue';
+import { useExtensions } from '../composables/useExtensions.js';
 
 const props = defineProps({ page: { type: String, default: 'erta-dashboard' } });
 
-const isPro       = window.ertaAdminData?.isPro ?? false;
-const buyProUrl   = window.ertaAdminData?.buyProUrl ?? 'https://www.ertyazilim.com/magaza/appointment-booking-pro';
+const isPro       = Boolean(window.ertaAdminData?.isPro);
+const buyProUrl   = window.ertaAdminData?.buyProUrl ?? '';
 const t           = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
 const currentPage = ref(props.page);
+const extensions  = useExtensions();
 
-// ── Core nav items ─────────────────────────────────────────────────────────
-const coreNavItems = [
-  { page: 'erta-dashboard',     icon: '📊', label: t('dashboard')     },
-  { page: 'erta-appointments',  icon: '📋', label: t('appointments')  },
-  { page: 'erta-departments',   icon: '🏢', label: t('departments'),   proBadgeOnly: true },
-  { page: 'erta-providers',     icon: '👤', label: t('providers'),     proBadgeOnly: true },
-  { page: 'erta-forms',         icon: '📝', label: t('forms')          },
-  { page: 'erta-working-hours', icon: '🕐', label: t('workingHours')  },
-  { page: 'erta-notifications', icon: '🔔', label: t('notifications') },
-  { page: 'erta-reports',       icon: '📈', label: t('reports'),       proBadgeOnly: true },
-  { page: 'erta-payments',      icon: '💳', label: t('payments'),      proBadgeOnly: true },
-  { page: 'erta-settings',      icon: '⚙️',  label: t('settings')      },
-  ...(isPro ? [
-    { page: 'erta-license', icon: '🔑', label: t('license') },
-  ] : []),
+// ── Core pages (always available) ──────────────────────────────────────────
+const corePages = [
+  { page: 'erta-dashboard',     order: 10,  icon: '📊', label: t('dashboard'),     component: defineAsyncComponent(() => import('./pages/DashboardPage.vue')) },
+  { page: 'erta-appointments',  order: 20,  icon: '📋', label: t('appointments'),  component: defineAsyncComponent(() => import('./pages/AppointmentsPage.vue')) },
+  { page: 'erta-providers',     order: 40,  icon: '👤', label: t('providers'),     component: defineAsyncComponent(() => import('./pages/ProvidersPage.vue')) },
+  { page: 'erta-forms',         order: 50,  icon: '📝', label: t('forms'),         component: defineAsyncComponent(() => import('./pages/FormsPage.vue')) },
+  { page: 'erta-working-hours', order: 60,  icon: '🕐', label: t('workingHours'),  component: defineAsyncComponent(() => import('./pages/WorkingHoursPage.vue')) },
+  { page: 'erta-notifications', order: 70,  icon: '🔔', label: t('notifications'), component: defineAsyncComponent(() => import('./pages/NotificationsPage.vue')) },
+  { page: 'erta-settings',      order: 100, icon: '⚙️', label: t('settings'),      component: defineAsyncComponent(() => import('./pages/SettingsPage.vue')) },
 ];
 
-// ── Pro page injection ──────────────────────────────────────────────────────
-// Pro add-ons can push extra nav items via:
-//   window.ertaAdminProPages = [{ page: 'slug', icon: '…', label: '…', component: AsyncComponent }]
-// This runs before Vue renders, so items defined in wp_add_inline_script (before
-// admin.js) are available immediately.
-const proPages = window.ertaAdminProPages ?? [];
-const allNavItems = [...coreNavItems, ...proPages.filter(p => !coreNavItems.some(c => c.page === p.page))];
+// ── Upsell placeholders (static previews; replaced when an add-on provides the page)
+const upsellPages = [
+  { page: 'erta-departments', order: 30, icon: '🏢', label: t('departments'), upsell: 'departments' },
+  { page: 'erta-reports',     order: 80, icon: '📈', label: t('reports'),     upsell: 'reports' },
+  { page: 'erta-payments',    order: 90, icon: '💳', label: t('payments'),    upsell: 'payments' },
+];
 
-// ── Page component map ──────────────────────────────────────────────────────
-// Lazy-load each page component.
-const pages = {
-  'erta-dashboard':     defineAsyncComponent(() => import('./pages/DashboardPage.vue')),
-  'erta-appointments':  defineAsyncComponent(() => import('./pages/AppointmentsPage.vue')),
-  'erta-departments':   defineAsyncComponent(() => import('./pages/DepartmentsPage.vue')),
-  'erta-providers':     defineAsyncComponent(() => import('./pages/ProvidersPage.vue')),
-  'erta-forms':         defineAsyncComponent(() => import('./pages/FormsPage.vue')),
-  'erta-working-hours': defineAsyncComponent(() => import('./pages/WorkingHoursPage.vue')),
-  'erta-notifications': defineAsyncComponent(() => import('./pages/NotificationsPage.vue')),
-  'erta-reports':       defineAsyncComponent(() => import('./pages/ReportsPage.vue')),
-  'erta-settings':      defineAsyncComponent(() => import('./pages/SettingsPage.vue')),
-  'erta-payments':      defineAsyncComponent(() => import('./pages/PaymentsPage.vue')),
-  'erta-license':       defineAsyncComponent(() => import('../pages/LicensePage.vue')),
-};
+const navItems = computed(() => {
+  const extPages = extensions.value.pages.map((ext) => ({
+    page: ext.page,
+    order: ext.order ?? 100,
+    icon: ext.icon ?? '🧩',
+    label: ext.label ?? ext.page,
+    extension: ext,
+  }));
+  const taken = new Set([...corePages, ...extPages].map((p) => p.page));
+  const placeholders = isPro ? [] : upsellPages.filter((p) => !taken.has(p.page));
+  const coreSlugs = new Set(corePages.map((p) => p.page));
 
-// Pro komponentlerini merge et.
-for (const p of proPages) {
-  if (p.component) {
-    pages[p.page] = markRaw(p.component);
-  }
-}
+  return [...corePages, ...extPages.filter((p) => !coreSlugs.has(p.page)), ...placeholders]
+    .sort((a, b) => a.order - b.order);
+});
 
-const currentComponent = computed(() => pages[currentPage.value] ?? pages['erta-dashboard']);
+const current = computed(
+  () => navItems.value.find((n) => n.page === currentPage.value) ?? corePages[0]
+);
+
+const extensionCtx = computed(() => ({ navigate }));
 
 function navigate(page) {
-  // Pro gate: redirect to settings with upgrade notice.
-  const item = allNavItems.find(n => n.page === page);
-  if (item?.pro && !isPro) {
-    currentPage.value = 'erta-settings';
-    return;
-  }
   currentPage.value = page;
   // Update URL without page reload (WP admin context).
   const url = new URL(window.location.href);

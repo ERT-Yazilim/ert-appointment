@@ -1313,3 +1313,51 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
     width: 40%;
   }
 }
+
+/* ── Pro upsell preview (static skeleton, no functionality) ─────────────── */
+.erta-upsell__stage {
+  position: relative;
+  min-height: 320px;
+}
+.erta-upsell__preview {
+  filter: blur(3px);
+  opacity: .55;
+  pointer-events: none;
+  user-select: none;
+}
+.erta-upsell__block { margin-top: 20px; }
+.erta-upsell__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, calc(100% - 32px));
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .12);
+}
+.erta-upsell__card h3 { margin: 0 0 8px; }
+.erta-upsell__card p { margin: 0 0 16px; }
+.erta-skel {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--erta-gray-200, #e5e7eb);
+}
+.erta-skel--value { height: 28px; width: 55%; margin-bottom: 10px; background: #bfdbfe; }
+.erta-skel--label { width: 140px; max-width: 40%; }
+.erta-skel--th { width: 70%; background: var(--erta-gray-300, #d1d5db); }
+.erta-skel--input { flex: 1; height: 34px; min-width: 120px; border: 1.5px solid var(--erta-gray-200, #e5e7eb); background: #fff; }
+
+/* ── Small screens: sidebar becomes a horizontal, scrollable tab strip ──── */
+@media (max-width: 782px) {
+  .erta-admin-wrap { flex-direction: column; }
+  .erta-sidebar { width: 100%; }
+  .erta-sidebar__brand { padding: 12px 16px; }
+  .erta-nav {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0;
+  }
+  .erta-nav > li { flex: 0 0 auto; }
+  .erta-nav__item { white-space: nowrap; padding: 10px 14px; }
+  .erta-admin-content { padding: 16px; }
+}

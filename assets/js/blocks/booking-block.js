@@ -56,13 +56,16 @@
 				? __( 'Selected form:', 'ert-appointment' ) + ' ' + selectedForm.name
 				: __( 'Selected form: automatic resolution (global/department/provider).', 'ert-appointment' );
 
-			const modeOptions = [
-				{ label: __( 'Auto (from plugin settings)', 'ert-appointment' ), value: '' },
-				{ label: __( 'General booking (no department, no provider)', 'ert-appointment' ), value: 'general' },
-				{ label: __( 'Department-based (without provider selection)', 'ert-appointment' ), value: 'department_no_provider' },
-				{ label: __( 'Department-based (with provider selection)', 'ert-appointment' ), value: 'department_with_provider' },
-				{ label: __( 'Provider-based (without department step)', 'ert-appointment' ), value: 'provider_only' },
-			];
+			const modeLabels = {
+				general: __( 'General booking (no department, no provider)', 'ert-appointment' ),
+				department_no_provider: __( 'Department-based (without provider selection)', 'ert-appointment' ),
+				department_with_provider: __( 'Department-based (with provider selection)', 'ert-appointment' ),
+				provider_only: __( 'Provider-based (without department step)', 'ert-appointment' ),
+			};
+			const availableModes = ( window.ertaBookingBlockData && window.ertaBookingBlockData.bookingModes ) || [ 'provider_only', 'general' ];
+			const modeOptions = [ { label: __( 'Auto (from plugin settings)', 'ert-appointment' ), value: '' } ].concat(
+				availableModes.map( ( mode ) => ( { label: modeLabels[ mode ] || mode, value: mode } ) )
+			);
 
 			return el(
 				Fragment,

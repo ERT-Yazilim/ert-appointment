@@ -33,12 +33,8 @@ export function useAdminApi() {
     const rescheduleAppointment = (id, dt)    => req(`appointments/${id}/reschedule`,{ method: 'POST', body: JSON.stringify({ new_start_datetime: dt }) });
     const bulkAppointments = (action, ids)    => req('admin/appointments/bulk', { method: 'POST', body: JSON.stringify({ action, ids }) });
 
-    // ── Departments ───────────────────────────────────────────────────────
+    // ── Departments (read-only; available when an add-on provides departments)
     const listDepartments  = ()           => req('admin/departments');
-    const saveDepartment   = (data)       => req('admin/departments' + (data.id ? `/${data.id}` : ''), {
-        method: data.id ? 'PUT' : 'POST', body: JSON.stringify(data),
-    });
-    const deleteDepartment = (id)         => req(`admin/departments/${id}`, { method: 'DELETE' });
 
     // ── Providers ─────────────────────────────────────────────────────────
     const listProviders  = (params = {}) => {
@@ -74,12 +70,6 @@ export function useAdminApi() {
         method: data.id ? 'PUT' : 'POST', body: JSON.stringify(data),
     });
 
-    // ── Reports (Pro) ─────────────────────────────────────────────────────
-    const getReports    = (params = {}) => {
-        const qs = new URLSearchParams(params).toString();
-        return req(`admin/reports${qs ? '?' + qs : ''}`);
-    };
-
     // ── Working hours ─────────────────────────────────────────────────────
     const getWorkingHours  = (scope, scopeId) => {
         const qs = new URLSearchParams({ scope, ...(scopeId ? { scope_id: scopeId } : {}) }).toString();
@@ -112,12 +102,11 @@ export function useAdminApi() {
 
     return {
         listAppointments, confirmAppointment, unconfirmAppointment, cancelAppointment, deleteAppointment, rescheduleAppointment, bulkAppointments,
-        listDepartments, saveDepartment, deleteDepartment,
+        listDepartments,
         listProviders, saveProvider, deleteProvider,
         getSettings, saveSettings, repairInstallation,
         getForms, saveForm, deleteForm,
         getTemplates, getPlaceholders, saveTemplate,
-        getReports,
         getWorkingHours, saveWorkingHours,
         getBreaks, saveBreaks,
         getSpecialDays, saveSpecialDays,

@@ -10,10 +10,6 @@
         <button class="erta-btn erta-btn--primary" @click="openNew">+ {{ t('newForm') }}</button>
       </div>
 
-      <div v-if="!isPro">
-        <div class="erta-alert erta-alert--info">{{ t('departmentProOnly') }}</div>
-        <div class="erta-alert erta-alert--info">{{ t('providerProOnly') }}</div>
-      </div>
       <div v-if="error" class="erta-alert erta-alert--error">{{ error }}</div>
 
       <div v-if="loading" class="erta-loading"><span class="erta-spinner"></span></div>
@@ -77,7 +73,7 @@
           <label class="erta-form-label">{{ t('scope') }}</label>
           <select class="erta-input" v-model="editing.scope">
             <option value="global">{{ t('global') }}</option>
-            <option value="department" :disabled="!isPro">{{ t('department') }} ({{ t('proBadge') }})</option>
+            <option v-if="hasDepartments" value="department">{{ t('department') }}</option>
             <option value="provider">{{ t('provider') }}</option>
           </select>
         </div>
@@ -85,13 +81,13 @@
           <label class="erta-form-label">{{ t('bookingButtonText') }}</label>
           <input class="erta-input" v-model="editing.submit_button_text" :placeholder="t('book')" />
         </div>
-        <div class="erta-form-row">
-          <label class="erta-form-label">Department/Service Label</label>
-          <input class="erta-input" :disabled="!isPro" v-model="editing.department_label" placeholder="Select Department/Service" />
+        <div v-if="hasDepartments" class="erta-form-row">
+          <label class="erta-form-label">{{ t('departmentLabel') }}</label>
+          <input class="erta-input" v-model="editing.department_label" :placeholder="t('selectDepartment')" />
         </div>
         <div class="erta-form-row">
-          <label class="erta-form-label">Person Label</label>
-          <input class="erta-input" :disabled="!isPro" v-model="editing.provider_label" placeholder="Select Person" />
+          <label class="erta-form-label">{{ t('providerLabel') }}</label>
+          <input class="erta-input" v-model="editing.provider_label" :placeholder="t('selectProvider')" />
         </div>
         <div class="erta-form-row">
           <label class="erta-form-label">
@@ -108,13 +104,10 @@
 
       <div class="erta-builder-meta" style="margin-top:12px;">
         <div class="erta-page-header" style="padding:0; margin:0 0 8px; border:none;">
-          <h2 class="erta-page-title" style="font-size:16px; margin:0;">Frontend Style (Pro)</h2>
-          <span v-if="!isPro" class="erta-badge erta-badge--scope">{{ t('proBadge') }}</span>
+          <h2 class="erta-page-title" style="font-size:16px; margin:0;">{{ t('frontendStyle') }}</h2>
         </div>
 
-        <div v-if="!isPro" class="erta-alert erta-alert--info" style="margin-bottom:10px;">{{ t('proOnlyArea') }}</div>
-
-        <fieldset :disabled="!isPro" class="erta-fieldset-reset" :class="{ 'erta-pro-gate': !isPro }">
+        <fieldset class="erta-fieldset-reset">
           <div class="erta-form-row">
             <label class="erta-form-label">Primary Color</label>
             <input class="erta-input" type="color" v-model="editing.ui_styles.primary_color" />
@@ -154,7 +147,7 @@
         </fieldset>
 
         <div class="erta-step-actions" style="margin-top:8px; justify-content:flex-start; flex-wrap:wrap;">
-          <button type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'department' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'department'">Department</button>
+          <button v-if="hasDepartments" type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'department' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'department'">Department</button>
           <button type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'provider' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'provider'">Person</button>
           <button type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'calendar' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'calendar'">Date/Time</button>
           <button type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'form' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'form'">Form</button>
@@ -365,7 +358,7 @@ import { useAdminApi } from '../../composables/useAdminApi.js';
 
 const api     = useAdminApi();
 const t       = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
-const isPro   = window.ertaAdminData?.isPro ?? false;
+const hasDepartments = Boolean(window.ertaAdminData?.features?.departments);
 
 const loading    = ref(true);
 const saving     = ref(false);
@@ -373,7 +366,7 @@ const saveError  = ref(null);
 const forms      = ref([]);
 const editing    = ref(null);
 const activeField = ref(null);
-const previewStep = ref('department');
+const previewStep = ref(hasDepartments ? 'department' : 'provider');
 
 // ── Field type palette ─────────────────────────────────────────────────────
 const fieldTypes = [
@@ -452,7 +445,7 @@ function openNew() {
     },
     fields: DEFAULT_FIELDS(),
   };
-  previewStep.value = 'department';
+  previewStep.value = hasDepartments ? 'department' : 'provider';
   activeField.value = null;
 }
 
@@ -473,7 +466,7 @@ function openEdit(f) {
     card_border_color: '#e5e7eb',
     ...(editing.value.ui_styles ?? {}),
   };
-  previewStep.value = 'department';
+  previewStep.value = hasDepartments ? 'department' : 'provider';
   activeField.value = null;
 }
 
@@ -523,10 +516,6 @@ function moveField(idx, dir) {
 
 async function saveForm() {
   saveError.value = null;
-  if (!isPro && editing.value?.scope === 'department') {
-    saveError.value = t('departmentProOnly') + '\n' + t('providerProOnly') + '\n' + t('upgradeToPro');
-    return;
-  }
   saving.value    = true;
   const { error } = await api.saveForm(editing.value);
   saving.value    = false;
