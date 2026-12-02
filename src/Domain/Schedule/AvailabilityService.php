@@ -478,6 +478,15 @@ final class AvailabilityService {
 			return false;
 		}
 
+		// "Maximum advance (days)": how far ahead customers may book. 0 = no limit.
+		$maxDays = $config->maximumAdvanceDays();
+		if ( $maxDays > 0 ) {
+			$lastDay = ( new DateTimeImmutable( current_time( 'Y-m-d' ) ) )->modify( "+{$maxDays} days" )->format( 'Y-m-d' );
+			if ( $target > $lastDay ) {
+				return false;
+			}
+		}
+
 		return true;
 	}
 

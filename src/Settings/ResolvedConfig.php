@@ -46,6 +46,32 @@ final class ResolvedConfig {
 	}
 
 	/**
+	 * Whether a setting has a stored, non-empty value (0 counts as set).
+	 */
+	private function isSet( string $key ): bool {
+		return isset( $this->settings[ $key ] ) && '' !== $this->settings[ $key ];
+	}
+
+	/**
+	 * Returns the first stored value among $keys, in order.
+	 *
+	 * Several settings exist under two keys: the one the settings screen saves
+	 * (listed first) and an older one the installer seeds. The saved value must
+	 * win, otherwise changes made on the settings screen are silently ignored.
+	 *
+	 * @param list<string> $keys
+	 */
+	private function firstSetInt( array $keys, int $default ): int {
+		foreach ( $keys as $key ) {
+			if ( $this->isSet( $key ) ) {
+				return $this->getInt( $key );
+			}
+		}
+
+		return $default;
+	}
+
+	/**
 	 * Returns a setting cast to bool.
 	 */
 	public function getBool( string $key, bool $default = false ): bool {
@@ -73,12 +99,7 @@ final class ResolvedConfig {
 	 * Returns slot duration in minutes.
 	 */
 	public function slotDuration(): int {
-		$modern = $this->getInt( 'slot_duration', 0 );
-		if ( $modern > 0 ) {
-			return $modern;
-		}
-
-		return $this->getInt( 'slot_duration_minutes', 30 );
+		return max( 1, $this->firstSetInt( array( 'slot_duration_minutes', 'slot_duration' ), 30 ) );
 	}
 
 	/**
@@ -99,49 +120,33 @@ final class ResolvedConfig {
 	 * Returns the required pre-appointment buffer in minutes.
 	 */
 	public function bufferBefore(): int {
-		$modern = $this->getInt( 'buffer_before', 0 );
-		if ( $modern > 0 ) {
-			return $modern;
-		}
-
-		return $this->getInt( 'buffer_before_minutes', 0 );
+		return max( 0, $this->firstSetInt( array( 'buffer_before_minutes', 'buffer_before' ), 0 ) );
 	}
 
 	/**
 	 * Returns the required post-appointment buffer in minutes.
 	 */
 	public function bufferAfter(): int {
-		$modern = $this->getInt( 'buffer_after', 0 );
-		if ( $modern > 0 ) {
-			return $modern;
-		}
-
-		return $this->getInt( 'buffer_after_minutes', 0 );
+		return max( 0, $this->firstSetInt( array( 'buffer_after_minutes', 'buffer_after' ), 0 ) );
 	}
 
 	/**
 	 * Returns the minimum advance notice required to book, in minutes.
 	 */
 	public function minimumNotice(): int {
-		$modern = $this->getInt( 'minimum_notice', 0 );
-		if ( $modern > 0 ) {
-			return $modern;
+		// The settings screen stores hours; the installer seeds minutes.
+		if ( $this->isSet( 'min_notice_hours' ) ) {
+			return max( 0, $this->getInt( 'min_notice_hours' ) * 60 );
 		}
 
-		$hours = $this->getInt( 'min_notice_hours', 1 );
-		return max( 0, $hours * 60 );
+		return max( 0, $this->getInt( 'minimum_notice', 60 ) );
 	}
 
 	/**
 	 * Returns how many days in advance a booking can be made.
 	 */
 	public function maximumAdvanceDays(): int {
-		$modern = $this->getInt( 'maximum_advance', 0 );
-		if ( $modern > 0 ) {
-			return $modern;
-		}
-
-		return $this->getInt( 'max_advance_days', 60 );
+		return max( 0, $this->firstSetInt( array( 'max_advance_days', 'maximum_advance' ), 60 ) );
 	}
 
 	/**
