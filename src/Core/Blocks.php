@@ -71,6 +71,8 @@ final class Blocks {
 			true
 		);
 
+		wp_set_script_translations( 'erta-booking-block', 'ert-appointment', ERTA_PATH . 'languages' );
+
 		wp_localize_script(
 			'erta-booking-block',
 			'ertaBookingBlockData',

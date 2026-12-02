@@ -66,7 +66,7 @@ final class AdminMenu {
 		do_action( 'erta_admin_menu_registered', $this->container, $this->getHiddenParentSlug(), array( $this, 'renderAdminShell' ) );
 
 		// Hide submenu UI only (do not remove submenu registrations, to keep refresh access working).
-		add_action( 'admin_head', array( $this, 'printHideSubmenuCss' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueueHideSubmenuCss' ) );
 	}
 
 	public function getHiddenParentSlug(): string {
@@ -84,9 +84,8 @@ final class AdminMenu {
 		);
 	}
 
-	public function printHideSubmenuCss(): void {
-		$css = '#toplevel_page_erta-dashboard .wp-submenu{display:none !important;}';
-		echo '<style>' . esc_html( $css ) . '</style>';
+	public function enqueueHideSubmenuCss(): void {
+		wp_add_inline_style( 'admin-menu', '#toplevel_page_erta-dashboard .wp-submenu{display:none !important;}' );
 	}
 
 	/**
