@@ -82,12 +82,18 @@ final class AppointmentApiController {
 			);
 		}
 
-		// Determine if this is a provider-less department booking.
-		// In 'department_no_provider' mode with 'dept_provider_assignment_mode = none',
-		// no provider is required — the appointment is attached to a department only.
-		$isProviderLess = $resolvedProviderId <= 0
+		// Determine if this is a provider-less booking:
+		// - 'general' mode books against the single global calendar (no provider);
+		// - 'department_no_provider' with 'dept_provider_assignment_mode = none'
+		//   attaches the appointment to a department only.
+		$isGeneralBooking = $resolvedProviderId <= 0
+			&& empty( $data['department_id'] )
+			&& 'general' === sanitize_key( (string) $this->settings->getGlobal( 'booking_mode', 'general' ) );
+		$isProviderLess = $isGeneralBooking || (
+			$resolvedProviderId <= 0
 			&& ! empty( $data['department_id'] )
-			&& 'none' === sanitize_key( (string) $this->settings->getGlobal( 'dept_provider_assignment_mode', 'auto' ) );
+			&& 'none' === sanitize_key( (string) $this->settings->getGlobal( 'dept_provider_assignment_mode', 'auto' ) )
+		);
 
 		if ( $resolvedProviderId <= 0 && ! $isProviderLess ) {
 			return new WP_Error(
@@ -110,7 +116,9 @@ final class AppointmentApiController {
 		$providerId = ! empty( $data['provider_id'] ) ? (int) $data['provider_id'] : null;
 
 		// Resolve config: if provider-less, use global/department settings.
-		if ( $isProviderLess ) {
+		if ( $isGeneralBooking ) {
+			$config   = new ResolvedConfig( $this->settings->getAll( 'global', null ), null );
+		} elseif ( $isProviderLess ) {
 			$deptId   = (int) $data['department_id'];
 			$config   = $this->settings->resolveForDepartment( $deptId );
 		} else {
