@@ -152,7 +152,7 @@
           <div class="erta-form-row">
             <label class="erta-form-label">{{ t('active') }}</label>
             <label class="erta-toggle">
-              <input type="checkbox" v-model="editing.is_active" />
+              <input type="checkbox" v-model="editing.is_active" :true-value="1" :false-value="0" />
               <span class="erta-toggle__slider"></span>
             </label>
           </div>
@@ -295,7 +295,9 @@ function recipientLabel(recipient) {
 const grouped = computed(() => {
   const g = {};
   for (const event of EVENT_ORDER) {
-    g[event] = templates.value.filter(t => (t.event || t.event_type) === event);
+    // Templates for channels no active add-on provides (e.g. SMS after Pro is
+    // deactivated) stay in the database but are not listed, since they cannot be sent.
+    g[event] = templates.value.filter(t => (t.event || t.event_type) === event && channels.includes(t.channel));
   }
   return g;
 });

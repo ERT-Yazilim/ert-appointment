@@ -170,7 +170,7 @@ const detailRows = computed(() => {
     [t('phone'),       a.customer_phone || '—'],
     ...(hasProviders ? [[t('provider'), a.provider_name || '—']] : []),
     [t('datetime'),    fmt(a.start_datetime)],
-    [t('duration'),    a.duration_minutes + ' dk'],
+    [t('duration'),    t('minutesShort').replace('%d', a.duration_minutes)],
     [t('status'),      a.status_label],
     [t('payment'),     paymentLabel(a)],
     [t('notes'),       a.notes || '—'],

@@ -34,7 +34,7 @@
           @change="loadScope"
         >
           <option v-if="loadingScopeItems" value="">— {{ t('loading') }} —</option>
-          <option v-else-if="!scopeItems.length" value="">— Kayıt yok —</option>
+          <option v-else-if="!scopeItems.length" value="">— {{ t('noRecords') }} —</option>
           <option v-for="item in scopeItems" :key="item.id" :value="item.id">
             {{ item.name }}
           </option>
@@ -292,7 +292,8 @@ async function loadScope() {
   const incomingHours = Array.isArray(hoursRes.data) ? hoursRes.data : [];
   workingHours.value = incomingHours.length ? incomingHours : buildDefaultHours();
   breaks.value       = breaksRes.data ?? [];
-  specialDays.value  = specialRes.data ?? [];
+  // The API returns is_closed as "0"/"1"; the checkbox and v-if need a real boolean.
+  specialDays.value  = (specialRes.data ?? []).map((sd) => ({ ...sd, is_closed: sd.is_closed == 1 }));
   loading.value      = false;
 }
 
