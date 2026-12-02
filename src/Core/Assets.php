@@ -168,6 +168,8 @@ final class Assets {
 			'dateInputLang' => $this->resolveDateInputLang(),
 			'locale'     => determine_locale(),
 			'i18n'       => $this->frontendI18n(),
+			// Lets the widget skip the departments request when no add-on provides it.
+			'departmentsAvailable' => $this->adminFeatures()['departments'] ?? false,
 		);
 	}
 

@@ -200,10 +200,14 @@ export const useBookingStore = defineStore('booking', () => {
         bookingMode.value = normalizeBookingMode(requestedMode);
 
         try {
-            // Load departments (needed for dept modes; empty for others).
-            // DepartmentApiController returns [] when Pro is inactive.
-            const { data: depts } = await api.getDepartments();
-            departments.value = depts ?? [];
+            // The departments REST route is registered by an add-on; without one
+            // the request would 404, so only call it when the feature is present.
+            if (window.ertaData?.departmentsAvailable) {
+                const { data: depts } = await api.getDepartments();
+                departments.value = depts ?? [];
+            } else {
+                departments.value = [];
+            }
 
             // Pre-select department if specified via shortcode attribute.
             if (options.preselectedDepartment) {
