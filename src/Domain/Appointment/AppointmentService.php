@@ -52,10 +52,13 @@ final class AppointmentService {
 	 */
 	public function book( BookAppointmentDTO $dto ): Appointment {
 		// 1. Re-check availability (race condition guard).
-		// In provider-less mode (resolvedProviderId = 0), slot collision cannot
-		// be checked against a specific provider — skip the assertion.
+		// General bookings (no provider, no department) are checked against the
+		// single global calendar. Provider-less department bookings cannot be
+		// checked against a specific provider, so they skip the assertion.
 		if ( $dto->resolvedProviderId > 0 ) {
 			$this->assertSlotAvailable( $dto->resolvedProviderId, $dto->startDatetime, $dto->durationMinutes );
+		} elseif ( $dto->departmentId === null ) {
+			$this->assertGeneralSlotAvailable( $dto->startDatetime );
 		}
 
 		// 2. Resolve settings for price / arrival buffer.
@@ -347,6 +350,30 @@ final class AppointmentService {
 	}
 
 	/**
+	 * Same guard as assertSlotAvailable() for the provider-less general calendar.
+	 * The cached slot list is dropped first so a slot taken moments ago is not
+	 * reported as free.
+	 *
+	 * @throws SlotNotAvailableException
+	 */
+	private function assertGeneralSlotAvailable( DateTimeImmutable $start ): void {
+		$date = $start->setTime( 0, 0, 0 );
+		$this->cache->delete( "slots_general_{$date->format('Y-m-d')}" );
+		$time = $start->format( 'H:i' );
+
+		foreach ( $this->availabilityService->getGeneralSlots( $date ) as $slot ) {
+			$slotTime = is_array( $slot ) ? ( $slot['time'] ?? '' ) : $slot->time;
+			if ( $slotTime === $time ) {
+				return;
+			}
+		}
+
+		throw new SlotNotAvailableException(
+			esc_html__( 'The selected time slot is no longer available. Please choose another.', 'ert-appointment' )
+		);
+	}
+
+	/**
 	 * Checks whether the acting user has permission to cancel/reschedule.
 	 *
 	 * Admins can act on any appointment.
@@ -409,7 +436,9 @@ final class AppointmentService {
 	// -------------------------------------------------------------------------
 
 	private function bustSlotCache( int $providerId, DateTimeImmutable $date ): void {
-		$key = "slots_{$providerId}_{$date->format('Y-m-d')}";
-		$this->cache->delete( $key );
+		$day = $date->format( 'Y-m-d' );
+		$this->cache->delete( "slots_{$providerId}_{$day}" );
+		// The general calendar uses its own key and must reflect the new booking too.
+		$this->cache->delete( "slots_general_{$day}" );
 	}
 }

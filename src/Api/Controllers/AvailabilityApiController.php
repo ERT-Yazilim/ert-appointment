@@ -11,6 +11,7 @@ use WP_REST_Request;
 use WP_REST_Response;
 use WP_Error;
 use ERTAppointment\Domain\Schedule\AvailabilityService;
+use ERTAppointment\Domain\Schedule\TimeSlot;
 use ERTAppointment\Settings\ResolvedConfig;
 use ERTAppointment\Settings\SettingsManager;
 
@@ -125,13 +126,18 @@ final class AvailabilityApiController {
 			);
 		}
 
-		$slots        = $this->availabilityService->getGeneralSlots( $date );
+		// getGeneralSlots() returns TimeSlot objects; the widget needs the same
+		// toArray() shape as the other slot endpoints (datetime as an ISO string).
+		$slots        = array_map(
+			static fn( $slot ) => $slot instanceof TimeSlot ? $slot->toArray() : $slot,
+			$this->availabilityService->getGeneralSlots( $date )
+		);
 		$globalConfig = $this->globalConfig();
 
 		return new WP_REST_Response(
 			array(
 				'date'  => $dateStr,
-				'slots' => $slots, // Already arrays — getDepartmentSlots returns toArray() format.
+				'slots' => $slots,
 				'meta'  => $this->metaFromConfig( $globalConfig ),
 			)
 		);
