@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment;
 
+defined( 'ABSPATH' ) || exit;
+
 use Closure;
 use RuntimeException;
 use ReflectionClass;

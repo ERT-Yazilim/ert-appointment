@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Api\Controllers;
 
+defined( 'ABSPATH' ) || exit;
+
 use DateTimeImmutable;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -24,10 +26,6 @@ use ERTAppointment\Settings\SettingsManager;
  *  General mode (no provider, no department shown to customer):
  *    GET /erta/v1/availability/slots?date=YYYY-MM-DD
  *    GET /erta/v1/availability/calendar?from=YYYY-MM-DD&to=YYYY-MM-DD
- *
- *  Department mode (department_no_provider — Pro only):
- *    GET /erta/v1/departments/{id}/slots?date=YYYY-MM-DD
- *    GET /erta/v1/departments/{id}/calendar?from=YYYY-MM-DD&to=YYYY-MM-DD
  */
 final class AvailabilityApiController {
 
@@ -172,103 +170,8 @@ final class AvailabilityApiController {
 	}
 
 	// -------------------------------------------------------------------------
-	// Department-mode endpoints (department_no_provider — Pro only)
-	// -------------------------------------------------------------------------
-
-	/**
-	 * GET /erta/v1/departments/{id}/slots?date=YYYY-MM-DD
-	 *
-	 * Returns merged available slots for a department. Each slot includes an
-	 * internal provider_id used during booking; it is NOT shown in the UI.
-	 * Requires Pro to be active (Pro registers this route via erta_rest_api_init).
-	 */
-	public function getDepartmentSlots( WP_REST_Request $request ): WP_REST_Response|WP_Error {
-		if ( ! $this->isProActive() ) {
-			return new WP_Error(
-				'erta_pro_required',
-				__( 'Department-based availability requires the Pro add-on.', 'ert-appointment' ),
-				array( 'status' => 403 )
-			);
-		}
-
-		$departmentId = (int) $request->get_param( 'id' );
-		$dateStr      = $request->get_param( 'date' );
-
-		try {
-			$date = new DateTimeImmutable( $dateStr );
-		} catch ( \Throwable ) {
-			return new WP_Error(
-				'erta_invalid_date',
-				__( 'Invalid date format. Use YYYY-MM-DD.', 'ert-appointment' ),
-				array( 'status' => 400 )
-			);
-		}
-
-		$slots  = $this->availabilityService->getDepartmentSlots( $departmentId, $date );
-		$config = $this->settings->resolveForDepartment( $departmentId );
-
-		return new WP_REST_Response(
-			array(
-				'date'          => $dateStr,
-				'department_id' => $departmentId,
-				'slots'         => $slots,
-				'meta'          => $this->metaFromConfig( $config ),
-			)
-		);
-	}
-
-	/**
-	 * GET /erta/v1/departments/{id}/calendar?from=YYYY-MM-DD&to=YYYY-MM-DD
-	 *
-	 * Pro only — registered by ProPlugin via erta_rest_api_init.
-	 */
-	public function getDepartmentCalendar( WP_REST_Request $request ): WP_REST_Response|WP_Error {
-		if ( ! $this->isProActive() ) {
-			return new WP_Error(
-				'erta_pro_required',
-				__( 'Department-based availability requires the Pro add-on.', 'ert-appointment' ),
-				array( 'status' => 403 )
-			);
-		}
-
-		$departmentId = (int) $request->get_param( 'id' );
-
-		try {
-			$from = new DateTimeImmutable( $request->get_param( 'from' ) );
-			$to   = new DateTimeImmutable( $request->get_param( 'to' ) );
-		} catch ( \Throwable ) {
-			return new WP_Error(
-				'erta_invalid_date',
-				__( 'Invalid date format. Use YYYY-MM-DD.', 'ert-appointment' ),
-				array( 'status' => 400 )
-			);
-		}
-
-		if ( $from->diff( $to )->days > 90 ) {
-			$to = $from->modify( '+90 days' );
-		}
-
-		$calendar = $this->availabilityService->getDepartmentCalendar( $departmentId, $from, $to );
-		$config   = $this->settings->resolveForDepartment( $departmentId );
-
-		return new WP_REST_Response(
-			array(
-				'department_id' => $departmentId,
-				'from'          => $from->format( 'Y-m-d' ),
-				'to'            => $to->format( 'Y-m-d' ),
-				'availability'  => $calendar,
-				'meta'          => $this->metaFromConfig( $config ),
-			)
-		);
-	}
-
-	// -------------------------------------------------------------------------
 	// Helpers
 	// -------------------------------------------------------------------------
-
-	private function isProActive(): bool {
-		return (bool) apply_filters( 'erta_is_pro_active', false );
-	}
 
 	private function globalConfig(): ResolvedConfig {
 		$settings = $this->settings->getAll( 'global', null );

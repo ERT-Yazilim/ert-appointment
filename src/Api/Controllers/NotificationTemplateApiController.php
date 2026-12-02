@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Api\Controllers;
 
+defined( 'ABSPATH' ) || exit;
+
 use WP_REST_Request;
 use WP_REST_Response;
 use ERTAppointment\Domain\Notification\TemplateRenderer;
@@ -36,8 +38,7 @@ final class NotificationTemplateApiController {
 		'waitlist_available',
 	);
 
-	private const ALLOWED_CHANNELS = array( 'email', 'sms', 'whatsapp' );
-	private const PRO_ONLY_CHANNELS = array( 'sms', 'whatsapp' );
+	private const CORE_CHANNELS = array( 'email' );
 
 	private const ALLOWED_RECIPIENTS = array( 'customer', 'provider', 'admin' );
 
@@ -79,7 +80,7 @@ final class NotificationTemplateApiController {
 		);
 
 		if ( ! $row ) {
-			return new WP_REST_Response( array( 'error' => 'Template not found.' ), 404 );
+			return new WP_REST_Response( array( 'error' => __( 'Template not found.', 'ert-appointment' ) ), 404 );
 		}
 
 		return new WP_REST_Response( $this->normalizeTemplateRow( $row ) );
@@ -172,7 +173,7 @@ final class NotificationTemplateApiController {
 		);
 
 		if ( ! $existing ) {
-			return new WP_REST_Response( array( 'error' => 'Template not found.' ), 404 );
+			return new WP_REST_Response( array( 'error' => __( 'Template not found.', 'ert-appointment' ) ), 404 );
 		}
 
 		$data   = $this->extractFields( $request, partial: true );
@@ -187,8 +188,8 @@ final class NotificationTemplateApiController {
 		$nextChannel   = $data['channel'] ?? ( $existing['channel'] ?? '' );
 		$nextRecipient = $data['recipient'] ?? ( $existing['recipient_type'] ?? '' );
 
-		if ( ! $this->isProActive() && in_array( $nextChannel, self::PRO_ONLY_CHANNELS, true ) ) {
-			return new WP_REST_Response( array( 'error' => __( 'This channel is available in Pro version.', 'ert-appointment' ) ), 403 );
+		if ( ! in_array( $nextChannel, $this->allowedChannels(), true ) ) {
+			return new WP_REST_Response( array( 'error' => __( 'Invalid channel.', 'ert-appointment' ) ), 422 );
 		}
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- duplicate uniqueness check before update.
@@ -274,36 +275,29 @@ final class NotificationTemplateApiController {
 		if ( ! $partial ) {
 			// Full create: all required fields must be present.
 			if ( empty( $data['event'] ) ) {
-				$errors[] = 'event is required.';
+				$errors[] = __( 'Event is required.', 'ert-appointment' );
 			} elseif ( ! in_array( $data['event'], self::ALLOWED_EVENTS, true ) ) {
 				$errors[] = __( 'Invalid event.', 'ert-appointment' ) . ' Allowed: ' . implode( ', ', self::ALLOWED_EVENTS );
 			}
 
-			if ( ! in_array( $data['channel'] ?? '', self::ALLOWED_CHANNELS, true ) ) {
-				$errors[] = 'channel must be email, sms or whatsapp.';
-			}
-
-			if ( ! $this->isProActive() && in_array( $data['channel'] ?? '', self::PRO_ONLY_CHANNELS, true ) ) {
-				$errors[] = __( 'Selected channel is available in Pro version only.', 'ert-appointment' );
+			if ( ! in_array( $data['channel'] ?? '', $this->allowedChannels(), true ) ) {
+				$errors[] = __( 'Invalid channel.', 'ert-appointment' );
 			}
 
 			if ( ! in_array( $data['recipient'] ?? '', self::ALLOWED_RECIPIENTS, true ) ) {
-				$errors[] = 'recipient must be customer, provider, or admin.';
+				$errors[] = __( 'Invalid recipient.', 'ert-appointment' );
 			}
 
 			if ( empty( $data['body'] ) ) {
-				$errors[] = 'body is required.';
+				$errors[] = __( 'Body is required.', 'ert-appointment' );
 			}
 		} else {
 			// Partial update: validate only what was provided.
 			if ( isset( $data['event'] ) && ! in_array( $data['event'], self::ALLOWED_EVENTS, true ) ) {
 				$errors[] = __( 'Invalid event.', 'ert-appointment' );
 			}
-			if ( isset( $data['channel'] ) && ! in_array( $data['channel'], self::ALLOWED_CHANNELS, true ) ) {
+			if ( isset( $data['channel'] ) && ! in_array( $data['channel'], $this->allowedChannels(), true ) ) {
 				$errors[] = __( 'Invalid channel.', 'ert-appointment' );
-			}
-			if ( isset( $data['channel'] ) && ! $this->isProActive() && in_array( $data['channel'], self::PRO_ONLY_CHANNELS, true ) ) {
-				$errors[] = __( 'Selected channel is available in Pro version only.', 'ert-appointment' );
 			}
 			if ( isset( $data['recipient'] ) && ! in_array( $data['recipient'], self::ALLOWED_RECIPIENTS, true ) ) {
 				$errors[] = __( 'Invalid recipient.', 'ert-appointment' );
@@ -316,8 +310,15 @@ final class NotificationTemplateApiController {
 		return $errors;
 	}
 
-	private function isProActive(): bool {
-		return (bool) apply_filters( 'erta_is_pro_active', false );
+	/**
+	 * Channel keys a template may use. Core ships e-mail only; add-ons that
+	 * register extra delivery channels add their keys via this filter.
+	 *
+	 * @return string[]
+	 */
+	private function allowedChannels(): array {
+		$keys = (array) apply_filters( 'erta_notification_channel_keys', self::CORE_CHANNELS );
+		return array_values( array_unique( array_map( 'sanitize_key', $keys ) ) );
 	}
 
 	/**

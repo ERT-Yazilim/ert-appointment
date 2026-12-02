@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Api\Controllers;
 
+defined( 'ABSPATH' ) || exit;
+
 use WP_REST_Request;
 use WP_REST_Response;
 use ERTAppointment\Core\Installer;
+use ERTAppointment\Settings\ResolvedConfig;
 use ERTAppointment\Settings\SettingsManager;
 
 /**
@@ -22,12 +25,14 @@ use ERTAppointment\Settings\SettingsManager;
  */
 final class SettingsApiController {
 
-	// Keys that are allowed to be saved; everything else is silently ignored.
-	private const ALLOWED_KEYS = array(
+	/**
+	 * Setting keys core accepts; everything else is silently ignored.
+	 * Add-ons extend the list through the `erta_settings_allowed_keys` filter.
+	 */
+	private const CORE_KEYS = array(
 		// Scheduling
 		'slot_duration_minutes',
 		'slot_duration',
-		'slot_capacity',
 		'buffer_before_minutes',
 		'buffer_before',
 		'buffer_after_minutes',
@@ -44,7 +49,6 @@ final class SettingsApiController {
 		'date_input_format_mode',
 		'show_arrival_reminder',
 		'booking_mode',
-		'dept_provider_assignment_mode',
 		'allow_general_booking',
 		'general_provider_id',
 		'appointment_location',
@@ -53,47 +57,10 @@ final class SettingsApiController {
 		'post_booking_instructions',
 		'post_booking_instructions_color',
 
-		// Payment
-		'payment_required',
-		'payment_amount',
-		'payment_gateway',
-		'paytr_merchant_id',
-		'paytr_merchant_key',
-		'paytr_merchant_salt',
-		'paytr_test_mode',
-		'stripe_secret_key',
-		'stripe_webhook_secret',
-		'stripe_publishable_key',
-		'paypal_client_id',
-		'paypal_client_secret',
-		'paypal_sandbox',
-		'iyzico_api_key',
-		'iyzico_secret_key',
-		'iyzico_sandbox',
-
-		// Notifications
+		// E-mail notifications
 		'admin_email',
 		'email_from_name',
 		'email_from_address',
-		'sms_provider',
-		'twilio_account_sid',
-		'twilio_auth_token',
-		'twilio_from_number',
-		'netgsm_usercode',
-		'netgsm_password',
-		'netgsm_header',
-		'whatsapp_provider',
-		'whatsapp_phone_number_id',
-		'whatsapp_access_token',
-		'whatsapp_api_version',
-
-		// Integrations
-		'google_client_id',
-		'google_client_secret',
-		'zoom_account_id',
-		'zoom_client_id',
-		'zoom_client_secret',
-		'zoom_auto_create',
 
 		// General
 		'currency',
@@ -117,7 +84,7 @@ final class SettingsApiController {
 		$scopeId    = $this->normalizeScopeId( $scope, $rawScopeId );
 
 		if ( $scope !== 'global' && $scopeId === null ) {
-			return new WP_REST_Response( array( 'error' => 'scope_id must be provided for department/provider scope.' ), 400 );
+			return new WP_REST_Response( array( 'error' => __( 'scope_id must be provided for department/provider scope.', 'ert-appointment' ) ), 400 );
 		}
 
 		$settings = $this->settingsManager->getAll( $scope, $scopeId );
@@ -141,15 +108,21 @@ final class SettingsApiController {
 		$incoming = $request->get_param( 'settings' );
 
 		if ( $scope !== 'global' && $scopeId === null ) {
-			return new WP_REST_Response( array( 'error' => 'scope_id must be provided for department/provider scope.' ), 400 );
+			return new WP_REST_Response( array( 'error' => __( 'scope_id must be provided for department/provider scope.', 'ert-appointment' ) ), 400 );
 		}
 
 		if ( ! is_array( $incoming ) ) {
-			return new WP_REST_Response( array( 'error' => 'settings must be an object.' ), 400 );
+			return new WP_REST_Response( array( 'error' => __( 'Settings must be an object.', 'ert-appointment' ) ), 400 );
 		}
 
 		// Filter to allowed keys only.
-		$filtered = array_intersect_key( $incoming, array_flip( self::ALLOWED_KEYS ) );
+		$filtered = array_intersect_key( $incoming, array_flip( $this->allowedKeys() ) );
+
+		// Drop booking modes that no active component provides.
+		if ( isset( $filtered['booking_mode'] )
+			&& ! in_array( (string) $filtered['booking_mode'], ResolvedConfig::availableBookingModes(), true ) ) {
+			unset( $filtered['booking_mode'] );
+		}
 
 		// Sanitize values.
 		$sanitized = $this->sanitize( $filtered );
@@ -178,6 +151,13 @@ final class SettingsApiController {
 
 	// ── Helpers ───────────────────────────────────────────────────────────
 
+	/**
+	 * @return string[]
+	 */
+	private function allowedKeys(): array {
+		return array_values( array_unique( (array) apply_filters( 'erta_settings_allowed_keys', self::CORE_KEYS ) ) );
+	}
+
 	private function parseScope( WP_REST_Request $request ): string {
 		$scope = \sanitize_key( $request->get_param( 'scope' ) ?? 'global' );
 		return in_array( $scope, array( 'global', 'department', 'provider' ), true )
@@ -192,22 +172,6 @@ final class SettingsApiController {
 				is_bool( $value )                                         => (bool) $value,
 				is_int( $value )                                          => (int) $value,
 				is_float( $value )                                        => (float) $value,
-				in_array(
-					$key, array(
-						'google_client_secret',
-						'paytr_merchant_key',
-						'paytr_merchant_salt',
-						'stripe_secret_key',
-						'stripe_webhook_secret',
-						'zoom_client_secret',
-						'paypal_client_secret',
-						'twilio_auth_token',
-						'netgsm_password',
-						'whatsapp_access_token',
-						'iyzico_secret_key',
-					), true
-				)
-					=> sanitize_text_field( (string) $value ),   // sensitive — no URL/HTML
 				in_array( $key, array( 'booking_form_intro_color', 'post_booking_instructions_color' ), true )
 					=> $this->sanitizeColor( (string) $value ),
 				default                                                 => sanitize_text_field( (string) $value ),

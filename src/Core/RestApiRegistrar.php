@@ -11,11 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 use ERTAppointment\Api\Controllers\AppointmentApiController;
 use ERTAppointment\Api\Controllers\AvailabilityApiController;
 use ERTAppointment\Api\Controllers\FormApiController;
-use ERTAppointment\Api\Controllers\DepartmentApiController;
 use ERTAppointment\Api\Controllers\ProviderApiController;
 use ERTAppointment\Api\Controllers\WorkingHoursApiController;
 use ERTAppointment\Api\Controllers\SettingsApiController;
-use ERTAppointment\Api\Controllers\AdminDepartmentApiController;
 use ERTAppointment\Api\Controllers\AdminProviderApiController;
 use ERTAppointment\Api\Controllers\AdminFormApiController;
 use ERTAppointment\Api\Controllers\NotificationTemplateApiController;
@@ -37,18 +35,16 @@ final class RestApiRegistrar {
 				$this->registerAvailabilityRoutes();
 				$this->registerAppointmentRoutes();
 				$this->registerFormRoutes();
-				$this->registerDepartmentRoutes();
 				$this->registerProviderRoutes();
 				$this->registerWorkingHoursRoutes();
 				$this->registerAdminSettingsRoutes();
-				$this->registerAdminDepartmentRoutes();
 				$this->registerAdminProviderRoutes();
 				$this->registerAdminFormRoutes();
 				$this->registerAdminNotificationRoutes();
 
 				/**
 				 * Fires after core routes are registered.
-				 * Pro add-on hooks here to add payment, waitlist, etc. routes.
+				 * Add-ons hook here to register additional routes.
 				 */
 				do_action( 'erta_rest_api_init', $this->container );
 			}
@@ -126,7 +122,8 @@ final class RestApiRegistrar {
 			)
 		);
 
-		// ── Department mode (Pro registers dept/{id}/slots via erta_rest_api_init)
+		// Department-mode routes (departments/{id}/slots|calendar) are added by
+		// add-ons through the erta_rest_api_init action.
 	}
 
 	private function registerAppointmentRoutes(): void {
@@ -264,20 +261,6 @@ final class RestApiRegistrar {
 		);
 	}
 
-	private function registerDepartmentRoutes(): void {
-		$ctrl = fn() => $this->container->make( DepartmentApiController::class );
-
-		register_rest_route(
-			'erta/v1',
-			'/departments',
-			array(
-				'methods'             => 'GET',
-				'callback'            => fn( $req ) => $ctrl()->index( $req ),
-				'permission_callback' => '__return_true',
-			)
-		);
-	}
-
 	private function registerProviderRoutes(): void {
 		$ctrl = fn() => $this->container->make( ProviderApiController::class );
 
@@ -349,59 +332,6 @@ final class RestApiRegistrar {
 				'methods'             => 'POST',
 				'callback'            => fn( $req ) => $ctrl()->repair( $req ),
 				'permission_callback' => $admin,
-			)
-		);
-	}
-
-	// ── Admin: Departments ─────────────────────────────────────────────────
-
-	private function registerAdminDepartmentRoutes(): void {
-		$admin = fn() => current_user_can( 'erta_manage_all' );
-		$ctrl  = fn() => $this->container->make( AdminDepartmentApiController::class );
-
-		register_rest_route(
-			'erta/v1',
-			'/admin/departments',
-			array(
-				array(
-					'methods'             => 'GET',
-					'callback'            => fn( $req ) => $ctrl()->index( $req ),
-					'permission_callback' => $admin,
-				),
-				array(
-					'methods'             => 'POST',
-					'callback'            => fn( $req ) => $ctrl()->create( $req ),
-					'permission_callback' => $admin,
-				),
-			)
-		);
-
-		register_rest_route(
-			'erta/v1',
-			'/admin/departments/(?P<id>\d+)',
-			array(
-				array(
-					'methods'             => 'PUT',
-					'callback'            => fn( $req ) => $ctrl()->update( $req ),
-					'permission_callback' => $admin,
-					'args'                => array(
-						'id' => array(
-							'required' => true,
-							'type'     => 'integer',
-						),
-					),
-				),
-				array(
-					'methods'             => 'DELETE',
-					'callback'            => fn( $req ) => $ctrl()->delete( $req ),
-					'permission_callback' => $admin,
-					'args'                => array(
-						'id' => array(
-							'required' => true,
-							'type'     => 'integer',
-						),
-					),
-				),
 			)
 		);
 	}

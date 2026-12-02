@@ -1,6 +1,8 @@
 <?php declare(strict_types=1);
 namespace ERTAppointment\Domain\Department;
 
+defined( 'ABSPATH' ) || exit;
+
 interface DepartmentRepository {
 
 	/** @return list<Department> */

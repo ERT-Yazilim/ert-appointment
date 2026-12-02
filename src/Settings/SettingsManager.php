@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Settings;
 
+defined( 'ABSPATH' ) || exit;
+
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- settings manager performs intentional reads/writes on plugin-owned custom tables.
 
 use ERTAppointment\Infrastructure\Cache\TransientCache;

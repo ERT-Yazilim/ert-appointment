@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Api\Controllers;
 
+defined( 'ABSPATH' ) || exit;
+
 use WP_REST_Request;
 use WP_REST_Response;
 use ERTAppointment\Domain\Provider\Provider;
@@ -29,15 +31,8 @@ final class AdminProviderApiController {
 		private readonly DepartmentRepository $departments
 	) {}
 
-	private function isProActive(): bool {
-		return (bool) apply_filters('erta_is_pro_active', false);
-	}
-
 	// ── List ──────────────────────────────────────────────────────────────
 	public function index( WP_REST_Request $request ): WP_REST_Response {
-		if (! $this->isProActive()) {
-			return new WP_REST_Response(array('items' => [], 'total' => 0));
-		}
 		$departmentId = $request->get_param( 'department_id' )
 			? (int) $request->get_param( 'department_id' )
 			: null;
@@ -56,9 +51,6 @@ final class AdminProviderApiController {
 
 	// ── Create ────────────────────────────────────────────────────────────
 	public function create( WP_REST_Request $request ): WP_REST_Response {
-		if (! $this->isProActive()) {
-			return new WP_REST_Response(array('error' => __('Providers management is available in Pro.', 'ert-appointment')), 403);
-		}
 		$data   = $this->extractFields( $request );
 		$errors = $this->validate( $data );
 
@@ -82,6 +74,7 @@ final class AdminProviderApiController {
 		// Auto-assign a WP user if provided.
 		if ( ! empty( $data['user_id'] ) ) {
 			$this->providers->assignUser( $saved->id, (int) $data['user_id'], 'manager' );
+			wp_cache_delete( "provider_users_{$saved->id}", 'erta_provider_users' );
 		}
 
 		return new WP_REST_Response( $this->providerRow( $saved ), 201 );
@@ -89,9 +82,6 @@ final class AdminProviderApiController {
 
 	// ── Update ────────────────────────────────────────────────────────────
 	public function update( WP_REST_Request $request ): WP_REST_Response {
-		if (! $this->isProActive()) {
-			return new WP_REST_Response(array('error' => __('Providers management is available in Pro.', 'ert-appointment')), 403);
-		}
 		$id       = (int) $request->get_param( 'id' );
 		$provider = $this->providers->findById( $id );
 
@@ -126,9 +116,6 @@ final class AdminProviderApiController {
 
 	// ── Delete (soft) ─────────────────────────────────────────────────────
 	public function delete( WP_REST_Request $request ): WP_REST_Response {
-		if (! $this->isProActive()) {
-			return new WP_REST_Response(array('error' => __('Providers management is available in Pro.', 'ert-appointment')), 403);
-		}
 		$id       = (int) $request->get_param( 'id' );
 		$provider = $this->providers->findById( $id );
 
@@ -140,7 +127,7 @@ final class AdminProviderApiController {
 		if ( $this->hasUpcomingAppointments( $id ) ) {
 			return new WP_REST_Response(
 				array(
-					'error' => 'Provider has upcoming appointments. Cancel or reassign them before deleting.',
+					'error' => __( 'Provider has upcoming appointments. Cancel or reassign them before deleting.', 'ert-appointment' ),
 				),
 				409
 			);
@@ -158,9 +145,6 @@ final class AdminProviderApiController {
 
 	// ── User assignments ──────────────────────────────────────────────────
 	public function listUsers( WP_REST_Request $request ): WP_REST_Response {
-		if (! $this->isProActive()) {
-			return new WP_REST_Response(array('items' => []));
-		}
 		$id    = (int) $request->get_param( 'id' );
 		$users = $this->getAssignedUsers( $id );
 
@@ -168,9 +152,6 @@ final class AdminProviderApiController {
 	}
 
 	public function assignUser( WP_REST_Request $request ): WP_REST_Response {
-		if (! $this->isProActive()) {
-			return new WP_REST_Response(array('error' => __('Providers management is available in Pro.', 'ert-appointment')), 403);
-		}
 		$id     = (int) $request->get_param( 'id' );
 		$userId = (int) ( $request->get_param( 'user_id' ) ?? 0 );
 		$role   = sanitize_key( $request->get_param( 'role' ) ?? 'staff' );
@@ -181,10 +162,11 @@ final class AdminProviderApiController {
 
 		$allowedRoles = array( 'manager', 'staff' );
 		if ( ! in_array( $role, $allowedRoles, true ) ) {
-			return new WP_REST_Response( array( 'error' => 'role must be manager or staff.' ), 422 );
+			return new WP_REST_Response( array( 'error' => __( 'Role must be manager or staff.', 'ert-appointment' ) ), 422 );
 		}
 
 		$this->providers->assignUser( $id, $userId, $role );
+		wp_cache_delete( "provider_users_{$id}", 'erta_provider_users' );
 
 		return new WP_REST_Response(
 			array(
@@ -197,13 +179,11 @@ final class AdminProviderApiController {
 	}
 
 	public function removeUser( WP_REST_Request $request ): WP_REST_Response {
-		if (! $this->isProActive()) {
-			return new WP_REST_Response(array('error' => __('Providers management is available in Pro.', 'ert-appointment')), 403);
-		}
 		$id     = (int) $request->get_param( 'id' );
 		$userId = (int) $request->get_param( 'user_id' );
 
 		$this->providers->removeUser( $id, $userId );
+		wp_cache_delete( "provider_users_{$id}", 'erta_provider_users' );
 
 		return new WP_REST_Response( array( 'removed' => true ) );
 	}
@@ -231,7 +211,7 @@ final class AdminProviderApiController {
 		}
 
 		if ( ! in_array( $data['type'], array( 'individual', 'unit' ), true ) ) {
-			$errors[] = 'type must be individual or unit.';
+			$errors[] = __( 'Type must be individual or unit.', 'ert-appointment' );
 		}
 
 		if ( ! in_array( $data['status'], array( 'active', 'inactive' ), true ) ) {

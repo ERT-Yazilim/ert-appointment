@@ -194,14 +194,8 @@ final class ResolvedConfig {
 
 	public function bookingMode(): string {
 		$mode = $this->getString( 'booking_mode', '' );
-		$allowed = array(
-			'general',
-			'department_no_provider',
-			'department_with_provider',
-			'provider_only',
-		);
 
-		if ( in_array( $mode, $allowed, true ) ) {
+		if ( in_array( $mode, self::availableBookingModes(), true ) ) {
 			return $mode;
 		}
 
@@ -209,7 +203,19 @@ final class ResolvedConfig {
 			return 'general';
 		}
 
-		return 'department_with_provider';
+		return 'provider_only';
+	}
+
+	/**
+	 * Booking modes that can currently be used.
+	 * Core provides `provider_only` and `general`; add-ons may register more
+	 * through the `erta_booking_modes` filter.
+	 *
+	 * @return string[]
+	 */
+	public static function availableBookingModes(): array {
+		$modes = (array) apply_filters( 'erta_booking_modes', array( 'provider_only', 'general' ) );
+		return array_values( array_unique( array_map( 'sanitize_key', $modes ) ) );
 	}
 
 	public function generalProviderId(): int {

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 use ERTAppointment\Domain\Form\FormRepository;
 use ERTAppointment\Domain\Schedule\AvailabilityService;
 use ERTAppointment\Settings\SettingsManager;
@@ -67,12 +69,7 @@ final class Shortcodes {
 		$settingsMode            = sanitize_key( (string) $this->settings->getGlobal( 'booking_mode', '' ) );
 		$shortcodeMode           = sanitize_key( (string) $atts['booking_mode'] );
 
-		$allowedModes = array(
-			'general',
-			'department_no_provider',
-			'department_with_provider',
-			'provider_only',
-		);
+		$allowedModes = \ERTAppointment\Settings\ResolvedConfig::availableBookingModes();
 
 		if ( in_array( $shortcodeMode, $allowedModes, true ) ) {
 			$effectiveMode = $shortcodeMode;
@@ -81,7 +78,7 @@ final class Shortcodes {
 		} elseif ( in_array( $settingsMode, $allowedModes, true ) ) {
 			$effectiveMode = $settingsMode;
 		} else {
-			$effectiveMode = 'department_with_provider';
+			$effectiveMode = 'provider_only';
 		}
 
 		// Build data attributes for the Vue app to pick up.

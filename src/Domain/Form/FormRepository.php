@@ -1,6 +1,8 @@
 <?php declare(strict_types=1);
 namespace ERTAppointment\Domain\Form;
 
+defined( 'ABSPATH' ) || exit;
+
 interface FormRepository {
 
 	public function findForScope( string $scope, ?int $scopeId ): ?Form;

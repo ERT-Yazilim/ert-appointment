@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Domain\Notification\Channels;
 
+defined( 'ABSPATH' ) || exit;
+
 use RuntimeException;
 use ERTAppointment\Domain\Notification\ChannelInterface;
 
