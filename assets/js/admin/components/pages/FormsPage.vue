@@ -33,7 +33,7 @@
               <td>
                 <div style="display:flex; gap:6px; align-items:center;">
                   <input class="erta-input erta-input--mono" :value="formShortcode(f)" readonly style="max-width:240px;" />
-                  <button class="erta-btn erta-btn--sm erta-btn--ghost" @click="copyShortcode(f)">Kopyala</button>
+                  <button class="erta-btn erta-btn--sm erta-btn--ghost" @click="copyShortcode(f)">{{ t('copy') }}</button>
                 </div>
               </td>
               <td class="erta-actions-cell">
@@ -154,7 +154,7 @@
           <button type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'success' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'success'">Success</button>
         </div>
 
-        <div class="erta-step-panel" :style="previewStyleVars" style="margin-top:10px; border:1px solid #e5e7eb;">
+        <div class="erta-step-panel erta-style-preview" :style="previewStyleVars" style="margin-top:10px; border:1px solid #e5e7eb;">
           <template v-if="previewStep === 'department'">
             <h3 class="erta-step-title">{{ editing.department_label || 'Select Department/Service' }}</h3>
             <div class="erta-card-list">

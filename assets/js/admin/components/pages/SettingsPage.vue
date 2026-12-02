@@ -144,9 +144,7 @@
           <label>{{ t('slotDuration') }}</label>
           <div>
             <select class="erta-input" v-model.number="form.slot_duration_minutes">
-              <option :value="15">15 dk</option><option :value="30">30 dk</option>
-              <option :value="45">45 dk</option><option :value="60">60 dk</option>
-              <option :value="90">90 dk</option><option :value="120">120 dk</option>
+              <option v-for="m in [15, 30, 45, 60, 90, 120]" :key="m" :value="m">{{ t('minutesShort').replace('%d', m) }}</option>
             </select>
           </div>
         </div>

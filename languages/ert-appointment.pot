@@ -1443,3 +1443,25 @@ msgstr ""
 #: assets/js/blocks/booking-block.js:86
 msgid "Booking Mode Override"
 msgstr ""
+
+#. translators: %d: number of minutes, e.g. "30 min".
+#: src/Core/Assets.php:408
+#, php-format
+msgid "%d min"
+msgstr ""
+
+#: src/Core/Assets.php:410
+msgid "Copy"
+msgstr ""
+
+#: src/Core/Assets.php:411
+msgid "No records"
+msgstr ""
+
+#: src/Core/Assets.php:412
+msgid "By appointment date"
+msgstr ""
+
+#: src/Core/Assets.php:413
+msgid "By booking date"
+msgstr ""

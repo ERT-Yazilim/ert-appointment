@@ -31,8 +31,8 @@
           <div class="erta-dashboard-panel__head">
             <h3 class="erta-dashboard-panel__title">{{ t('latestAppointments') }}</h3>
             <select v-model="latestSort" class="erta-dashboard-sort erta-dashboard-sort--compact">
-              <option value="appointment_date">Randevu tarihine göre</option>
-              <option value="created_date">Kayıt tarihine göre</option>
+              <option value="appointment_date">{{ t('sortByAppointmentDate') }}</option>
+              <option value="created_date">{{ t('sortByCreatedDate') }}</option>
             </select>
           </div>
           <div v-if="!latestLimited.length" class="erta-dashboard-panel__empty">{{ t('noAppointments') }}</div>
@@ -69,8 +69,8 @@
           <div class="erta-dashboard-panel__head">
             <h3 class="erta-dashboard-panel__title">{{ t('pendingApproval') }}</h3>
             <select v-model="pendingSort" class="erta-dashboard-sort erta-dashboard-sort--compact">
-              <option value="appointment_date">Randevu tarihine göre</option>
-              <option value="created_date">Kayıt tarihine göre</option>
+              <option value="appointment_date">{{ t('sortByAppointmentDate') }}</option>
+              <option value="created_date">{{ t('sortByCreatedDate') }}</option>
             </select>
           </div>
           <div v-if="!pendingLimited.length" class="erta-dashboard-panel__empty">{{ t('noAppointments') }}</div>

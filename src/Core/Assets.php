@@ -404,7 +404,13 @@ final class Assets {
 			'notes'                   => __( 'Notes', 'ert-appointment' ),
 			'type'                    => __( 'Type', 'ert-appointment' ),
 			'duration'                => __( 'Duration', 'ert-appointment' ),
+			/* translators: %d: number of minutes, e.g. "30 min". */
+			'minutesShort'            => __( '%d min', 'ert-appointment' ),
 			'page'                    => __( 'Page', 'ert-appointment' ),
+			'copy'                    => __( 'Copy', 'ert-appointment' ),
+			'noRecords'               => __( 'No records', 'ert-appointment' ),
+			'sortByAppointmentDate'   => __( 'By appointment date', 'ert-appointment' ),
+			'sortByCreatedDate'       => __( 'By booking date', 'ert-appointment' ),
 
 			// ── Settings ───────────────────────────────────────────────────
 			'general'                 => __( 'General', 'ert-appointment' ),

@@ -779,7 +779,7 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
 .erta-hours-sep { color: var(--erta-gray-500); }
 .erta-hours-closed { color: var(--erta-gray-500); font-style: italic; font-size: .85rem; }
 
-.erta-input--time { width: 110px; }
+.erta-input--time { width: 140px; } /* room for "09:00 AM" in 12-hour locales */
 .erta-input--date { width: 150px; }
 .erta-input--narrow { width: 180px; }
 .erta-form-row.erta-form-row--inline {
@@ -1117,4 +1117,58 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
   .erta-nav > li { flex: 0 0 auto; }
   .erta-nav__item { white-space: nowrap; padding: 10px 14px; }
   .erta-admin-content { padding: 16px; }
+}
+
+/* ── Form editor: Frontend Style preview ───────────────────────────────────
+   The preview reuses booking-widget markup, but frontend.css is not loaded in
+   wp-admin, so the few classes it needs are mirrored here. */
+.erta-style-preview .erta-step-title {
+  font-size: var(--erta-pro-title-size);
+  font-weight: 600;
+  color: var(--erta-gray-800);
+  margin: 0 0 16px;
+}
+.erta-style-preview .erta-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+.erta-style-preview .erta-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background: #fff;
+  border: var(--erta-pro-card-border-width) solid var(--erta-pro-card-border-color);
+  border-radius: var(--erta-radius);
+}
+.erta-style-preview .erta-card__name { font-weight: 600; color: var(--erta-gray-800); }
+.erta-style-preview .erta-card__desc { font-size: .85rem; color: var(--erta-gray-500); }
+.erta-style-preview .erta-slot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.erta-style-preview .erta-slot {
+  padding: 8px 16px;
+  border: 2px solid var(--erta-gray-200);
+  border-radius: var(--erta-pro-button-radius);
+  background: #fff;
+  font-size: var(--erta-pro-body-size);
+}
+.erta-style-preview .erta-slot--selected {
+  background: var(--erta-pro-primary);
+  border-color: var(--erta-pro-primary);
+  color: #fff;
+}
+.erta-style-preview .erta-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: var(--erta-gray-50);
+  border-radius: var(--erta-radius);
+  font-size: .875rem;
+  color: var(--erta-gray-800);
 }
