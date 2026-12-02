@@ -69,6 +69,9 @@ final class SettingsApiController {
 		'timezone',
 		'cancellation_policy_hours',
 		'rescheduling_allowed',
+
+		// Data
+		'remove_data_on_uninstall',
 	);
 
 	public function __construct(

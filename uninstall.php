@@ -13,8 +13,34 @@ if (! defined('WP_UNINSTALL_PLUGIN')) {
 
 global $wpdb;
 
-// Only remove data if the admin opted in via plugin settings.
-$erta_remove_data = get_option('erta_remove_data_on_uninstall', false);
+// Scheduled events and the staff role never outlive the plugin.
+wp_clear_scheduled_hook('erta_send_reminders');
+wp_clear_scheduled_hook('erta_cleanup_logs');
+remove_role('erta_provider');
+foreach (['administrator'] as $erta_role_name) {
+    $erta_role = get_role($erta_role_name);
+    if ($erta_role) {
+        foreach (['erta_manage_all', 'erta_view_reports', 'erta_manage_settings', 'erta_view_appointments', 'erta_manage_own_appointments'] as $erta_cap) {
+            $erta_role->remove_cap($erta_cap);
+        }
+    }
+}
+
+// Appointment data is removed only if the admin opted in under
+// Settings → General ("Delete all data when the plugin is deleted").
+$erta_settings_table = $wpdb->prefix . 'erta_settings';
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off read during uninstall.
+$erta_remove_data = $wpdb->get_var(
+    $wpdb->prepare(
+        'SELECT setting_value FROM %i WHERE scope = %s AND (scope_id IS NULL OR scope_id = 0) AND setting_key = %s LIMIT 1',
+        $erta_settings_table,
+        'global',
+        'remove_data_on_uninstall'
+    )
+);
+// Legacy option name, honoured for sites that set it manually.
+$erta_remove_data = in_array(strtolower((string) $erta_remove_data), ['1', 'true', 'yes'], true)
+    || (bool) get_option('erta_remove_data_on_uninstall', false);
 
 if (! $erta_remove_data) {
     return;
@@ -33,6 +59,7 @@ $erta_tables = [
     'erta_provider_users',
     'erta_providers',
     'erta_departments',
+    'erta_oauth_tokens',
 ];
 
 foreach ($erta_tables as $erta_table) {

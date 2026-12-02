@@ -220,6 +220,14 @@
             <span class="erta-toggle__slider"></span>
           </label>
         </div>
+        <div v-if="scope === 'global'" class="erta-form-row">
+          <label>{{ t('removeDataOnUninstall') }}</label>
+          <label class="erta-toggle">
+            <input type="checkbox" v-model="form.remove_data_on_uninstall" />
+            <span class="erta-toggle__slider"></span>
+          </label>
+          <span class="erta-form-hint">{{ t('removeDataOnUninstallHint') }}</span>
+        </div>
         <div class="erta-form-row">
           <label>{{ t('bookingMode') }}</label>
           <select class="erta-input" v-model="form.booking_mode">
@@ -327,6 +335,7 @@ const defaultForm = {
   booking_start_date: '',
   booking_end_date: '',
   date_input_format_mode: 'auto',
+  remove_data_on_uninstall: false,
   arrival_buffer: 0,
   booking_mode: 'general',
   show_arrival_reminder: false,
@@ -503,7 +512,12 @@ async function save() {
   }
 
   // Send only the keys this page owns; add-on tabs save their own settings.
-  const payload = Object.fromEntries(Object.keys(defaultForm).map((key) => [key, form.value[key]]));
+  const payload = Object.fromEntries(
+    Object.keys(defaultForm)
+      // Site-wide only: never store the uninstall switch on a department/provider scope.
+      .filter((key) => scope.value === 'global' || key !== 'remove_data_on_uninstall')
+      .map((key) => [key, form.value[key]])
+  );
   const { error: err } = await api.saveSettings(currentScope, currentScopeId, payload);
   saving.value = false;
   if (err) { error.value = err; return; }
