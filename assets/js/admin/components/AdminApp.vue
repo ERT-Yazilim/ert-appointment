@@ -71,7 +71,6 @@ const extensions  = useExtensions();
 const corePages = [
   { page: 'erta-dashboard',     order: 10,  icon: '📊', label: t('dashboard'),     component: defineAsyncComponent(() => import('./pages/DashboardPage.vue')) },
   { page: 'erta-appointments',  order: 20,  icon: '📋', label: t('appointments'),  component: defineAsyncComponent(() => import('./pages/AppointmentsPage.vue')) },
-  { page: 'erta-providers',     order: 40,  icon: '👤', label: t('providers'),     component: defineAsyncComponent(() => import('./pages/ProvidersPage.vue')) },
   { page: 'erta-forms',         order: 50,  icon: '📝', label: t('forms'),         component: defineAsyncComponent(() => import('./pages/FormsPage.vue')) },
   { page: 'erta-working-hours', order: 60,  icon: '🕐', label: t('workingHours'),  component: defineAsyncComponent(() => import('./pages/WorkingHoursPage.vue')) },
   { page: 'erta-notifications', order: 70,  icon: '🔔', label: t('notifications'), component: defineAsyncComponent(() => import('./pages/NotificationsPage.vue')) },
@@ -81,6 +80,7 @@ const corePages = [
 // ── Upsell placeholders (static previews; replaced when an add-on provides the page)
 const upsellPages = [
   { page: 'erta-departments', order: 30, icon: '🏢', label: t('departments'), upsell: 'departments' },
+  { page: 'erta-providers',   order: 40, icon: '👤', label: t('providers'),   upsell: 'providers' },
   { page: 'erta-reports',     order: 80, icon: '📈', label: t('reports'),     upsell: 'reports' },
   { page: 'erta-payments',    order: 90, icon: '💳', label: t('payments'),    upsell: 'payments' },
 ];

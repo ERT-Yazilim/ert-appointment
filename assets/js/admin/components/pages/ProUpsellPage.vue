@@ -6,7 +6,7 @@
   It contains no form controls, data bindings or API calls.
 
   Props:
-    variant  — 'departments' | 'reports' | 'payments' | 'payment-settings' | 'integrations'
+    variant  — 'departments' | 'providers' | 'reports' | 'payments' | 'payment-settings' | 'integrations'
     embedded — true when rendered inside another page (e.g. a Settings tab)
 -->
 <template>
@@ -76,6 +76,7 @@ const buyProUrl = window.ertaAdminData?.buyProUrl ?? '';
 
 const LAYOUTS = {
   departments:        { stats: 0, table: 4, form: 0 },
+  providers:          { stats: 0, table: 5, form: 0 },
   reports:            { stats: 4, table: 2, form: 0 },
   payments:           { stats: 4, table: 6, form: 0 },
   'payment-settings': { stats: 0, table: 0, form: 6 },
@@ -84,6 +85,7 @@ const LAYOUTS = {
 
 const COPY = {
   departments:        { title: 'departments',  desc: 'departmentsProOnly' },
+  providers:          { title: 'providers',    desc: 'providersProDesc' },
   reports:            { title: 'reports',      desc: 'reportsProDesc' },
   payments:           { title: 'payments',     desc: 'paymentsProDesc' },
   'payment-settings': { title: 'payment',      desc: 'paymentSettingsProDesc' },

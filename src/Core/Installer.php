@@ -559,8 +559,8 @@ final class Installer {
 
 			// Misc
 			// Booking flow
-			// provider_only is the safest Lite default: works without departments.
-			'booking_mode'                 => 'provider_only',
+			// general (direct calendar) works without staff or departments.
+			'booking_mode'                 => 'general',
 			// For department_no_provider mode:
 			//   'auto' = slot's provider_id is stored internally (not shown to customer)
 			//   'none' = truly provider-less, no provider_id stored at all

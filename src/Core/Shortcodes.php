@@ -78,7 +78,7 @@ final class Shortcodes {
 		} elseif ( in_array( $settingsMode, $allowedModes, true ) ) {
 			$effectiveMode = $settingsMode;
 		} else {
-			$effectiveMode = 'provider_only';
+			$effectiveMode = 'general';
 		}
 
 		// Build data attributes for the Vue app to pick up.

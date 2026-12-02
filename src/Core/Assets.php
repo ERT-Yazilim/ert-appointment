@@ -200,7 +200,10 @@ final class Assets {
 	 * @return array<string, bool>
 	 */
 	private function adminFeatures(): array {
-		$features = (array) apply_filters( 'erta_admin_features', array( 'departments' => false ) );
+		$features = (array) apply_filters( 'erta_admin_features', array(
+			'providers'   => false,
+			'departments' => false,
+		) );
 		return array_map( 'boolval', $features );
 	}
 
@@ -504,17 +507,11 @@ final class Assets {
 			// ── Departments ────────────────────────────────────────────────
 			'department'              => __( 'Department', 'ert-appointment' ),
 			'departmentsProOnly'      => __( 'Departments management is available in Pro.', 'ert-appointment' ),
+			'providersProDesc'        => __( 'Staff management with per-staff working hours and settings is available with ERT Appointment Pro.', 'ert-appointment' ),
 
 			// ── Providers ──────────────────────────────────────────────────
 			'provider'                => __( 'Staff Member', 'ert-appointment' ),
 			'customer'                => __( 'Customer', 'ert-appointment' ),
-			'newProvider'             => __( 'New Staff Member', 'ert-appointment' ),
-			'addProvider'             => __( 'Add Staff Member', 'ert-appointment' ),
-			'editProvider'            => __( 'Edit Staff Member', 'ert-appointment' ),
-			'noProviders'             => __( 'No staff members found.', 'ert-appointment' ),
-			'providerTypeIndividual'  => __( 'Individual', 'ert-appointment' ),
-			'providerTypeUnit'        => __( 'Unit', 'ert-appointment' ),
-			'departmentRequiredForUnit' => __( 'Please select a department when type is Unit.', 'ert-appointment' ),
 
 			// ── Forms ──────────────────────────────────────────────────────
 			'newForm'                 => __( 'New Form', 'ert-appointment' ),

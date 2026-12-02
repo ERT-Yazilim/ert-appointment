@@ -203,18 +203,18 @@ final class ResolvedConfig {
 			return 'general';
 		}
 
-		return 'provider_only';
+		return 'general';
 	}
 
 	/**
 	 * Booking modes that can currently be used.
-	 * Core provides `provider_only` and `general`; add-ons may register more
+	 * Core provides the provider-less `general` flow; add-ons may register more
 	 * through the `erta_booking_modes` filter.
 	 *
 	 * @return string[]
 	 */
 	public static function availableBookingModes(): array {
-		$modes = (array) apply_filters( 'erta_booking_modes', array( 'provider_only', 'general' ) );
+		$modes = (array) apply_filters( 'erta_booking_modes', array( 'general' ) );
 		return array_values( array_unique( array_map( 'sanitize_key', $modes ) ) );
 	}
 

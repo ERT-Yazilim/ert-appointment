@@ -42,7 +42,7 @@
           <thead>
             <tr>
               <th><input type="checkbox" :checked="allSelected" @change="toggleSelectAll" /></th>
-              <th>#</th><th>{{ t('customer') }}</th><th>{{ t('provider') }}</th>
+              <th>#</th><th>{{ t('customer') }}</th><th v-if="hasProviders">{{ t('provider') }}</th>
               <th v-if="hasDepartments">{{ t('department') }}</th>
               <th>{{ t('datetime') }}</th><th>{{ t('status') }}</th>
               <th>{{ t('payment') }}</th><th>{{ t('actions') }}</th>
@@ -50,7 +50,7 @@
           </thead>
           <tbody>
             <tr v-if="!items.length">
-              <td :colspan="hasDepartments ? 9 : 8" class="erta-empty-cell">{{ t('noAppointments') }}</td>
+              <td :colspan="7 + (hasDepartments ? 1 : 0) + (hasProviders ? 1 : 0)" class="erta-empty-cell">{{ t('noAppointments') }}</td>
             </tr>
             <tr v-for="a in items" :key="a.id" :class="{ 'erta-row--selected': selected === a.id }">
               <td><input type="checkbox" :checked="selectedIds.includes(a.id)" @change="toggleRowSelection(a.id)" /></td>
@@ -59,7 +59,7 @@
                 <strong>{{ a.customer_name }}</strong><br>
                 <small>{{ a.customer_email }}</small>
               </td>
-              <td>{{ a.provider_name ?? '—' }}</td>
+              <td v-if="hasProviders">{{ a.provider_name ?? '—' }}</td>
               <td v-if="hasDepartments">{{ a.department_name ?? '—' }}</td>
               <td>{{ fmt(a.start_datetime) }}</td>
               <td><span class="erta-badge" :class="`erta-badge--${a.status}`">{{ a.status_label }}</span></td>
@@ -128,6 +128,7 @@ const api = useAdminApi();
 const t   = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
 const dateInputLang = window.ertaAdminData?.dateInputLang || window.ertaAdminData?.locale || undefined;
 const hasDepartments = Boolean(window.ertaAdminData?.features?.departments);
+const hasProviders = Boolean(window.ertaAdminData?.features?.providers);
 
 const loading      = ref(true);
 const error        = ref(null);
@@ -166,7 +167,7 @@ const detailRows = computed(() => {
     [t('customer'),    a.customer_name],
     [t('email'),       a.customer_email],
     [t('phone'),       a.customer_phone || '—'],
-    [t('provider'),    a.provider_name  || '—'],
+    ...(hasProviders ? [[t('provider'), a.provider_name || '—']] : []),
     [t('datetime'),    fmt(a.start_datetime)],
     [t('duration'),    a.duration_minutes + ' dk'],
     [t('status'),      a.status_label],
