@@ -1,9 +1,9 @@
 === Appointment Booking by ERT ===
-Contributors: ERT
+Contributors: ertyazilim
 Tags: appointment, booking, scheduling, reservation, calendar
 Requires at least: 6.2
-Tested up to: 7.0
-Stable tag: 1.0.4
+Tested up to: 7.1
+Stable tag: 1.0.5
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html

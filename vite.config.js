@@ -19,8 +19,8 @@ export default defineConfig(({ mode }) => ({
     outDir:      'assets/dist',
     emptyOutDir: true,
 
-    // Generate manifest.json so PHP can resolve hashed filenames.
-    manifest: true,
+    // Entry names are fixed (see output below), so no manifest is needed.
+    manifest: false,
 
     rollupOptions: {
       input: {
