@@ -28,7 +28,6 @@ use ERTAppointment\Infrastructure\Repositories\ERTAppointmentRepository;
 use ERTAppointment\Infrastructure\Repositories\ERTDepartmentRepository;
 use ERTAppointment\Infrastructure\Repositories\ERTFormRepository;
 use ERTAppointment\Infrastructure\Repositories\ERTProviderRepository;
-use ERTAppointment\Provider\ProviderMenu;
 use ERTAppointment\Settings\SettingsManager;
 
 /**
@@ -216,10 +215,6 @@ final class Plugin {
 			fn( Container $c ) => new AdminMenu( $c )
 		);
 
-		$this->container->singleton(
-			ProviderMenu::class,
-			fn( Container $c ) => new ProviderMenu( $c )
-		);
 
 		// ----- Admin REST API controllers ------------------------------------
 
@@ -264,7 +259,6 @@ final class Plugin {
 		$hooks->add( 'init', array( $this->container->make( Installer::class ), 'maybeRepairInstallation' ), 1 );
 
 		$hooks->add( 'admin_menu', array( $this->container->make( AdminMenu::class ), 'register' ) );
-		$hooks->add( 'admin_menu', array( $this->container->make( ProviderMenu::class ), 'register' ) );
 
 		$assets = $this->container->make( Assets::class );
 
