@@ -17,7 +17,7 @@
  * Collections:
  *   pages         — full admin pages (sidebar items)
  *   settingsTabs  — extra tabs on the Settings page ({ key, label, mount })
- *   formSections  — extra sections in the form builder ({ key, mount })
+ *   staffPages    — extra screens in the staff self-service panel ({ page, label, mount })
  *
  * `mount(el, ctx)` receives a DOM element owned by the host and a context
  * object; it may return a cleanup function that is called on unmount.
@@ -26,7 +26,7 @@
 
 import { ref } from 'vue';
 
-const COLLECTIONS = ['pages', 'settingsTabs', 'formSections'];
+const COLLECTIONS = ['pages', 'settingsTabs', 'staffPages'];
 
 function snapshot() {
   const src = window.ertaAdminExtensions || {};
