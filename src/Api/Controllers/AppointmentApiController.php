@@ -358,67 +358,110 @@ final class AppointmentApiController {
 	}
 
 	public function providerList( WP_REST_Request $request ): WP_REST_Response {
-		global $wpdb;
+		$providerIds = $this->providerIdsForUser( get_current_user_id() );
+		$page        = max( 1, (int) ( $request->get_param( 'page' ) ?? 1 ) );
+		$perPage     = min( 100, max( 1, (int) ( $request->get_param( 'per_page' ) ?? 20 ) ) );
 
-		// Resolve which providers the current user manages.
-		$userId      = get_current_user_id();
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional provider mapping lookup.
-		$providerIds = $wpdb->get_col(
+		if ( empty( $providerIds ) ) {
+			return new WP_REST_Response(
+				array(
+					'items'       => array(),
+					'total'       => 0,
+					'page'        => $page,
+					'per_page'    => $perPage,
+					'total_pages' => 0,
+				)
+			);
+		}
+
+		$status = $request->get_param( 'status' );
+		if ( ! $status && $request->get_param( 'upcoming' ) === 'true' ) {
+			$status = array( AppointmentStatus::Pending->value, AppointmentStatus::Confirmed->value );
+		}
+
+		$filters = array_filter(
+			array(
+				'status'    => $status,
+				'date_from' => $request->get_param( 'date_from' ),
+				'date_to'   => $request->get_param( 'date_to' ),
+				'search'    => $request->get_param( 'search' ),
+				'order_by'  => $request->get_param( 'order_by' ),
+				'order'     => $request->get_param( 'order' ),
+			)
+		);
+
+		if ( count( $providerIds ) === 1 ) {
+			$result = $this->repository->paginate( $page, $perPage, $filters + array( 'provider_id' => $providerIds[0] ) );
+		} else {
+			// Rare: one user linked to several providers. Merge the first
+			// $page * $perPage rows of each, then slice the requested page.
+			$items = array();
+			$total = 0;
+			foreach ( $providerIds as $pid ) {
+				$r      = $this->repository->paginate( 1, $page * $perPage, $filters + array( 'provider_id' => $pid ) );
+				$items  = array_merge( $items, $r['items'] );
+				$total += $r['total'];
+			}
+			$orderBy = (string) ( $filters['order_by'] ?? 'start_datetime' );
+			$desc    = strtolower( (string) ( $filters['order'] ?? 'desc' ) ) !== 'asc';
+			usort(
+				$items,
+				static function ( $a, $b ) use ( $orderBy, $desc ) {
+					$ka  = $orderBy === 'created_at' ? $a->createdAt->format( 'c' ) : $a->startDatetime->format( 'c' );
+					$kb  = $orderBy === 'created_at' ? $b->createdAt->format( 'c' ) : $b->startDatetime->format( 'c' );
+					$cmp = strcmp( $ka, $kb );
+					return $desc ? -$cmp : $cmp;
+				}
+			);
+			$result = array(
+				'items' => array_slice( $items, ( $page - 1 ) * $perPage, $perPage ),
+				'total' => $total,
+			);
+		}
+
+		return new WP_REST_Response(
+			array(
+				'items'       => array_map( array( $this, 'formatAppointment' ), $result['items'] ),
+				'total'       => $result['total'],
+				'page'        => $page,
+				'per_page'    => $perPage,
+				'total_pages' => (int) ceil( $result['total'] / $perPage ),
+			)
+		);
+	}
+
+	/**
+	 * Provider records the given WP user is assigned to.
+	 *
+	 * @return int[]
+	 */
+	private function providerIdsForUser( int $userId ): array {
+		if ( $userId <= 0 ) {
+			return array();
+		}
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- small lookup table, per-request.
+		$ids = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT provider_id FROM {$wpdb->prefix}erta_provider_users WHERE user_id = %d",
 				$userId
 			)
 		);
+		return array_values( array_map( 'intval', (array) $ids ) );
+	}
 
-		if ( empty( $providerIds ) ) {
-			return new WP_REST_Response(
-				array(
-					'items' => array(),
-					'total' => 0,
-				)
-			);
+	/**
+	 * Whether the current user is staff assigned to the appointment's provider.
+	 */
+	private function currentUserIsAssignedStaff( int $appointmentId ): bool {
+		if ( ! current_user_can( 'erta_view_appointments' ) ) {
+			return false;
 		}
-
-		$upcoming = $request->get_param( 'upcoming' ) === 'true';
-		$statuses = $upcoming
-			? array( AppointmentStatus::Pending->value, AppointmentStatus::Confirmed->value )
-			: null;
-
-		// For simplicity we load per provider and merge; a single query would be more efficient
-		// but this keeps the repository interface clean.
-		$allItems = array();
-		foreach ( $providerIds as $pid ) {
-			$items = $this->repository->findByCustomerEmail( '', null ); // placeholder — use paginate
+		$appointment = $this->repository->findById( $appointmentId );
+		if ( ! $appointment || $appointment->providerId === null ) {
+			return false;
 		}
-
-		// Use paginate with provider_id filter for each provider.
-		$page    = max( 1, (int) ( $request->get_param( 'page' ) ?? 1 ) );
-		$perPage = min( 100, (int) ( $request->get_param( 'per_page' ) ?? 20 ) );
-
-		$filters = array( 'provider_id' => $providerIds[0] ); // simplified — multi-provider handled below
-		// When there are multiple providers, pass the first for now.
-		// A production version would use an IN clause in paginate().
-		if ( count( $providerIds ) === 1 ) {
-			$result = $this->repository->paginate( $page, $perPage, $filters );
-		} else {
-			// Aggregate across providers — kept simple here.
-			$result = array(
-				'items' => array(),
-				'total' => 0,
-			);
-			foreach ( $providerIds as $pid ) {
-				$r                = $this->repository->paginate( $page, $perPage, array( 'provider_id' => $pid ) );
-				$result['items']  = array_merge( $result['items'], $r['items'] );
-				$result['total'] += $r['total'];
-			}
-		}
-
-		return new WP_REST_Response(
-			array(
-				'items' => array_map( array( $this, 'formatAppointment' ), $result['items'] ),
-				'total' => $result['total'],
-			)
-		);
+		return in_array( (int) $appointment->providerId, $this->providerIdsForUser( get_current_user_id() ), true );
 	}
 
 	// -------------------------------------------------------------------------
@@ -441,12 +484,20 @@ final class AppointmentApiController {
 			return true;
 		}
 
-		// Provider user.
-		return current_user_can( 'erta_view_appointments' );
+		// Staff assigned to this appointment's provider.
+		return $this->currentUserIsAssignedStaff( (int) $appointment->id );
 	}
 
 	public function canManageAppointment( WP_REST_Request $request ): bool {
 		return current_user_can( 'erta_manage_all' );
+	}
+
+	public function canConfirmAppointment( WP_REST_Request $request ): bool {
+		if ( current_user_can( 'erta_manage_all' ) ) {
+			return true;
+		}
+		return current_user_can( 'erta_manage_own_appointments' )
+			&& $this->currentUserIsAssignedStaff( (int) $request->get_param( 'id' ) );
 	}
 
 	public function canActOnAppointment( WP_REST_Request $request ): bool {

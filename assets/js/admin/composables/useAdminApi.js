@@ -4,6 +4,9 @@
  */
 
 const BASE  = window.ertaAdminData?.restUrl ?? '/wp-json/erta/v1/';
+
+/** True inside the staff self-service panel (mounted on #erta-provider-app). */
+export const isStaffPanel = typeof document !== 'undefined' && !!document.getElementById('erta-provider-app');
 const NONCE = window.ertaAdminData?.nonce   ?? '';
 
 async function req(path, options = {}) {
@@ -24,7 +27,8 @@ export function useAdminApi() {
     // ── Appointments ──────────────────────────────────────────────────────
     const listAppointments = (params = {}) => {
         const qs = new URLSearchParams(params).toString();
-        return req(`admin/appointments${qs ? '?' + qs : ''}`);
+        // Staff only see their own provider's appointments.
+        return req(`${isStaffPanel ? 'provider' : 'admin'}/appointments${qs ? '?' + qs : ''}`);
     };
     const confirmAppointment   = (id)         => req(`appointments/${id}/confirm`,   { method: 'POST' });
     const unconfirmAppointment = (id)         => req(`appointments/${id}/unconfirm`, { method: 'POST' });
