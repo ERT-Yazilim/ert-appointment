@@ -175,4 +175,45 @@ final class ResolvedConfigTest extends TestCase
 
         $this->assertSame($data, $config->toArray());
     }
+
+    // ── Settings-screen keys win over installer-seeded keys ─────────────────
+    // The settings screen saves *_minutes / *_hours / *_days keys, while the
+    // installer seeds slot_duration, minimum_notice and maximum_advance. The
+    // saved value must win, otherwise edits on the settings screen are ignored.
+
+    public function test_slot_duration_prefers_settings_screen_value(): void
+    {
+        $config = new ResolvedConfig(['slot_duration' => 30, 'slot_duration_minutes' => 45]);
+        $this->assertSame(45, $config->slotDuration());
+    }
+
+    public function test_buffer_after_zero_from_settings_screen_wins(): void
+    {
+        $config = new ResolvedConfig(['buffer_after' => 10, 'buffer_after_minutes' => 0]);
+        $this->assertSame(0, $config->bufferAfter());
+    }
+
+    public function test_minimum_notice_uses_hours_from_settings_screen(): void
+    {
+        $config = new ResolvedConfig(['minimum_notice' => 60, 'min_notice_hours' => 8]);
+        $this->assertSame(480, $config->minimumNotice());
+    }
+
+    public function test_minimum_notice_falls_back_to_installer_minutes(): void
+    {
+        $config = new ResolvedConfig(['minimum_notice' => 90]);
+        $this->assertSame(90, $config->minimumNotice());
+    }
+
+    public function test_maximum_advance_prefers_settings_screen_value(): void
+    {
+        $config = new ResolvedConfig(['maximum_advance' => 60, 'max_advance_days' => 15]);
+        $this->assertSame(15, $config->maximumAdvanceDays());
+    }
+
+    public function test_empty_settings_screen_value_falls_back(): void
+    {
+        $config = new ResolvedConfig(['slot_duration' => 20, 'slot_duration_minutes' => '']);
+        $this->assertSame(20, $config->slotDuration());
+    }
 }
