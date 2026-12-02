@@ -34,7 +34,7 @@
       </button>
     </div>
 
-    <div class="erta-step-actions">
+    <div v-if="canGoBack" class="erta-step-actions">
       <button class="erta-btn erta-btn--secondary" @click="$emit('back')">{{ t('back') }}</button>
     </div>
   </div>
@@ -47,6 +47,7 @@ import { formatMonthYearSafe } from '../../utils/locale.js';
 const props = defineProps({
   provider:      { type: Object, default: null },
   availableDates: { type: Array, default: () => [] },
+  canGoBack:     { type: Boolean, default: true },
 });
 
 const emit = defineEmits(['select', 'back', 'load-month']);
