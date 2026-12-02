@@ -21,6 +21,11 @@
 }
 
 /* ── Booking Wizard ───────────────────────────────────────────────────────── */
+/* Browsers do not let buttons inherit the theme font by default. */
+.erta-booking-wizard button {
+  font-family: inherit;
+}
+
 .erta-booking-wizard {
   max-width: 680px;
   margin: 0 auto;
@@ -63,6 +68,10 @@
   background: var(--erta-gray-200);
   border-radius: 4px;
   transition: background var(--erta-transition);
+  /* The step number is for assistive tech only; the bar is the visual cue. */
+  overflow: hidden;
+  font-size: 0;
+  color: transparent;
 }
 
 .erta-step--active, .erta-step--completed {

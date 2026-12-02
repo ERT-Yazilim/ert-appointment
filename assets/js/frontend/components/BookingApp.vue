@@ -14,7 +14,14 @@
     />
 
     <!-- Progress bar -->
-    <div class="erta-steps" v-if="!isComplete">
+    <div
+      v-if="!isComplete"
+      class="erta-steps"
+      role="progressbar"
+      aria-valuemin="1"
+      :aria-valuemax="store.visualTotalSteps"
+      :aria-valuenow="store.visualCurrentStep"
+    >
       <div
         v-for="n in store.visualTotalSteps"
         :key="n"
@@ -61,6 +68,7 @@
       v-else-if="store.currentStep === 3"
       :provider="store.selectedProvider"
       :availableDates="store.availableDates"
+      :can-go-back="store.visualCurrentStep > 1"
       @load-month="onLoadMonth"
       @select="store.selectDate"
       @back="store.goBack"
