@@ -478,6 +478,8 @@ final class Assets {
 			'confirmed'               => __( 'Confirmed', 'ert-appointment' ),
 			'cancelled'               => __( 'Cancelled', 'ert-appointment' ),
 			'completed'               => __( 'Completed', 'ert-appointment' ),
+			'rescheduled'             => __( 'Rescheduled', 'ert-appointment' ),
+			'no_show'                 => __( 'No Show', 'ert-appointment' ),
 			'paid'                    => __( 'Paid', 'ert-appointment' ),
 			'appointment'             => __( 'Appointment', 'ert-appointment' ),
 			'newAppointment'          => __( 'New Appointment', 'ert-appointment' ),

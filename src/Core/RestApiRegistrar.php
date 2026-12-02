@@ -163,7 +163,7 @@ final class RestApiRegistrar {
 			array(
 				'methods'             => \WP_REST_Server::EDITABLE,
 				'callback'            => fn( $req ) => $ctrl()->confirm( $req ),
-				'permission_callback' => fn( $req ) => $ctrl()->canManageAppointment( $req ),
+				'permission_callback' => fn( $req ) => $ctrl()->canConfirmAppointment( $req ),
 			)
 		);
 
@@ -174,7 +174,7 @@ final class RestApiRegistrar {
 			array(
 				'methods'             => \WP_REST_Server::EDITABLE,
 				'callback'            => fn( $req ) => $ctrl()->unconfirm( $req ),
-				'permission_callback' => fn( $req ) => $ctrl()->canManageAppointment( $req ),
+				'permission_callback' => fn( $req ) => $ctrl()->canConfirmAppointment( $req ),
 			)
 		);
 

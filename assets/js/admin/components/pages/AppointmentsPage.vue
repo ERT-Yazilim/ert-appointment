@@ -24,7 +24,7 @@
     <div v-if="loading" class="erta-loading"><span class="erta-spinner"></span></div>
 
     <template v-else>
-      <div class="erta-filters" style="margin-top:8px">
+      <div v-if="!isStaffPanel" class="erta-filters" style="margin-top:8px">
         <select class="erta-input" v-model="bulkAction">
           <option value="">{{ t('bulkActions') }}</option>
           <option value="confirm">{{ t('bulkConfirm') }}</option>
@@ -41,7 +41,7 @@
         <table class="erta-table">
           <thead>
             <tr>
-              <th><input type="checkbox" :checked="allSelected" @change="toggleSelectAll" /></th>
+              <th v-if="!isStaffPanel"><input type="checkbox" :checked="allSelected" @change="toggleSelectAll" /></th>
               <th>#</th><th>{{ t('customer') }}</th><th v-if="hasProviders">{{ t('provider') }}</th>
               <th v-if="hasDepartments">{{ t('department') }}</th>
               <th>{{ t('datetime') }}</th><th>{{ t('status') }}</th>
@@ -50,10 +50,10 @@
           </thead>
           <tbody>
             <tr v-if="!items.length">
-              <td :colspan="7 + (hasDepartments ? 1 : 0) + (hasProviders ? 1 : 0)" class="erta-empty-cell">{{ t('noAppointments') }}</td>
+              <td :colspan="(isStaffPanel ? 6 : 7) + (hasDepartments ? 1 : 0) + (hasProviders ? 1 : 0)" class="erta-empty-cell">{{ t('noAppointments') }}</td>
             </tr>
             <tr v-for="a in items" :key="a.id" :class="{ 'erta-row--selected': selected === a.id }">
-              <td><input type="checkbox" :checked="selectedIds.includes(a.id)" @change="toggleRowSelection(a.id)" /></td>
+              <td v-if="!isStaffPanel"><input type="checkbox" :checked="selectedIds.includes(a.id)" @change="toggleRowSelection(a.id)" /></td>
               <td>#{{ a.id }}</td>
               <td>
                 <strong>{{ a.customer_name }}</strong><br>
@@ -74,7 +74,7 @@
                   <button v-if="a.status === 'pending'"    class="erta-btn erta-btn--sm erta-btn--primary" :title="t('confirm')" @click="doConfirm(a)">✓</button>
                   <button v-if="a.status === 'confirmed'"  class="erta-btn erta-btn--sm erta-btn--ghost" :title="t('undoConfirm')" @click="doUnconfirm(a)">↩</button>
                   <button v-if="a.status !== 'cancelled'"  class="erta-btn erta-btn--sm erta-btn--danger"  @click="openCancel(a)">✕</button>
-                  <button class="erta-btn erta-btn--sm erta-btn--danger" :title="t('delete')" @click="doDelete(a)">🗑</button>
+                  <button v-if="!isStaffPanel" class="erta-btn erta-btn--sm erta-btn--danger" :title="t('delete')" @click="doDelete(a)">🗑</button>
                   <button class="erta-btn erta-btn--sm erta-btn--ghost" @click="openDetail(a)">👁</button>
                 </div>
               </td>
@@ -122,13 +122,14 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue';
-import { useAdminApi } from '../../composables/useAdminApi.js';
+import { useAdminApi, isStaffPanel } from '../../composables/useAdminApi.js';
 
 const api = useAdminApi();
 const t   = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
 const dateInputLang = window.ertaAdminData?.dateInputLang || window.ertaAdminData?.locale || undefined;
-const hasDepartments = Boolean(window.ertaAdminData?.features?.departments);
-const hasProviders = Boolean(window.ertaAdminData?.features?.providers);
+// Staff see only their own appointments: no provider/department columns or filters.
+const hasDepartments = !isStaffPanel && Boolean(window.ertaAdminData?.features?.departments);
+const hasProviders = !isStaffPanel && Boolean(window.ertaAdminData?.features?.providers);
 
 const loading      = ref(true);
 const error        = ref(null);
@@ -156,8 +157,8 @@ const statuses = [
   { value: 'confirmed',   label: t('confirmed')   },
   { value: 'cancelled',   label: t('cancelled')   },
   { value: 'completed',   label: t('completed')   },
-  { value: 'rescheduled', label: 'Rescheduled'    },
-  { value: 'no_show',     label: 'No Show'        },
+  { value: 'rescheduled', label: t('rescheduled') },
+  { value: 'no_show',     label: t('no_show')     },
 ];
 
 const detailRows = computed(() => {
