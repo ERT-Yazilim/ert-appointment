@@ -113,9 +113,7 @@
           <div class="erta-form-row">
             <label class="erta-form-label">{{ t('templateChannel') }}</label>
             <select class="erta-input" v-model="editing.channel">
-              <option value="email">{{ channelLabel('email') }}</option>
-              <option value="sms" :disabled="!isPro">{{ channelLabel('sms') }}</option>
-              <option value="whatsapp" :disabled="!isPro">{{ channelLabel('whatsapp') }}</option>
+              <option v-for="ch in channels" :key="ch" :value="ch">{{ channelLabel(ch) }}</option>
             </select>
           </div>
 
@@ -207,7 +205,8 @@ import { useAdminApi } from '../../composables/useAdminApi.js';
 
 const api = useAdminApi();
 const t   = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
-const isPro = Boolean(window.ertaAdminData?.isPro);
+// Delivery channels available for templates (core: email; add-ons may add more).
+const channels = window.ertaAdminData?.notificationChannels ?? ['email'];
 
 const loading   = ref(true);
 const saving    = ref(false);
@@ -441,7 +440,7 @@ async function createCustomerAdminEmailPair(event) {
     created += 1;
   }
 
-  if (isPro) {
+  if (channels.includes('whatsapp')) {
     const existsWhatsAppCustomer = templates.value.some((tpl) => {
       const tplEvent = tpl.event || tpl.event_type;
       const tplRecipient = tpl.recipient || tpl.recipient_type;

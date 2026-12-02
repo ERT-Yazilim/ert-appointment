@@ -3,7 +3,7 @@
   <div class="erta-page">
     <div class="erta-page-header">
       <h1 class="erta-page-title">{{ t('settings') }}</h1>
-      <button class="erta-btn erta-btn--primary" :disabled="saving || isActiveProTabLocked" @click="save">
+      <button v-if="activeTab === 'general'" class="erta-btn erta-btn--primary" :disabled="saving" @click="save">
         <span v-if="saving" class="erta-spinner erta-spinner--sm"></span>
         {{ t('save') }}
       </button>
@@ -11,17 +11,14 @@
 
     <div v-if="saved" class="erta-alert erta-alert--success">{{ t('settingsSaved') }}</div>
     <div v-if="error"  class="erta-alert erta-alert--error">{{ error }}</div>
-    <div v-if="!isPro" class="erta-alert erta-alert--info">
-      <span v-html="t('departmentProOnly') + '<br>' + t('providerProOnly') + '<br><a href=\'' + buyProUrl + '\' target=\'_blank\' rel=\'noopener noreferrer\'>' + t('upgradeToPro') + '</a>'"></span>
-    </div>
 
     <div class="erta-scope-row">
       <label>{{ t('scope') }}</label>
       <div class="erta-scope-grid">
         <select class="erta-input" v-model="scope" @change="onScopeChanged">
           <option value="global">{{ t('global') }}</option>
-          <option :disabled="!isPro" value="department">{{ t('department') }} <span v-if="!isPro" class="erta-pro-badge">({{ t('proBadge') }})</span></option>
-          <option :disabled="!isPro" value="provider">{{ t('provider') }} <span v-if="!isPro" class="erta-pro-badge">({{ t('proBadge') }})</span></option>
+          <option v-if="hasDepartments" value="department">{{ t('department') }}</option>
+          <option value="provider">{{ t('provider') }}</option>
         </select>
 
         <select
@@ -113,16 +110,31 @@
         class="erta-admin-tab" :class="{ 'erta-admin-tab--active': activeTab === tab.key }"
         @click="activeTab = tab.key">
         {{ tab.label }}
-        <span v-if="tab.pro && !isPro" class="erta-pro-badge">PRO</span>
+        <span v-if="tab.upsell" class="erta-pro-badge">PRO</span>
       </button>
     </div>
 
     <div v-if="loading" class="erta-loading"><span class="erta-spinner"></span></div>
 
+    <!-- Add-on settings tab -->
+    <ExtensionHost
+      v-else-if="activeTabDef?.extension"
+      :key="'ext-' + activeTab"
+      :extension="activeTabDef.extension"
+      :context="extensionCtx"
+    />
+
+    <!-- Static preview of add-on settings -->
+    <ProUpsellPage
+      v-else-if="activeTabDef?.upsell"
+      :key="'upsell-' + activeTab"
+      :variant="activeTabDef.upsell"
+      embedded
+    />
+
     <form
       v-else
       class="erta-settings-form"
-      :class="{ 'erta-settings-form--wide': activeTab === 'integrations' }"
       @submit.prevent="save"
     >
 
@@ -136,16 +148,6 @@
               <option :value="45">45 dk</option><option :value="60">60 dk</option>
               <option :value="90">90 dk</option><option :value="120">120 dk</option>
             </select>
-          </div>
-        </div>
-        <div class="erta-form-row">
-          <label>
-            {{ t('slotCapacity') }}
-            <span v-if="!isPro" class="erta-pro-badge">PRO</span>
-          </label>
-          <div>
-            <input class="erta-input" type="number" v-model.number="form.slot_capacity" min="1" :disabled="!isPro" />
-            <p class="description">{{ t('slotCapacityDesc') }}</p>
           </div>
         </div>
         <div class="erta-form-row">
@@ -221,24 +223,11 @@
         <div class="erta-form-row">
           <label>{{ t('bookingMode') }}</label>
           <select class="erta-input" v-model="form.booking_mode">
-            <option value="provider_only">{{ t('bookingModeProvider') }}</option>
-            <option value="general">{{ t('bookingModeGeneral') }}</option>
-            <option value="department_no_provider" :disabled="!isPro">
-              {{ t('bookingModeDeptOnly') }}{{ !isPro ? ' (' + t('proBadge') + ')' : '' }}
-            </option>
-            <option value="department_with_provider" :disabled="!isPro">
-              {{ t('bookingModeDeptProvider') }}{{ !isPro ? ' (' + t('proBadge') + ')' : '' }}
+            <option v-for="mode in bookingModes" :key="mode" :value="mode">
+              {{ bookingModeLabels[mode] || mode }}
             </option>
           </select>
           <span class="erta-form-hint">{{ bookingModeHints[form.booking_mode] || '' }}</span>
-        </div>
-        <div class="erta-form-row" v-if="form.booking_mode === 'department_no_provider'">
-          <label>{{ t('deptProviderAssignment') }}</label>
-          <select class="erta-input" v-model="form.dept_provider_assignment_mode">
-            <option value="auto">{{ t('deptProviderAuto') }}</option>
-            <option value="none">{{ t('deptProviderNone') }}</option>
-          </select>
-          <span class="erta-form-hint">{{ deptAssignmentHints[form.dept_provider_assignment_mode] || '' }}</span>
         </div>
         <div class="erta-form-row">
           <label>{{ t('appointmentLocation') }}</label>
@@ -262,322 +251,6 @@
         </div>
       </template>
 
-      <!-- Payment -->
-      <template v-if="activeTab === 'payment'">
-        <div v-if="!isPro" class="erta-alert erta-alert--info">{{ t('proOnlyArea') }}</div>
-        <fieldset :disabled="!isPro" class="erta-fieldset-reset" :class="{ 'erta-pro-gate': !isPro }">
-        <div class="erta-form-row">
-          <label>{{ t('paymentRequired') }}</label>
-          <label class="erta-toggle">
-            <input type="checkbox" v-model="form.payment_required" />
-            <span class="erta-toggle__slider"></span>
-          </label>
-        </div>
-        <div class="erta-form-row">
-          <label>{{ t('paymentAmount') }}</label>
-          <input class="erta-input" type="number" v-model.number="form.payment_amount" min="0" step="0.01" />
-        </div>
-        <div class="erta-form-row">
-          <label>{{ t('paymentGateway') }}</label>
-          <select class="erta-input" v-model="form.payment_gateway">
-            <option value="stripe">{{ t('gatewayStripe') }}</option>
-            <option value="paypal">{{ t('gatewayPaypal') }}</option>
-            <option value="paytr">{{ t('gatewayPaytr') }}</option>
-            <option value="iyzico">{{ t('gatewayIyzico') }}</option>
-          </select>
-        </div>
-
-        <!-- PayTR fields -->
-        <template v-if="form.payment_gateway === 'paytr'">
-          <div class="erta-form-row">
-            <label>{{ t('paytrMerchantId') }}</label>
-            <input class="erta-input" type="text" v-model="form.paytr_merchant_id" />
-          </div>
-          <div class="erta-form-row">
-            <label>{{ t('paytrMerchantKey') }}</label>
-            <input class="erta-input" type="password" v-model="form.paytr_merchant_key" />
-          </div>
-          <div class="erta-form-row">
-            <label>{{ t('paytrMerchantSalt') }}</label>
-            <input class="erta-input" type="password" v-model="form.paytr_merchant_salt" />
-          </div>
-          <div class="erta-form-row">
-            <label>{{ t('paytrTestMode') }}</label>
-            <label class="erta-toggle">
-              <input type="checkbox" v-model="form.paytr_test_mode" />
-              <span class="erta-toggle__slider"></span>
-            </label>
-          </div>
-        </template>
-
-        <!-- Stripe fields -->
-        <template v-if="form.payment_gateway === 'stripe'">
-          <div class="erta-form-row">
-            <label>{{ t('stripeSecretKey') }}</label>
-            <input class="erta-input" type="password" v-model="form.stripe_secret_key" />
-          </div>
-          <div class="erta-form-row">
-            <label>{{ t('stripeWebhookSecret') }}</label>
-            <input class="erta-input" type="password" v-model="form.stripe_webhook_secret" />
-          </div>
-        </template>
-
-        <!-- İyzico fields -->
-        <template v-if="form.payment_gateway === 'iyzico'">
-          <div class="erta-form-row">
-            <label>{{ t('iyzicoApiKey') }}</label>
-            <input class="erta-input" type="password" v-model="form.iyzico_api_key" />
-          </div>
-          <div class="erta-form-row">
-            <label>{{ t('iyzicoSecretKey') }}</label>
-            <input class="erta-input" type="password" v-model="form.iyzico_secret_key" />
-          </div>
-          <div class="erta-form-row">
-            <label>{{ t('iyzicoSandbox') }}</label>
-            <label class="erta-toggle">
-              <input type="checkbox" v-model="form.iyzico_sandbox" />
-              <span class="erta-toggle__slider"></span>
-            </label>
-          </div>
-        </template>
-        </fieldset>
-      </template>
-
-      <!-- Integrations (Google Calendar + Zoom + PayTR) -->
-      <template v-if="activeTab === 'integrations'">
-        <div v-if="!isPro" class="erta-alert erta-alert--info">{{ t('proOnlyArea') }}</div>
-        <fieldset :disabled="!isPro" class="erta-fieldset-reset" :class="{ 'erta-pro-gate': !isPro }">
-
-        <div class="erta-integrations-grid">
-
-        <!-- ── Google Calendar ──────────────────────────────────────────── -->
-        <div class="erta-integration-card">
-          <div class="erta-integration-card__header">
-            <span class="erta-integration-card__icon">📅</span>
-            <div>
-              <h3 class="erta-integration-card__title">{{ t('googleCalendar') }}</h3>
-              <p class="erta-integration-card__desc">{{ t('googleCalendarDesc') }}</p>
-            </div>
-            <span
-              class="erta-badge"
-              :class="googleConnected ? 'erta-badge--confirmed' : 'erta-badge--pending'"
-            >{{ googleConnected ? t('connected') : t('notConnected') }}</span>
-          </div>
-
-          <div class="erta-integration-card__body">
-            <div class="erta-form-row">
-              <label>{{ t('oauthClientId') }}</label>
-              <div>
-                <input class="erta-input" v-model="form.google_client_id" placeholder="*.apps.googleusercontent.com" />
-                <p class="description">{{ t('googleClientIdHelp') }}</p>
-              </div>
-            </div>
-            <div class="erta-form-row">
-              <label>{{ t('oauthClientSecret') }}</label>
-              <input class="erta-input" type="password" v-model="form.google_client_secret" />
-            </div>
-            <div class="erta-form-row">
-              <label>{{ t('callbackUrl') }}</label>
-              <div>
-                <code class="erta-code-block">{{ restUrl }}integrations/google/callback</code>
-                <p class="description">{{ t('googleCallbackHelp') }}</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="erta-integration-card__actions">
-            <template v-if="!googleConnected">
-              <button class="erta-btn erta-btn--primary erta-btn--sm" @click="connectGoogle">
-                🔗 {{ t('connectGoogle') }}
-              </button>
-            </template>
-            <template v-else>
-              <span class="erta-integration-ok">✓ {{ t('googleConnectedAs') }}: {{ googleUserEmail }}</span>
-              <button class="erta-btn erta-btn--danger erta-btn--sm" @click="disconnectGoogle">
-                {{ t('disconnect') }}
-              </button>
-            </template>
-          </div>
-        </div>
-
-        <!-- ── Zoom ─────────────────────────────────────────────────────── -->
-        <div class="erta-integration-card">
-          <div class="erta-integration-card__header">
-            <span class="erta-integration-card__icon">🎥</span>
-            <div>
-              <h3 class="erta-integration-card__title">{{ t('zoom') }}</h3>
-              <p class="erta-integration-card__desc">{{ t('zoomDesc') }}</p>
-            </div>
-            <span
-              class="erta-badge"
-              :class="zoomConfigured ? 'erta-badge--confirmed' : 'erta-badge--pending'"
-            >{{ zoomConfigured ? t('configured') : t('notConfigured') }}</span>
-          </div>
-
-          <div class="erta-integration-card__body">
-            <div class="erta-form-row">
-              <label>{{ t('accountId') }}</label>
-              <input class="erta-input" v-model="form.zoom_account_id" placeholder="xxxxxxxxxxxx" />
-            </div>
-            <div class="erta-form-row">
-              <label>{{ t('clientId') }}</label>
-              <input class="erta-input" v-model="form.zoom_client_id" />
-            </div>
-            <div class="erta-form-row">
-              <label>{{ t('clientSecret') }}</label>
-              <input class="erta-input" type="password" v-model="form.zoom_client_secret" />
-            </div>
-            <div class="erta-form-row">
-              <label>{{ t('autoCreateMeeting') }}</label>
-              <div>
-                <label class="erta-toggle">
-                  <input type="checkbox" v-model="form.zoom_auto_create" />
-                  <span class="erta-toggle__slider"></span>
-                </label>
-                <p class="description">{{ t('autoCreateMeetingDesc') }}</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="erta-integration-card__actions">
-            <button
-              class="erta-btn erta-btn--ghost erta-btn--sm"
-              :disabled="zoomTesting"
-              @click="testZoom"
-            >
-              <span v-if="zoomTesting" class="erta-spinner erta-spinner--sm"></span>
-              🔬 {{ t('testConnection') }}
-            </button>
-            <span v-if="zoomTestResult === 'ok'"   class="erta-integration-ok">✓ {{ t('connectionOk') }}</span>
-            <span v-if="zoomTestResult === 'fail'" class="erta-integration-err">✗ {{ t('connectionFailed') }}</span>
-          </div>
-        </div>
-
-        <!-- ── SMS (Twilio / NetGSM) ───────────────────────────────────── -->
-        <div class="erta-integration-card">
-          <div class="erta-integration-card__header">
-            <span class="erta-integration-card__icon">💬</span>
-            <div>
-              <h3 class="erta-integration-card__title">{{ t('smsIntegrationsTitle') }}</h3>
-              <p class="erta-integration-card__desc">{{ t('smsIntegrationsDesc') }}</p>
-            </div>
-          </div>
-
-          <div class="erta-integration-card__body">
-            <div class="erta-form-row">
-              <label>{{ t('smsProvider') }}</label>
-              <select class="erta-input" v-model="form.sms_provider">
-                <option value="twilio">Twilio</option>
-                <option value="netgsm">NetGSM</option>
-              </select>
-            </div>
-
-            <template v-if="form.sms_provider === 'twilio'">
-              <div class="erta-form-row">
-                <label>{{ t('twilioAccountSid') }}</label>
-                <input class="erta-input" v-model="form.twilio_account_sid" />
-              </div>
-              <div class="erta-form-row">
-                <label>{{ t('twilioAuthToken') }}</label>
-                <input class="erta-input" type="password" v-model="form.twilio_auth_token" />
-              </div>
-              <div class="erta-form-row">
-                <label>{{ t('twilioFromNumber') }}</label>
-                <input class="erta-input" v-model="form.twilio_from_number" placeholder="+90555..." />
-              </div>
-            </template>
-
-            <template v-else>
-              <div class="erta-form-row">
-                <label>{{ t('netgsmUsercode') }}</label>
-                <input class="erta-input" v-model="form.netgsm_usercode" />
-              </div>
-              <div class="erta-form-row">
-                <label>{{ t('netgsmPassword') }}</label>
-                <input class="erta-input" type="password" v-model="form.netgsm_password" />
-              </div>
-              <div class="erta-form-row">
-                <label>{{ t('netgsmHeader') }}</label>
-                <input class="erta-input" v-model="form.netgsm_header" />
-              </div>
-            </template>
-          </div>
-        </div>
-
-        <!-- ── WhatsApp (Meta Cloud API) ──────────────────────────────── -->
-        <div class="erta-integration-card">
-          <div class="erta-integration-card__header">
-            <span class="erta-integration-card__icon">🟢</span>
-            <div>
-              <h3 class="erta-integration-card__title">{{ t('whatsappTitle') }}</h3>
-              <p class="erta-integration-card__desc">{{ t('whatsappDesc') }}</p>
-            </div>
-          </div>
-
-          <div class="erta-integration-card__body">
-            <div class="erta-form-row">
-              <label>{{ t('whatsappProvider') }}</label>
-              <select class="erta-input" v-model="form.whatsapp_provider">
-                <option value="meta_cloud">Meta Cloud API</option>
-              </select>
-            </div>
-            <div class="erta-form-row">
-              <label>{{ t('whatsappPhoneNumberId') }}</label>
-              <input class="erta-input" v-model="form.whatsapp_phone_number_id" />
-            </div>
-            <div class="erta-form-row">
-              <label>{{ t('whatsappAccessToken') }}</label>
-              <input class="erta-input" type="password" v-model="form.whatsapp_access_token" />
-            </div>
-            <div class="erta-form-row">
-              <label>{{ t('whatsappApiVersion') }}</label>
-              <input class="erta-input" v-model="form.whatsapp_api_version" placeholder="v21.0" />
-            </div>
-          </div>
-        </div>
-
-        <!-- ── PayTR ─────────────────────────────────────────────────────── -->
-        <div class="erta-integration-card">
-          <div class="erta-integration-card__header">
-            <span class="erta-integration-card__icon">💳</span>
-            <div>
-              <h3 class="erta-integration-card__title">{{ t('paytr') }}</h3>
-              <p class="erta-integration-card__desc">{{ t('paytrDesc') }}</p>
-            </div>
-          </div>
-          <div class="erta-integration-card__body">
-            <div class="erta-form-row">
-              <label>{{ t('merchantId') }}</label>
-              <input class="erta-input" v-model="form.paytr_merchant_id" />
-            </div>
-            <div class="erta-form-row">
-              <label>{{ t('merchantKey') }}</label>
-              <input class="erta-input" type="password" v-model="form.paytr_merchant_key" />
-            </div>
-            <div class="erta-form-row">
-              <label>{{ t('merchantSalt') }}</label>
-              <input class="erta-input" type="password" v-model="form.paytr_merchant_salt" />
-            </div>
-            <div class="erta-form-row">
-              <label>{{ t('testMode') }}</label>
-              <label class="erta-toggle">
-                <input type="checkbox" v-model="form.paytr_test_mode" />
-                <span class="erta-toggle__slider"></span>
-              </label>
-            </div>
-            <div class="erta-form-row">
-              <label>{{ t('callbackUrl') }}</label>
-              <code class="erta-code-block">{{ restUrl }}payment/webhook/paytr</code>
-            </div>
-          </div>
-        </div>
-
-        </div>
-
-        </fieldset>
-
-      </template>
-
     </form>
   </div>
 </template>
@@ -585,7 +258,10 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
+import { useExtensions } from '../../composables/useExtensions.js';
 import DateField from '../common/DateField.vue';
+import ExtensionHost from '../common/ExtensionHost.vue';
+import ProUpsellPage from './ProUpsellPage.vue';
 
 const api       = useAdminApi();
 const t         = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
@@ -602,16 +278,10 @@ const scope = ref('global');
 const scopeId = ref(0);
 const departments = ref([]);
 const providers = ref([]);
-const buyProUrl   = window.ertaAdminData?.buyProUrl ?? 'https://www.ertyazilim.com/magaza/appointment-booking-pro';
-
-// Integration state
-const googleConnected  = ref(false);
-const googleUserEmail  = ref('');
-const zoomTesting      = ref(false);
-const zoomTestResult   = ref(null);  // null | 'ok' | 'fail'
-const restUrl          = window.ertaAdminData?.restUrl ?? '/wp-json/erta/v1/';
-const nonce            = window.ertaAdminData?.nonce   ?? '';
 const isPro            = Boolean(window.ertaAdminData?.isPro);
+const hasDepartments   = Boolean(window.ertaAdminData?.features?.departments);
+const bookingModes     = window.ertaAdminData?.bookingModes ?? ['provider_only', 'general'];
+const extensions       = useExtensions();
 const dateInputFormatMode = window.ertaAdminData?.dateInputFormatMode || 'auto';
 const adminLocale      = window.ertaAdminData?.locale || 'en-US';
 const bookingModeHints = {
@@ -620,63 +290,44 @@ const bookingModeHints = {
   department_no_provider:   t('bookingModeDeptOnlyHint'),
   department_with_provider: t('bookingModeDeptProviderHint'),
 };
-const deptAssignmentHints = {
-  auto: t('deptProviderAutoHint'),
-  none: t('deptProviderNoneHint'),
+const bookingModeLabels = {
+  provider_only:            t('bookingModeProvider'),
+  general:                  t('bookingModeGeneral'),
+  department_no_provider:   t('bookingModeDeptOnly'),
+  department_with_provider: t('bookingModeDeptProvider'),
 };
-const isActiveProTabLocked = computed(
-  () => !isPro && (activeTab.value === 'payment' || activeTab.value === 'integrations')
-);
 
-const tabs = [
-  { key: 'general',      label: t('general')      },
-  { key: 'payment',      label: t('payment'), pro: true },
-  { key: 'integrations', label: t('integrations'), pro: true },
+// Settings tabs: core "general" + add-on tabs. Without add-ons, static
+// previews advertise the Pro tabs.
+const upsellTabs = [
+  { key: 'payment',      label: t('payment'),      upsell: 'payment-settings' },
+  { key: 'integrations', label: t('integrations'), upsell: 'integrations' },
 ];
+const tabs = computed(() => {
+  const ext = extensions.value.settingsTabs.map((e) => ({ key: e.key, label: e.label ?? e.key, extension: e }));
+  const taken = new Set(ext.map((e) => e.key));
+  const previews = isPro ? [] : upsellTabs.filter((u) => !taken.has(u.key));
+  return [{ key: 'general', label: t('general') }, ...ext, ...previews];
+});
+const activeTabDef = computed(() => tabs.value.find((tab) => tab.key === activeTab.value));
+const extensionCtx = computed(() => ({
+  scope: scope.value,
+  scopeId: scope.value === 'global' ? null : (scopeId.value || null),
+}));
 
 const defaultForm = {
   slot_duration_minutes: 30,
-  slot_capacity: 1,
   buffer_before_minutes: 0,
   buffer_after_minutes: 0,
   min_notice_hours: 1,
   max_advance_days: 60,
   auto_confirm: false,
   currency: 'TRY',
-  payment_required: false,
-  payment_amount: 0,
-  payment_gateway: 'paytr',
-  paytr_merchant_id: '',
-  paytr_merchant_key: '',
-  paytr_merchant_salt: '',
-  paytr_test_mode: true,
-  stripe_secret_key: '',
-  stripe_webhook_secret: '',
-  iyzico_api_key: '',
-  iyzico_secret_key: '',
-  iyzico_sandbox: true,
-  google_client_id: '',
-  google_client_secret: '',
-  zoom_account_id: '',
-  zoom_client_id: '',
-  zoom_client_secret: '',
-  zoom_auto_create: false,
-  sms_provider: 'twilio',
-  twilio_account_sid: '',
-  twilio_auth_token: '',
-  twilio_from_number: '',
-  netgsm_usercode: '',
-  netgsm_password: '',
-  netgsm_header: '',
-  whatsapp_provider: 'meta_cloud',
-  whatsapp_phone_number_id: '',
-  whatsapp_access_token: '',
-  whatsapp_api_version: 'v21.0',
   booking_start_date: '',
   booking_end_date: '',
   date_input_format_mode: 'auto',
   arrival_buffer: 0,
-  booking_mode: 'department_with_provider',
+  booking_mode: 'provider_only',
   show_arrival_reminder: false,
   appointment_location: '',
   booking_form_intro: '',
@@ -693,22 +344,11 @@ onMounted(async () => {
   parseScopeFromUrl();
   await loadSettings();
 
-  // Check Google Calendar connection status only when integration routes exist.
-  if (isPro) {
-    await refreshGoogleStatus();
-  }
-
-  // Check URL params: redirect back from Google OAuth callback.
-  const urlParams = new URLSearchParams(window.location.search);
-  if (urlParams.get('google') === 'connected') {
-    await refreshGoogleStatus();
-    activeTab.value = 'integrations';
-    // Clean up URL.
-    history.replaceState({}, '', window.location.pathname + '?page=erta-settings');
-  }
-  if (urlParams.get('google') === 'error') {
-    error.value = decodeURIComponent(urlParams.get('msg') ?? t('googleConnectionFailed'));
-    activeTab.value = 'integrations';
+  // Allow deep links to a specific tab (?tab=integrations), e.g. after an
+  // add-on's OAuth redirect.
+  const requestedTab = new URLSearchParams(window.location.search).get('tab');
+  if (requestedTab && tabs.value.some((tab) => tab.key === requestedTab)) {
+    activeTab.value = requestedTab;
   }
 
   loading.value = false;
@@ -742,10 +382,6 @@ function normalizeBooleanSettings() {
     'auto_confirm',
     'allow_general_booking',
     'show_arrival_reminder',
-    'payment_required',
-    'paytr_test_mode',
-    'iyzico_sandbox',
-    'zoom_auto_create',
   ];
 
   for (const key of booleanKeys) {
@@ -769,7 +405,7 @@ function normalizeBooleanSettings() {
 
 async function loadScopeEntities() {
   const [deptRes, provRes] = await Promise.all([
-    api.listDepartments(),
+    hasDepartments ? api.listDepartments() : Promise.resolve({ data: [] }),
     api.listProviders(),
   ]);
 
@@ -782,7 +418,7 @@ function parseScopeFromUrl() {
   const nextScope = params.get('scope');
   const nextScopeId = Number(params.get('scope_id') || 0);
 
-  if (nextScope === 'department' || nextScope === 'provider' || nextScope === 'global') {
+  if ((nextScope === 'department' && hasDepartments) || nextScope === 'provider' || nextScope === 'global') {
     scope.value = nextScope;
   }
 
@@ -854,11 +490,6 @@ async function repairInstallationNow() {
 
 // ── Save ───────────────────────────────────────────────────────────────────
 async function save() {
-  if (isActiveProTabLocked.value) {
-    error.value = t('proTabLockedMessage');
-    return;
-  }
-
   saving.value = true;
   error.value  = null;
   const currentScope = scope.value;
@@ -870,66 +501,13 @@ async function save() {
     return;
   }
 
-  const { error: err } = await api.saveSettings(currentScope, currentScopeId, form.value);
+  // Send only the keys this page owns; add-on tabs save their own settings.
+  const payload = Object.fromEntries(Object.keys(defaultForm).map((key) => [key, form.value[key]]));
+  const { error: err } = await api.saveSettings(currentScope, currentScopeId, payload);
   saving.value = false;
   if (err) { error.value = err; return; }
   saved.value = true;
   setTimeout(() => (saved.value = false), 3000);
 }
 
-// ── Google Calendar ────────────────────────────────────────────────────────
-async function refreshGoogleStatus() {
-  if (!isPro) return;
-  try {
-    const res  = await fetch(`${restUrl}integrations/google/status`, {
-      headers: { 'X-WP-Nonce': nonce },
-    });
-    const data = await res.json();
-    googleConnected.value = data?.connected ?? false;
-    googleUserEmail.value  = data?.email    ?? '';
-  } catch { googleConnected.value = false; }
-}
-
-async function connectGoogle() {
-  if (!isPro) return;
-  // First save credentials so the backend can use them for the OAuth URL.
-  await save();
-  // Fetch the auth URL from the backend (it includes the signed state parameter).
-  const res  = await fetch(`${restUrl}integrations/google/auth`, {
-    headers: { 'X-WP-Nonce': nonce },
-  });
-  const data = await res.json().catch(() => ({}));
-  if (data?.url) {
-    window.location.href = data.url;
-  } else {
-    error.value = t('googleAuthUrlFailed');
-  }
-}
-
-async function disconnectGoogle() {
-  if (!isPro) return;
-  await fetch(`${restUrl}integrations/google/disconnect`, {
-    method: 'DELETE',
-    headers: { 'X-WP-Nonce': nonce },
-  });
-  googleConnected.value = false;
-  googleUserEmail.value  = '';
-}
-
-// ── Zoom ───────────────────────────────────────────────────────────────────
-async function testZoom() {
-  if (!isPro) return;
-  zoomTesting.value   = true;
-  zoomTestResult.value = null;
-  try {
-    const res  = await fetch(`${restUrl}integrations/zoom/test`, {
-      headers: { 'X-WP-Nonce': nonce },
-    });
-    const data = await res.json().catch(() => ({}));
-    zoomTestResult.value = data?.ok ? 'ok' : 'fail';
-  } catch {
-    zoomTestResult.value = 'fail';
-  }
-  zoomTesting.value = false;
-}
 </script>

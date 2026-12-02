@@ -75,7 +75,8 @@ final class Blocks {
 			'erta-booking-block',
 			'ertaBookingBlockData',
 			array(
-				'forms' => $this->getRegisteredForms(),
+				'forms'        => $this->getRegisteredForms(),
+				'bookingModes' => \ERTAppointment\Settings\ResolvedConfig::availableBookingModes(),
 			)
 		);
 	}

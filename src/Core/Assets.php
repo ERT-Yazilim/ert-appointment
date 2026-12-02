@@ -47,7 +47,7 @@ final class Assets {
 			'erta-frontend',
 			ERTA_URL . 'assets/css/frontend.css',
 			array(),
-			ERTA_VERSION
+			$this->assetVersion( 'assets/css/frontend.css' )
 		);
 
 		$this->enqueueModuleScript(
@@ -74,7 +74,7 @@ final class Assets {
 			'erta-admin',
 			ERTA_URL . 'assets/css/admin.css',
 			array(),
-			ERTA_VERSION
+			$this->assetVersion( 'assets/css/admin.css' )
 		);
 
 		$this->enqueueAdminLoaderScript();
@@ -97,12 +97,21 @@ final class Assets {
 
 		wp_enqueue_script( 'erta-admin' );
 
-		$moduleUrl = esc_url_raw( ERTA_URL . 'assets/dist/admin.js?ver=' . ERTA_VERSION );
+		$moduleUrl = esc_url_raw( ERTA_URL . 'assets/dist/admin.js?ver=' . $this->assetVersion( 'assets/dist/admin.js' ) );
 		wp_add_inline_script(
 			'erta-admin',
 			'window.ertaAdminModuleUrl = ' . wp_json_encode( $moduleUrl ) . ';',
 			'before'
 		);
+	}
+
+	/**
+	 * Cache-busting version for a built asset: plugin version + file mtime,
+	 * so browsers pick up rebuilt bundles even when the version is unchanged.
+	 */
+	private function assetVersion( string $relativePath ): string {
+		$mtime = @filemtime( ERTA_PATH . $relativePath ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- missing file falls back to plugin version.
+		return $mtime ? ERTA_VERSION . '.' . $mtime : ERTA_VERSION;
 	}
 
 	/**
@@ -113,7 +122,7 @@ final class Assets {
 			$handle,
 			$src,
 			array(),
-			ERTA_VERSION,
+			$this->assetVersion( (string) str_replace( ERTA_URL, '', $src ) ),
 			true
 		);
 
@@ -125,7 +134,7 @@ final class Assets {
 	 * Safety net for environments where script data type is stripped or ignored.
 	 */
 	public function filterScriptTag( string $tag, string $handle, string $src ): string {
-		if ( ! in_array( $handle, array( 'erta-admin', 'erta-frontend', 'erta-pro-admin', 'erta-admin-module' ), true ) ) {
+		if ( ! in_array( $handle, array( 'erta-admin', 'erta-frontend', 'erta-admin-module' ), true ) ) {
 			return $tag;
 		}
 
@@ -176,9 +185,23 @@ final class Assets {
 			'dateInputFormatMode' => $this->resolveDateInputFormatMode(),
 			'dateInputLang' => $this->resolveDateInputLang(),
 			'locale'     => determine_locale(),
+			// Used only to decide whether upgrade prompts are shown.
 			'isPro'      => $this->isProActive(),
+			'bookingModes'         => \ERTAppointment\Settings\ResolvedConfig::availableBookingModes(),
+			'notificationChannels' => array_values( (array) apply_filters( 'erta_notification_channel_keys', array( 'email' ) ) ),
+			'features'             => $this->adminFeatures(),
 			'i18n'       => $this->adminI18n(),
 		);
+	}
+
+	/**
+	 * Optional admin UI features that add-ons can switch on.
+	 *
+	 * @return array<string, bool>
+	 */
+	private function adminFeatures(): array {
+		$features = (array) apply_filters( 'erta_admin_features', array( 'departments' => false ) );
+		return array_map( 'boolval', $features );
 	}
 
 	private function resolveDateInputFormatMode(): string {
@@ -385,8 +408,6 @@ final class Assets {
 			'payment'                 => __( 'Payment', 'ert-appointment' ),
 			'integrations'            => __( 'Integrations', 'ert-appointment' ),
 			'slotDuration'            => __( 'Appointment Duration (minutes)', 'ert-appointment' ),
-			'slotCapacity'            => __( 'Slot Capacity', 'ert-appointment' ),
-			'slotCapacityDesc'        => __( 'Maximum number of appointments allowed at the same slot start time.', 'ert-appointment' ),
 			'bufferBefore'            => __( 'Early Arrival Time (minutes)', 'ert-appointment' ),
 			'bufferAfter'             => __( 'Gap Between Appointments (minutes)', 'ert-appointment' ),
 			'arrivalBuffer'           => __( 'Early Arrival Time (minutes)', 'ert-appointment' ),
@@ -425,11 +446,6 @@ final class Assets {
 			'bookingModeDeptOnlyHint'     => __( 'Customer selects a department/service only. The system finds available slots across all providers in that department. Pro required.', 'ert-appointment' ),
 			'bookingModeDeptProviderHint' => __( 'Customer selects a department first then a provider. Full selection flow. Pro required.', 'ert-appointment' ),
 			// Dept provider assignment
-			'deptProviderAssignment'      => __( 'Provider Assignment', 'ert-appointment' ),
-			'deptProviderAuto'            => __( 'Auto-assign (internal, not shown to customer)', 'ert-appointment' ),
-			'deptProviderNone'            => __( 'None (no provider stored — department booking only)', 'ert-appointment' ),
-			'deptProviderAutoHint'        => __( 'The provider with the earliest available slot is assigned internally. Customers never see the provider name.', 'ert-appointment' ),
-			'deptProviderNoneHint'        => __( 'No provider is stored. Slot conflict checking is skipped. Suitable for service/room bookings without individual staff.', 'ert-appointment' ),
 			// Search widget
 			'enableSearch'                => __( 'Enable Search Widget', 'ert-appointment' ),
 			'enableSearchHelp'            => __( 'Show a search panel above the booking form so customers can filter by date, department or provider before picking a slot.', 'ert-appointment' ),
@@ -440,41 +456,6 @@ final class Assets {
 			'searchSelectDate'            => __( 'Select a date to see available times.', 'ert-appointment' ),
 			'anyDepartment'               => __( 'Any department', 'ert-appointment' ),
 			'anyProvider'                 => __( 'Any provider', 'ert-appointment' ),
-			'paymentRequired'         => __( 'Require payment to confirm', 'ert-appointment' ),
-			'paymentAmount'           => __( 'Payment Amount', 'ert-appointment' ),
-			'paymentGateway'          => __( 'Payment Gateway', 'ert-appointment' ),
-			'gatewayStripe'           => __( 'Stripe', 'ert-appointment' ),
-			'gatewayPaypal'           => __( 'PayPal', 'ert-appointment' ),
-			'gatewayPaytr'            => __( 'PayTR', 'ert-appointment' ),
-			'gatewayIyzico'           => __( 'İyzico', 'ert-appointment' ),
-			'paytrMerchantId'         => __( 'PayTR Merchant ID', 'ert-appointment' ),
-			'paytrMerchantKey'        => __( 'PayTR Merchant Key', 'ert-appointment' ),
-			'paytrMerchantSalt'       => __( 'PayTR Merchant Salt', 'ert-appointment' ),
-			'paytrTestMode'           => __( 'PayTR Test Mode', 'ert-appointment' ),
-			'stripeSecretKey'         => __( 'Stripe Secret Key', 'ert-appointment' ),
-			'stripeWebhookSecret'     => __( 'Stripe Webhook Secret', 'ert-appointment' ),
-			'iyzicoApiKey'            => __( 'İyzico API Key', 'ert-appointment' ),
-			'iyzicoSecretKey'         => __( 'İyzico Secret Key', 'ert-appointment' ),
-			'iyzicoSandbox'           => __( 'İyzico Sandbox', 'ert-appointment' ),
-			'googleCalendar'          => __( 'Google Calendar', 'ert-appointment' ),
-			'zoom'                    => __( 'Zoom', 'ert-appointment' ),
-			'smsIntegrationsTitle'    => __( 'SMS (Twilio / NetGSM)', 'ert-appointment' ),
-			'smsIntegrationsDesc'     => __( 'Configure SMS provider credentials for notification templates.', 'ert-appointment' ),
-			'smsProvider'             => __( 'SMS Provider', 'ert-appointment' ),
-			'twilioAccountSid'        => __( 'Twilio Account SID', 'ert-appointment' ),
-			'twilioAuthToken'         => __( 'Twilio Auth Token', 'ert-appointment' ),
-			'twilioFromNumber'        => __( 'Twilio From Number', 'ert-appointment' ),
-			'netgsmUsercode'          => __( 'NetGSM Usercode', 'ert-appointment' ),
-			'netgsmPassword'          => __( 'NetGSM Password', 'ert-appointment' ),
-			'netgsmHeader'            => __( 'NetGSM Header', 'ert-appointment' ),
-			'whatsappTitle'           => __( 'WhatsApp (Meta Cloud API)', 'ert-appointment' ),
-			'whatsappDesc'            => __( 'Send WhatsApp notifications via Meta Cloud API in Pro version.', 'ert-appointment' ),
-			'whatsappProvider'        => __( 'WhatsApp Provider', 'ert-appointment' ),
-			'whatsappPhoneNumberId'   => __( 'Phone Number ID', 'ert-appointment' ),
-			'whatsappAccessToken'     => __( 'Access Token', 'ert-appointment' ),
-			'whatsappApiVersion'      => __( 'Graph API Version', 'ert-appointment' ),
-			'paytr'                   => __( 'PayTR', 'ert-appointment' ),
-			'googleConnectionFailed'  => __( 'Google connection failed.', 'ert-appointment' ),
 			'settingsSaved'           => __( 'Settings saved.', 'ert-appointment' ),
 			'msg'                     => __( 'Message', 'ert-appointment' ),
 			'global'                  => __( 'Global', 'ert-appointment' ),
@@ -486,17 +467,7 @@ final class Assets {
 			'installationMissingMessage' => __( 'Installation issues detected: some tables/roles/capabilities are missing.', 'ert-appointment' ),
 			'recheck'                 => __( 'Recheck', 'ert-appointment' ),
 			'repairNow'               => __( 'Repair Now', 'ert-appointment' ),
-			'proOnlyArea'             => __( 'This area is available in Pro version.', 'ert-appointment' ),
-			'proTabLockedMessage'     => __( 'This tab can be edited in Pro version.', 'ert-appointment' ),
 			'selectScopeItemFirst'    => __( 'Please select a scope item first.', 'ert-appointment' ),
-			'oauthClientId'           => __( 'OAuth Client ID', 'ert-appointment' ),
-			'oauthClientSecret'       => __( 'OAuth Client Secret', 'ert-appointment' ),
-			'accountId'               => __( 'Account ID', 'ert-appointment' ),
-			'clientId'                => __( 'Client ID', 'ert-appointment' ),
-			'clientSecret'            => __( 'Client Secret', 'ert-appointment' ),
-			'merchantId'              => __( 'Merchant ID', 'ert-appointment' ),
-			'merchantKey'             => __( 'Merchant Key', 'ert-appointment' ),
-			'merchantSalt'            => __( 'Merchant Salt', 'ert-appointment' ),
 			'buyPro'                  => __( 'Buy PRO', 'ert-appointment' ),
 
 			// ── Appointment statuses ───────────────────────────────────────
@@ -532,12 +503,7 @@ final class Assets {
 
 			// ── Departments ────────────────────────────────────────────────
 			'department'              => __( 'Department', 'ert-appointment' ),
-			'newDepartment'           => __( 'New Department', 'ert-appointment' ),
-			'addDepartment'           => __( 'Add Department', 'ert-appointment' ),
-			'editDepartment'          => __( 'Edit Department', 'ert-appointment' ),
-			'noDepartments'           => __( 'No departments found.', 'ert-appointment' ),
 			'departmentsProOnly'      => __( 'Departments management is available in Pro.', 'ert-appointment' ),
-			'departmentProOnly'       => __( 'Department features are available in Pro.', 'ert-appointment' ),
 
 			// ── Providers ──────────────────────────────────────────────────
 			'provider'                => __( 'Staff Member', 'ert-appointment' ),
@@ -546,8 +512,6 @@ final class Assets {
 			'addProvider'             => __( 'Add Staff Member', 'ert-appointment' ),
 			'editProvider'            => __( 'Edit Staff Member', 'ert-appointment' ),
 			'noProviders'             => __( 'No staff members found.', 'ert-appointment' ),
-			'providersProOnly'        => __( 'Staff member management is available in Pro.', 'ert-appointment' ),
-			'providerProOnly'         => __( 'Staff member features are available in Pro.', 'ert-appointment' ),
 			'providerTypeIndividual'  => __( 'Individual', 'ert-appointment' ),
 			'providerTypeUnit'        => __( 'Unit', 'ert-appointment' ),
 			'departmentRequiredForUnit' => __( 'Please select a department when type is Unit.', 'ert-appointment' ),
@@ -601,27 +565,6 @@ final class Assets {
 			'selectScopeItem'         => __( 'Select a provider or department…', 'ert-appointment' ),
 
 			// ── Integrations ───────────────────────────────────────────────
-			'callbackUrl'             => __( 'Callback URL', 'ert-appointment' ),
-			'connected'               => __( 'Connected', 'ert-appointment' ),
-			'notConnected'            => __( 'Not connected', 'ert-appointment' ),
-			'configured'              => __( 'Configured', 'ert-appointment' ),
-			'notConfigured'           => __( 'Not configured', 'ert-appointment' ),
-			'connectGoogle'           => __( 'Connect Google Account', 'ert-appointment' ),
-			'google'                  => __( 'Google Calendar', 'ert-appointment' ),
-			'googleConnectedAs'       => __( 'Connected as', 'ert-appointment' ),
-			'googleCalendarDesc'      => __( 'Sync appointments to provider Google Calendars automatically.', 'ert-appointment' ),
-			'googleClientIdHelp'      => __( 'Create OAuth 2.0 credentials in Google Cloud Console.', 'ert-appointment' ),
-			'googleCallbackHelp'      => __( 'Add this URI to your Google OAuth allowed redirect URIs.', 'ert-appointment' ),
-			'googleAuthUrlFailed'     => __( 'Could not get Google auth URL. Check credentials and try again.', 'ert-appointment' ),
-			'zoomDesc'                => __( 'Automatically create Zoom meetings for confirmed appointments.', 'ert-appointment' ),
-			'paytrDesc'               => __( 'Accept online payments via PayTR.', 'ert-appointment' ),
-			'disconnect'              => __( 'Disconnect', 'ert-appointment' ),
-			'testConnection'          => __( 'Test Connection', 'ert-appointment' ),
-			'connectionOk'            => __( 'Connection successful.', 'ert-appointment' ),
-			'connectionFailed'        => __( 'Connection failed. Check your credentials.', 'ert-appointment' ),
-			'autoCreateMeeting'       => __( 'Auto-create Zoom meetings', 'ert-appointment' ),
-			'autoCreateMeetingDesc'   => __( 'Automatically create a Zoom meeting when an appointment is confirmed.', 'ert-appointment' ),
-			'testMode'                => __( 'Test / Sandbox Mode', 'ert-appointment' ),
 
 			// ── Notifications ──────────────────────────────────────────────
 			'addTemplate'             => __( 'Add Template', 'ert-appointment' ),
@@ -662,47 +605,22 @@ final class Assets {
 			'emailSubjectPlaceholder' => __( 'Enter email subject…', 'ert-appointment' ),
 
 			// ── Reports ────────────────────────────────────────────────────
-			'totalAppointments'       => __( 'Total Appointments', 'ert-appointment' ),
-			'cancellationRate'        => __( 'Cancellation Rate', 'ert-appointment' ),
-			'revenue'                 => __( 'Revenue', 'ert-appointment' ),
-			'topProviders'            => __( 'Top Providers', 'ert-appointment' ),
 			'reportsProDesc'          => __( 'Detailed analytics are available with ERT Appointment Pro.', 'ert-appointment' ),
 			'paymentsProDesc'         => __( 'Payment history and revenue tracking are available with ERT Appointment Pro.', 'ert-appointment' ),
 			'proFeature'              => __( 'Pro Feature', 'ert-appointment' ),
 			'upgradeToPro'            => __( 'Upgrade to Pro', 'ert-appointment' ),
+			'paymentSettingsProDesc'  => __( 'Online payments with PayTR, iyzico, Stripe and PayPal are available with ERT Appointment Pro.', 'ert-appointment' ),
+			'integrationsProDesc'     => __( 'Google Calendar sync, Zoom meetings, SMS and WhatsApp notifications are available with ERT Appointment Pro.', 'ert-appointment' ),
+			'departmentLabel'         => __( 'Department/Service Label', 'ert-appointment' ),
+			'providerLabel'           => __( 'Person Label', 'ert-appointment' ),
+			'frontendStyle'           => __( 'Frontend Style', 'ert-appointment' ),
 
 			// ── Payments (Pro) ─────────────────────────────────────────────────
 			'payments'         => __( 'Payments', 'ert-appointment' ),
-			'paidAppointments' => __( 'Paid Appointments', 'ert-appointment' ),
-			'refunded'         => __( 'Refunded', 'ert-appointment' ),
-			'refundedAmount'   => __( 'Refunded Amount', 'ert-appointment' ),
-			'noPayments'       => __( 'No payment records found.', 'ert-appointment' ),
-			'paymentStatus'    => __( 'Payment Status', 'ert-appointment' ),
-			'amount'           => __( 'Amount', 'ert-appointment' ),
-			'gateway'          => __( 'Gateway', 'ert-appointment' ),
-
-			// ── License (Pro) ──────────────────────────────────────────────
-			// LicensePage.vue, window.ertaProLicenseI18n'i önce, bunu fallback olarak okur.
-			'license'           => __( 'License', 'ert-appointment' ),
-			'licenseActive'     => __( 'License Active', 'ert-appointment' ),
-			'licenseInvalid'    => __( 'License Invalid', 'ert-appointment' ),
-			'noActiveLicense'   => __( 'No Active License', 'ert-appointment' ),
-			'licenseKey'        => __( 'License Key', 'ert-appointment' ),
-			'expires'           => __( 'Expires', 'ert-appointment' ),
-			'lifetime'          => __( 'Lifetime', 'ert-appointment' ),
-			'deactivateLicense' => __( 'Deactivate License', 'ert-appointment' ),
-			'haveKey'           => __( 'I already have a license key', 'ert-appointment' ),
-			'haveKeyDesc'       => __( 'Enter the key you received by email after purchase.', 'ert-appointment' ),
-			'activateLicense'   => __( 'Activate License', 'ert-appointment' ),
-			'getLicense'        => __( 'Get a license', 'ert-appointment' ),
-			'getLicenseDesc'    => __( 'Purchase once — receive your key by email immediately.', 'ert-appointment' ),
-			'buyLicense'        => __( 'Buy License', 'ert-appointment' ),
-			'keyByEmail'        => __( 'License key will be sent to your email.', 'ert-appointment' ),
 
 			// ── Misc ───────────────────────────────────────────────────────
 			'myPanel'                 => __( 'My Panel', 'ert-appointment' ),
 			'siteName'                => get_bloginfo( 'name' ),
-			'proRequired'             => __( 'This feature requires ERT Appointment Pro.', 'ert-appointment' ),
 		);
 	}
 }
