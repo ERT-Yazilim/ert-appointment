@@ -70,7 +70,7 @@ The free plugin is a complete booking system for a single calendar. If you need 
 * Online payments (PayTR, iyzico, Stripe, PayPal) and a payments screen
 * Google Calendar sync and Zoom meetings
 * SMS (Twilio, NetGSM) and WhatsApp notifications
-* Waitlist and reports
+* Reports
 
 Pro is sold separately and is not required: nothing in this plugin is locked or time-limited.
 
