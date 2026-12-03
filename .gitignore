@@ -62,3 +62,7 @@ deploy*.bat
 
 # Virtual environments
 venv/
+
+# PHPUnit cache
+.phpunit.result.cache
+.phpunit.cache/
