@@ -254,7 +254,7 @@ The optional Pro add-on extends the free plugin with:
 - booking flows with department or staff selection, and preselected or locked choices per page;
 - online payments (PayTR, iyzico, Stripe, PayPal) and a payments screen;
 - Google Calendar sync, Zoom meetings, SMS (Twilio, NetGSM) and WhatsApp notifications;
-- waitlist and reports.
+- reports.
 
 Pro is installed next to the free plugin and needs it to be active. Nothing in the free plugin is locked or time-limited.
 
