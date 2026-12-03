@@ -8,12 +8,9 @@ $baseDir = dirname($vendorDir);
 return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
     'ERTAppointment\\Admin\\AdminMenu' => $baseDir . '/src/Admin/AdminMenu.php',
-    'ERTAppointment\\Api\\Controllers\\AdminDepartmentApiController' => $baseDir . '/src/Api/Controllers/AdminDepartmentApiController.php',
     'ERTAppointment\\Api\\Controllers\\AdminFormApiController' => $baseDir . '/src/Api/Controllers/AdminFormApiController.php',
-    'ERTAppointment\\Api\\Controllers\\AdminProviderApiController' => $baseDir . '/src/Api/Controllers/AdminProviderApiController.php',
     'ERTAppointment\\Api\\Controllers\\AppointmentApiController' => $baseDir . '/src/Api/Controllers/AppointmentApiController.php',
     'ERTAppointment\\Api\\Controllers\\AvailabilityApiController' => $baseDir . '/src/Api/Controllers/AvailabilityApiController.php',
-    'ERTAppointment\\Api\\Controllers\\DepartmentApiController' => $baseDir . '/src/Api/Controllers/DepartmentApiController.php',
     'ERTAppointment\\Api\\Controllers\\FormApiController' => $baseDir . '/src/Api/Controllers/FormApiController.php',
     'ERTAppointment\\Api\\Controllers\\NotificationTemplateApiController' => $baseDir . '/src/Api/Controllers/NotificationTemplateApiController.php',
     'ERTAppointment\\Api\\Controllers\\ProviderApiController' => $baseDir . '/src/Api/Controllers/ProviderApiController.php',
@@ -53,7 +50,6 @@ return array(
     'ERTAppointment\\Infrastructure\\Repositories\\ERTFormRepository' => $baseDir . '/src/Infrastructure/Repositories/ERTFormRepository.php',
     'ERTAppointment\\Infrastructure\\Repositories\\ERTProviderRepository' => $baseDir . '/src/Infrastructure/Repositories/ERTProviderRepository.php',
     'ERTAppointment\\Plugin' => $baseDir . '/src/Plugin.php',
-    'ERTAppointment\\Provider\\ProviderMenu' => $baseDir . '/src/Provider/ProviderMenu.php',
     'ERTAppointment\\Settings\\ResolvedConfig' => $baseDir . '/src/Settings/ResolvedConfig.php',
     'ERTAppointment\\Settings\\SettingsManager' => $baseDir . '/src/Settings/SettingsManager.php',
 );
