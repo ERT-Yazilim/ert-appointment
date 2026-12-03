@@ -172,10 +172,13 @@ final class AppointmentService {
 	 *
 	 * @throws RuntimeException When the appointment cannot be cancelled.
 	 */
-	public function cancel( int $appointmentId, string $reason, int $actorUserId ): Appointment {
+	public function cancel( int $appointmentId, string $reason, int $actorUserId, bool $verifiedCustomer = false ): Appointment {
 		$appointment = $this->repository->findOrFail( $appointmentId );
 
-		$this->assertCanActOn( $appointment, $actorUserId, 'cancel' );
+		$role = $this->assertCanActOn( $appointment, $actorUserId, 'cancel', $verifiedCustomer );
+		if ( $role === 'customer' ) {
+			$this->assertCustomerPolicy( $appointment, 'cancel' );
+		}
 
 		if ( ! $appointment->isCancellable() ) {
 			throw new RuntimeException(
@@ -198,9 +201,8 @@ final class AppointmentService {
 		$appointment = apply_filters( 'erta_before_cancel_notifications', $appointment );
 
 		$this->notificationService->dispatch( 'appointment_cancelled', $appointment );
-		if ( $appointment->providerId !== null ) {
-			$this->bustSlotCache( $appointment->providerId, $appointment->startDatetime );
-		}
+		// Provider-less (general) bookings live in the general slot cache.
+		$this->bustSlotCache( (int) $appointment->providerId, $appointment->startDatetime );
 
 		/**
 		 * Fires after an appointment is cancelled.
@@ -216,14 +218,13 @@ final class AppointmentService {
 	 * @throws SlotNotAvailableException
 	 * @throws RuntimeException
 	 */
-	public function reschedule( int $appointmentId, RescheduleDTO $dto, int $actorUserId ): Appointment {
+	public function reschedule( int $appointmentId, RescheduleDTO $dto, int $actorUserId, bool $verifiedCustomer = false ): Appointment {
 		$original = $this->repository->findOrFail( $appointmentId );
 
-		if ( $original->providerId === null ) {
-			throw new RuntimeException( esc_html__( 'This appointment cannot be rescheduled because no provider was selected.', 'ert-appointment' ) );
+		$role = $this->assertCanActOn( $original, $actorUserId, 'reschedule', $verifiedCustomer );
+		if ( $role === 'customer' ) {
+			$this->assertCustomerPolicy( $original, 'reschedule' );
 		}
-
-		$this->assertCanActOn( $original, $actorUserId, 'reschedule' );
 
 		if ( ! $original->isReschedulable() ) {
 			throw new RuntimeException(
@@ -231,12 +232,18 @@ final class AppointmentService {
 			);
 		}
 
-		// Validate new slot.
-		$this->assertSlotAvailable(
-			$original->providerId,
-			$dto->newStartDatetime,
-			$original->durationMinutes
-		);
+		// Validate new slot: the staff member's calendar, or the single general
+		// calendar for provider-less general bookings. Provider-less department
+		// bookings have no calendar to check against (same rule as book()).
+		if ( $original->providerId !== null && $original->providerId > 0 ) {
+			$this->assertSlotAvailable(
+				$original->providerId,
+				$dto->newStartDatetime,
+				$original->durationMinutes
+			);
+		} elseif ( $original->departmentId === null ) {
+			$this->assertGeneralSlotAvailable( $dto->newStartDatetime );
+		}
 
 		// Mark original as rescheduled, create new confirmed appointment.
 		$original = $original->withStatus( AppointmentStatus::Rescheduled );
@@ -246,8 +253,8 @@ final class AppointmentService {
 		$rescheduled = $this->repository->save( $rescheduled );
 
 		$this->notificationService->dispatch( 'appointment_rescheduled', $rescheduled );
-		$this->bustSlotCache( $original->providerId, $original->startDatetime );
-		$this->bustSlotCache( $rescheduled->providerId, $rescheduled->startDatetime );
+		$this->bustSlotCache( (int) $original->providerId, $original->startDatetime );
+		$this->bustSlotCache( (int) $rescheduled->providerId, $rescheduled->startDatetime );
 
 		do_action( 'erta_appointment_rescheduled', $rescheduled, $original );
 
@@ -374,61 +381,118 @@ final class AppointmentService {
 	}
 
 	/**
-	 * Checks whether the acting user has permission to cancel/reschedule.
+	 * Checks whether the acting user may cancel/reschedule and returns the role
+	 * the action is taken in: 'admin', 'staff' or 'customer'.
 	 *
-	 * Admins can act on any appointment.
-	 * Providers can act on their own appointments.
-	 * Customers can act only if the appointment belongs to their email.
+	 * Admins can act on any appointment, staff on appointments of the staff
+	 * record they are assigned to, customers on their own appointment: either
+	 * logged in as the booking user, or holding the signed manage link
+	 * ($verifiedCustomer, see ManageLink).
 	 *
 	 * @throws RuntimeException
 	 */
-	private function assertCanActOn( Appointment $appointment, int $actorUserId, string $action ): void {
-		if ( user_can( $actorUserId, 'erta_manage_all' ) ) {
-			return;
+	private function assertCanActOn( Appointment $appointment, int $actorUserId, string $action, bool $verifiedCustomer = false ): string {
+		if ( $actorUserId > 0 && user_can( $actorUserId, 'erta_manage_all' ) ) {
+			return 'admin';
 		}
 
-		if ( $appointment->providerId === null ) {
-			if ( $appointment->customerUserId === $actorUserId ) {
-				return;
-			}
-
-			throw new RuntimeException(
-				sprintf(
-					/* translators: %s action name */
-					esc_html__( 'You do not have permission to %s this appointment.', 'ert-appointment' ),
-					esc_html( $action )
+		if ( $actorUserId > 0 && $appointment->providerId !== null ) {
+			global $wpdb;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional permission check on mapping table.
+			$isProvider = $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT id FROM {$wpdb->prefix}erta_provider_users
+					 WHERE provider_id = %d AND user_id = %d",
+					$appointment->providerId,
+					$actorUserId
 				)
 			);
+			if ( $isProvider ) {
+				return 'staff';
+			}
 		}
 
-		// Check if actor is an assigned provider user.
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional permission check on mapping table.
-		$isProvider = $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT id FROM {$wpdb->prefix}erta_provider_users
-             WHERE provider_id = %d AND user_id = %d",
-				$appointment->providerId,
-				$actorUserId
-			)
-		);
-
-		if ( $isProvider ) {
-			return;
-		}
-
-		// Allow the customer themselves.
-		if ( $appointment->customerUserId === $actorUserId ) {
-			return;
+		if ( $verifiedCustomer || ( $actorUserId > 0 && $appointment->customerUserId === $actorUserId ) ) {
+			return 'customer';
 		}
 
 		throw new RuntimeException(
-			sprintf(
-				/* translators: %s action name */
-				esc_html__( 'You do not have permission to %s this appointment.', 'ert-appointment' ),
-				esc_html( $action )
-			)
+			$action === 'cancel'
+				? esc_html__( 'You do not have permission to cancel this appointment.', 'ert-appointment' )
+				: esc_html__( 'You do not have permission to reschedule this appointment.', 'ert-appointment' )
 		);
+	}
+
+	/**
+	 * Whether the customer may still cancel or reschedule the appointment
+	 * online, according to the settings that apply to it.
+	 *
+	 * @param string $action 'cancel' or 'reschedule'.
+	 */
+	public function customerMay( Appointment $appointment, string $action ): bool {
+		return $this->customerPolicyError( $appointment, $action ) === null;
+	}
+
+	/**
+	 * @throws RuntimeException When the customer may not take the action.
+	 */
+	private function assertCustomerPolicy( Appointment $appointment, string $action ): void {
+		$error = $this->customerPolicyError( $appointment, $action );
+		if ( $error !== null ) {
+			throw new RuntimeException( esc_html( $error ) );
+		}
+	}
+
+	/**
+	 * Settings that limit customer changes (global → department → staff):
+	 *  - cancellation_allowed      bool, default true
+	 *  - rescheduling_allowed      bool, default true
+	 *  - cancellation_policy_hours int,  default 0 — changes close this many
+	 *    hours before the appointment starts (applies to both actions).
+	 *
+	 * @return string|null Customer-facing reason, or null when allowed.
+	 */
+	private function customerPolicyError( Appointment $appointment, string $action ): ?string {
+		if ( $action === 'cancel' ? ! $appointment->isCancellable() : ! $appointment->isReschedulable() ) {
+			return __( 'This appointment can no longer be changed.', 'ert-appointment' );
+		}
+
+		$config = $this->configFor( $appointment );
+
+		if ( $action === 'cancel' && ! $config->getBool( 'cancellation_allowed', true ) ) {
+			return __( 'Online cancellation is not available. Please contact us to cancel.', 'ert-appointment' );
+		}
+		if ( $action === 'reschedule' && ! $config->getBool( 'rescheduling_allowed', true ) ) {
+			return __( 'Online rescheduling is not available. Please contact us to change the time.', 'ert-appointment' );
+		}
+
+		// Appointment times are stored as site-local wall-clock times.
+		$now = new DateTimeImmutable( current_time( 'mysql' ) );
+		if ( $appointment->startDatetime <= $now ) {
+			return __( 'This appointment can no longer be changed.', 'ert-appointment' );
+		}
+
+		$hours = max( 0, $config->getInt( 'cancellation_policy_hours', 0 ) );
+		if ( $hours > 0 && $appointment->startDatetime->getTimestamp() - $now->getTimestamp() < $hours * HOUR_IN_SECONDS ) {
+			return sprintf(
+				/* translators: %d: number of hours */
+				__( 'Online changes close %d h before the appointment. Please contact us.', 'ert-appointment' ),
+				$hours
+			);
+		}
+
+		return null;
+	}
+
+	private function configFor( Appointment $appointment ): \ERTAppointment\Settings\ResolvedConfig {
+		if ( $appointment->providerId !== null && $appointment->providerId > 0 ) {
+			return $this->settings->resolveForProvider( $appointment->providerId );
+		}
+		if ( $appointment->departmentId !== null && $appointment->departmentId > 0 ) {
+			return $this->settings->resolveForDepartment( $appointment->departmentId );
+		}
+
+		return new \ERTAppointment\Settings\ResolvedConfig( $this->settings->getAll( 'global', null ), null );
 	}
 
 	// -------------------------------------------------------------------------

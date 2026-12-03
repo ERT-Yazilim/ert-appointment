@@ -58,7 +58,7 @@ Known test debt: the Unit suite currently reports 22 errors and 1 failure (mock 
 | Shortcode | Attributes |
 |---|---|
 | `[erta_booking]` | `form` (form ID). With Pro: `booking_mode`, `department`, `provider`, `lock_department`, `lock_provider`, `general_booking` |
-| `[erta_my_appointments]` | Logged-in customer's appointment history |
+| `[erta_my_appointments]` | Logged-in customer's appointment history; with `?erta_appointment=&erta_token=` (the email's manage link) one appointment, no login needed |
 
 The block `ert-appointment/booking` offers the same options in the block inspector.
 
@@ -70,9 +70,9 @@ The block `ert-appointment/booking` offers the same options in the block inspect
 | `/providers`, `/providers/{id}`, `/providers/{id}/slots`, `/providers/{id}/calendar` | GET | public |
 | `/forms/{scope}/{scope_id?}` | GET | public |
 | `/appointments` | POST | public (creates a booking) |
-| `/appointments/{id}` | GET / DELETE | owner, assigned staff, or admin / admin |
+| `/appointments/{id}` | GET / DELETE | owner, assigned staff, admin, or `?token=` manage token / admin |
 | `/appointments/{id}/confirm`, `/unconfirm` | POST | admin or assigned staff |
-| `/appointments/{id}/cancel`, `/reschedule` | POST | customer, assigned staff or admin (checked in the service) |
+| `/appointments/{id}/cancel`, `/reschedule` | POST | customer (logged in or `token` in the body), assigned staff or admin; customers are limited by the cancellation settings |
 | `/my-appointments` | GET | logged-in user |
 | `/provider/appointments` | GET | staff (`erta_view_appointments`), own provider only |
 | `/admin/appointments`, `/admin/appointments/bulk` | GET / POST | `erta_manage_all` |

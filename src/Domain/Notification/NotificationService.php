@@ -132,9 +132,28 @@ final class NotificationService {
 		return match ( $type ) {
 			'customer' => $appointment->customerEmail ?: null,
 			'provider' => $this->loadProviderEmail( $appointment->providerId ),
-			'admin'    => get_option( 'erta_admin_email', get_option( 'admin_email' ) ),
+			'admin'    => $this->adminEmail(),
 			default    => null,
 		};
+	}
+
+	/**
+	 * Admin notification address: Settings → Admin Notification Email, then the
+	 * legacy erta_admin_email option, then the site's admin email.
+	 */
+	private function adminEmail(): ?string {
+		foreach ( array(
+			(string) $this->settings->getGlobal( 'admin_email', '' ),
+			(string) get_option( 'erta_admin_email', '' ),
+			(string) get_option( 'admin_email', '' ),
+		) as $candidate ) {
+			$email = sanitize_email( $candidate );
+			if ( $email !== '' && is_email( $email ) ) {
+				return $email;
+			}
+		}
+
+		return null;
 	}
 
 	/**
@@ -179,7 +198,7 @@ final class NotificationService {
 			'notes'               => $appointment->notes,
 			'site_name'           => get_bloginfo( 'name' ),
 			'site_url'            => get_bloginfo( 'url' ),
-			'manage_url'          => home_url( '/my-appointments/?id=' . $appointment->id ),
+			'manage_url'          => \ERTAppointment\Domain\Appointment\ManageLink::url( $appointment ),
 			'booking_url'         => home_url( '/booking/' ),
 			'admin_url'           => admin_url( 'admin.php?page=erta-appointments&id=' . $appointment->id ),
 		);

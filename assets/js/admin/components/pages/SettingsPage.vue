@@ -218,6 +218,49 @@
             <span class="erta-toggle__slider"></span>
           </label>
         </div>
+        <h3 class="erta-settings-subhead">{{ t('customerChanges') }}</h3>
+        <div class="erta-form-row">
+          <label>{{ t('allowCustomerCancel') }}</label>
+          <label class="erta-toggle">
+            <input type="checkbox" v-model="form.cancellation_allowed" />
+            <span class="erta-toggle__slider"></span>
+          </label>
+        </div>
+        <div class="erta-form-row">
+          <label>{{ t('allowCustomerReschedule') }}</label>
+          <label class="erta-toggle">
+            <input type="checkbox" v-model="form.rescheduling_allowed" />
+            <span class="erta-toggle__slider"></span>
+          </label>
+        </div>
+        <div class="erta-form-row">
+          <label>{{ t('changeDeadlineHours') }}</label>
+          <div>
+            <input class="erta-input" type="number" v-model.number="form.cancellation_policy_hours" min="0" />
+            <p class="description">{{ t('changeDeadlineHoursDesc') }}</p>
+          </div>
+        </div>
+        <template v-if="scope === 'global'">
+          <h3 class="erta-settings-subhead">{{ t('emailSender') }}</h3>
+          <div class="erta-form-row">
+            <label>{{ t('emailFromName') }}</label>
+            <input class="erta-input" type="text" v-model="form.email_from_name" :placeholder="siteName" />
+          </div>
+          <div class="erta-form-row">
+            <label>{{ t('emailFromAddress') }}</label>
+            <div>
+              <input class="erta-input" type="email" v-model="form.email_from_address" :placeholder="siteAdminEmail" />
+              <p class="description">{{ t('emailFromAddressDesc') }}</p>
+            </div>
+          </div>
+          <div class="erta-form-row">
+            <label>{{ t('adminNotificationEmail') }}</label>
+            <div>
+              <input class="erta-input" type="email" v-model="form.admin_email" :placeholder="siteAdminEmail" />
+              <p class="description">{{ t('adminNotificationEmailDesc') }}</p>
+            </div>
+          </div>
+        </template>
         <div v-if="scope === 'global'" class="erta-form-row">
           <label>{{ t('removeDataOnUninstall') }}</label>
           <label class="erta-toggle">
@@ -291,6 +334,10 @@ const bookingModes     = window.ertaAdminData?.bookingModes ?? ['general'];
 const extensions       = useExtensions();
 const dateInputFormatMode = window.ertaAdminData?.dateInputFormatMode || 'auto';
 const adminLocale      = window.ertaAdminData?.locale || 'en-US';
+const siteName         = window.ertaAdminData?.siteName || '';
+const siteAdminEmail   = window.ertaAdminData?.siteAdminEmail || '';
+// Sender / notification addresses are site-wide; never stored per department or staff.
+const GLOBAL_ONLY_KEYS = ['remove_data_on_uninstall', 'email_from_name', 'email_from_address', 'admin_email'];
 const bookingModeHints = {
   provider_only:            t('bookingModeProviderHint'),
   general:                  t('bookingModeGeneralHint'),
@@ -343,6 +390,12 @@ const defaultForm = {
   post_booking_instructions: '',
   post_booking_instructions_color: '#f3f4f6',
   allow_general_booking: false,
+  cancellation_allowed: true,
+  rescheduling_allowed: true,
+  cancellation_policy_hours: 0,
+  email_from_name: '',
+  email_from_address: '',
+  admin_email: '',
 };
 
 const form = ref({ ...defaultForm });
@@ -390,6 +443,8 @@ function normalizeBooleanSettings() {
     'auto_confirm',
     'allow_general_booking',
     'show_arrival_reminder',
+    'cancellation_allowed',
+    'rescheduling_allowed',
   ];
 
   for (const key of booleanKeys) {
@@ -512,8 +567,8 @@ async function save() {
   // Send only the keys this page owns; add-on tabs save their own settings.
   const payload = Object.fromEntries(
     Object.keys(defaultForm)
-      // Site-wide only: never store the uninstall switch on a department/provider scope.
-      .filter((key) => scope.value === 'global' || key !== 'remove_data_on_uninstall')
+      // Site-wide only keys are never stored on a department/provider scope.
+      .filter((key) => scope.value === 'global' || !GLOBAL_ONLY_KEYS.includes(key))
       .map((key) => [key, form.value[key]])
   );
   const { error: err } = await api.saveSettings(currentScope, currentScopeId, payload);

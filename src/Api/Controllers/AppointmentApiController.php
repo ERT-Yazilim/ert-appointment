@@ -14,6 +14,7 @@ use ERTAppointment\Domain\Appointment\AppointmentService;
 use ERTAppointment\Domain\Appointment\AppointmentRepository;
 use ERTAppointment\Domain\Appointment\AppointmentStatus;
 use ERTAppointment\Domain\Appointment\BookAppointmentDTO;
+use ERTAppointment\Domain\Appointment\ManageLink;
 use ERTAppointment\Domain\Appointment\RescheduleDTO;
 use ERTAppointment\Domain\Appointment\SlotNotAvailableException;
 use ERTAppointment\Settings\ResolvedConfig;
@@ -204,7 +205,8 @@ final class AppointmentApiController {
 			$appointment = $this->service->cancel(
 				(int) $request->get_param( 'id' ),
 				$reason,
-				get_current_user_id()
+				get_current_user_id(),
+				$this->hasValidManageToken( $request )
 			);
 			return new WP_REST_Response( $this->formatAppointment( $appointment ) );
 		} catch ( \Throwable $e ) {
@@ -229,13 +231,21 @@ final class AppointmentApiController {
 				notes:            $request->get_param( 'notes' )
 			);
 
+			$viaLink     = $this->hasValidManageToken( $request );
 			$appointment = $this->service->reschedule(
 				(int) $request->get_param( 'id' ),
 				$dto,
-				get_current_user_id()
+				get_current_user_id(),
+				$viaLink
 			);
 
-			return new WP_REST_Response( $this->formatAppointment( $appointment ) );
+			$response = $this->formatAppointment( $appointment );
+			if ( $viaLink ) {
+				// The new record has its own link; hand it to the holder of the old one.
+				$response['manage_token'] = ManageLink::token( $appointment );
+			}
+
+			return new WP_REST_Response( $response );
 		} catch ( SlotNotAvailableException $e ) {
 			return new WP_Error( 'erta_slot_unavailable', $e->getMessage(), array( 'status' => 409 ) );
 		} catch ( \Throwable $e ) {
@@ -486,6 +496,11 @@ final class AppointmentApiController {
 			return false;
 		}
 
+		// Customer holding the signed manage link from the email.
+		if ( ManageLink::verify( $appointment, $this->manageToken( $request ) ) ) {
+			return true;
+		}
+
 		// Customer viewing their own.
 		$user = wp_get_current_user();
 		if ( $user && $user->user_email === $appointment->customerEmail ) {
@@ -508,8 +523,26 @@ final class AppointmentApiController {
 			&& $this->currentUserIsAssignedStaff( (int) $request->get_param( 'id' ) );
 	}
 
+	/**
+	 * Logged-in users (the service decides whether they are admin, assigned
+	 * staff or the booking customer) or anyone holding the signed manage link.
+	 */
 	public function canActOnAppointment( WP_REST_Request $request ): bool {
-		return is_user_logged_in();
+		return is_user_logged_in() || $this->hasValidManageToken( $request );
+	}
+
+	private function manageToken( WP_REST_Request $request ): string {
+		return sanitize_text_field( (string) ( $request->get_param( 'token' ) ?? '' ) );
+	}
+
+	private function hasValidManageToken( WP_REST_Request $request ): bool {
+		$token = $this->manageToken( $request );
+		if ( $token === '' ) {
+			return false;
+		}
+		$appointment = $this->repository->findById( (int) $request->get_param( 'id' ) );
+
+		return $appointment !== null && ManageLink::verify( $appointment, $token );
 	}
 
 	// -------------------------------------------------------------------------
@@ -575,8 +608,27 @@ final class AppointmentApiController {
 			'is_upcoming'      => $appointment->isUpcoming(),
 			'is_cancellable'   => $appointment->isCancellable(),
 			'is_reschedulable' => $appointment->isReschedulable(),
+			// What the customer may still do online (Settings → cancellation rules).
+			'customer_can_cancel'     => $this->service->customerMay( $appointment, 'cancel' ),
+			'customer_can_reschedule' => $this->service->customerMay( $appointment, 'reschedule' ),
+			// Calendar to pick a new time from when rescheduling.
+			'reschedule_calendar'     => $this->rescheduleCalendar( $appointment ),
 			'created_at'       => $appointment->createdAt->format( 'Y-m-d\TH:i:s' ),
 		);
+	}
+
+	/**
+	 * @return array{scope: string, id: int}
+	 */
+	private function rescheduleCalendar( \ERTAppointment\Domain\Appointment\Appointment $appointment ): array {
+		if ( $appointment->providerId !== null && $appointment->providerId > 0 ) {
+			return array( 'scope' => 'provider', 'id' => (int) $appointment->providerId );
+		}
+		if ( $appointment->departmentId !== null && $appointment->departmentId > 0 ) {
+			return array( 'scope' => 'department', 'id' => (int) $appointment->departmentId );
+		}
+
+		return array( 'scope' => 'general', 'id' => 0 );
 	}
 
 	private function resolvePresentationConfig( ?int $providerId ) {

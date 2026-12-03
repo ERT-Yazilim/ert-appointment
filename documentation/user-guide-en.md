@@ -154,7 +154,7 @@ The Notifications screen lists the email templates. Each template has an event, 
 | `{{post_booking_instructions}}` | **Post Booking Instructions** from Settings |
 | `{{notes}}` | Customer's notes |
 | `{{cancellation_reason}}` | Reason entered when cancelling |
-| `{{manage_url}}` | Link to the *My Appointments* page |
+| `{{manage_url}}` | Personal, secure link where the customer can view, cancel or reschedule this appointment without logging in |
 | `{{site_name}}`, `{{site_url}}` | Your site |
 
 ### Reminders and WP-Cron
@@ -163,7 +163,7 @@ Reminders are sent by an hourly WP-Cron task. WP-Cron runs when someone visits t
 
 ### Sender and delivery
 
-Emails are sent with your site name as the sender name and the site's administration email address as the sender address. If emails do not arrive, install an SMTP plugin; it can also change the sender.
+Set the sender under **Settings → Email sender**: **Sender name**, **Sender email** and **Admin notification email** (where the "new booking" and similar admin emails go). Use a sender address on your own domain so emails are not marked as spam. Empty fields fall back to the site name and the site's administration email address. If emails do not arrive, install an SMTP plugin; note that an SMTP plugin may override the sender.
 
 ## Settings
 
@@ -181,7 +181,13 @@ Emails are sent with your site name as the sender name and the site's administra
 | Appointment Location | Address or place of the appointment, available in emails. |
 | Booking Form Intro | Text shown above the booking form, with a box colour. |
 | Post Booking Instructions | Text shown after booking and available in emails, with a box colour. |
+| Customers can cancel online | Off: the **Cancel** button is hidden from customers; they have to contact you. |
+| Customers can reschedule online | Off: the **Reschedule** button is hidden from customers. |
+| Change deadline (hours before) | Customers cannot cancel or reschedule within this many hours of the appointment. `0` = until it starts. |
+| Sender name / Sender email / Admin notification email | See *Sender and delivery*. Site-wide only. |
 | Delete all data when the plugin is deleted | See *Uninstalling*. |
+
+The cancellation rules apply only to customers. You and assigned staff can always cancel or move an appointment from the admin panel.
 
 The **Payment** and **Integrations** tabs show what the Pro add-on adds; they have no settings in the free plugin.
 
@@ -197,7 +203,7 @@ In the block editor, add the **ERT Appointment Booking** block to a page. Its se
 |---|---|
 | `[erta_booking]` | Booking widget with the default form |
 | `[erta_booking form="ID"]` | Booking widget with a specific form (the ID is shown on the Forms screen) |
-| `[erta_my_appointments]` | The logged-in customer's appointments |
+| `[erta_my_appointments]` | The customer page: the appointment from the email link, or all appointments of a logged-in customer |
 
 # The customer's view
 
@@ -212,13 +218,15 @@ If two customers choose the same time, only the first booking succeeds; the seco
 
 ## Managing appointments
 
-Customers who are **logged in** when they book can manage their appointments themselves:
+Customers manage their appointments themselves, with or without an account:
 
-1. Create a page with the slug `my-appointments` and add `[erta_my_appointments]` to it.
-2. On that page, logged-in customers see their **Upcoming** and **Past** appointments.
-3. They can **Cancel** or **Reschedule** an upcoming appointment.
+1. Create a page containing `[erta_my_appointments]` (for example with the slug `my-appointments`). The plugin finds this page automatically.
+2. Every confirmation email contains a personal link (the `{{manage_url}}` placeholder). It opens that page and shows the appointment, without logging in. The link is signed and works only for that appointment.
+3. **Cancel** asks for an optional reason and frees the time.
+4. **Reschedule** asks for a new date and then shows only free times on that day. After confirming, the customer receives a new confirmation email with a new link.
+5. Logged-in customers who open the page directly see all their **Upcoming** and **Past** appointments.
 
-The `{{manage_url}}` placeholder in emails links to this page. Customers who booked without logging in cannot manage their bookings online; you cancel or move those appointments from the admin panel.
+Whether the buttons appear depends on **Settings → Customer cancellation & rescheduling**. When the deadline has passed, the customer sees a note asking them to contact you.
 
 # Languages
 
@@ -244,7 +252,7 @@ Scheduled tasks and the staff role are always removed when the plugin is deleted
 | Emails do not arrive | The template is **Active**; the site can send mail (install an SMTP plugin); the spam folder. |
 | Reminders arrive late | WP-Cron depends on visits; set up a server cron job. |
 | "Access denied" in the admin | Open **Settings → Installation Checklist** and click **Repair Now**. |
-| Customers cannot cancel | They must be logged in when booking, and the `my-appointments` page must exist. |
+| Customers cannot cancel | A published page must contain `[erta_my_appointments]`; check the cancellation rules and deadline in **Settings**; the `{{manage_url}}` placeholder must be in the email template. |
 
 # ERT Appointment Pro
 

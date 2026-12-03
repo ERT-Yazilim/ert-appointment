@@ -14,6 +14,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - Admin extension registry (`window.ertaAdminExtensions`: `pages`, `settingsTabs`, `staffPages`) and PHP filters `erta_booking_modes`, `erta_admin_features`, `erta_settings_allowed_keys`, `erta_notification_channel_keys`, `erta_slot_capacity`, so add-ons extend the plugin without code inside it.
 - Block editor translations (`wp_set_script_translations` and bundled JSON files).
 - Static previews of Pro screens (blurred skeletons, no Pro code).
+- Secure manage link: `{{manage_url}}` now contains a signed token (HMAC of appointment ID and customer email with the site's auth salt, no DB column) and opens the page containing `[erta_my_appointments]`. Customers can view, cancel and reschedule that appointment without logging in. After a reschedule the page switches to the new appointment's link.
+- Reschedule dialog on the customer page shows the free slots of the appointment's calendar (staff, department or general) instead of a free date/time field.
+- Settings → General → "Customer cancellation & rescheduling": allow online cancellation, allow online rescheduling, change deadline in hours (`cancellation_allowed`, `rescheduling_allowed`, `cancellation_policy_hours`; per department/staff overrides supported). Enforced in `AppointmentService` for customers only; admins and assigned staff are not limited. REST responses include `customer_can_cancel`, `customer_can_reschedule` and `reschedule_calendar`.
+- Settings → General → "Email sender": sender name, sender email and admin notification email (site-wide).
 
 ### Changed
 
@@ -23,11 +27,18 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - The admin submenu-hiding CSS uses `wp_add_inline_style` instead of printing `<style>`.
 - `package.json` and `vite.config.js` ship in the ZIP so the compiled assets can be rebuilt.
 - Translations regenerated; all six bundled locales are complete.
+- `EmailChannel` reads the sender from the settings (`email_from_name`, `email_from_address`); previously it read options that nothing wrote, so the sender could not be changed. Header-breaking characters are stripped.
+- Admin notifications go to the `admin_email` setting (fallback: legacy `erta_admin_email` option, then the site admin email).
+- Cancelling or rescheduling via REST is allowed for logged-in users or holders of a valid manage token; the service decides by role.
 
 ### Fixed
 
 - `/provider/appointments` ignored filters and pagination; it now supports the same filters as the admin list.
 - `GET /appointments/{id}` let any staff user read any appointment; staff are now limited to their provider's appointments.
+- Appointments without staff (general mode) could not be rescheduled; they are now checked against the general calendar.
+- The customer reschedule form sent the new time converted to UTC, shifting the appointment by the site's UTC offset.
+- Cancelling a general-mode appointment did not clear the general slot cache.
+- Settings sanitizer: email settings are validated with `sanitize_email()`.
 - Assigned staff with `erta_manage_own_appointments` can confirm and unconfirm their own appointments.
 - Status filter labels "Rescheduled" and "No Show" were not translated.
 - General-mode bookings without staff were rejected (`resolved_provider_id is required`); the controller now uses the global config for them.

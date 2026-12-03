@@ -117,16 +117,22 @@ export function useApi() {
             body: JSON.stringify(payload),
         });
 
-    const cancelAppointment = (id, reason = '') =>
+    // `token` is the signed manage link token from the appointment email; it
+    // lets a customer who is not logged in act on that one appointment.
+    const getAppointment = (id, token = '') =>
+        request(`appointments/${id}${token ? `?token=${encodeURIComponent(token)}` : ''}`);
+
+    const cancelAppointment = (id, reason = '', token = '') =>
         request(`appointments/${id}/cancel`, {
             method: 'PUT',
-            body: JSON.stringify({ reason }),
+            body: JSON.stringify({ reason, ...(token ? { token } : {}) }),
         });
 
-    const rescheduleAppointment = (id, newStartDatetime, notes = '') =>
+    // newStartDatetime: site-local "YYYY-MM-DDTHH:MM:SS", as the slot API returns it.
+    const rescheduleAppointment = (id, newStartDatetime, notes = '', token = '') =>
         request(`appointments/${id}/reschedule`, {
             method: 'PUT',
-            body: JSON.stringify({ new_start_datetime: newStartDatetime, notes }),
+            body: JSON.stringify({ new_start_datetime: newStartDatetime, notes, ...(token ? { token } : {}) }),
         });
 
     const getMyAppointments = () => request('my-appointments');
@@ -152,6 +158,7 @@ export function useApi() {
         getFormById,
         // Appointments
         bookAppointment,
+        getAppointment,
         cancelAppointment,
         rescheduleAppointment,
         getMyAppointments,
