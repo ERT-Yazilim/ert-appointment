@@ -1,0 +1,263 @@
+---
+title: "Appointment Booking by ERT — Kullanım Kılavuzu"
+subtitle: "Sürüm 1.0.5 · ücretsiz eklenti"
+lang: tr
+---
+
+# Bu kılavuz hakkında
+
+Bu kılavuz, WordPress için ücretsiz randevu eklentisi **Appointment Booking by ERT**'in kurulumunu ve kullanımını anlatır. 1.0.5 sürümünü kapsar.
+
+Ücretsiz eklenti tek bir randevu takvimi sunar. Personel, bölümler, ödemeler ve entegrasyonlar ayrı satılan **ERT Appointment Pro** eklentisiyle gelir; onun ayrı bir kılavuzu vardır.
+
+Geliştirici bilgileri (REST API, hook'lar, betiklerin derlenmesi) eklentideki `README.md` dosyasındadır.
+
+# Gereksinimler
+
+| | En az |
+|---|---|
+| WordPress | 6.2 |
+| PHP | 8.1 |
+| MySQL / MariaDB | 5.7 / 10.3 |
+
+Eklenti harici bir hesap istemez ve hiçbir veriyi dış servislere göndermez. E-postalar WordPress'in kendi e-posta işleviyle gönderilir.
+
+# Kurulum
+
+1. WordPress yönetim panelinde **Eklentiler → Yeni Ekle**'ye gidin.
+2. **Appointment Booking by ERT**'i arayın, **Şimdi Kur**'a ve ardından **Etkinleştir**'e tıklayın.
+3. Yönetim menüsünde **ERT Randevular** menüsü görünür.
+
+ZIP dosyasından kurmak için **Eklentiler → Yeni Ekle → Eklenti Yükle**'yi kullanın.
+
+## Kurulumu kontrol etme
+
+**ERT Randevular → Ayarlar**'ı açın. Sayfanın üstündeki **Kurulum Kontrol Listesi**, eklentinin veritabanı tablolarının, rollerinin ve yetkilerinin var olup olmadığını gösterir.
+
+- Tümü hazırsa her satırda **Hazır** yazar.
+- **Eksik** görünen bir satır varsa **Şimdi Onar**'a, ardından **Yeniden Kontrol Et**'e tıklayın.
+
+# Hızlı başlangıç
+
+İlk randevuyu almak için:
+
+1. **Çalışma Saatleri**: randevu kabul ettiğiniz gün ve saatleri girin.
+2. **Ayarlar**: randevu süresini, randevular arası bekleme süresini ve randevuların otomatik onaylanıp onaylanmayacağını seçin.
+3. **Formlar**: varsayılan formu (ad, e-posta, telefon) kontrol edin, gerekirse alan ekleyin.
+4. **Bildirimler**: e-posta metinlerini gözden geçirin.
+5. Randevu formunu bir sayfaya ekleyin (bkz. *Randevu formunu gösterme*).
+6. Sayfayı ziyaretçi olarak açıp deneme randevusu alın.
+
+# Yönetim paneli
+
+Tüm ekranlar yönetim menüsündeki **ERT Randevular** altındadır. Panel gösterge paneliyle açılır; ekranlar arasında panelin kendi kenar çubuğuyla geçilir.
+
+## Gösterge Paneli
+
+Gösterge paneli randevularınızı özetler:
+
+- **Bugünkü Randevular**
+- **Onay Bekleyenler**: onayınızı bekleyen randevular
+- **Yaklaşan Randevular**
+- **Bu Ay**: bu ayki randevu sayısı
+- **Son Alınan Randevular**: randevu tarihine ya da alınma tarihine göre sıralanabilir
+
+Bekleyen randevular doğrudan gösterge panelinden onaylanabilir veya iptal edilebilir.
+
+## Randevular
+
+Randevu listesi her randevuyu müşteri, tarih ve saat, süre ve durum bilgisiyle gösterir.
+
+**Randevu bulma**
+
+- **Müşteri ara…**: müşteri adına veya e-postasına göre arama
+- Durum filtresi (Beklemede, Onaylandı, İptal Edildi, Tamamlandı, Yeniden Planlandı, Gelmedi)
+- Tarih aralığı (başlangıç / bitiş)
+
+**Tek randevu üzerindeki işlemler**
+
+| İşlem | Sonuç |
+|---|---|
+| **Onayla** | Durum *Onaylandı* olur; müşteriye "Rezervasyon Onaylandı" e-postası gider. |
+| **Onayı Geri Al** | Onaylı randevuyu yeniden *Beklemede* durumuna alır. |
+| **Randevuyu İptal Et** | İsteğe bağlı bir iptal nedeni sorar, saati yeniden boşaltır ve "Rezervasyon İptal Edildi" e-postasını gönderir. Neden, `{{cancellation_reason}}` olarak kullanılabilir. |
+| **Sil** | Randevuyu kalıcı olarak siler. |
+
+**Toplu işlemler**: birden çok randevuyu seçip **Toplu Onay**, **Toplu Ret** veya **Toplu Sil**'i kullanın.
+
+### Randevu durumları
+
+| Durum | Anlamı |
+|---|---|
+| Beklemede | Randevu alındı, onay bekliyor (otomatik onay kapalıyken). |
+| Onaylandı | Kabul edildi. Hatırlatma e-postaları yalnızca onaylı randevular için gider. |
+| İptal Edildi | Sizin ya da müşterinin iptal ettiği randevu. Saat yeniden alınabilir. |
+| Yeniden Planlandı | Başka bir tarih veya saate taşındı. |
+| Tamamlandı / Gelmedi | Geçmiş randevuların son durumları. |
+
+## Çalışma Saatleri
+
+Bu ekran randevu alınabilecek zamanları belirler.
+
+- **Haftalık saatler**: her gün için açılış ve kapanış saatini girin veya günü **Kapalı** olarak işaretleyin.
+- **Molalar**: çalışma saatleri içinde öğle arası gibi zamanları kapatır. Mola tek bir güne ya da **Her Gün**'e uygulanabilir.
+- **Özel Günler**: tek bir tarihi değiştirir. Tarihi **Kapalı** (ör. resmî tatil) yapabilir veya **Özel Saatler** verebilirsiniz.
+
+Randevu saatleri bu saatlerden ve **Ayarlar**'daki süre ile bekleme süresinden üretilir. Bir saat alındığı anda listeden kalkar.
+
+## Formlar
+
+Form oluşturucu, müşterinin saat seçtikten sonra dolduracağı alanları belirler.
+
+**Form oluşturma veya düzenleme**
+
+1. **Yeni Form**'a ya da mevcut bir formda **Düzenle**'ye tıklayın.
+2. **Form Adı** girin.
+3. **Alan Ekle** ile alan ekleyin. Alan türleri: metin (Text), e-posta (Email), telefon (Phone), sayı (Number), tarih (Date), çok satırlı metin (Textarea), açılır liste (Dropdown) ve onay kutusu (Checkbox). Tür adları şu an arayüzde İngilizce görünür.
+4. Her alan için **Alan Etiketi**, **Yer Tutucu**, **Yardım Metni** ve **Zorunlu** seçeneğini ayarlayın. Açılır listelerde **Seçenekler** (etiket ve değer) de girilir.
+5. İsterseniz gönder butonunun yazısını **Randevu Butonu Metni** ile değiştirin.
+6. İsterseniz **Arama Widget'ını Etkinleştir**'i işaretleyin: formun üstünde, müşterinin tarihe göre boş saatleri süzebildiği bir "Randevu Ara" paneli çıkar.
+7. **Önizleme**'yi kontrol edip **Kaydet**'e tıklayın.
+
+Ad ve e-posta alanlarını silmeyin: onay e-postası için e-posta adresi gerekir.
+
+**Ön Yüz Stili**
+
+Formlar ekranındaki **Ön Yüz Stili** paneli, randevu formunun renklerini ve boşluklarını temanıza uydurmanızı sağlar.
+
+## Bildirimler
+
+Bildirimler ekranı e-posta şablonlarını listeler. Her şablonun bir olayı, alıcısı (müşteri veya yönetici), konusu ve metni vardır.
+
+| Olay | Ne zaman gönderilir |
+|---|---|
+| Yeni Rezervasyon (Beklemede) | Randevu alınıp onay beklediğinde |
+| Rezervasyon Onaylandı | Randevu (otomatik ya da sizin tarafınızdan) onaylandığında |
+| Rezervasyon İptal Edildi | Randevu iptal edildiğinde |
+| Rezervasyon Yeniden Planlandı | Randevu başka bir saate taşındığında |
+| Randevu Tamamlandı | Randevu tamamlandı olarak işaretlendiğinde |
+| Gelmedi Olarak İşaretlendi | Müşteri gelmedi olarak işaretlendiğinde |
+| 24 Saat Hatırlatma / 1 Saat Hatırlatma | Onaylı randevudan 24 saat ve 1 saat önce |
+
+- Şablonu değiştirmek için **Düzenle**'ye tıklayın; **Aktif** anahtarıyla açıp kapatın.
+- **Hızlı Şablon Kombinasyonları → Kullanıcı + Yönetici E-postası Oluştur**, bir olay için müşteri ve yönetici şablonunu tek adımda oluşturur.
+- **Kullanılabilir Yer Tutucular** listesi kullanabileceğiniz değişkenleri gösterir; tıklayınca metne eklenir.
+
+**Yer tutucular**
+
+| Yer tutucu | İçerik |
+|---|---|
+| `{{customer_name}}`, `{{customer_email}}`, `{{customer_phone}}` | Müşteri bilgileri |
+| `{{appointment_date}}`, `{{appointment_time}}` | Randevu tarihi ve saati |
+| `{{appointment_location}}` | Ayarlar'daki **Randevu Lokasyonu** |
+| `{{arrival_buffer}}`, `{{arrival_instructions}}` | Erken geliş süresi ve metni |
+| `{{post_booking_instructions}}` | Ayarlar'daki **Randevu Sonrası Talimatlar** |
+| `{{notes}}` | Müşterinin notu |
+| `{{cancellation_reason}}` | İptal sırasında girilen neden |
+| `{{manage_url}}` | *Randevularım* sayfasının bağlantısı |
+| `{{site_name}}`, `{{site_url}}` | Siteniz |
+
+### Hatırlatmalar ve WP-Cron
+
+Hatırlatmalar saatte bir çalışan bir WP-Cron göreviyle gönderilir. WP-Cron siteye biri girdiğinde çalışır; az ziyaret alan sitelerde hatırlatmalar gecikebilir. Saatin tam tutması için barındırma firmanızdan `wp-cron.php`'yi birkaç dakikada bir gerçek bir sunucu cron'u ile çalıştırmasını isteyin.
+
+### Gönderen ve teslim
+
+E-postalar gönderen adı olarak site adınızla, gönderen adresi olarak sitenin yönetim e-posta adresiyle gönderilir. E-postalar ulaşmıyorsa bir SMTP eklentisi kurun; gönderen bilgisini de o eklentiden değiştirebilirsiniz.
+
+## Ayarlar
+
+| Ayar | Ne işe yarar |
+|---|---|
+| Randevu Süresi (dakika) | Her randevu saatinin uzunluğu. |
+| Randevular Arası Bekleme Süresi (dakika) | Her randevudan sonra boş bırakılan süre. |
+| Erken Geliş Süresi (dakika) | Müşterinin ne kadar erken gelmesi gerektiği. E-postalarda kullanılır; **Erken Geliş Hatırlatması** açıksa müşteriye hatırlatılır. |
+| Rezervasyon Kapanış Süresi (saat) | Randevudan kaç saat önce randevu alımının kapanacağı. |
+| Maks. İleri Tarih (gün) | Müşterilerin kaç gün sonrasına kadar randevu alabileceği. |
+| Randevuları otomatik onayla | Açık: randevular hemen onaylanır. Kapalı: siz onaylayana kadar *Beklemede* kalır. |
+| Para Birimi | Fiyatlarda gösterilen para birimi (Pro ödemeleri kullanır). |
+| Randevu Başlangıç Tarihi / Randevu Bitiş Tarihi | İsteğe bağlı: bu aralık dışında randevu alınmaz (ör. sezon). |
+| Tarih Giriş Biçimi | Tarih seçicilerin biçimi: otomatik (site dili), gün/ay/yıl, ay/gün/yıl veya yıl/ay/gün. |
+| Randevu Lokasyonu | Randevunun adresi veya yeri; e-postalarda kullanılabilir. |
+| Randevu Formu Giriş Metni | Formun üstünde gösterilen metin ve kutu rengi. |
+| Randevu Sonrası Talimatlar | Randevudan sonra gösterilen ve e-postalarda kullanılabilen metin ve kutu rengi. |
+| Eklenti silindiğinde tüm verileri sil | Bkz. *Kaldırma*. |
+
+**Ödeme** ve **Entegrasyonlar** sekmeleri Pro eklentisinin eklediklerini tanıtır; ücretsiz eklentide ayar içermez.
+
+# Randevu formunu gösterme
+
+## Blok
+
+Blok düzenleyicide sayfaya **ERT Randevu Formu** bloğunu ekleyin. Kenar çubuğundaki ayarlardan form seçebilirsiniz.
+
+## Kısa kod
+
+| Kısa kod | Amaç |
+|---|---|
+| `[erta_booking]` | Varsayılan formla randevu formu |
+| `[erta_booking form="ID"]` | Belirli bir formla randevu formu (ID, Formlar ekranında görünür) |
+| `[erta_my_appointments]` | Giriş yapmış müşterinin randevuları |
+
+# Müşteri tarafı
+
+## Randevu alma
+
+1. Müşteri takvimden bir gün seçer. Boş saati olmayan günler seçilemez.
+2. Uygun bir saat seçer.
+3. Formu doldurup randevu butonuna tıklar.
+4. **Randevu Sonrası Talimatlar**'ı içeren bir onay ekranı görür ve e-posta gönderilir.
+
+İki müşteri aynı saati seçerse yalnızca ilk randevu kaydedilir; ikinci müşteriden başka bir saat seçmesi istenir.
+
+## Randevuları yönetme
+
+Randevu alırken siteye **giriş yapmış** müşteriler randevularını kendileri yönetebilir:
+
+1. Kısa adı (slug) `my-appointments` olan bir sayfa oluşturup içine `[erta_my_appointments]` ekleyin.
+2. Bu sayfada giriş yapmış müşteriler **Yaklaşan** ve **Geçmiş** randevularını görür.
+3. Yaklaşan bir randevuyu **İptal** veya **Yeniden Planla** ile değiştirebilir.
+
+E-postalardaki `{{manage_url}}` yer tutucusu bu sayfaya bağlanır. Giriş yapmadan randevu alan müşteriler randevularını çevrim içi yönetemez; bu randevuları yönetim panelinden siz iptal eder veya taşırsınız.
+
+# Diller
+
+Eklenti Türkçe, Almanca, Fransızca, İspanyolca, Arapça ve Rusça çevirileriyle gelir. Ön yüzde site dilini (**Ayarlar → Genel → Site Dili**), yönetim panelinde kullanıcının profil dilini kullanır. Diğer diller translate.wordpress.org üzerinden eklenebilir.
+
+# Gizlilik
+
+Müşteri adları, e-posta adresleri, telefonlar ve form yanıtları yalnızca WordPress veritabanınızda tutulur. Kişisel veri toplayan her formda olduğu gibi randevu formunu da gizlilik politikanızda belirtin.
+
+# Kaldırma
+
+- Eklentiyi **devre dışı bırakmak** verileri korur.
+- Eklentiyi **silmek** varsayılan olarak randevuları ve ayarları korur; yeniden kurulumda kaldığınız yerden devam edersiniz.
+- Her şeyi kaldırmak için önce **Ayarlar → Eklenti silindiğinde tüm verileri sil**'i açın, ardından eklentiyi Eklentiler ekranından silin. Randevular, formlar, ayarlar ve eklentinin veritabanı tabloları kalıcı olarak silinir.
+
+Zamanlanmış görevler ve personel rolü eklenti silindiğinde her durumda kaldırılır.
+
+# Sorun giderme
+
+| Sorun | Kontrol edin |
+|---|---|
+| Hiç saat görünmüyor | O günün çalışma saatleri, özel günler, **Rezervasyon Kapanış Süresi**, **Maks. İleri Tarih**, randevu başlangıç ve bitiş tarihleri. |
+| E-postalar gelmiyor | Şablonun **Aktif** olması; sitenin e-posta gönderebilmesi (SMTP eklentisi kurun); spam klasörü. |
+| Hatırlatmalar geç geliyor | WP-Cron ziyarete bağlıdır; sunucu cron'u kurun. |
+| Panelde "erişim izni yok" hatası | **Ayarlar → Kurulum Kontrol Listesi**'nde **Şimdi Onar**'a tıklayın. |
+| Müşteri iptal edemiyor | Randevuyu giriş yapmışken almış olmalı ve `my-appointments` sayfası bulunmalı. |
+
+# ERT Appointment Pro
+
+İsteğe bağlı Pro eklentisi ücretsiz eklentiye şunları ekler:
+
+- kendi çalışma saatleri ve ayarları olan personel ve bölümler, personel paneli;
+- bölüm veya personel seçimli randevu akışları, sayfa bazında ön seçili veya kilitli seçimler;
+- çevrim içi ödeme (PayTR, iyzico, Stripe, PayPal) ve ödemeler ekranı;
+- Google Takvim eşitleme, Zoom toplantıları, SMS (Twilio, NetGSM) ve WhatsApp bildirimleri;
+- bekleme listesi ve raporlar.
+
+Pro, ücretsiz eklentinin yanına kurulur ve onun etkin olmasını gerektirir. Ücretsiz eklentideki hiçbir özellik kilitli veya süreli değildir.
+
+# Destek
+
+Sorularınızı WordPress.org'daki eklenti destek forumunda sorabilirsiniz.
