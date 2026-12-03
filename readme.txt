@@ -43,9 +43,9 @@ Everything runs on your own site: no external account, no third-party booking se
 
 **Customer self-service**
 
-* Each confirmation email contains a secure link to view, cancel or reschedule the appointment
-* `[erta_my_appointments]` shows logged-in customers their appointment history
-* Cancellation and rescheduling rules (allowed or not, minimum hours before the appointment)
+* `[erta_my_appointments]` shows logged-in customers their upcoming and past appointments
+* Logged-in customers can cancel or reschedule their own appointments from that page
+* The `{{manage_url}}` email placeholder links to your "My Appointments" page
 
 **Admin panel**
 
@@ -85,7 +85,7 @@ Consultants and coaches · therapists and clinics · beauty and wellness · tuto
 3. Open **ERT Appointments → Settings** and choose the slot length, buffers and whether bookings are confirmed automatically.
 4. Optionally adjust the booking form under **Forms** and the emails under **Notifications**.
 5. Add the **ERT Appointment Booking** block, or the `[erta_booking]` shortcode, to a page.
-6. Add `[erta_my_appointments]` to a page if logged-in customers should see their appointment history.
+6. Optionally create a page with the slug `my-appointments` containing `[erta_my_appointments]`, so logged-in customers can see, cancel and reschedule their appointments.
 
 == Frequently Asked Questions ==
 
@@ -107,7 +107,7 @@ Insert the **ERT Appointment Booking** block, or use the shortcode `[erta_bookin
 
 = Can customers cancel or reschedule themselves? =
 
-Yes. The confirmation email contains a secure manage link (`{{manage_url}}`). Whether cancelling and rescheduling are allowed, and how many hours in advance, is set under **Settings**.
+Yes, if they book while logged in to your site. Create a page with the slug `my-appointments` containing `[erta_my_appointments]`: logged-in customers see their appointments there and can cancel or reschedule them. The `{{manage_url}}` placeholder in the emails links to that page. Bookings made without logging in are cancelled or rescheduled by you from the admin panel.
 
 = Are reminder emails sent automatically? =
 
@@ -115,7 +115,7 @@ Yes. An hourly WP-Cron task sends reminders 24 hours and 1 hour before confirmed
 
 = Emails are not arriving. What can I check? =
 
-The plugin uses `wp_mail()`. If your host does not deliver mail reliably, install an SMTP plugin. The sender name and address can be set under **Settings**.
+The plugin uses `wp_mail()`. If your host does not deliver mail reliably, install an SMTP plugin. Emails are sent with your site name as the sender name and your site's administration email address as the sender address; an SMTP plugin can override both.
 
 = Will it work with my theme? =
 
