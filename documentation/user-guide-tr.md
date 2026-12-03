@@ -154,7 +154,7 @@ Bildirimler ekranı e-posta şablonlarını listeler. Her şablonun bir olayı, 
 | `{{post_booking_instructions}}` | Ayarlar'daki **Randevu Sonrası Talimatlar** |
 | `{{notes}}` | Müşterinin notu |
 | `{{cancellation_reason}}` | İptal sırasında girilen neden |
-| `{{manage_url}}` | *Randevularım* sayfasının bağlantısı |
+| `{{manage_url}}` | Müşterinin bu randevuyu giriş yapmadan görüp iptal edebileceği veya yeniden planlayabileceği kişisel, güvenli bağlantı |
 | `{{site_name}}`, `{{site_url}}` | Siteniz |
 
 ### Hatırlatmalar ve WP-Cron
@@ -163,7 +163,7 @@ Hatırlatmalar saatte bir çalışan bir WP-Cron göreviyle gönderilir. WP-Cron
 
 ### Gönderen ve teslim
 
-E-postalar gönderen adı olarak site adınızla, gönderen adresi olarak sitenin yönetim e-posta adresiyle gönderilir. E-postalar ulaşmıyorsa bir SMTP eklentisi kurun; gönderen bilgisini de o eklentiden değiştirebilirsiniz.
+Göndereni **Ayarlar → E-posta gönderen** bölümünden belirleyin: **Gönderen adı**, **Gönderen e-postası** ve **Yönetici bildirim e-postası** ("yeni randevu" gibi yönetici e-postalarının gideceği adres). E-postaların spam olarak işaretlenmemesi için kendi alan adınızdaki bir gönderen adresi kullanın. Boş alanlarda site adı ve sitenin yönetim e-posta adresi kullanılır. E-postalar ulaşmıyorsa bir SMTP eklentisi kurun; SMTP eklentisinin göndereni değiştirebileceğini unutmayın.
 
 ## Ayarlar
 
@@ -181,7 +181,13 @@ E-postalar gönderen adı olarak site adınızla, gönderen adresi olarak siteni
 | Randevu Lokasyonu | Randevunun adresi veya yeri; e-postalarda kullanılabilir. |
 | Randevu Formu Giriş Metni | Formun üstünde gösterilen metin ve kutu rengi. |
 | Randevu Sonrası Talimatlar | Randevudan sonra gösterilen ve e-postalarda kullanılabilen metin ve kutu rengi. |
+| Müşteriler çevrim içi iptal edebilir | Kapalı: **İptal** butonu müşterilere gösterilmez; sizinle iletişime geçmeleri gerekir. |
+| Müşteriler çevrim içi yeniden planlayabilir | Kapalı: **Yeniden Planla** butonu müşterilere gösterilmez. |
+| Değişiklik süresi (saat önce) | Müşteriler randevuya bu kadar saat kala iptal veya yeniden planlama yapamaz. `0` = randevu başlayana kadar. |
+| Gönderen adı / Gönderen e-postası / Yönetici bildirim e-postası | Bkz. *Gönderen ve teslim*. Yalnızca genel kapsamda. |
 | Eklenti silindiğinde tüm verileri sil | Bkz. *Kaldırma*. |
+
+İptal kuralları yalnızca müşterilere uygulanır. Siz ve atanmış personel randevuyu yönetim panelinden her zaman iptal edebilir veya taşıyabilirsiniz.
 
 **Ödeme** ve **Entegrasyonlar** sekmeleri Pro eklentisinin eklediklerini tanıtır; ücretsiz eklentide ayar içermez.
 
@@ -197,7 +203,7 @@ Blok düzenleyicide sayfaya **ERT Randevu Formu** bloğunu ekleyin. Kenar çubu�
 |---|---|
 | `[erta_booking]` | Varsayılan formla randevu formu |
 | `[erta_booking form="ID"]` | Belirli bir formla randevu formu (ID, Formlar ekranında görünür) |
-| `[erta_my_appointments]` | Giriş yapmış müşterinin randevuları |
+| `[erta_my_appointments]` | Müşteri sayfası: e-posta bağlantısındaki randevu veya giriş yapmış müşterinin tüm randevuları |
 
 # Müşteri tarafı
 
@@ -212,13 +218,15 @@ Blok düzenleyicide sayfaya **ERT Randevu Formu** bloğunu ekleyin. Kenar çubu�
 
 ## Randevuları yönetme
 
-Randevu alırken siteye **giriş yapmış** müşteriler randevularını kendileri yönetebilir:
+Müşteriler randevularını hesapları olsun ya da olmasın kendileri yönetir:
 
-1. Kısa adı (slug) `my-appointments` olan bir sayfa oluşturup içine `[erta_my_appointments]` ekleyin.
-2. Bu sayfada giriş yapmış müşteriler **Yaklaşan** ve **Geçmiş** randevularını görür.
-3. Yaklaşan bir randevuyu **İptal** veya **Yeniden Planla** ile değiştirebilir.
+1. İçinde `[erta_my_appointments]` bulunan bir sayfa oluşturun (örneğin kısa adı `my-appointments`). Eklenti bu sayfayı kendiliğinden bulur.
+2. Her onay e-postasında kişisel bir bağlantı bulunur (`{{manage_url}}` yer tutucusu). Bu bağlantı o sayfayı açar ve randevuyu giriş yapmadan gösterir. Bağlantı imzalıdır ve yalnızca o randevu için geçerlidir.
+3. **İptal** isteğe bağlı bir neden sorar ve saati boşaltır.
+4. **Yeniden Planla** yeni bir tarih sorar, ardından o gündeki yalnızca boş saatleri gösterir. Onaylandığında müşteriye yeni bağlantıyla yeni bir onay e-postası gider.
+5. Sayfayı doğrudan açan giriş yapmış müşteriler tüm **Yaklaşan** ve **Geçmiş** randevularını görür.
 
-E-postalardaki `{{manage_url}}` yer tutucusu bu sayfaya bağlanır. Giriş yapmadan randevu alan müşteriler randevularını çevrim içi yönetemez; bu randevuları yönetim panelinden siz iptal eder veya taşırsınız.
+Butonların görünüp görünmeyeceği **Ayarlar → Müşteri iptali ve yeniden planlama** bölümüne bağlıdır. Süre dolduysa müşteri, sizinle iletişime geçmesini isteyen bir not görür.
 
 # Diller
 
@@ -244,7 +252,7 @@ Zamanlanmış görevler ve personel rolü eklenti silindiğinde her durumda kald
 | E-postalar gelmiyor | Şablonun **Aktif** olması; sitenin e-posta gönderebilmesi (SMTP eklentisi kurun); spam klasörü. |
 | Hatırlatmalar geç geliyor | WP-Cron ziyarete bağlıdır; sunucu cron'u kurun. |
 | Panelde "erişim izni yok" hatası | **Ayarlar → Kurulum Kontrol Listesi**'nde **Şimdi Onar**'a tıklayın. |
-| Müşteri iptal edemiyor | Randevuyu giriş yapmışken almış olmalı ve `my-appointments` sayfası bulunmalı. |
+| Müşteri iptal edemiyor | Yayımlanmış bir sayfada `[erta_my_appointments]` bulunmalı; **Ayarlar**'daki iptal kurallarını ve süreyi kontrol edin; e-posta şablonunda `{{manage_url}}` yer tutucusu olmalı. |
 
 # ERT Appointment Pro
 

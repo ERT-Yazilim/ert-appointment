@@ -52,7 +52,10 @@ if (myApptEls.length) {
         }
 
         const props = {
-            userId: Number(myApptEl.dataset.userId),
+            userId: Number(myApptEl.dataset.userId || 0),
+            // Signed manage link (?erta_appointment=&erta_token=) from an email.
+            appointmentId: Number(myApptEl.dataset.appointmentId || 0),
+            token: myApptEl.dataset.token || '',
         };
 
         try {

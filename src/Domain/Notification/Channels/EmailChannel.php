@@ -8,12 +8,15 @@ defined( 'ABSPATH' ) || exit;
 
 use RuntimeException;
 use ERTAppointment\Domain\Notification\ChannelInterface;
+use ERTAppointment\Settings\SettingsManager;
 
 /**
  * Email delivery channel using wp_mail().
  * Included in Lite; SMS channel is Pro-only.
  */
 final class EmailChannel implements ChannelInterface {
+
+	public function __construct( private readonly ?SettingsManager $settings = null ) {}
 
 	public function getName(): string {
 		return 'email';
@@ -25,8 +28,8 @@ final class EmailChannel implements ChannelInterface {
 	 * @throws RuntimeException When wp_mail returns false.
 	 */
 	public function send( string $recipient, string $subject, string $body ): void {
-		$fromName    = get_option( 'erta_email_from_name', get_bloginfo( 'name' ) );
-		$fromAddress = get_option( 'erta_email_from_address', get_option( 'admin_email' ) );
+		$fromName    = $this->fromName();
+		$fromAddress = $this->fromAddress();
 
 		$headers = array(
 			'Content-Type: text/html; charset=UTF-8',
@@ -55,6 +58,40 @@ final class EmailChannel implements ChannelInterface {
 				)
 			);
 		}
+	}
+
+	/**
+	 * Settings → Sender Name, then the legacy option, then the site name.
+	 * Characters that could break the From header are removed.
+	 */
+	private function fromName(): string {
+		$name = trim( (string) ( $this->settings?->getGlobal( 'email_from_name', '' ) ?? '' ) );
+		if ( $name === '' ) {
+			$name = trim( (string) get_option( 'erta_email_from_name', '' ) );
+		}
+		if ( $name === '' ) {
+			$name = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
+		}
+
+		return trim( str_replace( array( "\r", "\n", '"', '<', '>' ), '', $name ) );
+	}
+
+	/**
+	 * Settings → Sender Email, then the legacy option, then the site admin email.
+	 */
+	private function fromAddress(): string {
+		foreach ( array(
+			(string) ( $this->settings?->getGlobal( 'email_from_address', '' ) ?? '' ),
+			(string) get_option( 'erta_email_from_address', '' ),
+			(string) get_option( 'admin_email', '' ),
+		) as $candidate ) {
+			$email = sanitize_email( $candidate );
+			if ( $email !== '' && is_email( $email ) ) {
+				return $email;
+			}
+		}
+
+		return (string) get_option( 'admin_email', '' );
 	}
 
 	// -------------------------------------------------------------------------

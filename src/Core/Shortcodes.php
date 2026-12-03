@@ -6,6 +6,7 @@ namespace ERTAppointment\Core;
 
 defined( 'ABSPATH' ) || exit;
 
+use ERTAppointment\Domain\Appointment\ManageLink;
 use ERTAppointment\Domain\Form\FormRepository;
 use ERTAppointment\Domain\Schedule\AvailabilityService;
 use ERTAppointment\Settings\SettingsManager;
@@ -128,9 +129,33 @@ final class Shortcodes {
 
 	/**
 	 * Renders the customer's appointment management widget.
-	 * Requires the user to be logged in (or provides a login prompt).
+	 *
+	 * With the signed link from an appointment email (?erta_appointment=&erta_token=)
+	 * it shows that one appointment, also to visitors who are not logged in; the
+	 * token itself is checked by the REST API. Otherwise it lists the logged-in
+	 * customer's appointments, or asks the visitor to log in.
 	 */
 	public function renderMyAppointments(): string {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only link parameters; the token is verified server-side by the REST API.
+		$linkId    = isset( $_GET[ ManageLink::QUERY_ID ] ) ? absint( wp_unslash( $_GET[ ManageLink::QUERY_ID ] ) ) : 0;
+		$linkToken = isset( $_GET[ ManageLink::QUERY_TOKEN ] ) ? sanitize_text_field( wp_unslash( $_GET[ ManageLink::QUERY_TOKEN ] ) ) : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+		if ( $linkId > 0 && $linkToken !== '' ) {
+			ob_start();
+			?>
+			<div class="erta-my-appointments-host"
+				data-appointment-id="<?php echo esc_attr( (string) $linkId ); ?>"
+				data-token="<?php echo esc_attr( $linkToken ); ?>"
+				data-logged-in="<?php echo is_user_logged_in() ? '1' : '0'; ?>">
+				<div class="erta-loading-placeholder">
+					<?php esc_html_e( 'Loading your appointments…', 'ert-appointment' ); ?>
+				</div>
+			</div>
+			<?php
+			return ob_get_clean();
+		}
+
 		if ( ! is_user_logged_in() ) {
 			$loginUrl = wp_login_url( get_permalink() );
 

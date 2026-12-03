@@ -67,6 +67,7 @@ final class SettingsApiController {
 		'date_format',
 		'time_format',
 		'timezone',
+		'cancellation_allowed',
 		'cancellation_policy_hours',
 		'rescheduling_allowed',
 
@@ -171,7 +172,16 @@ final class SettingsApiController {
 	private function sanitize( array $data ): array {
 		$out = array();
 		foreach ( $data as $key => $value ) {
+			// Key-specific rules first, so they also apply to numeric/boolean input.
 			$out[ $key ] = match ( true ) {
+				in_array( $key, array( 'admin_email', 'email_from_address' ), true )
+					=> sanitize_email( (string) $value ),
+				$key === 'email_from_name'
+					=> trim( str_replace( array( '"', '<', '>' ), '', sanitize_text_field( (string) $value ) ) ),
+				$key === 'cancellation_policy_hours'
+					=> max( 0, min( 8760, (int) $value ) ),
+				in_array( $key, array( 'cancellation_allowed', 'rescheduling_allowed' ), true )
+					=> rest_sanitize_boolean( $value ),
 				is_bool( $value )                                         => (bool) $value,
 				is_int( $value )                                          => (int) $value,
 				is_float( $value )                                        => (float) $value,

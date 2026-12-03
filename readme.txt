@@ -43,9 +43,16 @@ Everything runs on your own site: no external account, no third-party booking se
 
 **Customer self-service**
 
-* `[erta_my_appointments]` shows logged-in customers their upcoming and past appointments
-* Logged-in customers can cancel or reschedule their own appointments from that page
-* The `{{manage_url}}` email placeholder links to your "My Appointments" page
+* Every confirmation email contains a secure link (`{{manage_url}}`) where the customer can view, cancel or reschedule that appointment, without an account or login
+* `[erta_my_appointments]` also lists logged-in customers' upcoming and past appointments
+* Rescheduling offers only free times from your calendar
+* Your rules: allow or disallow online cancellation and rescheduling, and close changes a set number of hours before the appointment
+* Staff and administrators are not limited by these rules
+
+**Email sender**
+
+* Set the sender name and sender address of all appointment emails, and the address that receives admin notifications, under Settings
+* Works with SMTP plugins
 
 **Admin panel**
 
@@ -85,7 +92,8 @@ Consultants and coaches · therapists and clinics · beauty and wellness · tuto
 3. Open **ERT Appointments → Settings** and choose the slot length, buffers and whether bookings are confirmed automatically.
 4. Optionally adjust the booking form under **Forms** and the emails under **Notifications**.
 5. Add the **ERT Appointment Booking** block, or the `[erta_booking]` shortcode, to a page.
-6. Optionally create a page with the slug `my-appointments` containing `[erta_my_appointments]`, so logged-in customers can see, cancel and reschedule their appointments.
+6. Create a page containing `[erta_my_appointments]` (for example with the slug `my-appointments`). The manage link in the emails opens this page.
+7. Optionally set the cancellation rules and the email sender under **Settings**.
 
 == Frequently Asked Questions ==
 
@@ -107,7 +115,7 @@ Insert the **ERT Appointment Booking** block, or use the shortcode `[erta_bookin
 
 = Can customers cancel or reschedule themselves? =
 
-Yes, if they book while logged in to your site. Create a page with the slug `my-appointments` containing `[erta_my_appointments]`: logged-in customers see their appointments there and can cancel or reschedule them. The `{{manage_url}}` placeholder in the emails links to that page. Bookings made without logging in are cancelled or rescheduled by you from the admin panel.
+Yes, also without an account. The confirmation emails contain a secure personal link (the `{{manage_url}}` placeholder) that opens the page containing `[erta_my_appointments]`; there the customer can cancel the appointment or move it to another free time. The link is signed and works only for that one appointment. Under **Settings** you decide whether customers may cancel and reschedule online and up to how many hours before the appointment. Logged-in customers additionally see all their appointments on that page.
 
 = Are reminder emails sent automatically? =
 
@@ -115,7 +123,7 @@ Yes. An hourly WP-Cron task sends reminders 24 hours and 1 hour before confirmed
 
 = Emails are not arriving. What can I check? =
 
-The plugin uses `wp_mail()`. If your host does not deliver mail reliably, install an SMTP plugin. Emails are sent with your site name as the sender name and your site's administration email address as the sender address; an SMTP plugin can override both.
+The plugin uses `wp_mail()`. If your host does not deliver mail reliably, install an SMTP plugin. Set the sender name and address under **Settings → Email sender**; use an address on your own domain so emails are not marked as spam. When left empty, your site name and administration email address are used. An SMTP plugin may override the sender.
 
 = Will it work with my theme? =
 
@@ -174,6 +182,10 @@ To rebuild them:
 = 1.0.5 =
 * New: "Delete all data when the plugin is deleted" setting. Data removal on uninstall now works as documented.
 * New: block editor labels are translated.
+* New: secure manage link in appointment emails. Customers can cancel or reschedule without an account.
+* New: cancellation rules (allow cancelling or rescheduling online, deadline in hours before the appointment).
+* New: email sender name and address, and the admin notification address, in Settings.
+* Fixed: rescheduling did not work for appointments without a staff member and could shift the time by the site's time zone offset.
 * Changed: the free plugin now focuses on a single booking calendar. Staff, departments, payments, integrations and reports are provided by the separate Pro add-on.
 * Changed: Frontend Style settings are available in the free plugin.
 * Fixed: bookings failed in the free plugin when no staff member was set up.
@@ -208,4 +220,4 @@ To rebuild them:
 == Upgrade Notice ==
 
 = 1.0.5 =
-Adds a working "delete data on uninstall" option and tightens staff access to appointments. Staff and department features now require the Pro add-on.
+Adds customer self-service via a secure email link, cancellation rules, email sender settings and a working "delete data on uninstall" option, and tightens staff access to appointments. Staff and department features now require the Pro add-on.

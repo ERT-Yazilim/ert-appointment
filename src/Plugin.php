@@ -143,7 +143,7 @@ final class Plugin {
 
 		$this->container->singleton(
 			EmailChannel::class,
-			fn() => new EmailChannel()
+			fn( Container $c ) => new EmailChannel( $c->make( SettingsManager::class ) )
 		);
 
 		$this->container->singleton(

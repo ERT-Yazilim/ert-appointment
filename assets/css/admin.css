@@ -1172,3 +1172,6 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
   font-size: .875rem;
   color: var(--erta-gray-800);
 }
+
+/* Settings → sub-section headings inside the General tab */
+.erta-settings-subhead { margin: 24px 0 8px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; }

@@ -22,8 +22,16 @@
 
 /* ── Booking Wizard ───────────────────────────────────────────────────────── */
 /* Browsers do not let buttons inherit the theme font by default. */
-.erta-booking-wizard button {
+.erta-booking-wizard button,
+.erta-my-appointments button {
   font-family: inherit;
+}
+
+/* The customer page reuses the wizard's buttons and slot grid. */
+.erta-my-appointments {
+  --erta-pro-primary: var(--erta-primary);
+  --erta-pro-button-radius: 6px;
+  --erta-pro-input-radius: 6px;
 }
 
 .erta-booking-wizard {
@@ -489,6 +497,8 @@
 .erta-appt-card__time { color: var(--erta-gray-500); }
 .erta-appt-card__provider { margin: 0; color: var(--erta-gray-500); font-size: .9rem; }
 .erta-appt-card__actions { display: flex; gap: 8px; margin-top: 12px; }
+.erta-appt-card__note { margin: 10px 0 0; color: var(--erta-gray-500); font-size: .85rem; }
+.erta-modal .erta-slot-grid { margin: 8px 0 4px; }
 
 /* ── Modal ───────────────────────────────────────────────────────────────── */
 .erta-modal-overlay {
@@ -554,6 +564,7 @@
 
 .erta-alert--error,
 .erta-notice--error { background: #fee2e2; color: #991b1b; }
+.erta-alert--success { background: #dcfce7; color: #166534; }
 .erta-alert__close { border: none; background: none; cursor: pointer; font-size: 1.1rem; }
 
 .erta-empty {
