@@ -23,12 +23,9 @@ class ComposerStaticInit174563c2dc2b954383eabf9ae6955971
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'ERTAppointment\\Admin\\AdminMenu' => __DIR__ . '/../..' . '/src/Admin/AdminMenu.php',
-        'ERTAppointment\\Api\\Controllers\\AdminDepartmentApiController' => __DIR__ . '/../..' . '/src/Api/Controllers/AdminDepartmentApiController.php',
         'ERTAppointment\\Api\\Controllers\\AdminFormApiController' => __DIR__ . '/../..' . '/src/Api/Controllers/AdminFormApiController.php',
-        'ERTAppointment\\Api\\Controllers\\AdminProviderApiController' => __DIR__ . '/../..' . '/src/Api/Controllers/AdminProviderApiController.php',
         'ERTAppointment\\Api\\Controllers\\AppointmentApiController' => __DIR__ . '/../..' . '/src/Api/Controllers/AppointmentApiController.php',
         'ERTAppointment\\Api\\Controllers\\AvailabilityApiController' => __DIR__ . '/../..' . '/src/Api/Controllers/AvailabilityApiController.php',
-        'ERTAppointment\\Api\\Controllers\\DepartmentApiController' => __DIR__ . '/../..' . '/src/Api/Controllers/DepartmentApiController.php',
         'ERTAppointment\\Api\\Controllers\\FormApiController' => __DIR__ . '/../..' . '/src/Api/Controllers/FormApiController.php',
         'ERTAppointment\\Api\\Controllers\\NotificationTemplateApiController' => __DIR__ . '/../..' . '/src/Api/Controllers/NotificationTemplateApiController.php',
         'ERTAppointment\\Api\\Controllers\\ProviderApiController' => __DIR__ . '/../..' . '/src/Api/Controllers/ProviderApiController.php',
@@ -68,7 +65,6 @@ class ComposerStaticInit174563c2dc2b954383eabf9ae6955971
         'ERTAppointment\\Infrastructure\\Repositories\\ERTFormRepository' => __DIR__ . '/../..' . '/src/Infrastructure/Repositories/ERTFormRepository.php',
         'ERTAppointment\\Infrastructure\\Repositories\\ERTProviderRepository' => __DIR__ . '/../..' . '/src/Infrastructure/Repositories/ERTProviderRepository.php',
         'ERTAppointment\\Plugin' => __DIR__ . '/../..' . '/src/Plugin.php',
-        'ERTAppointment\\Provider\\ProviderMenu' => __DIR__ . '/../..' . '/src/Provider/ProviderMenu.php',
         'ERTAppointment\\Settings\\ResolvedConfig' => __DIR__ . '/../..' . '/src/Settings/ResolvedConfig.php',
         'ERTAppointment\\Settings\\SettingsManager' => __DIR__ . '/../..' . '/src/Settings/SettingsManager.php',
     );
