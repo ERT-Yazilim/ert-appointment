@@ -209,7 +209,7 @@ In the block editor, add the **ERT Appointment Booking** block to a page. Its se
 
 ## Booking
 
-1. The customer chooses a date in the calendar. Days without free time are not selectable.
+1. The customer chooses a date in the calendar. Closed days are not selectable. Open days on which every time is already booked are marked **Fully booked**; choosing one shows a note asking for another day (with Pro, a waitlist form).
 2. The customer picks an available time.
 3. The customer fills in the form and clicks the booking button.
 4. A confirmation screen appears, showing the **Post Booking Instructions**, and an email is sent.
@@ -262,6 +262,7 @@ The optional Pro add-on extends the free plugin with:
 - booking flows with department or staff selection, and preselected or locked choices per page;
 - online payments (PayTR, iyzico, Stripe, PayPal) and a payments screen;
 - Google Calendar sync, Zoom meetings, SMS (Twilio, NetGSM) and WhatsApp notifications;
+- a waitlist on fully booked days;
 - reports.
 
 Pro is installed next to the free plugin and needs it to be active. Nothing in the free plugin is locked or time-limited.

@@ -220,17 +220,21 @@ final class Appointment {
 	}
 
 	/**
-	 * Returns the display date string using WP timezone.
+	 * Returns the display date string (localised month/day names).
+	 *
+	 * Appointment times are stored as site-local wall-clock values, so they are
+	 * formatted in the object's own timezone; converting them to the site
+	 * timezone again shifted every email by the site's UTC offset.
 	 */
 	public function formattedDate( string $format = 'Y-m-d' ): string {
-		return wp_date( $format, $this->startDatetime->getTimestamp() );
+		return wp_date( $format, $this->startDatetime->getTimestamp(), $this->startDatetime->getTimezone() );
 	}
 
 	/**
-	 * Returns the display time string using WP timezone.
+	 * Returns the display time string (see formattedDate()).
 	 */
 	public function formattedTime( string $format = 'H:i' ): string {
-		return wp_date( $format, $this->startDatetime->getTimestamp() );
+		return wp_date( $format, $this->startDatetime->getTimestamp(), $this->startDatetime->getTimezone() );
 	}
 
 	// -------------------------------------------------------------------------

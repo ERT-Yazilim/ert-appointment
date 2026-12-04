@@ -209,7 +209,7 @@ Blok düzenleyicide sayfaya **ERT Randevu Formu** bloğunu ekleyin. Kenar çubu�
 
 ## Randevu alma
 
-1. Müşteri takvimden bir gün seçer. Boş saati olmayan günler seçilemez.
+1. Müşteri takvimden bir gün seçer. Kapalı günler seçilemez. Açık olup tüm saatleri dolmuş günler **Dolu** olarak işaretlenir; böyle bir gün seçildiğinde başka bir gün seçmesini isteyen bir not görünür (Pro ile bekleme listesi formu).
 2. Uygun bir saat seçer.
 3. Formu doldurup randevu butonuna tıklar.
 4. **Randevu Sonrası Talimatlar**'ı içeren bir onay ekranı görür ve e-posta gönderilir.
@@ -262,6 +262,7 @@ Zamanlanmış görevler ve personel rolü eklenti silindiğinde her durumda kald
 - bölüm veya personel seçimli randevu akışları, sayfa bazında ön seçili veya kilitli seçimler;
 - çevrim içi ödeme (PayTR, iyzico, Stripe, PayPal) ve ödemeler ekranı;
 - Google Takvim eşitleme, Zoom toplantıları, SMS (Twilio, NetGSM) ve WhatsApp bildirimleri;
+- dolu günlerde bekleme listesi;
 - raporlar.
 
 Pro, ücretsiz eklentinin yanına kurulur ve onun etkin olmasını gerektirir. Ücretsiz eklentideki hiçbir özellik kilitli veya süreli değildir.

@@ -49,15 +49,15 @@ msgstr "يتطلب ERT Appointment إصدار PHP 8.1 أو أحدث."
 msgid "ERT Appointment requires WordPress 6.2 or higher."
 msgstr "يتطلب ERT Appointment إصدار WordPress 6.2 أو أحدث."
 
-#: ert-appointment.php:118 ert-appointment.php:132 src/Core/Assets.php:505
+#: ert-appointment.php:118 ert-appointment.php:132 src/Core/Assets.php:513
 msgid "Buy PRO"
 msgstr "شراء PRO"
 
-#: src/Admin/AdminMenu.php:31 src/Core/Assets.php:373
+#: src/Admin/AdminMenu.php:31 src/Core/Assets.php:381
 msgid "Appointments"
 msgstr "المواعيد"
 
-#: src/Admin/AdminMenu.php:32 src/Core/Assets.php:374
+#: src/Admin/AdminMenu.php:32 src/Core/Assets.php:382
 msgid "Departments"
 msgstr "الأقسام"
 
@@ -65,27 +65,27 @@ msgstr "الأقسام"
 msgid "Providers"
 msgstr "الموظفون"
 
-#: src/Admin/AdminMenu.php:34 src/Core/Assets.php:376
+#: src/Admin/AdminMenu.php:34 src/Core/Assets.php:384
 msgid "Forms"
 msgstr "النماذج"
 
-#: src/Admin/AdminMenu.php:35 src/Core/Assets.php:377
+#: src/Admin/AdminMenu.php:35 src/Core/Assets.php:385
 msgid "Working Hours"
 msgstr "ساعات العمل"
 
-#: src/Admin/AdminMenu.php:36 src/Core/Assets.php:378
+#: src/Admin/AdminMenu.php:36 src/Core/Assets.php:386
 msgid "Notifications"
 msgstr "الإشعارات"
 
-#: src/Admin/AdminMenu.php:37 src/Core/Assets.php:379
+#: src/Admin/AdminMenu.php:37 src/Core/Assets.php:387
 msgid "Reports"
 msgstr "التقارير"
 
-#: src/Admin/AdminMenu.php:38 src/Core/Assets.php:649
+#: src/Admin/AdminMenu.php:38 src/Core/Assets.php:657
 msgid "Payments"
 msgstr "المدفوعات"
 
-#: src/Admin/AdminMenu.php:39 src/Core/Assets.php:380
+#: src/Admin/AdminMenu.php:39 src/Core/Assets.php:388
 msgid "Settings"
 msgstr "الإعدادات"
 
@@ -97,7 +97,7 @@ msgstr "حجز مواعيد ERT"
 msgid "ERT Appointments"
 msgstr "مواعيد ERT"
 
-#: src/Admin/AdminMenu.php:105 src/Core/Assets.php:309 src/Core/Assets.php:399
+#: src/Admin/AdminMenu.php:105 src/Core/Assets.php:315 src/Core/Assets.php:407
 msgid "Loading…"
 msgstr "جارٍ التحميل…"
 
@@ -166,8 +166,8 @@ msgstr "ملاحظة: يرجى الحضور قبل موعدك بـ %d دقيقة
 
 #: src/Api/Controllers/AvailabilityApiController.php:54
 #: src/Api/Controllers/AvailabilityApiController.php:83
-#: src/Api/Controllers/AvailabilityApiController.php:124
-#: src/Api/Controllers/AvailabilityApiController.php:156
+#: src/Api/Controllers/AvailabilityApiController.php:126
+#: src/Api/Controllers/AvailabilityApiController.php:158
 msgid "Invalid date format. Use YYYY-MM-DD."
 msgstr "تنسيق التاريخ غير صالح. استخدم YYYY-MM-DD."
 
@@ -227,161 +227,169 @@ msgstr "يجب أن تكون الإعدادات كائنًا."
 msgid "Invalid payload."
 msgstr "بيانات غير صالحة."
 
-#: src/Core/Assets.php:297 src/Core/Assets.php:397
+#: src/Core/Assets.php:303 src/Core/Assets.php:405
 msgid "Select Department/Service"
 msgstr "اختر القسم/الخدمة"
 
-#: src/Core/Assets.php:298 src/Core/Assets.php:398
+#: src/Core/Assets.php:304 src/Core/Assets.php:406
 msgid "Select Person"
 msgstr "اختر الشخص"
 
-#: src/Core/Assets.php:299
+#: src/Core/Assets.php:305
 msgid "Choose a Date"
 msgstr "اختر تاريخاً"
 
-#: src/Core/Assets.php:300
+#: src/Core/Assets.php:306
 msgid "Choose a Time"
 msgstr "اختر وقتاً"
 
-#: src/Core/Assets.php:301
+#: src/Core/Assets.php:307
 msgid "Your Details"
 msgstr "بياناتك"
 
-#: src/Core/Assets.php:302 src/Core/Assets.php:394
+#: src/Core/Assets.php:308 src/Core/Assets.php:402
 msgid "Book Now"
 msgstr "احجز الآن"
 
-#: src/Core/Assets.php:303
+#: src/Core/Assets.php:309
 msgid "Submit"
 msgstr "إرسال"
 
-#: src/Core/Assets.php:304 src/Core/Assets.php:396
+#: src/Core/Assets.php:310 src/Core/Assets.php:404
 msgid "Select"
 msgstr "اختيار"
 
-#: src/Core/Assets.php:305 src/Core/Assets.php:391
+#: src/Core/Assets.php:311 src/Core/Assets.php:399
 msgid "Back"
 msgstr "رجوع"
 
-#: src/Core/Assets.php:306 src/Core/Assets.php:392
+#: src/Core/Assets.php:312 src/Core/Assets.php:400
 msgid "Next"
 msgstr "التالي"
 
-#: src/Core/Assets.php:307 src/Core/Assets.php:385
+#: src/Core/Assets.php:313 src/Core/Assets.php:393
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: src/Core/Assets.php:308 src/Core/Assets.php:388
+#: src/Core/Assets.php:314 src/Core/Assets.php:396
 msgid "Confirm"
 msgstr "تأكيد"
 
-#: src/Core/Assets.php:312
+#: src/Core/Assets.php:318
 msgid "Your appointment has been booked!"
 msgstr "تم حجز موعدك!"
 
-#: src/Core/Assets.php:313
+#: src/Core/Assets.php:319
 msgid "A confirmation email has been sent to you."
 msgstr "تم إرسال بريد إلكتروني للتأكيد."
 
-#: src/Core/Assets.php:314
+#: src/Core/Assets.php:320
 msgid "Book Another Appointment"
 msgstr "احجز موعداً آخر"
 
-#: src/Core/Assets.php:315
+#: src/Core/Assets.php:321
 msgid "Book Again"
 msgstr "احجز مرة أخرى"
 
-#: src/Core/Assets.php:318
+#: src/Core/Assets.php:324
 msgid "Go to Payment"
 msgstr "الانتقال إلى الدفع"
 
-#: src/Core/Assets.php:319
+#: src/Core/Assets.php:325
 msgid "Complete Payment"
 msgstr "إتمام الدفع"
 
-#: src/Core/Assets.php:320
+#: src/Core/Assets.php:326
 msgid "Redirecting to payment…"
 msgstr "جارٍ التحويل إلى الدفع…"
 
-#: src/Core/Assets.php:323
+#: src/Core/Assets.php:329
 msgid "No available slots on this day."
 msgstr "لا توجد مواعيد متاحة في هذا اليوم."
 
-#: src/Core/Assets.php:326
+#: src/Core/Assets.php:330
+msgid "Fully booked"
+msgstr "محجوز بالكامل"
+
+#: src/Core/Assets.php:331
+msgid "All times on this day are booked. Please choose another day."
+msgstr "جميع الأوقات في هذا اليوم محجوزة. يرجى اختيار يوم آخر."
+
+#: src/Core/Assets.php:334
 msgid "Something went wrong. Please try again."
 msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
 
-#: src/Core/Assets.php:327
+#: src/Core/Assets.php:335
 msgid "This slot is no longer available. Please choose another."
 msgstr "هذا الموعد لم يعد متاحاً. يرجى اختيار آخر."
 
-#: src/Core/Assets.php:328
+#: src/Core/Assets.php:336
 msgid "This field is required."
 msgstr "هذا الحقل مطلوب."
 
-#: src/Core/Assets.php:329
+#: src/Core/Assets.php:337
 msgid "Please enter a valid email address."
 msgstr "يرجى إدخال بريد إلكتروني صحيح."
 
-#: src/Core/Assets.php:330 src/Core/Installer.php:810
+#: src/Core/Assets.php:338 src/Core/Installer.php:810
 msgid "Full Name"
 msgstr "الاسم الكامل"
 
-#: src/Core/Assets.php:331 src/Core/Installer.php:817
+#: src/Core/Assets.php:339 src/Core/Installer.php:817
 msgid "Email Address"
 msgstr "عنوان البريد الإلكتروني"
 
-#: src/Core/Assets.php:332 src/Core/Installer.php:824
+#: src/Core/Assets.php:340 src/Core/Installer.php:824
 msgid "Phone Number"
 msgstr "رقم الهاتف"
 
-#: src/Core/Assets.php:335
+#: src/Core/Assets.php:343
 msgid "My Appointments"
 msgstr "مواعيدي"
 
-#: src/Core/Assets.php:336
+#: src/Core/Assets.php:344
 msgid "Upcoming"
 msgstr "القادمة"
 
-#: src/Core/Assets.php:337
+#: src/Core/Assets.php:345
 msgid "Past"
 msgstr "الماضية"
 
-#: src/Core/Assets.php:338
+#: src/Core/Assets.php:346
 msgid "You have no appointments."
 msgstr "لا توجد لديك مواعيد."
 
-#: src/Core/Assets.php:339
+#: src/Core/Assets.php:347
 msgid "Reschedule"
 msgstr "إعادة الجدولة"
 
-#: src/Core/Assets.php:340
+#: src/Core/Assets.php:348
 msgid "Reschedule Appointment"
 msgstr "إعادة جدولة الموعد"
 
-#: src/Core/Assets.php:341 src/Core/Assets.php:521
+#: src/Core/Assets.php:349 src/Core/Assets.php:529
 msgid "Cancel Appointment"
 msgstr "إلغاء الموعد"
 
-#: src/Core/Assets.php:342 src/Core/Assets.php:522
+#: src/Core/Assets.php:350 src/Core/Assets.php:530
 msgid "Reason for cancellation…"
 msgstr "سبب الإلغاء…"
 
-#: src/Core/Assets.php:343
+#: src/Core/Assets.php:351
 msgid "New Date & Time"
 msgstr "تاريخ ووقت جديد"
 
-#: src/Core/Assets.php:344
+#: src/Core/Assets.php:352
 msgid "Note"
 msgstr ""
 "نظام حجز مواعيد قوي وقابل للتوسيع لووردبريس. إدارة ساعات العمل، النماذج "
 "المخصصة وإشعارات البريد الإلكتروني."
 
-#: src/Core/Assets.php:345
+#: src/Core/Assets.php:353
 msgid "Your Appointment"
 msgstr "موعدك"
 
-#: src/Core/Assets.php:346
+#: src/Core/Assets.php:354
 msgid ""
 "This link is invalid or has expired. Please use the link in your latest "
 "appointment email."
@@ -389,283 +397,283 @@ msgstr ""
 "هذا الرابط غير صالح أو منتهي الصلاحية. يرجى استخدام الرابط في أحدث رسالة "
 "بريد إلكتروني لموعدك."
 
-#: src/Core/Assets.php:347
+#: src/Core/Assets.php:355
 msgid "Your appointment has been cancelled."
 msgstr "تم إلغاء موعدك."
 
-#: src/Core/Assets.php:348
+#: src/Core/Assets.php:356
 msgid "Your appointment has been rescheduled."
 msgstr "تمت إعادة جدولة موعدك."
 
-#: src/Core/Assets.php:349
+#: src/Core/Assets.php:357
 msgid "This appointment can no longer be changed online. Please contact us."
 msgstr "لم يعد بالإمكان تغيير هذا الموعد عبر الإنترنت. يرجى التواصل معنا."
 
-#: src/Core/Assets.php:350
+#: src/Core/Assets.php:358
 msgid "Choose a new date"
 msgstr "اختر تاريخًا جديدًا"
 
-#: src/Core/Assets.php:351
+#: src/Core/Assets.php:359
 msgid "Choose a new time"
 msgstr "اختر وقتًا جديدًا"
 
-#: src/Core/Assets.php:352
+#: src/Core/Assets.php:360
 msgid "Log in to see all your appointments."
 msgstr "سجّل الدخول لعرض جميع مواعيدك."
 
-#: src/Core/Assets.php:355 src/Core/Assets.php:412
+#: src/Core/Assets.php:363 src/Core/Assets.php:420
 msgid "Date"
 msgstr "التاريخ"
 
-#: src/Core/Assets.php:356 src/Core/Assets.php:413
+#: src/Core/Assets.php:364 src/Core/Assets.php:421
 msgid "Time"
 msgstr "الوقت"
 
-#: src/Core/Assets.php:357 src/Core/Assets.php:410
+#: src/Core/Assets.php:365 src/Core/Assets.php:418
 msgid "Status"
 msgstr "الحالة"
 
-#: src/Core/Assets.php:372
+#: src/Core/Assets.php:380
 msgid "Dashboard"
 msgstr "لوحة التحكم"
 
-#: src/Core/Assets.php:375
+#: src/Core/Assets.php:383
 msgid "Staff"
 msgstr "الموظفون"
 
-#: src/Core/Assets.php:381
+#: src/Core/Assets.php:389
 msgid "PRO"
 msgstr "PRO"
 
-#: src/Core/Assets.php:384
+#: src/Core/Assets.php:392
 msgid "Save"
 msgstr "حفظ"
 
-#: src/Core/Assets.php:386
+#: src/Core/Assets.php:394
 msgid "Edit"
 msgstr "تحرير"
 
-#: src/Core/Assets.php:387
+#: src/Core/Assets.php:395
 msgid "Delete"
 msgstr "حذف"
 
-#: src/Core/Assets.php:389
+#: src/Core/Assets.php:397
 msgid "Undo Confirm"
 msgstr "التراجع عن التأكيد"
 
-#: src/Core/Assets.php:390
+#: src/Core/Assets.php:398
 msgid "Close"
 msgstr "إغلاق"
 
-#: src/Core/Assets.php:393
+#: src/Core/Assets.php:401
 msgid "Prev"
 msgstr "السابق"
 
-#: src/Core/Assets.php:395
+#: src/Core/Assets.php:403
 msgid "Apply"
 msgstr "تطبيق"
 
-#: src/Core/Assets.php:400
+#: src/Core/Assets.php:408
 msgid "Saved."
 msgstr "تم الحفظ."
 
-#: src/Core/Assets.php:401
+#: src/Core/Assets.php:409
 msgid "An error occurred."
 msgstr "حدث خطأ."
 
-#: src/Core/Assets.php:402
+#: src/Core/Assets.php:410
 msgid "Are you sure you want to delete this item?"
 msgstr "هل أنت متأكد من أنك تريد حذف هذا العنصر؟"
 
-#: src/Core/Assets.php:403
+#: src/Core/Assets.php:411
 msgid "Are you sure you want to cancel this appointment?"
 msgstr "هل أنت متأكد من أنك تريد إلغاء هذا الموعد؟"
 
-#: src/Core/Assets.php:406
+#: src/Core/Assets.php:414
 msgid "Name"
 msgstr "الاسم"
 
-#: src/Core/Assets.php:407 src/Core/Assets.php:606
+#: src/Core/Assets.php:415 src/Core/Assets.php:614
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
-#: src/Core/Assets.php:408
+#: src/Core/Assets.php:416
 msgid "Phone"
 msgstr "الهاتف"
 
-#: src/Core/Assets.php:409
+#: src/Core/Assets.php:417
 msgid "Description"
 msgstr "الوصف"
 
-#: src/Core/Assets.php:411
+#: src/Core/Assets.php:419
 msgid "Actions"
 msgstr "الإجراءات"
 
-#: src/Core/Assets.php:414
+#: src/Core/Assets.php:422
 msgid "Date & Time"
 msgstr "التاريخ والوقت"
 
-#: src/Core/Assets.php:415
+#: src/Core/Assets.php:423
 msgid "Day"
 msgstr "اليوم"
 
-#: src/Core/Assets.php:416 src/Core/Installer.php:831
+#: src/Core/Assets.php:424 src/Core/Installer.php:831
 msgid "Notes"
 msgstr "ملاحظات"
 
-#: src/Core/Assets.php:417
+#: src/Core/Assets.php:425
 msgid "Type"
 msgstr "النوع"
 
-#: src/Core/Assets.php:418
+#: src/Core/Assets.php:426
 msgid "Duration"
 msgstr "المدة"
 
 #. translators: %d: number of minutes, e.g. "30 min".
-#: src/Core/Assets.php:420
+#: src/Core/Assets.php:428
 #, php-format
 msgid "%d min"
 msgstr "%d دقيقة"
 
-#: src/Core/Assets.php:421
+#: src/Core/Assets.php:429
 msgid "Page"
 msgstr "الصفحة"
 
-#: src/Core/Assets.php:422
+#: src/Core/Assets.php:430
 msgid "Copy"
 msgstr "نسخ"
 
-#: src/Core/Assets.php:423
+#: src/Core/Assets.php:431
 msgid "No records"
 msgstr "لا توجد سجلات"
 
-#: src/Core/Assets.php:424
+#: src/Core/Assets.php:432
 msgid "By appointment date"
 msgstr "حسب تاريخ الموعد"
 
-#: src/Core/Assets.php:425
+#: src/Core/Assets.php:433
 msgid "By booking date"
 msgstr "حسب تاريخ الحجز"
 
-#: src/Core/Assets.php:428
+#: src/Core/Assets.php:436
 msgid "General"
 msgstr "عام"
 
-#: src/Core/Assets.php:429
+#: src/Core/Assets.php:437
 msgid "Payment"
 msgstr "الدفع"
 
-#: src/Core/Assets.php:430
+#: src/Core/Assets.php:438
 msgid "Integrations"
 msgstr "التكاملات"
 
-#: src/Core/Assets.php:431
+#: src/Core/Assets.php:439
 msgid "Appointment Duration (minutes)"
 msgstr "مدة الموعد (دقائق)"
 
-#: src/Core/Assets.php:432 src/Core/Assets.php:434
+#: src/Core/Assets.php:440 src/Core/Assets.php:442
 msgid "Early Arrival Time (minutes)"
 msgstr "وقت الوصول المبكر (دقائق)"
 
-#: src/Core/Assets.php:433
+#: src/Core/Assets.php:441
 msgid "Gap Between Appointments (minutes)"
 msgstr "الفجوة بين المواعيد (دقائق)"
 
-#: src/Core/Assets.php:435
+#: src/Core/Assets.php:443
 msgid "Booking Cutoff (hours)"
 msgstr "Booking Cutoff (hours)"
 
-#: src/Core/Assets.php:436
+#: src/Core/Assets.php:444
 msgid "How many hours before the appointment the booking window closes."
 msgstr "How many hours before the appointment the booking window closes."
 
-#: src/Core/Assets.php:437
+#: src/Core/Assets.php:445
 msgid "Maximum Advance (days)"
 msgstr "الحد الأقصى للحجز المسبق (أيام)"
 
-#: src/Core/Assets.php:438
+#: src/Core/Assets.php:446
 msgid "Auto-confirm bookings"
 msgstr "تأكيد الحجوزات تلقائياً"
 
-#: src/Core/Assets.php:439
+#: src/Core/Assets.php:447
 msgid "Currency"
 msgstr "العملة"
 
-#: src/Core/Assets.php:440
+#: src/Core/Assets.php:448
 msgid "TRY — Turkish Lira"
 msgstr "TRY — ليرة تركية"
 
-#: src/Core/Assets.php:441
+#: src/Core/Assets.php:449
 msgid "USD — US Dollar"
 msgstr "USD — دولار أمريكي"
 
-#: src/Core/Assets.php:442
+#: src/Core/Assets.php:450
 msgid "EUR — Euro"
 msgstr "EUR — يورو"
 
-#: src/Core/Assets.php:443
+#: src/Core/Assets.php:451
 msgid "GBP — Pound"
 msgstr "GBP — جنيه إسترليني"
 
-#: src/Core/Assets.php:444
+#: src/Core/Assets.php:452
 msgid "Booking Start Date"
 msgstr "تاريخ بدء الحجز"
 
-#: src/Core/Assets.php:445
+#: src/Core/Assets.php:453
 msgid "Booking End Date"
 msgstr "تاريخ انتهاء الحجز"
 
-#: src/Core/Assets.php:446
+#: src/Core/Assets.php:454
 msgid "Date Input Format"
 msgstr "تنسيق إدخال التاريخ"
 
-#: src/Core/Assets.php:447
+#: src/Core/Assets.php:455
 msgid "Auto (follow site language)"
 msgstr "تلقائي (حسب لغة الموقع)"
 
-#: src/Core/Assets.php:448
+#: src/Core/Assets.php:456
 msgid "Day / Month / Year"
 msgstr "يوم / شهر / سنة"
 
-#: src/Core/Assets.php:449
+#: src/Core/Assets.php:457
 msgid "Month / Day / Year"
 msgstr "شهر / يوم / سنة"
 
-#: src/Core/Assets.php:450
+#: src/Core/Assets.php:458
 msgid "Year / Month / Day"
 msgstr "سنة / شهر / يوم"
 
-#: src/Core/Assets.php:451
+#: src/Core/Assets.php:459
 msgid ""
 "Controls how date pickers are shown in admin and booking search filters."
 msgstr ""
 "يحدد طريقة عرض منتقيات التاريخ في لوحة الإدارة وفي فلاتر البحث عن الحجوزات."
 
-#: src/Core/Assets.php:452
+#: src/Core/Assets.php:460
 msgid "Arrival Reminder"
 msgstr "تذكير بالوصول"
 
-#: src/Core/Assets.php:453
+#: src/Core/Assets.php:461
 msgid "Delete all data when the plugin is deleted"
 msgstr "حذف جميع البيانات عند حذف الإضافة"
 
-#: src/Core/Assets.php:454
+#: src/Core/Assets.php:462
 msgid "Customer cancellation & rescheduling"
 msgstr "الإلغاء وإعادة الجدولة من قبل العميل"
 
-#: src/Core/Assets.php:455
+#: src/Core/Assets.php:463
 msgid "Customers can cancel online"
 msgstr "يمكن للعملاء الإلغاء عبر الإنترنت"
 
-#: src/Core/Assets.php:456
+#: src/Core/Assets.php:464
 msgid "Customers can reschedule online"
 msgstr "يمكن للعملاء إعادة الجدولة عبر الإنترنت"
 
-#: src/Core/Assets.php:457
+#: src/Core/Assets.php:465
 msgid "Change deadline (hours before)"
 msgstr "مهلة التغيير (ساعات قبل الموعد)"
 
-#: src/Core/Assets.php:458
+#: src/Core/Assets.php:466
 msgid ""
 "Customers cannot cancel or reschedule within this many hours of the "
 "appointment. 0 = until it starts. Staff and administrators are not limited."
@@ -673,19 +681,19 @@ msgstr ""
 "لا يمكن للعملاء الإلغاء أو إعادة الجدولة خلال هذا العدد من الساعات قبل "
 "الموعد. 0 = حتى بدء الموعد. لا يخضع الموظفون والمسؤولون لهذا الحد."
 
-#: src/Core/Assets.php:459
+#: src/Core/Assets.php:467
 msgid "Email sender"
 msgstr "مرسل البريد الإلكتروني"
 
-#: src/Core/Assets.php:460
+#: src/Core/Assets.php:468
 msgid "Sender name"
 msgstr "اسم المرسل"
 
-#: src/Core/Assets.php:461
+#: src/Core/Assets.php:469
 msgid "Sender email"
 msgstr "البريد الإلكتروني للمرسل"
 
-#: src/Core/Assets.php:462
+#: src/Core/Assets.php:470
 msgid ""
 "Leave empty to use the site name and administration email. Use an address on "
 "your own domain so emails are not marked as spam; an SMTP plugin may "
@@ -694,17 +702,17 @@ msgstr ""
 "اتركه فارغًا لاستخدام اسم الموقع وبريد الإدارة. استخدم عنوانًا على نطاقك الخاص "
 "حتى لا تُصنَّف الرسائل كرسائل مزعجة؛ قد تستبدل إضافة SMTP المرسل."
 
-#: src/Core/Assets.php:463
+#: src/Core/Assets.php:471
 msgid "Admin notification email"
 msgstr "بريد إشعارات المسؤول"
 
-#: src/Core/Assets.php:464
+#: src/Core/Assets.php:472
 msgid ""
 "Where administrator notifications are sent. Empty = the site administration "
 "email."
 msgstr "العنوان الذي تُرسل إليه إشعارات المسؤول. فارغ = بريد إدارة الموقع."
 
-#: src/Core/Assets.php:465
+#: src/Core/Assets.php:473
 msgid ""
 "When enabled, deleting the plugin from the Plugins screen permanently "
 "removes its appointments, forms, settings and tables. Deactivating never "
@@ -713,51 +721,51 @@ msgstr ""
 "عند التفعيل، يؤدي حذف الإضافة من شاشة الإضافات إلى إزالة المواعيد والنماذج "
 "والإعدادات والجداول نهائيًا. إلغاء التفعيل لا يحذف أي بيانات."
 
-#: src/Core/Assets.php:466
+#: src/Core/Assets.php:474
 msgid "Appointment Location"
 msgstr "موقع الموعد"
 
-#: src/Core/Assets.php:467
+#: src/Core/Assets.php:475
 msgid "Booking Form Intro"
 msgstr "مقدمة نموذج الحجز"
 
-#: src/Core/Assets.php:468
+#: src/Core/Assets.php:476
 msgid "Booking Form Intro Box Color"
 msgstr "لون صندوق مقدمة النموذج"
 
-#: src/Core/Assets.php:469
+#: src/Core/Assets.php:477
 msgid "Post Booking Instructions"
 msgstr "تعليمات ما بعد الحجز"
 
-#: src/Core/Assets.php:470
+#: src/Core/Assets.php:478
 msgid "Post Booking Instructions Box Color"
 msgstr "لون صندوق تعليمات ما بعد الحجز"
 
-#: src/Core/Assets.php:471
+#: src/Core/Assets.php:479
 msgid "Allow General Booking"
 msgstr "السماح بالحجز العام"
 
-#: src/Core/Assets.php:472
+#: src/Core/Assets.php:480
 msgid "Booking Mode"
 msgstr "Booking Mode"
 
-#: src/Core/Assets.php:473 assets/js/blocks/booking-block.js:60
+#: src/Core/Assets.php:481 assets/js/blocks/booking-block.js:60
 msgid "General booking (no department, no provider)"
 msgstr "General booking (no department, no provider)"
 
-#: src/Core/Assets.php:474 assets/js/blocks/booking-block.js:61
+#: src/Core/Assets.php:482 assets/js/blocks/booking-block.js:61
 msgid "Department-based (without provider selection)"
 msgstr "Department-based (without provider selection)"
 
-#: src/Core/Assets.php:475 assets/js/blocks/booking-block.js:62
+#: src/Core/Assets.php:483 assets/js/blocks/booking-block.js:62
 msgid "Department-based (with provider selection)"
 msgstr "Department-based (with provider selection)"
 
-#: src/Core/Assets.php:476 assets/js/blocks/booking-block.js:63
+#: src/Core/Assets.php:484 assets/js/blocks/booking-block.js:63
 msgid "Provider-based (without department step)"
 msgstr "Provider-based (without department step)"
 
-#: src/Core/Assets.php:478
+#: src/Core/Assets.php:486
 msgid ""
 "Customer selects a provider then picks a date and time. No department step. "
 "Best for solo practitioners."
@@ -765,7 +773,7 @@ msgstr ""
 "يختار العميل الموظف ثم التاريخ والوقت. بدون خطوة القسم. الأفضل للممارسين "
 "المستقلين."
 
-#: src/Core/Assets.php:479
+#: src/Core/Assets.php:487
 msgid ""
 "Customer goes straight to date/time selection. No department or provider "
 "step. Best for single-resource businesses."
@@ -773,23 +781,23 @@ msgstr ""
 "يختار العميل التاريخ/الوقت مباشرة. بدون خطوة القسم أو الموظف. الأفضل للأعمال "
 "ذات المورد الواحد."
 
-#: src/Core/Assets.php:480
+#: src/Core/Assets.php:488
 msgid ""
 "Customer selects a department/service only. The system finds available slots "
 "across all providers in that department. Pro required."
 msgstr "يختار العميل القسم/الخدمة فقط. يجد النظام المواعيد المتاحة. يتطلب Pro."
 
-#: src/Core/Assets.php:481
+#: src/Core/Assets.php:489
 msgid ""
 "Customer selects a department first then a provider. Full selection flow. "
 "Pro required."
 msgstr "يختار العميل القسم ثم الموظف. تدفق اختيار كامل. يتطلب Pro."
 
-#: src/Core/Assets.php:484
+#: src/Core/Assets.php:492
 msgid "Enable Search Widget"
 msgstr "تفعيل أداة البحث"
 
-#: src/Core/Assets.php:485
+#: src/Core/Assets.php:493
 msgid ""
 "Show a search panel above the booking form so customers can filter by date, "
 "department or provider before picking a slot."
@@ -797,546 +805,546 @@ msgstr ""
 "يعرض لوحة بحث فوق نموذج الحجز حتى يتمكن العملاء من التصفية حسب التاريخ أو "
 "القسم أو الموظف."
 
-#: src/Core/Assets.php:486
+#: src/Core/Assets.php:494
 msgid "Find an Appointment"
 msgstr "البحث عن موعد"
 
-#: src/Core/Assets.php:487
+#: src/Core/Assets.php:495
 msgid "Filter"
 msgstr "تصفية"
 
-#: src/Core/Assets.php:488
+#: src/Core/Assets.php:496
 msgid "Available Slots"
 msgstr "المواعيد المتاحة"
 
-#: src/Core/Assets.php:489
+#: src/Core/Assets.php:497
 msgid "No available slots found for the selected filters."
 msgstr "لا توجد مواعيد متاحة للفلاتر المحددة."
 
-#: src/Core/Assets.php:490
+#: src/Core/Assets.php:498
 msgid "Select a date to see available times."
 msgstr "اختر تاريخاً لرؤية الأوقات المتاحة."
 
-#: src/Core/Assets.php:491
+#: src/Core/Assets.php:499
 msgid "Any department"
 msgstr "أي قسم"
 
-#: src/Core/Assets.php:492
+#: src/Core/Assets.php:500
 msgid "Any provider"
 msgstr "أي موظف"
 
-#: src/Core/Assets.php:493
+#: src/Core/Assets.php:501
 msgid "Settings saved."
 msgstr "تم حفظ الإعدادات."
 
-#: src/Core/Assets.php:494
+#: src/Core/Assets.php:502
 msgid "Message"
 msgstr "الرسالة"
 
-#: src/Core/Assets.php:495 src/Core/Assets.php:573
+#: src/Core/Assets.php:503 src/Core/Assets.php:581
 #: assets/js/blocks/booking-block.js:17
 msgid "Global"
 msgstr "عام"
 
-#: src/Core/Assets.php:496
+#: src/Core/Assets.php:504
 msgid "Installation Checklist"
 msgstr "قائمة التثبيت"
 
-#: src/Core/Assets.php:497
+#: src/Core/Assets.php:505
 msgid "Ready"
 msgstr "جاهز"
 
-#: src/Core/Assets.php:498 src/Core/Assets.php:499
+#: src/Core/Assets.php:506 src/Core/Assets.php:507
 msgid "Missing"
 msgstr "مفقود"
 
-#: src/Core/Assets.php:500
+#: src/Core/Assets.php:508
 msgid "Installation check passed: tables, roles and capabilities are ready."
 msgstr "اجتاز فحص التثبيت: الجداول والأدوار والصلاحيات جاهزة."
 
-#: src/Core/Assets.php:501
+#: src/Core/Assets.php:509
 msgid ""
 "Installation issues detected: some tables/roles/capabilities are missing."
 msgstr "تم اكتشاف مشاكل في التثبيت: بعض الجداول/الأدوار/الصلاحيات مفقودة."
 
-#: src/Core/Assets.php:502
+#: src/Core/Assets.php:510
 msgid "Recheck"
 msgstr "إعادة الفحص"
 
-#: src/Core/Assets.php:503
+#: src/Core/Assets.php:511
 msgid "Repair Now"
 msgstr "إصلاح الآن"
 
-#: src/Core/Assets.php:504
+#: src/Core/Assets.php:512
 msgid "Please select a scope item first."
 msgstr "يرجى اختيار قسم عندما يكون النوع وحدة."
 
-#: src/Core/Assets.php:508 src/Domain/Appointment/AppointmentStatus.php:30
+#: src/Core/Assets.php:516 src/Domain/Appointment/AppointmentStatus.php:30
 #: src/Domain/Appointment/PaymentStatus.php:24
 msgid "Pending"
 msgstr "قيد الانتظار"
 
-#: src/Core/Assets.php:509 src/Domain/Appointment/AppointmentStatus.php:31
+#: src/Core/Assets.php:517 src/Domain/Appointment/AppointmentStatus.php:31
 msgid "Confirmed"
 msgstr "مؤكد"
 
-#: src/Core/Assets.php:510 src/Domain/Appointment/AppointmentStatus.php:32
+#: src/Core/Assets.php:518 src/Domain/Appointment/AppointmentStatus.php:32
 msgid "Cancelled"
 msgstr "ملغى"
 
-#: src/Core/Assets.php:511 src/Domain/Appointment/AppointmentStatus.php:33
+#: src/Core/Assets.php:519 src/Domain/Appointment/AppointmentStatus.php:33
 msgid "Completed"
 msgstr "مكتمل"
 
-#: src/Core/Assets.php:512 src/Domain/Appointment/AppointmentStatus.php:35
+#: src/Core/Assets.php:520 src/Domain/Appointment/AppointmentStatus.php:35
 msgid "Rescheduled"
 msgstr "أعيدت جدولته"
 
-#: src/Core/Assets.php:513 src/Domain/Appointment/AppointmentStatus.php:34
+#: src/Core/Assets.php:521 src/Domain/Appointment/AppointmentStatus.php:34
 msgid "No Show"
 msgstr "لم يحضر"
 
-#: src/Core/Assets.php:514 src/Domain/Appointment/PaymentStatus.php:25
+#: src/Core/Assets.php:522 src/Domain/Appointment/PaymentStatus.php:25
 msgid "Paid"
 msgstr "مدفوع"
 
-#: src/Core/Assets.php:515
+#: src/Core/Assets.php:523
 msgid "Appointment"
 msgstr "موعد"
 
-#: src/Core/Assets.php:516
+#: src/Core/Assets.php:524
 msgid "New Appointment"
 msgstr "موعد جديد"
 
-#: src/Core/Assets.php:517
+#: src/Core/Assets.php:525
 msgid "No appointments found."
 msgstr "لم يتم العثور على مواعيد."
 
-#: src/Core/Assets.php:518
+#: src/Core/Assets.php:526
 msgid "All Statuses"
 msgstr "جميع الحالات"
 
-#: src/Core/Assets.php:519
+#: src/Core/Assets.php:527
 msgid "All Departments"
 msgstr "جميع الأقسام"
 
-#: src/Core/Assets.php:520
+#: src/Core/Assets.php:528
 msgid "Search customer…"
 msgstr "البحث عن عميل…"
 
-#: src/Core/Assets.php:523
+#: src/Core/Assets.php:531
 msgid "Today's Appointments"
 msgstr "مواعيد اليوم"
 
-#: src/Core/Assets.php:524
+#: src/Core/Assets.php:532
 msgid "Upcoming Appointments"
 msgstr "المواعيد القادمة"
 
-#: src/Core/Assets.php:525
+#: src/Core/Assets.php:533
 msgid "No upcoming appointments."
 msgstr "لا توجد مواعيد قادمة."
 
-#: src/Core/Assets.php:526
+#: src/Core/Assets.php:534
 msgid "This Month"
 msgstr "هذا الشهر"
 
-#: src/Core/Assets.php:527
+#: src/Core/Assets.php:535
 msgid "Appointment confirmed."
 msgstr "تم تأكيد الموعد."
 
-#: src/Core/Assets.php:528
+#: src/Core/Assets.php:536
 msgid "Appointment cancelled."
 msgstr "تم إلغاء الموعد."
 
-#: src/Core/Assets.php:529
+#: src/Core/Assets.php:537
 msgid "Appointment moved back to pending."
 msgstr "تم إعادة الموعد إلى الانتظار."
 
-#: src/Core/Assets.php:530
+#: src/Core/Assets.php:538
 msgid "Deleted."
 msgstr "تم الحذف."
 
-#: src/Core/Assets.php:531
+#: src/Core/Assets.php:539
 msgid "Bulk Actions"
 msgstr "إجراءات جماعية"
 
-#: src/Core/Assets.php:532
+#: src/Core/Assets.php:540
 msgid "Bulk Confirm"
 msgstr "تأكيد جماعي"
 
-#: src/Core/Assets.php:533
+#: src/Core/Assets.php:541
 msgid "Bulk Reject"
 msgstr "رفض جماعي"
 
-#: src/Core/Assets.php:534
+#: src/Core/Assets.php:542
 msgid "Bulk Delete"
 msgstr "حذف جماعي"
 
-#: src/Core/Assets.php:535
+#: src/Core/Assets.php:543
 msgid "Pending Approval"
 msgstr "بانتظار الموافقة"
 
-#: src/Core/Assets.php:536
+#: src/Core/Assets.php:544
 msgid "Latest Appointments"
 msgstr "أحدث المواعيد"
 
-#: src/Core/Assets.php:537
+#: src/Core/Assets.php:545
 msgid "Free"
 msgstr "مجاني"
 
-#: src/Core/Assets.php:538
+#: src/Core/Assets.php:546
 msgid "Some bulk operations failed."
 msgstr "فشلت بعض العمليات الجماعية."
 
-#: src/Core/Assets.php:541 assets/js/blocks/booking-block.js:19
+#: src/Core/Assets.php:549 assets/js/blocks/booking-block.js:19
 msgid "Department"
 msgstr "القسم"
 
-#: src/Core/Assets.php:542
+#: src/Core/Assets.php:550
 msgid "Departments management is available in Pro."
 msgstr "إدارة الأقسام متوفرة في النسخة الاحترافية."
 
-#: src/Core/Assets.php:543
+#: src/Core/Assets.php:551
 msgid ""
 "Staff management with per-staff working hours and settings is available with "
 "ERT Appointment Pro."
 msgstr ""
 "إدارة الموظفين مع ساعات عمل وإعدادات لكل موظف متاحة في ERT Appointment Pro."
 
-#: src/Core/Assets.php:546
+#: src/Core/Assets.php:554
 msgid "Staff Member"
 msgstr "الخبير"
 
-#: src/Core/Assets.php:547 src/Core/Assets.php:609
+#: src/Core/Assets.php:555 src/Core/Assets.php:617
 msgid "Customer"
 msgstr "العميل"
 
-#: src/Core/Assets.php:550
+#: src/Core/Assets.php:558
 msgid "New Form"
 msgstr "نموذج جديد"
 
-#: src/Core/Assets.php:551
+#: src/Core/Assets.php:559
 msgid "Edit Form"
 msgstr "تعديل النموذج"
 
-#: src/Core/Assets.php:552
+#: src/Core/Assets.php:560
 msgid "No forms found."
 msgstr "لم يتم العثور على نماذج."
 
-#: src/Core/Assets.php:553
+#: src/Core/Assets.php:561
 msgid "Form Name"
 msgstr "اسم النموذج"
 
-#: src/Core/Assets.php:554
+#: src/Core/Assets.php:562
 msgid "Booking Button Text"
 msgstr "Booking Button Text"
 
-#: src/Core/Assets.php:555
+#: src/Core/Assets.php:563
 msgid "Fields"
 msgstr "الحقول"
 
-#: src/Core/Assets.php:556
+#: src/Core/Assets.php:564
 msgid "Add Field"
 msgstr "إضافة حقل"
 
-#: src/Core/Assets.php:557
+#: src/Core/Assets.php:565
 msgid "Field Label"
 msgstr "تسمية الحقل"
 
-#: src/Core/Assets.php:558
+#: src/Core/Assets.php:566
 msgid "Field ID"
 msgstr "معرف الحقل"
 
-#: src/Core/Assets.php:559
+#: src/Core/Assets.php:567
 msgid "Placeholder"
 msgstr "عنصر نائب"
 
-#: src/Core/Assets.php:560
+#: src/Core/Assets.php:568
 msgid "Required"
 msgstr "مطلوب"
 
-#: src/Core/Assets.php:561
+#: src/Core/Assets.php:569
 msgid "Help Text"
 msgstr "نص المساعدة"
 
-#: src/Core/Assets.php:562
+#: src/Core/Assets.php:570
 msgid "Optional help text shown below the field…"
 msgstr "نص مساعدة اختياري يظهر أسفل الحقل…"
 
-#: src/Core/Assets.php:563
+#: src/Core/Assets.php:571
 msgid "Options"
 msgstr "الخيارات"
 
-#: src/Core/Assets.php:564
+#: src/Core/Assets.php:572
 msgid "Option Label"
 msgstr "تسمية الخيار"
 
-#: src/Core/Assets.php:565
+#: src/Core/Assets.php:573
 msgid "Option Value"
 msgstr "قيمة الخيار"
 
-#: src/Core/Assets.php:566
+#: src/Core/Assets.php:574
 msgid "Add Option"
 msgstr "إضافة خيار"
 
-#: src/Core/Assets.php:567
+#: src/Core/Assets.php:575
 msgid "Preview"
 msgstr "معاينة"
 
-#: src/Core/Assets.php:568
+#: src/Core/Assets.php:576
 msgid "No fields added yet."
 msgstr "لم تتم إضافة حقول بعد."
 
-#: src/Core/Assets.php:569
+#: src/Core/Assets.php:577
 msgid "Untitled Field"
 msgstr "حقل بلا عنوان"
 
-#: src/Core/Assets.php:570
+#: src/Core/Assets.php:578
 msgid "Text Area"
 msgstr "منطقة نصية"
 
-#: src/Core/Assets.php:574
+#: src/Core/Assets.php:582
 msgid "Scope"
 msgstr "النطاق"
 
-#: src/Core/Assets.php:575
+#: src/Core/Assets.php:583
 msgid "Edit Scope"
 msgstr "تعديل النطاق"
 
-#: src/Core/Assets.php:576
+#: src/Core/Assets.php:584
 msgid "These hours apply to all providers by default."
 msgstr "تنطبق هذه الساعات على جميع الموظفين افتراضياً."
 
-#: src/Core/Assets.php:577
+#: src/Core/Assets.php:585
 msgid "These hours override the global hours for this department."
 msgstr "تتجاوز هذه الساعات الساعات العامة لهذا القسم."
 
-#: src/Core/Assets.php:578
+#: src/Core/Assets.php:586
 msgid "These hours override department and global hours for this provider."
 msgstr "تتجاوز هذه الساعات ساعات القسم والساعات العامة لهذا الموظف."
 
-#: src/Core/Assets.php:579
+#: src/Core/Assets.php:587
 msgid "Set the days and hours when appointments can be booked."
 msgstr "حدد الأيام والساعات التي يمكن فيها حجز المواعيد."
 
-#: src/Core/Assets.php:580
+#: src/Core/Assets.php:588
 msgid "Breaks block off time within working hours (e.g. lunch)."
 msgstr "الاستراحات تحجب وقتاً خلال ساعات العمل (مثل الغداء)."
 
-#: src/Core/Assets.php:581
+#: src/Core/Assets.php:589
 msgid "Special days override regular hours for a specific date."
 msgstr "تتجاوز الأيام الخاصة الساعات العادية لتاريخ معين."
 
-#: src/Core/Assets.php:582
+#: src/Core/Assets.php:590
 msgid "Breaks"
 msgstr "الاستراحات"
 
-#: src/Core/Assets.php:583
+#: src/Core/Assets.php:591
 msgid "Special Days"
 msgstr "الأيام الخاصة"
 
-#: src/Core/Assets.php:584
+#: src/Core/Assets.php:592
 msgid "Closed"
 msgstr "مغلق"
 
-#: src/Core/Assets.php:585
+#: src/Core/Assets.php:593
 msgid "Every Day"
 msgstr "كل يوم"
 
-#: src/Core/Assets.php:586
+#: src/Core/Assets.php:594
 msgid "Break Name"
 msgstr "اسم الاستراحة"
 
-#: src/Core/Assets.php:587
+#: src/Core/Assets.php:595
 msgid "New Break"
 msgstr "استراحة جديدة"
 
-#: src/Core/Assets.php:588
+#: src/Core/Assets.php:596
 msgid "Add Break"
 msgstr "إضافة استراحة"
 
-#: src/Core/Assets.php:589
+#: src/Core/Assets.php:597
 msgid "No breaks defined."
 msgstr "لا توجد استراحات محددة."
 
-#: src/Core/Assets.php:590
+#: src/Core/Assets.php:598
 msgid "Special Day Name"
 msgstr "اسم اليوم الخاص"
 
-#: src/Core/Assets.php:591
+#: src/Core/Assets.php:599
 msgid "Add Special Day"
 msgstr "إضافة يوم خاص"
 
-#: src/Core/Assets.php:592
+#: src/Core/Assets.php:600
 msgid "No special days defined."
 msgstr "لا توجد أيام خاصة محددة."
 
-#: src/Core/Assets.php:593
+#: src/Core/Assets.php:601
 msgid "Custom Hours"
 msgstr "ساعات مخصصة"
 
-#: src/Core/Assets.php:594
+#: src/Core/Assets.php:602
 msgid "Calendar"
 msgstr "التقويم"
 
-#: src/Core/Assets.php:595
+#: src/Core/Assets.php:603
 msgid "Select a provider or department…"
 msgstr "اختر موظفاً أو قسماً…"
 
-#: src/Core/Assets.php:600
+#: src/Core/Assets.php:608
 msgid "Add Template"
 msgstr "إضافة قالب"
 
-#: src/Core/Assets.php:601
+#: src/Core/Assets.php:609
 msgid "Quick Template Combos"
 msgstr "قوالب سريعة جاهزة"
 
-#: src/Core/Assets.php:602
+#: src/Core/Assets.php:610
 msgid "Create Customer + Admin Email"
 msgstr "إنشاء بريد العميل + المدير"
 
-#: src/Core/Assets.php:603
+#: src/Core/Assets.php:611
 msgid "Template Group"
 msgstr "مجموعة القالب"
 
-#: src/Core/Assets.php:604
+#: src/Core/Assets.php:612
 msgid "Template Channel"
 msgstr "قناة القالب"
 
-#: src/Core/Assets.php:605
+#: src/Core/Assets.php:613
 msgid "Template Recipient"
 msgstr "مستلم القالب"
 
-#: src/Core/Assets.php:607
+#: src/Core/Assets.php:615
 msgid "SMS"
 msgstr "رسالة قصيرة"
 
-#: src/Core/Assets.php:608
+#: src/Core/Assets.php:616
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
-#: src/Core/Assets.php:610 assets/js/blocks/booking-block.js:20
+#: src/Core/Assets.php:618 assets/js/blocks/booking-block.js:20
 msgid "Provider"
 msgstr "الخبير"
 
-#: src/Core/Assets.php:611
+#: src/Core/Assets.php:619
 msgid "Admin"
 msgstr "مدير"
 
-#: src/Core/Assets.php:612
+#: src/Core/Assets.php:620
 msgid "New Booking (Pending)"
 msgstr "حجز جديد (قيد الانتظار)"
 
-#: src/Core/Assets.php:613
+#: src/Core/Assets.php:621
 msgid "Booking Confirmed"
 msgstr "تم تأكيد الحجز"
 
-#: src/Core/Assets.php:614
+#: src/Core/Assets.php:622
 msgid "Booking Cancelled"
 msgstr "تم إلغاء الحجز"
 
-#: src/Core/Assets.php:615
+#: src/Core/Assets.php:623
 msgid "Booking Rescheduled"
 msgstr "تمت إعادة جدولة الحجز"
 
-#: src/Core/Assets.php:616
+#: src/Core/Assets.php:624
 msgid "Appointment Completed"
 msgstr "اكتمل الموعد"
 
-#: src/Core/Assets.php:617
+#: src/Core/Assets.php:625
 msgid "No-Show Marked"
 msgstr "مُسجَّل كغائب"
 
-#: src/Core/Assets.php:618
+#: src/Core/Assets.php:626
 msgid "Reminder"
 msgstr "تذكير"
 
-#: src/Core/Assets.php:619
+#: src/Core/Assets.php:627
 msgid "24h Reminder"
 msgstr "تذكير بعد 24 ساعة"
 
-#: src/Core/Assets.php:620
+#: src/Core/Assets.php:628
 msgid "1h Reminder"
 msgstr "تذكير بعد ساعة"
 
-#: src/Core/Assets.php:621
+#: src/Core/Assets.php:629
 msgid "Waitlist Slot Available"
 msgstr "موعد قائمة الانتظار متاح"
 
-#: src/Core/Assets.php:622
+#: src/Core/Assets.php:630
 msgid "Subject"
 msgstr "الموضوع"
 
-#: src/Core/Assets.php:623
+#: src/Core/Assets.php:631
 msgid "Body"
 msgstr "نص الرسالة"
 
-#: src/Core/Assets.php:624
+#: src/Core/Assets.php:632
 msgid "Active"
 msgstr "نشط"
 
-#: src/Core/Assets.php:625
+#: src/Core/Assets.php:633
 msgid "Inactive"
 msgstr "غير نشط"
 
-#: src/Core/Assets.php:626
+#: src/Core/Assets.php:634
 msgid "Activate"
 msgstr "تفعيل"
 
-#: src/Core/Assets.php:627
+#: src/Core/Assets.php:635
 msgid "Deactivate"
 msgstr "إلغاء التفعيل"
 
-#: src/Core/Assets.php:628
+#: src/Core/Assets.php:636
 msgid "Event"
 msgstr "الحدث"
 
-#: src/Core/Assets.php:629
+#: src/Core/Assets.php:637
 msgid "Channel"
 msgstr "القناة"
 
-#: src/Core/Assets.php:630
+#: src/Core/Assets.php:638
 msgid "Recipient"
 msgstr "المستلم"
 
-#: src/Core/Assets.php:631
+#: src/Core/Assets.php:639
 msgid "No notification templates found."
 msgstr "لم يتم العثور على قوالب إشعارات."
 
-#: src/Core/Assets.php:632
+#: src/Core/Assets.php:640
 msgid "Available Placeholders"
 msgstr "العناصر النائبة المتاحة"
 
-#: src/Core/Assets.php:633
+#: src/Core/Assets.php:641
 msgid "Click to insert"
 msgstr "انقر للإدراج"
 
-#: src/Core/Assets.php:634
+#: src/Core/Assets.php:642
 msgid "Use the placeholders above to personalise the message."
 msgstr "استخدم العناصر النائبة أعلاه لتخصيص الرسالة."
 
-#: src/Core/Assets.php:635
+#: src/Core/Assets.php:643
 msgid "Enter email subject…"
 msgstr "أدخل موضوع البريد الإلكتروني…"
 
-#: src/Core/Assets.php:638
+#: src/Core/Assets.php:646
 msgid "Detailed analytics are available with ERT Appointment Pro."
 msgstr "التحليلات التفصيلية متاحة مع ERT Appointment Pro."
 
-#: src/Core/Assets.php:639
+#: src/Core/Assets.php:647
 msgid ""
 "Payment history and revenue tracking are available with ERT Appointment Pro."
 msgstr "سجل المدفوعات وتتبع الإيرادات متاحان في ERT Appointment Pro."
 
-#: src/Core/Assets.php:640
+#: src/Core/Assets.php:648
 msgid "Pro Feature"
 msgstr "ميزة Pro"
 
-#: src/Core/Assets.php:641
+#: src/Core/Assets.php:649
 msgid "Upgrade to Pro"
 msgstr "الترقية إلى Pro"
 
-#: src/Core/Assets.php:642
+#: src/Core/Assets.php:650
 msgid ""
 "Online payments with PayTR, iyzico, Stripe and PayPal are available with ERT "
 "Appointment Pro."
@@ -1344,7 +1352,7 @@ msgstr ""
 "الدفع عبر الإنترنت باستخدام PayTR وiyzico وStripe وPayPal متاح في ERT "
 "Appointment Pro."
 
-#: src/Core/Assets.php:643
+#: src/Core/Assets.php:651
 msgid ""
 "Google Calendar sync, Zoom meetings, SMS and WhatsApp notifications are "
 "available with ERT Appointment Pro."
@@ -1352,19 +1360,19 @@ msgstr ""
 "مزامنة تقويم Google واجتماعات Zoom وإشعارات SMS وWhatsApp متاحة في ERT "
 "Appointment Pro."
 
-#: src/Core/Assets.php:644
+#: src/Core/Assets.php:652
 msgid "Department/Service Label"
 msgstr "تسمية القسم/الخدمة"
 
-#: src/Core/Assets.php:645
+#: src/Core/Assets.php:653
 msgid "Person Label"
 msgstr "تسمية الشخص"
 
-#: src/Core/Assets.php:646
+#: src/Core/Assets.php:654
 msgid "Frontend Style"
 msgstr "نمط الواجهة الأمامية"
 
-#: src/Core/Assets.php:652
+#: src/Core/Assets.php:660
 msgid "My Panel"
 msgstr "لوحتي"
 

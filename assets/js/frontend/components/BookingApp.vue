@@ -68,6 +68,12 @@
       v-else-if="store.currentStep === 3"
       :provider="store.selectedProvider"
       :availableDates="store.availableDates"
+      :fullDates="store.fullDates"
+      :flow-context="{
+        bookingMode: store.bookingMode,
+        providerId: store.selectedProvider?.id ?? 0,
+        departmentId: store.selectedDepartment?.id ?? 0,
+      }"
       :can-go-back="store.visualCurrentStep > 1"
       @load-month="onLoadMonth"
       @select="store.selectDate"

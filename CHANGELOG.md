@@ -18,6 +18,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - Reschedule dialog on the customer page shows the free slots of the appointment's calendar (staff, department or general) instead of a free date/time field.
 - Settings → General → "Customer cancellation & rescheduling": allow online cancellation, allow online rescheduling, change deadline in hours (`cancellation_allowed`, `rescheduling_allowed`, `cancellation_policy_hours`; per department/staff overrides supported). Enforced in `AppointmentService` for customers only; admins and assigned staff are not limited. REST responses include `customer_can_cancel`, `customer_can_reschedule` and `reschedule_calendar`.
 - Settings → General → "Email sender": sender name, sender email and admin notification email (site-wide).
+- Fully booked days: open days on which every time is taken are shown as "Fully booked" in the booking calendar (still clickable, with a note) instead of looking like closed days. Calendar responses include `full_days`.
+- Extension points for add-ons: the `erta_frontend_enqueued` action after the booking script is enqueued, and the bubbling `erta:day-full` DOM event (`date`, `container`, `bookingMode`, `providerId`, `departmentId`) when a fully booked day is chosen.
 
 ### Changed
 
@@ -37,6 +39,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - `GET /appointments/{id}` let any staff user read any appointment; staff are now limited to their provider's appointments.
 - Appointments without staff (general mode) could not be rescheduled; they are now checked against the general calendar.
 - The customer reschedule form sent the new time converted to UTC, shifting the appointment by the site's UTC offset.
+- Dates and times in emails (`{{appointment_date}}`, `{{appointment_time}}`) were shifted by the site's UTC offset on sites whose time zone is set as a UTC offset (for example UTC+3).
 - Cancelling a general-mode appointment did not clear the general slot cache.
 - Settings sanitizer: email settings are validated with `sanitize_email()`.
 - Assigned staff with `erta_manage_own_appointments` can confirm and unconfirm their own appointments.
