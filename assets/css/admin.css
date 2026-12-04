@@ -475,7 +475,8 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
 .erta-nav__item:hover { background: rgba(255,255,255,.05); color: #fff; }
 .erta-nav__item--active { background: rgba(37,99,235,.3); color: #60a5fa; }
 .erta-nav__icon { font-size: 1rem; }
-.erta-admin-content { flex: 1; padding: 28px 32px; background: #fff; min-height: 80vh; }
+/* min-width: 0 lets wide tables scroll inside the content instead of widening the page. */
+.erta-admin-content { flex: 1; min-width: 0; padding: 28px 32px; background: #fff; min-height: 80vh; }
 
 /* ── Filters ──────────────────────────────────────────────────────────────── */
 .erta-filters { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }

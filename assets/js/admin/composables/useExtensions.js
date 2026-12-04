@@ -19,6 +19,11 @@
  *   settingsTabs  — extra tabs on the Settings page ({ key, label, mount })
  *   staffPages    — extra screens in the staff self-service panel ({ page, label, mount })
  *
+ * Options (plain object, not a collection):
+ *   staffPanel    — { hideCorePages: true } hides the built-in Dashboard and
+ *                   Upcoming screens of the staff panel, e.g. for users who
+ *                   only manage a department and are not staff themselves.
+ *
  * `mount(el, ctx)` receives a DOM element owned by the host and a context
  * object; it may return a cleanup function that is called on unmount.
  * Each extension renders with its own framework instance.
@@ -37,6 +42,7 @@ function snapshot() {
       .slice()
       .sort((a, b) => (a.order ?? 100) - (b.order ?? 100));
   }
+  out.staffPanel = src.staffPanel && typeof src.staffPanel === 'object' ? { ...src.staffPanel } : {};
   return out;
 }
 

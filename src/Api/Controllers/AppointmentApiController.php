@@ -507,8 +507,10 @@ final class AppointmentApiController {
 			return true;
 		}
 
-		// Staff assigned to this appointment's provider.
-		return $this->currentUserIsAssignedStaff( (int) $appointment->id );
+		// Staff assigned to this appointment's provider, or a user an add-on
+		// grants access to (e.g. a Pro department manager).
+		return $this->currentUserIsAssignedStaff( (int) $appointment->id )
+			|| AppointmentService::extensionAllows( $appointment, get_current_user_id(), 'view' );
 	}
 
 	public function canManageAppointment( WP_REST_Request $request ): bool {
@@ -519,8 +521,13 @@ final class AppointmentApiController {
 		if ( current_user_can( 'erta_manage_all' ) ) {
 			return true;
 		}
-		return current_user_can( 'erta_manage_own_appointments' )
-			&& $this->currentUserIsAssignedStaff( (int) $request->get_param( 'id' ) );
+		$id = (int) $request->get_param( 'id' );
+		if ( current_user_can( 'erta_manage_own_appointments' ) && $this->currentUserIsAssignedStaff( $id ) ) {
+			return true;
+		}
+		$appointment = $this->repository->findById( $id );
+		return $appointment !== null
+			&& AppointmentService::extensionAllows( $appointment, get_current_user_id(), 'confirm' );
 	}
 
 	/**
