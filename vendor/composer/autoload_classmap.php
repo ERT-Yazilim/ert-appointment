@@ -28,6 +28,7 @@ return array(
     'ERTAppointment\\Domain\\Appointment\\AppointmentService' => $baseDir . '/src/Domain/Appointment/AppointmentService.php',
     'ERTAppointment\\Domain\\Appointment\\AppointmentStatus' => $baseDir . '/src/Domain/Appointment/AppointmentStatus.php',
     'ERTAppointment\\Domain\\Appointment\\BookAppointmentDTO' => $baseDir . '/src/Domain/Appointment/BookAppointmentDTO.php',
+    'ERTAppointment\\Domain\\Appointment\\ManageLink' => $baseDir . '/src/Domain/Appointment/ManageLink.php',
     'ERTAppointment\\Domain\\Appointment\\PaymentStatus' => $baseDir . '/src/Domain/Appointment/PaymentStatus.php',
     'ERTAppointment\\Domain\\Appointment\\RescheduleDTO' => $baseDir . '/src/Domain/Appointment/RescheduleDTO.php',
     'ERTAppointment\\Domain\\Appointment\\SlotNotAvailableException' => $baseDir . '/src/Domain/Appointment/SlotNotAvailableException.php',

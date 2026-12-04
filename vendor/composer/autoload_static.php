@@ -43,6 +43,7 @@ class ComposerStaticInit174563c2dc2b954383eabf9ae6955971
         'ERTAppointment\\Domain\\Appointment\\AppointmentService' => __DIR__ . '/../..' . '/src/Domain/Appointment/AppointmentService.php',
         'ERTAppointment\\Domain\\Appointment\\AppointmentStatus' => __DIR__ . '/../..' . '/src/Domain/Appointment/AppointmentStatus.php',
         'ERTAppointment\\Domain\\Appointment\\BookAppointmentDTO' => __DIR__ . '/../..' . '/src/Domain/Appointment/BookAppointmentDTO.php',
+        'ERTAppointment\\Domain\\Appointment\\ManageLink' => __DIR__ . '/../..' . '/src/Domain/Appointment/ManageLink.php',
         'ERTAppointment\\Domain\\Appointment\\PaymentStatus' => __DIR__ . '/../..' . '/src/Domain/Appointment/PaymentStatus.php',
         'ERTAppointment\\Domain\\Appointment\\RescheduleDTO' => __DIR__ . '/../..' . '/src/Domain/Appointment/RescheduleDTO.php',
         'ERTAppointment\\Domain\\Appointment\\SlotNotAvailableException' => __DIR__ . '/../..' . '/src/Domain/Appointment/SlotNotAvailableException.php',
