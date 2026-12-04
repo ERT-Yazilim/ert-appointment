@@ -26,6 +26,7 @@ Everything runs on your own site: no external account, no third-party booking se
 * Special days: close a date (holiday) or give it custom hours
 * Optional auto-confirm, or approve each request manually
 * Double-booking protection: a slot disappears as soon as it is taken
+* Fully booked days are marked as such, so customers can tell them apart from closed days
 
 **Booking forms**
 
@@ -185,6 +186,8 @@ To rebuild them:
 * New: secure manage link in appointment emails. Customers can cancel or reschedule without an account.
 * New: cancellation rules (allow cancelling or rescheduling online, deadline in hours before the appointment).
 * New: email sender name and address, and the admin notification address, in Settings.
+* New: fully booked days are marked in the booking calendar.
+* Fixed: appointment times in emails could be shifted by the site's time zone offset.
 * Fixed: rescheduling did not work for appointments without a staff member and could shift the time by the site's time zone offset.
 * Changed: the free plugin now focuses on a single booking calendar. Staff, departments, payments, integrations and reports are provided by the separate Pro add-on.
 * Changed: Frontend Style settings are available in the free plugin.

@@ -209,6 +209,22 @@
   cursor: not-allowed;
 }
 
+/* Open but fully booked: struck through, still clickable (shows the
+   "fully booked" panel, where add-ons can offer a waitlist). */
+.erta-calendar-cell--full {
+  background: #f3f4f6;
+  color: var(--erta-gray-500);
+  text-decoration: line-through;
+}
+.erta-calendar-cell--full:hover { background: #e5e7eb; }
+.erta-calendar-cell--full.erta-calendar-cell--selected { background: var(--erta-gray-500); color: #fff; }
+
+.erta-calendar-legend { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; font-size: .8rem; color: var(--erta-gray-500); }
+.erta-calendar-legend__swatch { width: 14px; height: 14px; border-radius: 3px; background: #f3f4f6; border: 1px solid #e5e7eb; }
+
+.erta-day-full { margin-top: 14px; padding: 14px 16px; border-radius: 8px; background: #f9fafb; border: 1px solid #e5e7eb; }
+.erta-day-full__text { margin: 0; font-size: .9rem; }
+
 /* Mark today subtly: a full outline looked like a selection, even when
    today itself cannot be booked. */
 .erta-calendar-cell--today {

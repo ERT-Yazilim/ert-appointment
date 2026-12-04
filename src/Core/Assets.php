@@ -56,6 +56,12 @@ final class Assets {
 		);
 
 		wp_localize_script( 'erta-frontend', 'ertaData', $this->frontendConfig() );
+
+		/**
+		 * Fires after the booking widget assets are enqueued, so add-ons can
+		 * enqueue their own frontend scripts on the same pages.
+		 */
+		do_action( 'erta_frontend_enqueued' );
 	}
 
 	// -------------------------------------------------------------------------
@@ -321,6 +327,8 @@ final class Assets {
 
 			// ── Availability ───────────────────────────────────────────────
 			'noSlots'               => __( 'No available slots on this day.', 'ert-appointment' ),
+			'fullyBooked'           => __( 'Fully booked', 'ert-appointment' ),
+			'dayFullyBooked'        => __( 'All times on this day are booked. Please choose another day.', 'ert-appointment' ),
 
 			// ── Errors / validation ────────────────────────────────────────
 			'bookingError'          => __( 'Something went wrong. Please try again.', 'ert-appointment' ),

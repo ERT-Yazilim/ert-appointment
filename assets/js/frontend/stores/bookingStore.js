@@ -59,6 +59,8 @@ export const useBookingStore = defineStore('booking', () => {
     const slots       = ref([]);
     const form        = ref(null);
     const calendar    = ref({});
+    // Open days on which every time is taken (from the calendar API's full_days).
+    const fullDates   = ref([]);
 
     const selectedDepartment = ref(null);
     const selectedProvider   = ref(null);
@@ -145,6 +147,7 @@ export const useBookingStore = defineStore('booking', () => {
         providers.value          = [];
         slots.value              = [];
         calendar.value           = {};
+        fullDates.value          = [];
     }
 
     function normalizeBookingMode(rawMode) {
@@ -255,6 +258,15 @@ export const useBookingStore = defineStore('booking', () => {
         providers.value = data ?? [];
     }
 
+    function mergeFullDays(data) {
+        const days = Array.isArray(data?.full_days) ? data.full_days : [];
+        const inRange = new Set(Object.keys(data?.availability ?? {}));
+        fullDates.value = [
+            ...fullDates.value.filter(d => !inRange.has(d)),
+            ...days,
+        ];
+    }
+
     async function loadCalendarForFlow(year, month) {
         const pad      = v => String(v).padStart(2, '0');
         const from     = `${year}-${pad(month)}-01`;
@@ -268,6 +280,7 @@ export const useBookingStore = defineStore('booking', () => {
             result = await api.getGeneralCalendar(from, to);
             if (!result.error) {
                 calendar.value = { ...calendar.value, ...(result.data?.availability ?? {}) };
+                mergeFullDays(result.data);
                 bookingMeta.value = { ...bookingMeta.value, ...(result.data?.meta ?? {}) };
             }
 
@@ -276,6 +289,7 @@ export const useBookingStore = defineStore('booking', () => {
             result = await api.getDepartmentCalendar(selectedDepartment.value.id, from, to);
             if (!result.error) {
                 calendar.value = { ...calendar.value, ...(result.data?.availability ?? {}) };
+                mergeFullDays(result.data);
                 bookingMeta.value = { ...bookingMeta.value, ...(result.data?.meta ?? {}) };
             }
 
@@ -284,6 +298,7 @@ export const useBookingStore = defineStore('booking', () => {
             result = await api.getCalendar(selectedProvider.value.id, from, to);
             if (!result.error) {
                 calendar.value = { ...calendar.value, ...(result.data?.availability ?? {}) };
+                mergeFullDays(result.data);
                 bookingMeta.value = { ...bookingMeta.value, ...(result.data?.meta ?? {}) };
             }
 
@@ -498,6 +513,7 @@ export const useBookingStore = defineStore('booking', () => {
         isDeptNoProvider,
         isGeneralMode,
         availableDates,
+        fullDates,
         init,
         loadProviders,
         loadCalendarForFlow,

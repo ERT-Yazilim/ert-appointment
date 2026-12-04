@@ -204,6 +204,68 @@ final class AvailabilityService {
 	}
 
 	// -------------------------------------------------------------------------
+	// Fully booked days
+	// -------------------------------------------------------------------------
+
+	/**
+	 * Dates of a calendar map that are fully booked: open for bookings, but
+	 * every time is taken. Days that are closed (no working hours, special day,
+	 * outside the booking window, past the cutoff) are not included, so the
+	 * widget can tell "full" from "closed".
+	 *
+	 * @param string             $scope    'provider', 'department' or 'general'.
+	 * @param int                $scopeId  Provider or department ID (0 for general).
+	 * @param array<string, int> $calendar Date → free slot count, as returned by the *Calendar() methods.
+	 * @return list<string>
+	 */
+	public function getFullDays( string $scope, int $scopeId, array $calendar ): array {
+		$full = array();
+
+		foreach ( $calendar as $dateStr => $freeCount ) {
+			if ( (int) $freeCount > 0 ) {
+				continue;
+			}
+
+			// Slots the day would have without any bookings. Independent of
+			// bookings, so it can be cached longer than the slot lists.
+			$possible = $this->cache->remember(
+				$this->possibleSlotsCacheKey( $scope, $scopeId, $dateStr ),
+				600,
+				function () use ( $scope, $scopeId, $dateStr ) {
+					$date = new DateTimeImmutable( $dateStr );
+					if ( $scope === 'provider' ) {
+						$config = $this->settings->resolveForProvider( $scopeId );
+						return count( $this->computeSlots( $scopeId, $date, $dateStr, $config, true ) );
+					}
+					if ( $scope === 'department' ) {
+						$config = $this->settings->resolveForDepartment( $scopeId );
+						return count( $this->computeSlots( 0, $date, $dateStr, $config, true ) );
+					}
+					$config = new ResolvedConfig( $this->settings->getAll( 'global', null ), null );
+					return count( $this->computeSlots( 0, $date, $dateStr, $config, true ) );
+				}
+			);
+
+			if ( (int) $possible > 0 ) {
+				$full[] = (string) $dateStr;
+			}
+		}
+
+		return $full;
+	}
+
+	/**
+	 * Same prefixes as the slot lists, so saving working hours clears it too.
+	 */
+	private function possibleSlotsCacheKey( string $scope, int $scopeId, string $dateStr ): string {
+		return match ( $scope ) {
+			'provider'   => "slots_{$scopeId}_possible_{$dateStr}",
+			'department' => "slots_dept_{$scopeId}_possible_{$dateStr}",
+			default      => "slots_general_possible_{$dateStr}",
+		};
+	}
+
+	// -------------------------------------------------------------------------
 	// Core slot computation (shared by all modes)
 	// -------------------------------------------------------------------------
 
@@ -217,7 +279,8 @@ final class AvailabilityService {
 		?int $providerId,
 		DateTimeImmutable $date,
 		string $dateStr,
-		ResolvedConfig $config
+		ResolvedConfig $config,
+		bool $ignoreBookings = false
 	): array {
 		// For provider-less bookings (dept_no_provider, mode=none), providerId
 		// is null. Internal helpers accept 0 as a "no provider" sentinel that
@@ -302,7 +365,9 @@ final class AvailabilityService {
 		// findBookedBlocks accepts null to query provider-less appointments.
 		// Pass departmentId from config for department_no_provider mode filtering
 		$departmentId = $config->departmentId();
-		$bookedBlocks = $this->appointmentRepository->findBookedBlocks( $effectiveProviderId, $date, $departmentId );
+		$bookedBlocks = $ignoreBookings
+			? array()
+			: $this->appointmentRepository->findBookedBlocks( $effectiveProviderId, $date, $departmentId );
 		$bookedBlocksForGenerator = $slotCapacity > 1 ? array() : $bookedBlocks;
 
 		$slots = $this->slotGenerator->generate(

@@ -23,15 +23,29 @@
         class="erta-calendar-cell"
         :class="{
           'erta-calendar-cell--available': day.available,
-          'erta-calendar-cell--unavailable': !day.available,
-          'erta-calendar-cell--selected': day.date === selectedDate,
+          'erta-calendar-cell--unavailable': !day.available && !day.full,
+          'erta-calendar-cell--full': day.full,
+          'erta-calendar-cell--selected': day.date === selectedDate || day.date === fullDate,
           'erta-calendar-cell--today': day.isToday,
         }"
-        :disabled="!day.available"
+        :disabled="!day.available && !day.full"
+        :title="day.full ? t('fullyBooked') : undefined"
+        :aria-label="day.full ? `${day.dayNumber} – ${t('fullyBooked')}` : undefined"
         @click="selectDay(day)"
       >
         {{ day.dayNumber }}
       </button>
+    </div>
+
+    <p v-if="hasFullDays" class="erta-calendar-legend">
+      <span class="erta-calendar-legend__swatch"></span>{{ t('fullyBooked') }}
+    </p>
+
+    <!-- Fully booked day: message, plus a mount point add-ons fill in
+         (listen for the `erta:day-full` DOM event; event.detail.container). -->
+    <div v-if="fullDate" ref="fullPanel" class="erta-day-full" role="status">
+      <p class="erta-day-full__text">{{ t('dayFullyBooked') }}</p>
+      <div class="erta-day-full__ext"></div>
     </div>
 
     <div v-if="canGoBack" class="erta-step-actions">
@@ -41,12 +55,15 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted } from 'vue';
+import { ref, computed, watch, onMounted, nextTick } from 'vue';
 import { formatMonthYearSafe } from '../../utils/locale.js';
 
 const props = defineProps({
   provider:      { type: Object, default: null },
   availableDates: { type: Array, default: () => [] },
+  fullDates:     { type: Array, default: () => [] },
+  // { bookingMode, providerId, departmentId } — passed to add-ons for full days.
+  flowContext:   { type: Object, default: () => ({}) },
   canGoBack:     { type: Boolean, default: true },
 });
 
@@ -58,6 +75,8 @@ const today        = new Date();
 const currentYear  = ref(today.getFullYear());
 const currentMonth = ref(today.getMonth() + 1); // 1-based
 const selectedDate = ref('');
+const fullDate     = ref('');
+const fullPanel    = ref(null);
 
 const dayHeaders = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 
@@ -85,12 +104,14 @@ const daysInMonth = computed(() => {
     const date = `${currentYear.value}-${pad(currentMonth.value)}-${pad(n)}`;
     const d    = new Date(currentYear.value, currentMonth.value - 1, n);
     const isAvailable = props.availableDates.includes(date) && d >= today;
+    const isFull      = !isAvailable && date >= formatDate(today) && props.fullDates.includes(date);
 
     return {
       dayNumber: n,
       date,
       isToday:   date === formatDate(today),
       available: isAvailable,
+      full:      isFull,
     };
   });
 });
@@ -113,11 +134,34 @@ function nextMonth() {
 }
 
 function loadMonth() {
+  fullDate.value = '';
   emit('load-month', { year: currentYear.value, month: currentMonth.value });
 }
 
-function selectDay(day) {
+const hasFullDays = computed(() => daysInMonth.value.some(d => d.full));
+
+async function selectDay(day) {
+  if (day.full) {
+    fullDate.value = day.date;
+    await nextTick();
+    const panel = fullPanel.value;
+    if (!panel) return;
+    const container = panel.querySelector('.erta-day-full__ext');
+    container.innerHTML = '';
+    panel.dispatchEvent(new CustomEvent('erta:day-full', {
+      bubbles: true,
+      detail: {
+        date: day.date,
+        container,
+        bookingMode:  props.flowContext.bookingMode ?? '',
+        providerId:   Number(props.flowContext.providerId || 0),
+        departmentId: Number(props.flowContext.departmentId || 0),
+      },
+    }));
+    return;
+  }
   if (!day.available) return;
+  fullDate.value = '';
   selectedDate.value = day.date;
   emit('select', day.date);
 }

@@ -98,6 +98,8 @@ final class AvailabilityApiController {
 				'from'         => $from->format( 'Y-m-d' ),
 				'to'           => $to->format( 'Y-m-d' ),
 				'availability' => $calendar,
+				// Open days on which every time is taken (as opposed to closed days).
+				'full_days'    => $this->availabilityService->getFullDays( 'provider', $providerId, $calendar ),
 				'meta'         => $this->metaFromConfig( $config ),
 			)
 		);
@@ -170,6 +172,7 @@ final class AvailabilityApiController {
 				'from'         => $from->format( 'Y-m-d' ),
 				'to'           => $to->format( 'Y-m-d' ),
 				'availability' => $calendar,
+				'full_days'    => $this->availabilityService->getFullDays( 'general', 0, $calendar ),
 				'meta'         => $this->metaFromConfig( $globalConfig ),
 			)
 		);
