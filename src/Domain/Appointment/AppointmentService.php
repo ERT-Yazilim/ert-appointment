@@ -412,6 +412,10 @@ final class AppointmentService {
 			}
 		}
 
+		if ( $actorUserId > 0 && self::extensionAllows( $appointment, $actorUserId, $action ) ) {
+			return 'staff';
+		}
+
 		if ( $verifiedCustomer || ( $actorUserId > 0 && $appointment->customerUserId === $actorUserId ) ) {
 			return 'customer';
 		}
@@ -421,6 +425,29 @@ final class AppointmentService {
 				? esc_html__( 'You do not have permission to cancel this appointment.', 'ert-appointment' )
 				: esc_html__( 'You do not have permission to reschedule this appointment.', 'ert-appointment' )
 		);
+	}
+
+	/**
+	 * Whether an add-on grants the user staff-level rights on the appointment
+	 * (for example a department manager in Pro). Such users are not limited by
+	 * the customer cancellation rules.
+	 *
+	 * @param string $action 'view', 'confirm', 'cancel' or 'reschedule'.
+	 */
+	public static function extensionAllows( Appointment $appointment, int $userId, string $action ): bool {
+		if ( $userId <= 0 ) {
+			return false;
+		}
+		/**
+		 * Filters whether a user who is neither an administrator nor the
+		 * appointment's assigned staff member may manage the appointment.
+		 *
+		 * @param bool        $allowed     Default false.
+		 * @param Appointment $appointment The appointment.
+		 * @param int         $userId      WordPress user ID.
+		 * @param string      $action      'view', 'confirm', 'cancel' or 'reschedule'.
+		 */
+		return (bool) apply_filters( 'erta_user_can_manage_appointment', false, $appointment, $userId, $action );
 	}
 
 	/**

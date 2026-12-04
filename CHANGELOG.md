@@ -19,6 +19,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - Settings → General → "Customer cancellation & rescheduling": allow online cancellation, allow online rescheduling, change deadline in hours (`cancellation_allowed`, `rescheduling_allowed`, `cancellation_policy_hours`; per department/staff overrides supported). Enforced in `AppointmentService` for customers only; admins and assigned staff are not limited. REST responses include `customer_can_cancel`, `customer_can_reschedule` and `reschedule_calendar`.
 - Settings → General → "Email sender": sender name, sender email and admin notification email (site-wide).
 - Fully booked days: open days on which every time is taken are shown as "Fully booked" in the booking calendar (still clickable, with a note) instead of looking like closed days. Calendar responses include `full_days`.
+- Filter `erta_user_can_manage_appointment` ($allowed, $appointment, $userId, $action: view, confirm, cancel, reschedule): lets an add-on give users other than administrators and the assigned staff member staff-level rights on an appointment (used by Pro department managers).
+- Staff panel option `window.ertaAdminExtensions.staffPanel = { hideCorePages: true }` hides the built-in Dashboard and Upcoming screens, for users who only use add-on screens.
 - Extension points for add-ons: the `erta_frontend_enqueued` action after the booking script is enqueued, and the bubbling `erta:day-full` DOM event (`date`, `container`, `bookingMode`, `providerId`, `departmentId`) when a fully booked day is chosen.
 
 ### Changed
@@ -32,6 +34,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - `EmailChannel` reads the sender from the settings (`email_from_name`, `email_from_address`); previously it read options that nothing wrote, so the sender could not be changed. Header-breaking characters are stripped.
 - Admin notifications go to the `admin_email` setting (fallback: legacy `erta_admin_email` option, then the site admin email).
 - Cancelling or rescheduling via REST is allowed for logged-in users or holders of a valid manage token; the service decides by role.
+- The appointment list's `department_id` filter also includes appointments with the department's staff (not only those booked in the department).
+- Admin content area no longer widens the page when a table is wider than the screen; the table scrolls instead.
 
 ### Fixed
 

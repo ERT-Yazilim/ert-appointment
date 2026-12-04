@@ -276,6 +276,8 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 
 		$providerId   = (int) ( $filters['provider_id'] ?? 0 );
 		$departmentId = (int) ( $filters['department_id'] ?? 0 );
+		// Department filter: booked in the department, or with one of its staff.
+		$providers    = $wpdb->prefix . 'erta_providers';
 		$statusList   = array_values( array_map( 'sanitize_key', (array) ( $filters['status'] ?? array() ) ) );
 		$dateFrom     = (string) ( $filters['date_from'] ?? '' );
 		$dateTo       = (string) ( $filters['date_to'] ?? '' );
@@ -299,14 +301,14 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 			$wpdb->prepare(
 				"SELECT COUNT(*) FROM %i
 				WHERE (%d = 0 OR provider_id = %d)
-				AND (%d = 0 OR department_id = %d)
+				AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
 				AND (%s = %s OR status = %s OR status = %s OR status = %s)
 				AND (%s = %s OR start_datetime >= %s)
 				AND (%s = %s OR start_datetime <= %s)
 				AND (%s = %s OR customer_name LIKE %s OR customer_email LIKE %s)",
 				$table,
 				$providerId, $providerId,
-				$departmentId, $departmentId,
+				$departmentId, $departmentId, $providers, $departmentId,
 				$status1, '', $status1, $status2, $status3,
 				$dateFrom, '', $dateFrom,
 				$dateTo, '', $dateTo,
@@ -319,7 +321,7 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 				$wpdb->prepare(
 					"SELECT * FROM %i
 					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d)
+					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
 					AND (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
@@ -328,7 +330,7 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 					LIMIT %d OFFSET %d",
 					$table,
 					$providerId, $providerId,
-					$departmentId, $departmentId,
+					$departmentId, $departmentId, $providers, $departmentId,
 					$status1, '', $status1, $status2, $status3,
 					$dateFrom, '', $dateFrom,
 					$dateTo, '', $dateTo,
@@ -342,7 +344,7 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 				$wpdb->prepare(
 					"SELECT * FROM %i
 					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d)
+					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
 					AND (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
@@ -351,7 +353,7 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 					LIMIT %d OFFSET %d",
 					$table,
 					$providerId, $providerId,
-					$departmentId, $departmentId,
+					$departmentId, $departmentId, $providers, $departmentId,
 					$status1, '', $status1, $status2, $status3,
 					$dateFrom, '', $dateFrom,
 					$dateTo, '', $dateTo,
@@ -365,7 +367,7 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 				$wpdb->prepare(
 					"SELECT * FROM %i
 					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d)
+					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
 					AND (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
@@ -374,7 +376,7 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 					LIMIT %d OFFSET %d",
 					$table,
 					$providerId, $providerId,
-					$departmentId, $departmentId,
+					$departmentId, $departmentId, $providers, $departmentId,
 					$status1, '', $status1, $status2, $status3,
 					$dateFrom, '', $dateFrom,
 					$dateTo, '', $dateTo,
@@ -388,7 +390,7 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 				$wpdb->prepare(
 					"SELECT * FROM %i
 					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d)
+					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
 					AND (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
@@ -397,7 +399,7 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 					LIMIT %d OFFSET %d",
 					$table,
 					$providerId, $providerId,
-					$departmentId, $departmentId,
+					$departmentId, $departmentId, $providers, $departmentId,
 					$status1, '', $status1, $status2, $status3,
 					$dateFrom, '', $dateFrom,
 					$dateTo, '', $dateTo,
@@ -411,7 +413,7 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 				$wpdb->prepare(
 					"SELECT * FROM %i
 					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d)
+					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
 					AND (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
@@ -420,7 +422,7 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 					LIMIT %d OFFSET %d",
 					$table,
 					$providerId, $providerId,
-					$departmentId, $departmentId,
+					$departmentId, $departmentId, $providers, $departmentId,
 					$status1, '', $status1, $status2, $status3,
 					$dateFrom, '', $dateFrom,
 					$dateTo, '', $dateTo,
@@ -434,7 +436,7 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 				$wpdb->prepare(
 					"SELECT * FROM %i
 					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d)
+					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
 					AND (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
@@ -443,7 +445,7 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 					LIMIT %d OFFSET %d",
 					$table,
 					$providerId, $providerId,
-					$departmentId, $departmentId,
+					$departmentId, $departmentId, $providers, $departmentId,
 					$status1, '', $status1, $status2, $status3,
 					$dateFrom, '', $dateFrom,
 					$dateTo, '', $dateTo,

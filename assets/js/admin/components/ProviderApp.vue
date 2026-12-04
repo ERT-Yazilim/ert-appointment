@@ -10,7 +10,7 @@
       <div class="erta-sidebar__brand">📅 {{ t('myPanel') }}</div>
       <ul class="erta-nav">
         <li v-for="item in navItems" :key="item.page">
-          <button class="erta-nav__item" :class="{ 'erta-nav__item--active': currentPage === item.page }" @click="currentPage = item.page">
+          <button class="erta-nav__item" :class="{ 'erta-nav__item--active': current.page === item.page }" @click="currentPage = item.page">
             <span class="erta-nav__icon">{{ item.icon }}</span>{{ item.label }}
           </button>
         </li>
@@ -48,9 +48,12 @@ const navItems = computed(() => {
   const ext = (extensions.value.staffPages ?? [])
     .filter((e) => !coreSlugs.has(e.page))
     .map((e) => ({ page: e.page, order: e.order ?? 100, icon: e.icon ?? '🧩', label: e.label ?? e.page, extension: e }));
-  return [...corePages, ...ext].sort((a, b) => a.order - b.order);
+  const core = extensions.value.staffPanel?.hideCorePages && ext.length ? [] : corePages;
+  return [...core, ...ext].sort((a, b) => a.order - b.order);
 });
 
-const current = computed(() => navItems.value.find((n) => n.page === currentPage.value) ?? corePages[0]);
+const current = computed(() =>
+  navItems.value.find((n) => n.page === currentPage.value) ?? navItems.value[0] ?? corePages[0]
+);
 const extensionCtx = computed(() => ({ userId: props.userId }));
 </script>
