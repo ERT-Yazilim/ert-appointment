@@ -13,7 +13,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 </style>
 </head>
 <body>
-<p><em>Applies to Appointment Booking by ERT 1.0.5 and ERT Appointment Pro 1.1.0 · Last updated: 9 December 2026</em></p>
+<p><em>Applies to Appointment Booking by ERT 1.0.5 and ERT Appointment Pro 1.1.1 · Last updated: 9 December 2026</em></p>
 <h2 id="summary">Summary</h2>
 <ul>
 <li>The plugin stores booking data in your own WordPress database. ERT Yazılım does not receive it and cannot see it.</li>
@@ -93,7 +93,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <tr>
 <td>Waitlist: name, email, phone, the day and part of the day wanted, the page where the form was filled in, notification status</td>
 <td>Each waitlist sign-up</td>
-<td>Until the plugin’s data is deleted</td>
+<td>Deleted automatically the day after the requested day</td>
 </tr>
 <tr>
 <td>Payments: amount, payment provider, payment status, the provider’s transaction ID</td>
@@ -171,7 +171,12 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <li><strong>Appointments</strong> stay until you delete them in the admin panel.</li>
 <li><strong>The email log</strong> is cleared of entries older than 90 days every day.</li>
 <li><strong>Removing the plugin:</strong> with <strong>Settings → General → Delete all data when the plugin is deleted</strong> turned on, deleting the plugin from WordPress removes its tables, settings and scheduled tasks. With it off, the data stays so that a reinstall keeps your appointments.</li>
-<li><strong>Requests from customers</strong> (a copy of their data, or erasure): search the Appointments screen for the customer’s email address; you can open each appointment to send its details, or delete it there. There is no export button yet. The plugin does not yet connect to WordPress’s <em>Tools → Export / Erase Personal Data</em> screens.</li>
+<li><strong>Requests from customers</strong> use WordPress’s own tools, matched on the email address the customer booked with:
+<ul>
+<li><strong>Tools → Export Personal Data</strong> includes the customer’s appointments (and, with Pro, waitlist entries) in the file WordPress sends them.</li>
+<li><strong>Tools → Erase Personal Data</strong> anonymises the customer’s appointments: name, email, phone, form answers and notes are removed, while the date, time and status stay for your statistics. Emails logged to that address and waitlist entries are deleted. Upcoming pending or confirmed appointments are kept, and WordPress tells you how many: cancel them, then erase again.</li>
+</ul></li>
+<li><strong>Settings → Privacy</strong> shows a suggested paragraph from the plugin for your privacy policy.</li>
 </ul>
 <h2 id="text-for-your-sites-privacy-policy">Text for your site’s privacy policy</h2>
 <p>You can adapt this paragraph for your own privacy policy:</p>

@@ -187,6 +187,7 @@ To rebuild them:
 * New: cancellation rules (allow cancelling or rescheduling online, deadline in hours before the appointment).
 * New: email sender name and address, and the admin notification address, in Settings.
 * New: fully booked days are marked in the booking calendar.
+* New: appointments are included in Tools > Export / Erase Personal Data, and the plugin suggests text for your privacy policy (Settings > Privacy).
 * New: developer filter erta_user_can_manage_appointment, so add-ons can let other users manage appointments.
 * Fixed: wide tables made the admin screens scroll sideways; the table now scrolls on its own.
 * Fixed: appointment times in emails could be shifted by the site's time zone offset.

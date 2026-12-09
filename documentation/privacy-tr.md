@@ -3,7 +3,7 @@ title: "Appointment Booking by ERT — Gizlilik Bildirimi"
 lang: tr
 ---
 
-*Appointment Booking by ERT 1.0.5 ve ERT Appointment Pro 1.1.0 için geçerlidir · Son güncelleme: 9 Aralık 2026*
+*Appointment Booking by ERT 1.0.5 ve ERT Appointment Pro 1.1.1 için geçerlidir · Son güncelleme: 9 Aralık 2026*
 
 # Özet
 
@@ -41,7 +41,7 @@ Eklenti IP adresi saklamaz, analiz aracı kullanmaz ve çerez oluşturmaz. Giri�
 
 | Veri | Ne zaman | Ne kadar süre |
 |---|---|---|
-| Bekleme listesi: ad, e-posta, telefon, istenen gün ve gün içi zaman dilimi, formun doldurulduğu sayfa, bildirim durumu | Her bekleme listesi kaydında | Eklenti verileri silinene kadar |
+| Bekleme listesi: ad, e-posta, telefon, istenen gün ve gün içi zaman dilimi, formun doldurulduğu sayfa, bildirim durumu | Her bekleme listesi kaydında | İstenen günün ertesi günü otomatik silinir |
 | Ödemeler: tutar, ödeme sağlayıcısı, ödeme durumu, sağlayıcının işlem numarası | Her ödemede | Randevuyu silene kadar |
 | Bölüm sorumluları: hangi kullanıcının hangi bölümü hangi yetkilerle yönettiği | Atama yapıldığında | Atamayı kaldırana kadar |
 | Google Takvim: bağlanan hesabın erişim anahtarları; e-posta adresi | Hesap bağlandığında | Anahtarlar bağlantı kesilene kadar; e-posta adresi 1 saat |
@@ -67,7 +67,10 @@ Bu hizmetler verileri kendi gizlilik politikalarına göre işler. Kullanıyorsa
 - **Randevular**, yönetim panelinden silinene kadar kalır.
 - **E-posta kaydındaki** 90 günden eski girdiler her gün temizlenir.
 - **Eklentinin kaldırılması:** **Ayarlar → Genel → Eklenti silindiğinde tüm verileri sil** açıksa, eklentiyi WordPress'ten silmek tablolarını, ayarlarını ve zamanlanmış görevlerini kaldırır. Kapalıysa veriler kalır; böylece yeniden kurulumda randevularınız korunur.
-- **Müşteri talepleri** (verilerinin bir kopyası ya da silinmesi): Randevular ekranında müşterinin e-posta adresini arayın; her randevuyu açıp bilgilerini iletebilir veya orada silebilirsiniz. Henüz dışa aktarma düğmesi yoktur. Eklenti henüz WordPress'in *Araçlar → Kişisel verileri dışa aktar / sil* ekranlarına bağlı değildir.
+- **Müşteri talepleri** WordPress'in kendi araçlarıyla karşılanır; eşleştirme, müşterinin randevu alırken kullandığı e-posta adresiyle yapılır:
+  - **Araçlar → Kişisel verileri dışa aktar**, WordPress'in müşteriye gönderdiği dosyaya randevularını (Pro ile bekleme listesi kayıtlarını da) ekler.
+  - **Araçlar → Kişisel verileri sil**, müşterinin randevularını anonimleştirir: ad, e-posta, telefon, form yanıtları ve notlar silinir; istatistikleriniz için tarih, saat ve durum kalır. Bu adrese gönderilen e-postaların kayıtları ve bekleme listesi kayıtları silinir. Bekleyen veya onaylı yaklaşan randevular korunur ve WordPress kaçının korunduğunu bildirir: bunları iptal edip silme işlemini yeniden çalıştırın.
+- **Ayarlar → Gizlilik** ekranında eklentinin gizlilik politikanız için önerdiği paragraf yer alır.
 
 # Sitenizin gizlilik politikası için metin
 
