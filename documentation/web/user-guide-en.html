@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Appointment Booking by ERT — User Guide</title>
+<style>
+body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem;
+       font: 16px/1.6 system-ui, sans-serif; color: #1e1e1e; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left;
+         vertical-align: top; }
+code { background: #f2f2f2; padding: 0 .2em; }
+</style>
+</head>
+<body>
+<h2 id="about-this-guide">About this guide</h2>
+<p>This guide explains how to set up and use <strong>Appointment Booking by ERT</strong>, the free appointment booking plugin for WordPress. It covers version 1.0.5.</p>
+<p>The free plugin offers one booking calendar. Staff, departments, payments and integrations come with the separate <strong>ERT Appointment Pro</strong> add-on, which has its own guide.</p>
+<p>Developer information (REST API, hooks, building the scripts) is in <code>README.md</code> inside the plugin.</p>
+<h2 id="requirements">Requirements</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Minimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WordPress</td>
+<td>6.2</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td>8.1</td>
+</tr>
+<tr>
+<td>MySQL / MariaDB</td>
+<td>5.7 / 10.3</td>
+</tr>
+</tbody>
+</table>
+<p>The plugin needs no external account and sends no data to outside services. Emails go out through WordPress’s own mail function.</p>
+<h2 id="installation">Installation</h2>
+<ol type="1">
+<li>In the WordPress admin, go to <strong>Plugins → Add New</strong>.</li>
+<li>Search for <strong>Appointment Booking by ERT</strong>, click <strong>Install Now</strong>, then <strong>Activate</strong>.</li>
+<li>A new <strong>ERT Appointments</strong> menu appears in the admin sidebar.</li>
+</ol>
+<p>To install from a ZIP file, use <strong>Plugins → Add New → Upload Plugin</strong>.</p>
+<h3 id="checking-the-installation">Checking the installation</h3>
+<p>Open <strong>ERT Appointments → Settings</strong>. The <strong>Installation Checklist</strong> at the top of the page shows whether the plugin’s database tables, roles and capabilities exist.</p>
+<ul>
+<li><strong>Ready</strong>: everything is in place.</li>
+<li><strong>Missing</strong>: click <strong>Repair Now</strong> to create the missing items, then <strong>Recheck</strong>.</li>
+</ul>
+<h2 id="quick-start">Quick start</h2>
+<p>Follow these steps to take your first booking:</p>
+<ol type="1">
+<li><strong>Working Hours</strong>: set the days and hours you accept appointments.</li>
+<li><strong>Settings</strong>: choose the appointment duration, the gap between appointments and whether bookings are confirmed automatically.</li>
+<li><strong>Forms</strong>: check the default booking form (name, email, phone) and add fields if needed.</li>
+<li><strong>Notifications</strong>: review the email texts.</li>
+<li>Add the booking form to a page (see <em>Showing the booking form</em>).</li>
+<li>Open the page as a visitor and make a test booking.</li>
+</ol>
+<h2 id="the-admin-panel">The admin panel</h2>
+<p>All screens are under <strong>ERT Appointments</strong> in the admin menu. The panel opens on the dashboard; use the panel’s own sidebar to move between screens.</p>
+<h3 id="dashboard">Dashboard</h3>
+<p>The dashboard summarises your appointments:</p>
+<ul>
+<li><strong>Today’s Appointments</strong></li>
+<li><strong>Pending Approval</strong>: bookings waiting for your confirmation</li>
+<li><strong>Upcoming Appointments</strong></li>
+<li><strong>This Month</strong>: the number of appointments in the current month</li>
+<li><strong>Latest Appointments</strong>: newest bookings, sorted by appointment date or by booking date</li>
+</ul>
+<p>Pending appointments can be confirmed or cancelled directly from the dashboard.</p>
+<h3 id="appointments">Appointments</h3>
+<p>The appointment list shows every booking with its customer, date and time, duration and status.</p>
+<p><strong>Finding appointments</strong></p>
+<ul>
+<li><strong>Search customer…</strong>: search by customer name or email</li>
+<li>Status filter (<strong>All Statuses</strong>, Pending, Confirmed, Cancelled, Completed, Rescheduled, No Show)</li>
+<li>Date range (from / to)</li>
+</ul>
+<p><strong>Actions on one appointment</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Action</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Confirm</strong></td>
+<td>Status becomes <em>Confirmed</em>; the customer receives the “Booking Confirmed” email.</td>
+</tr>
+<tr>
+<td><strong>Undo Confirm</strong></td>
+<td>Moves a confirmed appointment back to <em>Pending</em>.</td>
+</tr>
+<tr>
+<td><strong>Cancel Appointment</strong></td>
+<td>Asks for an optional reason, frees the time slot and sends the “Booking Cancelled” email. The reason is available as <code>{{cancellation_reason}}</code>.</td>
+</tr>
+<tr>
+<td><strong>Delete</strong></td>
+<td>Removes the appointment permanently.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bulk actions</strong>: select several appointments and choose <strong>Bulk Confirm</strong>, <strong>Bulk Reject</strong> or <strong>Bulk Delete</strong>.</p>
+<h4 id="appointment-statuses">Appointment statuses</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pending</td>
+<td>Booked, waiting for confirmation (when auto-confirm is off).</td>
+</tr>
+<tr>
+<td>Confirmed</td>
+<td>Accepted. Reminder emails are sent for confirmed appointments only.</td>
+</tr>
+<tr>
+<td>Cancelled</td>
+<td>Cancelled by you or by the customer. The slot is bookable again.</td>
+</tr>
+<tr>
+<td>Rescheduled</td>
+<td>Moved to a new date or time.</td>
+</tr>
+<tr>
+<td>Completed / No Show</td>
+<td>Final statuses for past appointments.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="working-hours">Working Hours</h3>
+<p>This screen defines when appointments can be booked.</p>
+<ul>
+<li><strong>Weekly hours</strong>: for each weekday, set the opening and closing time or mark the day <strong>Closed</strong>.</li>
+<li><strong>Breaks</strong>: block time within working hours, such as a lunch break. A break can apply to one weekday or to <strong>Every Day</strong>.</li>
+<li><strong>Special Days</strong>: override a single date. Mark it <strong>Closed</strong> (for example a public holiday) or give it <strong>Custom Hours</strong>.</li>
+</ul>
+<p>Time slots are generated from these hours together with the duration and gap set under <strong>Settings</strong>. A slot disappears as soon as it is booked.</p>
+<h3 id="forms">Forms</h3>
+<p>The form builder controls what customers fill in after choosing a time.</p>
+<p><strong>Creating or editing a form</strong></p>
+<ol type="1">
+<li>Click <strong>New Form</strong>, or <strong>Edit</strong> on an existing form.</li>
+<li>Enter a <strong>Form Name</strong>.</li>
+<li>Use <strong>Add Field</strong> to add fields. Available types: Text, Email, Phone, Number, Date, Textarea, Dropdown and Checkbox.</li>
+<li>For each field set the <strong>Field Label</strong>, <strong>Placeholder</strong>, <strong>Help Text</strong> and whether it is <strong>Required</strong>. Dropdown fields also need <strong>Options</strong> (label and value).</li>
+<li>Optionally change the <strong>Booking Button Text</strong>, the label of the submit button.</li>
+<li>Optionally tick <strong>Enable Search Widget</strong> to show a “Find an Appointment” panel above the form, where customers filter available slots by date.</li>
+<li>Check the <strong>Preview</strong> and click <strong>Save</strong>.</li>
+</ol>
+<p>Keep the name and email fields: the email address is needed to send confirmations.</p>
+<p><strong>Frontend Style</strong></p>
+<p>The <strong>Frontend Style</strong> panel on the Forms screen sets the colours and spacing of the booking widget, so it matches your theme.</p>
+<h3 id="notifications">Notifications</h3>
+<p>The Notifications screen lists the email templates. Each template has an event, a recipient (customer or admin), a subject and a body.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Event</th>
+<th>When it is sent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New Booking (Pending)</td>
+<td>A booking is made and waits for confirmation</td>
+</tr>
+<tr>
+<td>Booking Confirmed</td>
+<td>A booking is confirmed (automatically or by you)</td>
+</tr>
+<tr>
+<td>Booking Cancelled</td>
+<td>A booking is cancelled</td>
+</tr>
+<tr>
+<td>Booking Rescheduled</td>
+<td>A booking moves to a new time</td>
+</tr>
+<tr>
+<td>Appointment Completed</td>
+<td>An appointment is marked completed</td>
+</tr>
+<tr>
+<td>No-Show Marked</td>
+<td>A customer is marked as not having come</td>
+</tr>
+<tr>
+<td>24h Reminder / 1h Reminder</td>
+<td>24 hours and 1 hour before a confirmed appointment</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Click <strong>Edit</strong> to change a template, and use the <strong>Active</strong> switch to turn it on or off.</li>
+<li><strong>Quick Template Combos → Create Customer + Admin Email</strong> creates a matching customer and admin template for an event in one step.</li>
+<li>The <strong>Available Placeholders</strong> list shows the variables you can use; click one to insert it.</li>
+</ul>
+<p><strong>Placeholders</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{{customer_name}}</code>, <code>{{customer_email}}</code>, <code>{{customer_phone}}</code></td>
+<td>Customer details</td>
+</tr>
+<tr>
+<td><code>{{appointment_date}}</code>, <code>{{appointment_time}}</code></td>
+<td>Date and time of the appointment</td>
+</tr>
+<tr>
+<td><code>{{appointment_location}}</code></td>
+<td><strong>Appointment Location</strong> from Settings</td>
+</tr>
+<tr>
+<td><code>{{arrival_buffer}}</code>, <code>{{arrival_instructions}}</code></td>
+<td>Early arrival time and text</td>
+</tr>
+<tr>
+<td><code>{{post_booking_instructions}}</code></td>
+<td><strong>Post Booking Instructions</strong> from Settings</td>
+</tr>
+<tr>
+<td><code>{{notes}}</code></td>
+<td>Customer’s notes</td>
+</tr>
+<tr>
+<td><code>{{cancellation_reason}}</code></td>
+<td>Reason entered when cancelling</td>
+</tr>
+<tr>
+<td><code>{{manage_url}}</code></td>
+<td>Personal, secure link where the customer can view, cancel or reschedule this appointment without logging in</td>
+</tr>
+<tr>
+<td><code>{{site_name}}</code>, <code>{{site_url}}</code></td>
+<td>Your site</td>
+</tr>
+</tbody>
+</table>
+<h4 id="reminders-and-wp-cron">Reminders and WP-Cron</h4>
+<p>Reminders are sent by an hourly WP-Cron task. WP-Cron runs when someone visits the site, so on sites with little traffic reminders can be late. For exact timing, ask your host to run <code>wp-cron.php</code> from a real server cron job every few minutes.</p>
+<h4 id="sender-and-delivery">Sender and delivery</h4>
+<p>Set the sender under <strong>Settings → Email sender</strong>: <strong>Sender name</strong>, <strong>Sender email</strong> and <strong>Admin notification email</strong> (where the “new booking” and similar admin emails go). Use a sender address on your own domain so emails are not marked as spam. Empty fields fall back to the site name and the site’s administration email address. If emails do not arrive, install an SMTP plugin; note that an SMTP plugin may override the sender.</p>
+<h3 id="settings">Settings</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Appointment Duration (minutes)</td>
+<td>Length of each time slot.</td>
+</tr>
+<tr>
+<td>Gap Between Appointments (minutes)</td>
+<td>Free time kept after each appointment.</td>
+</tr>
+<tr>
+<td>Early Arrival Time (minutes)</td>
+<td>How early the customer should arrive. Used in emails; with <strong>Arrival Reminder</strong> the customer is reminded of it.</td>
+</tr>
+<tr>
+<td>Booking Cutoff (hours)</td>
+<td>How many hours before an appointment booking closes.</td>
+</tr>
+<tr>
+<td>Maximum Advance (days)</td>
+<td>How far ahead customers can book.</td>
+</tr>
+<tr>
+<td>Auto-confirm bookings</td>
+<td>On: bookings are confirmed immediately. Off: they stay <em>Pending</em> until you confirm them.</td>
+</tr>
+<tr>
+<td>Currency</td>
+<td>Currency shown in prices (used by Pro payments).</td>
+</tr>
+<tr>
+<td>Booking Start Date / Booking End Date</td>
+<td>Optional period outside which no bookings are accepted, for example a season.</td>
+</tr>
+<tr>
+<td>Date Input Format</td>
+<td>How date pickers are shown: automatic (site language), day/month/year, month/day/year or year/month/day.</td>
+</tr>
+<tr>
+<td>Appointment Location</td>
+<td>Address or place of the appointment, available in emails.</td>
+</tr>
+<tr>
+<td>Booking Form Intro</td>
+<td>Text shown above the booking form, with a box colour.</td>
+</tr>
+<tr>
+<td>Post Booking Instructions</td>
+<td>Text shown after booking and available in emails, with a box colour.</td>
+</tr>
+<tr>
+<td>Customers can cancel online</td>
+<td>Off: the <strong>Cancel</strong> button is hidden from customers; they have to contact you.</td>
+</tr>
+<tr>
+<td>Customers can reschedule online</td>
+<td>Off: the <strong>Reschedule</strong> button is hidden from customers.</td>
+</tr>
+<tr>
+<td>Change deadline (hours before)</td>
+<td>Customers cannot cancel or reschedule within this many hours of the appointment. <code>0</code> = until it starts.</td>
+</tr>
+<tr>
+<td>Sender name / Sender email / Admin notification email</td>
+<td>See <em>Sender and delivery</em>. Site-wide only.</td>
+</tr>
+<tr>
+<td>Delete all data when the plugin is deleted</td>
+<td>See <em>Uninstalling</em>.</td>
+</tr>
+</tbody>
+</table>
+<p>The cancellation rules apply only to customers. You and assigned staff can always cancel or move an appointment from the admin panel.</p>
+<p>The <strong>Payment</strong> and <strong>Integrations</strong> tabs show what the Pro add-on adds; they have no settings in the free plugin.</p>
+<h2 id="showing-the-booking-form">Showing the booking form</h2>
+<h3 id="block">Block</h3>
+<p>In the block editor, add the <strong>ERT Appointment Booking</strong> block to a page. Its settings in the sidebar let you choose a form.</p>
+<h3 id="shortcode">Shortcode</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Shortcode</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[erta_booking]</code></td>
+<td>Booking widget with the default form</td>
+</tr>
+<tr>
+<td><code>[erta_booking form="ID"]</code></td>
+<td>Booking widget with a specific form (the ID is shown on the Forms screen)</td>
+</tr>
+<tr>
+<td><code>[erta_my_appointments]</code></td>
+<td>The customer page: the appointment from the email link, or all appointments of a logged-in customer</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-customers-view">The customer’s view</h2>
+<h3 id="booking">Booking</h3>
+<ol type="1">
+<li>The customer chooses a date in the calendar. Closed days are not selectable. Open days on which every time is already booked are marked <strong>Fully booked</strong>; choosing one shows a note asking for another day (with Pro, a waitlist form).</li>
+<li>The customer picks an available time.</li>
+<li>The customer fills in the form and clicks the booking button.</li>
+<li>A confirmation screen appears, showing the <strong>Post Booking Instructions</strong>, and an email is sent.</li>
+</ol>
+<p>If two customers choose the same time, only the first booking succeeds; the second customer is asked to pick another time.</p>
+<h3 id="managing-appointments">Managing appointments</h3>
+<p>Customers manage their appointments themselves, with or without an account:</p>
+<ol type="1">
+<li>Create a page containing <code>[erta_my_appointments]</code> (for example with the slug <code>my-appointments</code>). The plugin finds this page automatically.</li>
+<li>Every confirmation email contains a personal link (the <code>{{manage_url}}</code> placeholder). It opens that page and shows the appointment, without logging in. The link is signed and works only for that appointment.</li>
+<li><strong>Cancel</strong> asks for an optional reason and frees the time.</li>
+<li><strong>Reschedule</strong> asks for a new date and then shows only free times on that day. After confirming, the customer receives a new confirmation email with a new link.</li>
+<li>Logged-in customers who open the page directly see all their <strong>Upcoming</strong> and <strong>Past</strong> appointments.</li>
+</ol>
+<p>Whether the buttons appear depends on <strong>Settings → Customer cancellation &amp; rescheduling</strong>. When the deadline has passed, the customer sees a note asking them to contact you.</p>
+<h2 id="languages">Languages</h2>
+<p>The plugin is translated into Turkish, German, French, Spanish, Arabic and Russian. It follows the site language (<strong>Settings → General → Site Language</strong>) and the user’s profile language in the admin. Other languages can be contributed on translate.wordpress.org.</p>
+<h2 id="privacy">Privacy</h2>
+<p>Customer names, email addresses, phone numbers and form answers are stored only in your WordPress database. Mention the booking form in your privacy policy, as for any form that collects personal data.</p>
+<h2 id="uninstalling">Uninstalling</h2>
+<ul>
+<li><strong>Deactivating</strong> the plugin keeps all data.</li>
+<li><strong>Deleting</strong> the plugin keeps appointments and settings by default, so a reinstall starts where you left off.</li>
+<li>To remove everything, first enable <strong>Settings → Delete all data when the plugin is deleted</strong>, then delete the plugin from the Plugins screen. Appointments, forms, settings and the plugin’s database tables are removed permanently.</li>
+</ul>
+<p>Scheduled tasks and the staff role are always removed when the plugin is deleted.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No times are offered</td>
+<td>Working hours for that weekday, special days, <strong>Booking Cutoff</strong>, <strong>Maximum Advance</strong> and the booking start and end dates.</td>
+</tr>
+<tr>
+<td>Emails do not arrive</td>
+<td>The template is <strong>Active</strong>; the site can send mail (install an SMTP plugin); the spam folder.</td>
+</tr>
+<tr>
+<td>Reminders arrive late</td>
+<td>WP-Cron depends on visits; set up a server cron job.</td>
+</tr>
+<tr>
+<td>“Access denied” in the admin</td>
+<td>Open <strong>Settings → Installation Checklist</strong> and click <strong>Repair Now</strong>.</td>
+</tr>
+<tr>
+<td>Customers cannot cancel</td>
+<td>A published page must contain <code>[erta_my_appointments]</code>; check the cancellation rules and deadline in <strong>Settings</strong>; the <code>{{manage_url}}</code> placeholder must be in the email template.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ert-appointment-pro">ERT Appointment Pro</h2>
+<p>The optional Pro add-on extends the free plugin with:</p>
+<ul>
+<li>staff and departments, with their own working hours and settings, and a staff panel;</li>
+<li>booking flows with department or staff selection, and preselected or locked choices per page;</li>
+<li>online payments (PayTR, iyzico, Stripe, PayPal) and a payments screen;</li>
+<li>Google Calendar sync, Zoom meetings, SMS (Twilio, NetGSM) and WhatsApp notifications;</li>
+<li>a waitlist on fully booked days;</li>
+<li>department managers: let any user manage a department’s calendar and appointments, with separate permissions;</li>
+<li>reports.</li>
+</ul>
+<p>Pro is installed next to the free plugin and needs it to be active. Nothing in the free plugin is locked or time-limited.</p>
+<h2 id="support">Support</h2>
+<p>Ask questions in the plugin’s support forum on WordPress.org.</p>
+</body>
+</html>

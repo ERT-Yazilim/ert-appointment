@@ -1,7 +1,14 @@
-"""Build the user guides: documentation/*.md -> documentation/*.docx (pandoc).
+"""Build the user guides from documentation/*.md with pandoc:
 
-The Markdown files are the source; edit them and re-run this script. The DOCX
-files are generated and committed next to them for people who need Word files.
+- documentation/*.docx       Word files, for people who need them;
+- documentation/web/*.html   the guide's body for the website. Open the file in
+                             a browser, select all, copy and paste it into an
+                             empty WordPress page: the block editor turns it
+                             into headings, lists and tables. The page title
+                             comes from WordPress, so headings start at H2.
+
+The Markdown files are the source; edit them and re-run this script. The
+generated files are committed next to them.
 
 Usage:
     python scripts/build-user-guides.py            # this plugin
@@ -41,7 +48,53 @@ def build(plugin_dir: Path) -> int:
             check=True,
         )
         print(f"{md.relative_to(plugin_dir)} -> {out.relative_to(plugin_dir)}")
+        web = docs / "web" / md.with_suffix(".html").name
+        build_web(md, web)
+        print(f"{md.relative_to(plugin_dir)} -> {web.relative_to(plugin_dir)}")
     return len(sources)
+
+
+WEB_PAGE = """<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<title>{title}</title>
+<style>
+body {{ max-width: 46rem; margin: 2rem auto; padding: 0 1rem;
+       font: 16px/1.6 system-ui, sans-serif; color: #1e1e1e; }}
+table {{ border-collapse: collapse; width: 100%; }}
+th, td {{ border: 1px solid #ccc; padding: .4rem .6rem; text-align: left;
+         vertical-align: top; }}
+code {{ background: #f2f2f2; padding: 0 .2em; }}
+</style>
+</head>
+<body>
+{body}
+</body>
+</html>
+"""
+
+
+def build_web(md: Path, out: Path) -> None:
+    """Write the guide's body as a page that only holds the content to copy."""
+    out.parent.mkdir(exist_ok=True)
+
+    def pandoc(*args: str) -> str:
+        return subprocess.run(
+            ["pandoc", str(md), "--from=markdown", *args],
+            check=True, capture_output=True, encoding="utf-8",
+        ).stdout
+
+    body = pandoc("--to=html5", "--shift-heading-level-by=1", "--wrap=none")
+    meta = pandoc("--to=plain", "--template=" + str(META_TEMPLATE)).splitlines()
+    lang, title = (meta + ["", ""])[:2]
+    out.write_text(
+        WEB_PAGE.format(lang=lang or "en", title=title, body=body.strip()),
+        encoding="utf-8", newline="\n",
+    )
+
+
+META_TEMPLATE = Path(__file__).with_name("guide-meta.template")
 
 
 def main() -> None:

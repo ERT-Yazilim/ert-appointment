@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Appointment Booking by ERT — Kullanım Kılavuzu</title>
+<style>
+body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem;
+       font: 16px/1.6 system-ui, sans-serif; color: #1e1e1e; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left;
+         vertical-align: top; }
+code { background: #f2f2f2; padding: 0 .2em; }
+</style>
+</head>
+<body>
+<h2 id="bu-kılavuz-hakkında">Bu kılavuz hakkında</h2>
+<p>Bu kılavuz, WordPress için ücretsiz randevu eklentisi <strong>Appointment Booking by ERT</strong>’in kurulumunu ve kullanımını anlatır. 1.0.5 sürümünü kapsar.</p>
+<p>Ücretsiz eklenti tek bir randevu takvimi sunar. Personel, bölümler, ödemeler ve entegrasyonlar ayrı satılan <strong>ERT Appointment Pro</strong> eklentisiyle gelir; onun ayrı bir kılavuzu vardır.</p>
+<p>Geliştirici bilgileri (REST API, hook’lar, betiklerin derlenmesi) eklentideki <code>README.md</code> dosyasındadır.</p>
+<h2 id="gereksinimler">Gereksinimler</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>En az</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WordPress</td>
+<td>6.2</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td>8.1</td>
+</tr>
+<tr>
+<td>MySQL / MariaDB</td>
+<td>5.7 / 10.3</td>
+</tr>
+</tbody>
+</table>
+<p>Eklenti harici bir hesap istemez ve hiçbir veriyi dış servislere göndermez. E-postalar WordPress’in kendi e-posta işleviyle gönderilir.</p>
+<h2 id="kurulum">Kurulum</h2>
+<ol type="1">
+<li>WordPress yönetim panelinde <strong>Eklentiler → Yeni Ekle</strong>’ye gidin.</li>
+<li><strong>Appointment Booking by ERT</strong>’i arayın, <strong>Şimdi Kur</strong>’a ve ardından <strong>Etkinleştir</strong>’e tıklayın.</li>
+<li>Yönetim menüsünde <strong>ERT Randevular</strong> menüsü görünür.</li>
+</ol>
+<p>ZIP dosyasından kurmak için <strong>Eklentiler → Yeni Ekle → Eklenti Yükle</strong>’yi kullanın.</p>
+<h3 id="kurulumu-kontrol-etme">Kurulumu kontrol etme</h3>
+<p><strong>ERT Randevular → Ayarlar</strong>’ı açın. Sayfanın üstündeki <strong>Kurulum Kontrol Listesi</strong>, eklentinin veritabanı tablolarının, rollerinin ve yetkilerinin var olup olmadığını gösterir.</p>
+<ul>
+<li>Tümü hazırsa her satırda <strong>Hazır</strong> yazar.</li>
+<li><strong>Eksik</strong> görünen bir satır varsa <strong>Şimdi Onar</strong>’a, ardından <strong>Yeniden Kontrol Et</strong>’e tıklayın.</li>
+</ul>
+<h2 id="hızlı-başlangıç">Hızlı başlangıç</h2>
+<p>İlk randevuyu almak için:</p>
+<ol type="1">
+<li><strong>Çalışma Saatleri</strong>: randevu kabul ettiğiniz gün ve saatleri girin.</li>
+<li><strong>Ayarlar</strong>: randevu süresini, randevular arası bekleme süresini ve randevuların otomatik onaylanıp onaylanmayacağını seçin.</li>
+<li><strong>Formlar</strong>: varsayılan formu (ad, e-posta, telefon) kontrol edin, gerekirse alan ekleyin.</li>
+<li><strong>Bildirimler</strong>: e-posta metinlerini gözden geçirin.</li>
+<li>Randevu formunu bir sayfaya ekleyin (bkz. <em>Randevu formunu gösterme</em>).</li>
+<li>Sayfayı ziyaretçi olarak açıp deneme randevusu alın.</li>
+</ol>
+<h2 id="yönetim-paneli">Yönetim paneli</h2>
+<p>Tüm ekranlar yönetim menüsündeki <strong>ERT Randevular</strong> altındadır. Panel gösterge paneliyle açılır; ekranlar arasında panelin kendi kenar çubuğuyla geçilir.</p>
+<h3 id="gösterge-paneli">Gösterge Paneli</h3>
+<p>Gösterge paneli randevularınızı özetler:</p>
+<ul>
+<li><strong>Bugünkü Randevular</strong></li>
+<li><strong>Onay Bekleyenler</strong>: onayınızı bekleyen randevular</li>
+<li><strong>Yaklaşan Randevular</strong></li>
+<li><strong>Bu Ay</strong>: bu ayki randevu sayısı</li>
+<li><strong>Son Alınan Randevular</strong>: randevu tarihine ya da alınma tarihine göre sıralanabilir</li>
+</ul>
+<p>Bekleyen randevular doğrudan gösterge panelinden onaylanabilir veya iptal edilebilir.</p>
+<h3 id="randevular">Randevular</h3>
+<p>Randevu listesi her randevuyu müşteri, tarih ve saat, süre ve durum bilgisiyle gösterir.</p>
+<p><strong>Randevu bulma</strong></p>
+<ul>
+<li><strong>Müşteri ara…</strong>: müşteri adına veya e-postasına göre arama</li>
+<li>Durum filtresi (Beklemede, Onaylandı, İptal Edildi, Tamamlandı, Yeniden Planlandı, Gelmedi)</li>
+<li>Tarih aralığı (başlangıç / bitiş)</li>
+</ul>
+<p><strong>Tek randevu üzerindeki işlemler</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>İşlem</th>
+<th>Sonuç</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Onayla</strong></td>
+<td>Durum <em>Onaylandı</em> olur; müşteriye “Rezervasyon Onaylandı” e-postası gider.</td>
+</tr>
+<tr>
+<td><strong>Onayı Geri Al</strong></td>
+<td>Onaylı randevuyu yeniden <em>Beklemede</em> durumuna alır.</td>
+</tr>
+<tr>
+<td><strong>Randevuyu İptal Et</strong></td>
+<td>İsteğe bağlı bir iptal nedeni sorar, saati yeniden boşaltır ve “Rezervasyon İptal Edildi” e-postasını gönderir. Neden, <code>{{cancellation_reason}}</code> olarak kullanılabilir.</td>
+</tr>
+<tr>
+<td><strong>Sil</strong></td>
+<td>Randevuyu kalıcı olarak siler.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Toplu işlemler</strong>: birden çok randevuyu seçip <strong>Toplu Onay</strong>, <strong>Toplu Ret</strong> veya <strong>Toplu Sil</strong>’i kullanın.</p>
+<h4 id="randevu-durumları">Randevu durumları</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Durum</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beklemede</td>
+<td>Randevu alındı, onay bekliyor (otomatik onay kapalıyken).</td>
+</tr>
+<tr>
+<td>Onaylandı</td>
+<td>Kabul edildi. Hatırlatma e-postaları yalnızca onaylı randevular için gider.</td>
+</tr>
+<tr>
+<td>İptal Edildi</td>
+<td>Sizin ya da müşterinin iptal ettiği randevu. Saat yeniden alınabilir.</td>
+</tr>
+<tr>
+<td>Yeniden Planlandı</td>
+<td>Başka bir tarih veya saate taşındı.</td>
+</tr>
+<tr>
+<td>Tamamlandı / Gelmedi</td>
+<td>Geçmiş randevuların son durumları.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="çalışma-saatleri">Çalışma Saatleri</h3>
+<p>Bu ekran randevu alınabilecek zamanları belirler.</p>
+<ul>
+<li><strong>Haftalık saatler</strong>: her gün için açılış ve kapanış saatini girin veya günü <strong>Kapalı</strong> olarak işaretleyin.</li>
+<li><strong>Molalar</strong>: çalışma saatleri içinde öğle arası gibi zamanları kapatır. Mola tek bir güne ya da <strong>Her Gün</strong>’e uygulanabilir.</li>
+<li><strong>Özel Günler</strong>: tek bir tarihi değiştirir. Tarihi <strong>Kapalı</strong> (ör. resmî tatil) yapabilir veya <strong>Özel Saatler</strong> verebilirsiniz.</li>
+</ul>
+<p>Randevu saatleri bu saatlerden ve <strong>Ayarlar</strong>’daki süre ile bekleme süresinden üretilir. Bir saat alındığı anda listeden kalkar.</p>
+<h3 id="formlar">Formlar</h3>
+<p>Form oluşturucu, müşterinin saat seçtikten sonra dolduracağı alanları belirler.</p>
+<p><strong>Form oluşturma veya düzenleme</strong></p>
+<ol type="1">
+<li><strong>Yeni Form</strong>’a ya da mevcut bir formda <strong>Düzenle</strong>’ye tıklayın.</li>
+<li><strong>Form Adı</strong> girin.</li>
+<li><strong>Alan Ekle</strong> ile alan ekleyin. Alan türleri: metin (Text), e-posta (Email), telefon (Phone), sayı (Number), tarih (Date), çok satırlı metin (Textarea), açılır liste (Dropdown) ve onay kutusu (Checkbox). Tür adları şu an arayüzde İngilizce görünür.</li>
+<li>Her alan için <strong>Alan Etiketi</strong>, <strong>Yer Tutucu</strong>, <strong>Yardım Metni</strong> ve <strong>Zorunlu</strong> seçeneğini ayarlayın. Açılır listelerde <strong>Seçenekler</strong> (etiket ve değer) de girilir.</li>
+<li>İsterseniz gönder butonunun yazısını <strong>Randevu Butonu Metni</strong> ile değiştirin.</li>
+<li>İsterseniz <strong>Arama Widget’ını Etkinleştir</strong>’i işaretleyin: formun üstünde, müşterinin tarihe göre boş saatleri süzebildiği bir “Randevu Ara” paneli çıkar.</li>
+<li><strong>Önizleme</strong>’yi kontrol edip <strong>Kaydet</strong>’e tıklayın.</li>
+</ol>
+<p>Ad ve e-posta alanlarını silmeyin: onay e-postası için e-posta adresi gerekir.</p>
+<p><strong>Ön Yüz Stili</strong></p>
+<p>Formlar ekranındaki <strong>Ön Yüz Stili</strong> paneli, randevu formunun renklerini ve boşluklarını temanıza uydurmanızı sağlar.</p>
+<h3 id="bildirimler">Bildirimler</h3>
+<p>Bildirimler ekranı e-posta şablonlarını listeler. Her şablonun bir olayı, alıcısı (müşteri veya yönetici), konusu ve metni vardır.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Olay</th>
+<th>Ne zaman gönderilir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yeni Rezervasyon (Beklemede)</td>
+<td>Randevu alınıp onay beklediğinde</td>
+</tr>
+<tr>
+<td>Rezervasyon Onaylandı</td>
+<td>Randevu (otomatik ya da sizin tarafınızdan) onaylandığında</td>
+</tr>
+<tr>
+<td>Rezervasyon İptal Edildi</td>
+<td>Randevu iptal edildiğinde</td>
+</tr>
+<tr>
+<td>Rezervasyon Yeniden Planlandı</td>
+<td>Randevu başka bir saate taşındığında</td>
+</tr>
+<tr>
+<td>Randevu Tamamlandı</td>
+<td>Randevu tamamlandı olarak işaretlendiğinde</td>
+</tr>
+<tr>
+<td>Gelmedi Olarak İşaretlendi</td>
+<td>Müşteri gelmedi olarak işaretlendiğinde</td>
+</tr>
+<tr>
+<td>24 Saat Hatırlatma / 1 Saat Hatırlatma</td>
+<td>Onaylı randevudan 24 saat ve 1 saat önce</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Şablonu değiştirmek için <strong>Düzenle</strong>’ye tıklayın; <strong>Aktif</strong> anahtarıyla açıp kapatın.</li>
+<li><strong>Hızlı Şablon Kombinasyonları → Kullanıcı + Yönetici E-postası Oluştur</strong>, bir olay için müşteri ve yönetici şablonunu tek adımda oluşturur.</li>
+<li><strong>Kullanılabilir Yer Tutucular</strong> listesi kullanabileceğiniz değişkenleri gösterir; tıklayınca metne eklenir.</li>
+</ul>
+<p><strong>Yer tutucular</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Yer tutucu</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{{customer_name}}</code>, <code>{{customer_email}}</code>, <code>{{customer_phone}}</code></td>
+<td>Müşteri bilgileri</td>
+</tr>
+<tr>
+<td><code>{{appointment_date}}</code>, <code>{{appointment_time}}</code></td>
+<td>Randevu tarihi ve saati</td>
+</tr>
+<tr>
+<td><code>{{appointment_location}}</code></td>
+<td>Ayarlar’daki <strong>Randevu Lokasyonu</strong></td>
+</tr>
+<tr>
+<td><code>{{arrival_buffer}}</code>, <code>{{arrival_instructions}}</code></td>
+<td>Erken geliş süresi ve metni</td>
+</tr>
+<tr>
+<td><code>{{post_booking_instructions}}</code></td>
+<td>Ayarlar’daki <strong>Randevu Sonrası Talimatlar</strong></td>
+</tr>
+<tr>
+<td><code>{{notes}}</code></td>
+<td>Müşterinin notu</td>
+</tr>
+<tr>
+<td><code>{{cancellation_reason}}</code></td>
+<td>İptal sırasında girilen neden</td>
+</tr>
+<tr>
+<td><code>{{manage_url}}</code></td>
+<td>Müşterinin bu randevuyu giriş yapmadan görüp iptal edebileceği veya yeniden planlayabileceği kişisel, güvenli bağlantı</td>
+</tr>
+<tr>
+<td><code>{{site_name}}</code>, <code>{{site_url}}</code></td>
+<td>Siteniz</td>
+</tr>
+</tbody>
+</table>
+<h4 id="hatırlatmalar-ve-wp-cron">Hatırlatmalar ve WP-Cron</h4>
+<p>Hatırlatmalar saatte bir çalışan bir WP-Cron göreviyle gönderilir. WP-Cron siteye biri girdiğinde çalışır; az ziyaret alan sitelerde hatırlatmalar gecikebilir. Saatin tam tutması için barındırma firmanızdan <code>wp-cron.php</code>’yi birkaç dakikada bir gerçek bir sunucu cron’u ile çalıştırmasını isteyin.</p>
+<h4 id="gönderen-ve-teslim">Gönderen ve teslim</h4>
+<p>Göndereni <strong>Ayarlar → E-posta gönderen</strong> bölümünden belirleyin: <strong>Gönderen adı</strong>, <strong>Gönderen e-postası</strong> ve <strong>Yönetici bildirim e-postası</strong> (“yeni randevu” gibi yönetici e-postalarının gideceği adres). E-postaların spam olarak işaretlenmemesi için kendi alan adınızdaki bir gönderen adresi kullanın. Boş alanlarda site adı ve sitenin yönetim e-posta adresi kullanılır. E-postalar ulaşmıyorsa bir SMTP eklentisi kurun; SMTP eklentisinin göndereni değiştirebileceğini unutmayın.</p>
+<h3 id="ayarlar">Ayarlar</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Ayar</th>
+<th>Ne işe yarar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Randevu Süresi (dakika)</td>
+<td>Her randevu saatinin uzunluğu.</td>
+</tr>
+<tr>
+<td>Randevular Arası Bekleme Süresi (dakika)</td>
+<td>Her randevudan sonra boş bırakılan süre.</td>
+</tr>
+<tr>
+<td>Erken Geliş Süresi (dakika)</td>
+<td>Müşterinin ne kadar erken gelmesi gerektiği. E-postalarda kullanılır; <strong>Erken Geliş Hatırlatması</strong> açıksa müşteriye hatırlatılır.</td>
+</tr>
+<tr>
+<td>Rezervasyon Kapanış Süresi (saat)</td>
+<td>Randevudan kaç saat önce randevu alımının kapanacağı.</td>
+</tr>
+<tr>
+<td>Maks. İleri Tarih (gün)</td>
+<td>Müşterilerin kaç gün sonrasına kadar randevu alabileceği.</td>
+</tr>
+<tr>
+<td>Randevuları otomatik onayla</td>
+<td>Açık: randevular hemen onaylanır. Kapalı: siz onaylayana kadar <em>Beklemede</em> kalır.</td>
+</tr>
+<tr>
+<td>Para Birimi</td>
+<td>Fiyatlarda gösterilen para birimi (Pro ödemeleri kullanır).</td>
+</tr>
+<tr>
+<td>Randevu Başlangıç Tarihi / Randevu Bitiş Tarihi</td>
+<td>İsteğe bağlı: bu aralık dışında randevu alınmaz (ör. sezon).</td>
+</tr>
+<tr>
+<td>Tarih Giriş Biçimi</td>
+<td>Tarih seçicilerin biçimi: otomatik (site dili), gün/ay/yıl, ay/gün/yıl veya yıl/ay/gün.</td>
+</tr>
+<tr>
+<td>Randevu Lokasyonu</td>
+<td>Randevunun adresi veya yeri; e-postalarda kullanılabilir.</td>
+</tr>
+<tr>
+<td>Randevu Formu Giriş Metni</td>
+<td>Formun üstünde gösterilen metin ve kutu rengi.</td>
+</tr>
+<tr>
+<td>Randevu Sonrası Talimatlar</td>
+<td>Randevudan sonra gösterilen ve e-postalarda kullanılabilen metin ve kutu rengi.</td>
+</tr>
+<tr>
+<td>Müşteriler çevrim içi iptal edebilir</td>
+<td>Kapalı: <strong>İptal</strong> butonu müşterilere gösterilmez; sizinle iletişime geçmeleri gerekir.</td>
+</tr>
+<tr>
+<td>Müşteriler çevrim içi yeniden planlayabilir</td>
+<td>Kapalı: <strong>Yeniden Planla</strong> butonu müşterilere gösterilmez.</td>
+</tr>
+<tr>
+<td>Değişiklik süresi (saat önce)</td>
+<td>Müşteriler randevuya bu kadar saat kala iptal veya yeniden planlama yapamaz. <code>0</code> = randevu başlayana kadar.</td>
+</tr>
+<tr>
+<td>Gönderen adı / Gönderen e-postası / Yönetici bildirim e-postası</td>
+<td>Bkz. <em>Gönderen ve teslim</em>. Yalnızca genel kapsamda.</td>
+</tr>
+<tr>
+<td>Eklenti silindiğinde tüm verileri sil</td>
+<td>Bkz. <em>Kaldırma</em>.</td>
+</tr>
+</tbody>
+</table>
+<p>İptal kuralları yalnızca müşterilere uygulanır. Siz ve atanmış personel randevuyu yönetim panelinden her zaman iptal edebilir veya taşıyabilirsiniz.</p>
+<p><strong>Ödeme</strong> ve <strong>Entegrasyonlar</strong> sekmeleri Pro eklentisinin eklediklerini tanıtır; ücretsiz eklentide ayar içermez.</p>
+<h2 id="randevu-formunu-gösterme">Randevu formunu gösterme</h2>
+<h3 id="blok">Blok</h3>
+<p>Blok düzenleyicide sayfaya <strong>ERT Randevu Formu</strong> bloğunu ekleyin. Kenar çubuğundaki ayarlardan form seçebilirsiniz.</p>
+<h3 id="kısa-kod">Kısa kod</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Kısa kod</th>
+<th>Amaç</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[erta_booking]</code></td>
+<td>Varsayılan formla randevu formu</td>
+</tr>
+<tr>
+<td><code>[erta_booking form="ID"]</code></td>
+<td>Belirli bir formla randevu formu (ID, Formlar ekranında görünür)</td>
+</tr>
+<tr>
+<td><code>[erta_my_appointments]</code></td>
+<td>Müşteri sayfası: e-posta bağlantısındaki randevu veya giriş yapmış müşterinin tüm randevuları</td>
+</tr>
+</tbody>
+</table>
+<h2 id="müşteri-tarafı">Müşteri tarafı</h2>
+<h3 id="randevu-alma">Randevu alma</h3>
+<ol type="1">
+<li>Müşteri takvimden bir gün seçer. Kapalı günler seçilemez. Açık olup tüm saatleri dolmuş günler <strong>Dolu</strong> olarak işaretlenir; böyle bir gün seçildiğinde başka bir gün seçmesini isteyen bir not görünür (Pro ile bekleme listesi formu).</li>
+<li>Uygun bir saat seçer.</li>
+<li>Formu doldurup randevu butonuna tıklar.</li>
+<li><strong>Randevu Sonrası Talimatlar</strong>’ı içeren bir onay ekranı görür ve e-posta gönderilir.</li>
+</ol>
+<p>İki müşteri aynı saati seçerse yalnızca ilk randevu kaydedilir; ikinci müşteriden başka bir saat seçmesi istenir.</p>
+<h3 id="randevuları-yönetme">Randevuları yönetme</h3>
+<p>Müşteriler randevularını hesapları olsun ya da olmasın kendileri yönetir:</p>
+<ol type="1">
+<li>İçinde <code>[erta_my_appointments]</code> bulunan bir sayfa oluşturun (örneğin kısa adı <code>my-appointments</code>). Eklenti bu sayfayı kendiliğinden bulur.</li>
+<li>Her onay e-postasında kişisel bir bağlantı bulunur (<code>{{manage_url}}</code> yer tutucusu). Bu bağlantı o sayfayı açar ve randevuyu giriş yapmadan gösterir. Bağlantı imzalıdır ve yalnızca o randevu için geçerlidir.</li>
+<li><strong>İptal</strong> isteğe bağlı bir neden sorar ve saati boşaltır.</li>
+<li><strong>Yeniden Planla</strong> yeni bir tarih sorar, ardından o gündeki yalnızca boş saatleri gösterir. Onaylandığında müşteriye yeni bağlantıyla yeni bir onay e-postası gider.</li>
+<li>Sayfayı doğrudan açan giriş yapmış müşteriler tüm <strong>Yaklaşan</strong> ve <strong>Geçmiş</strong> randevularını görür.</li>
+</ol>
+<p>Butonların görünüp görünmeyeceği <strong>Ayarlar → Müşteri iptali ve yeniden planlama</strong> bölümüne bağlıdır. Süre dolduysa müşteri, sizinle iletişime geçmesini isteyen bir not görür.</p>
+<h2 id="diller">Diller</h2>
+<p>Eklenti Türkçe, Almanca, Fransızca, İspanyolca, Arapça ve Rusça çevirileriyle gelir. Ön yüzde site dilini (<strong>Ayarlar → Genel → Site Dili</strong>), yönetim panelinde kullanıcının profil dilini kullanır. Diğer diller translate.wordpress.org üzerinden eklenebilir.</p>
+<h2 id="gizlilik">Gizlilik</h2>
+<p>Müşteri adları, e-posta adresleri, telefonlar ve form yanıtları yalnızca WordPress veritabanınızda tutulur. Kişisel veri toplayan her formda olduğu gibi randevu formunu da gizlilik politikanızda belirtin.</p>
+<h2 id="kaldırma">Kaldırma</h2>
+<ul>
+<li>Eklentiyi <strong>devre dışı bırakmak</strong> verileri korur.</li>
+<li>Eklentiyi <strong>silmek</strong> varsayılan olarak randevuları ve ayarları korur; yeniden kurulumda kaldığınız yerden devam edersiniz.</li>
+<li>Her şeyi kaldırmak için önce <strong>Ayarlar → Eklenti silindiğinde tüm verileri sil</strong>’i açın, ardından eklentiyi Eklentiler ekranından silin. Randevular, formlar, ayarlar ve eklentinin veritabanı tabloları kalıcı olarak silinir.</li>
+</ul>
+<p>Zamanlanmış görevler ve personel rolü eklenti silindiğinde her durumda kaldırılır.</p>
+<h2 id="sorun-giderme">Sorun giderme</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sorun</th>
+<th>Kontrol edin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hiç saat görünmüyor</td>
+<td>O günün çalışma saatleri, özel günler, <strong>Rezervasyon Kapanış Süresi</strong>, <strong>Maks. İleri Tarih</strong>, randevu başlangıç ve bitiş tarihleri.</td>
+</tr>
+<tr>
+<td>E-postalar gelmiyor</td>
+<td>Şablonun <strong>Aktif</strong> olması; sitenin e-posta gönderebilmesi (SMTP eklentisi kurun); spam klasörü.</td>
+</tr>
+<tr>
+<td>Hatırlatmalar geç geliyor</td>
+<td>WP-Cron ziyarete bağlıdır; sunucu cron’u kurun.</td>
+</tr>
+<tr>
+<td>Panelde “erişim izni yok” hatası</td>
+<td><strong>Ayarlar → Kurulum Kontrol Listesi</strong>’nde <strong>Şimdi Onar</strong>’a tıklayın.</td>
+</tr>
+<tr>
+<td>Müşteri iptal edemiyor</td>
+<td>Yayımlanmış bir sayfada <code>[erta_my_appointments]</code> bulunmalı; <strong>Ayarlar</strong>’daki iptal kurallarını ve süreyi kontrol edin; e-posta şablonunda <code>{{manage_url}}</code> yer tutucusu olmalı.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ert-appointment-pro">ERT Appointment Pro</h2>
+<p>İsteğe bağlı Pro eklentisi ücretsiz eklentiye şunları ekler:</p>
+<ul>
+<li>kendi çalışma saatleri ve ayarları olan personel ve bölümler, personel paneli;</li>
+<li>bölüm veya personel seçimli randevu akışları, sayfa bazında ön seçili veya kilitli seçimler;</li>
+<li>çevrim içi ödeme (PayTR, iyzico, Stripe, PayPal) ve ödemeler ekranı;</li>
+<li>Google Takvim eşitleme, Zoom toplantıları, SMS (Twilio, NetGSM) ve WhatsApp bildirimleri;</li>
+<li>dolu günlerde bekleme listesi;</li>
+<li>bölüm sorumluları: herhangi bir kullanıcıya bir bölümün takvimini ve randevularını ayrı ayrı yetkilerle yönetme imkânı;</li>
+<li>raporlar.</li>
+</ul>
+<p>Pro, ücretsiz eklentinin yanına kurulur ve onun etkin olmasını gerektirir. Ücretsiz eklentideki hiçbir özellik kilitli veya süreli değildir.</p>
+<h2 id="destek">Destek</h2>
+<p>Sorularınızı WordPress.org’daki eklenti destek forumunda sorabilirsiniz.</p>
+</body>
+</html>

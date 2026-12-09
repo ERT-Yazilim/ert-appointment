@@ -263,6 +263,7 @@ Zamanlanmış görevler ve personel rolü eklenti silindiğinde her durumda kald
 - çevrim içi ödeme (PayTR, iyzico, Stripe, PayPal) ve ödemeler ekranı;
 - Google Takvim eşitleme, Zoom toplantıları, SMS (Twilio, NetGSM) ve WhatsApp bildirimleri;
 - dolu günlerde bekleme listesi;
+- bölüm sorumluları: herhangi bir kullanıcıya bir bölümün takvimini ve randevularını ayrı ayrı yetkilerle yönetme imkânı;
 - raporlar.
 
 Pro, ücretsiz eklentinin yanına kurulur ve onun etkin olmasını gerektirir. Ücretsiz eklentideki hiçbir özellik kilitli veya süreli değildir.

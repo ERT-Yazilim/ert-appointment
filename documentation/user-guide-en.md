@@ -263,6 +263,7 @@ The optional Pro add-on extends the free plugin with:
 - online payments (PayTR, iyzico, Stripe, PayPal) and a payments screen;
 - Google Calendar sync, Zoom meetings, SMS (Twilio, NetGSM) and WhatsApp notifications;
 - a waitlist on fully booked days;
+- department managers: let any user manage a department's calendar and appointments, with separate permissions;
 - reports.
 
 Pro is installed next to the free plugin and needs it to be active. Nothing in the free plugin is locked or time-limited.
