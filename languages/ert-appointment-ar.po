@@ -12,6 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: ert-appointment\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
 #. Plugin Name of the plugin
 #: ert-appointment.php
@@ -1630,3 +1631,77 @@ msgstr "Form"
 #: assets/js/blocks/booking-block.js:86
 msgid "Booking Mode Override"
 msgstr "Booking Mode Override"
+
+#: src/Core/PrivacyTools.php:171
+#, php-format
+msgid "%d upcoming appointment was kept. Cancel it, then erase the data again."
+msgid_plural ""
+"%d upcoming appointments were kept. Cancel them, then erase the data again."
+msgstr[0] ""
+"عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة "
+"أخرى."
+msgstr[1] ""
+"عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة "
+"أخرى."
+msgstr[2] ""
+"عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة "
+"أخرى."
+msgstr[3] ""
+"عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة "
+"أخرى."
+msgstr[4] ""
+"عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة "
+"أخرى."
+msgstr[5] ""
+"عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة "
+"أخرى."
+
+#: src/Core/PrivacyTools.php:194
+msgid ""
+"Appointment Booking by ERT stores the data entered in the booking form in "
+"this site's database. It does not send it to the plugin author or to other "
+"services, does not store IP addresses and sets no cookies. Booking data "
+"stays until you delete the appointment; the email log is cleared after 90 "
+"days. Pro integrations you turn on (payments, calendar, video, SMS, "
+"WhatsApp) send the data they need to those services; list them in your "
+"policy."
+msgstr ""
+"يحفظ Appointment Booking by ERT البيانات المُدخلة في نموذج الحجز في قاعدة "
+"بيانات هذا الموقع. ولا يرسلها إلى مطوّر الإضافة أو إلى خدمات أخرى، ولا يحفظ "
+"عناوين IP ولا يستخدم ملفات تعريف الارتباط. تبقى بيانات الحجز إلى أن تحذف "
+"الموعد، ويُفرَّغ سجل البريد الإلكتروني بعد 90 يومًا. ترسل تكاملات Pro التي "
+"تفعّلها (المدفوعات، التقويم، الفيديو، الرسائل القصيرة، واتساب) البيانات "
+"اللازمة إلى تلك الخدمات؛ اذكرها في سياستك."
+
+#: src/Core/PrivacyTools.php:196
+msgid "Suggested text:"
+msgstr "النص المقترح:"
+
+#: src/Core/PrivacyTools.php:197
+msgid ""
+"When you book an appointment on this site, we store your name, email "
+"address, phone number, the answers you give in the booking form, and the "
+"date and time of your appointment. We use them to manage your appointment "
+"and to send you confirmations and reminders by email. Your data is stored on "
+"this website's server and is not shared with third parties, except the "
+"services we use to run bookings. You can ask us for a copy of your data or "
+"ask us to delete it at any time."
+msgstr ""
+"عندما تحجز موعدًا على هذا الموقع، نحفظ اسمك وعنوان بريدك الإلكتروني ورقم "
+"هاتفك والإجابات التي تقدّمها في نموذج الحجز وتاريخ موعدك ووقته. نستخدم هذه "
+"البيانات لإدارة موعدك ولإرسال رسائل التأكيد والتذكير إليك عبر البريد "
+"الإلكتروني. تُحفظ بياناتك على خادم هذا الموقع ولا تُشارك مع أطراف ثالثة، "
+"باستثناء الخدمات التي نستخدمها لإدارة الحجوزات. يمكنك في أي وقت طلب نسخة من "
+"بياناتك أو طلب حذفها."
+
+#: src/Core/PrivacyTools.php:212
+msgid "Start"
+msgstr "البداية"
+
+#: src/Core/PrivacyTools.php:213
+msgid "End"
+msgstr "النهاية"
+
+#: src/Core/PrivacyTools.php:217
+msgid "Booked at"
+msgstr "تاريخ الحجز"

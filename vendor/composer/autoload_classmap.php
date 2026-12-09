@@ -21,6 +21,7 @@ return array(
     'ERTAppointment\\Core\\Blocks' => $baseDir . '/src/Core/Blocks.php',
     'ERTAppointment\\Core\\HookManager' => $baseDir . '/src/Core/HookManager.php',
     'ERTAppointment\\Core\\Installer' => $baseDir . '/src/Core/Installer.php',
+    'ERTAppointment\\Core\\PrivacyTools' => $baseDir . '/src/Core/PrivacyTools.php',
     'ERTAppointment\\Core\\RestApiRegistrar' => $baseDir . '/src/Core/RestApiRegistrar.php',
     'ERTAppointment\\Core\\Shortcodes' => $baseDir . '/src/Core/Shortcodes.php',
     'ERTAppointment\\Domain\\Appointment\\Appointment' => $baseDir . '/src/Domain/Appointment/Appointment.php',

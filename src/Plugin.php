@@ -10,6 +10,7 @@ use ERTAppointment\Admin\AdminMenu;
 use ERTAppointment\Core\Assets;
 use ERTAppointment\Core\Blocks;
 use ERTAppointment\Core\Installer;
+use ERTAppointment\Core\PrivacyTools;
 use ERTAppointment\Core\RestApiRegistrar;
 use ERTAppointment\Core\Shortcodes;
 use ERTAppointment\Core\HookManager;
@@ -259,6 +260,9 @@ final class Plugin {
 		$hooks->add( 'init', array( $this->container->make( Installer::class ), 'maybeRepairInstallation' ), 1 );
 
 		$hooks->add( 'admin_menu', array( $this->container->make( AdminMenu::class ), 'register' ) );
+
+		// Tools → Export / Erase Personal Data and the privacy policy guide.
+		( new PrivacyTools() )->register();
 
 		$assets = $this->container->make( Assets::class );
 

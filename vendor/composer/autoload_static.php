@@ -36,6 +36,7 @@ class ComposerStaticInit174563c2dc2b954383eabf9ae6955971
         'ERTAppointment\\Core\\Blocks' => __DIR__ . '/../..' . '/src/Core/Blocks.php',
         'ERTAppointment\\Core\\HookManager' => __DIR__ . '/../..' . '/src/Core/HookManager.php',
         'ERTAppointment\\Core\\Installer' => __DIR__ . '/../..' . '/src/Core/Installer.php',
+        'ERTAppointment\\Core\\PrivacyTools' => __DIR__ . '/../..' . '/src/Core/PrivacyTools.php',
         'ERTAppointment\\Core\\RestApiRegistrar' => __DIR__ . '/../..' . '/src/Core/RestApiRegistrar.php',
         'ERTAppointment\\Core\\Shortcodes' => __DIR__ . '/../..' . '/src/Core/Shortcodes.php',
         'ERTAppointment\\Domain\\Appointment\\Appointment' => __DIR__ . '/../..' . '/src/Domain/Appointment/Appointment.php',

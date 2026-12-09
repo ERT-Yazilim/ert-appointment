@@ -12,6 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: ert-appointment\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Plugin Name of the plugin
 #: ert-appointment.php
@@ -1666,3 +1667,69 @@ msgstr "Form"
 #: assets/js/blocks/booking-block.js:86
 msgid "Booking Mode Override"
 msgstr "Booking Mode Override"
+
+#: src/Core/PrivacyTools.php:171
+#, php-format
+msgid "%d upcoming appointment was kept. Cancel it, then erase the data again."
+msgid_plural ""
+"%d upcoming appointments were kept. Cancel them, then erase the data again."
+msgstr[0] ""
+"%d bevorstehender Termin wurde beibehalten. Stornieren Sie ihn und löschen "
+"Sie die Daten dann erneut."
+msgstr[1] ""
+"%d bevorstehende Termine wurden beibehalten. Stornieren Sie sie und löschen "
+"Sie die Daten dann erneut."
+
+#: src/Core/PrivacyTools.php:194
+msgid ""
+"Appointment Booking by ERT stores the data entered in the booking form in "
+"this site's database. It does not send it to the plugin author or to other "
+"services, does not store IP addresses and sets no cookies. Booking data "
+"stays until you delete the appointment; the email log is cleared after 90 "
+"days. Pro integrations you turn on (payments, calendar, video, SMS, "
+"WhatsApp) send the data they need to those services; list them in your "
+"policy."
+msgstr ""
+"Appointment Booking by ERT speichert die im Buchungsformular eingegebenen "
+"Daten in der Datenbank dieser Website. Es sendet sie weder an den Plugin-"
+"Autor noch an andere Dienste, speichert keine IP-Adressen und setzt keine "
+"Cookies. Buchungsdaten bleiben erhalten, bis Sie den Termin löschen; das E-"
+"Mail-Protokoll wird nach 90 Tagen geleert. Von Ihnen aktivierte Pro-"
+"Integrationen (Zahlungen, Kalender, Video, SMS, WhatsApp) senden die "
+"benötigten Daten an diese Dienste; führen Sie diese in Ihrer "
+"Datenschutzerklärung auf."
+
+#: src/Core/PrivacyTools.php:196
+msgid "Suggested text:"
+msgstr "Textvorschlag:"
+
+#: src/Core/PrivacyTools.php:197
+msgid ""
+"When you book an appointment on this site, we store your name, email "
+"address, phone number, the answers you give in the booking form, and the "
+"date and time of your appointment. We use them to manage your appointment "
+"and to send you confirmations and reminders by email. Your data is stored on "
+"this website's server and is not shared with third parties, except the "
+"services we use to run bookings. You can ask us for a copy of your data or "
+"ask us to delete it at any time."
+msgstr ""
+"Wenn Sie auf dieser Website einen Termin buchen, speichern wir Ihren Namen, "
+"Ihre E-Mail-Adresse, Ihre Telefonnummer, Ihre Angaben im Buchungsformular "
+"sowie Datum und Uhrzeit Ihres Termins. Wir verwenden diese Daten, um Ihren "
+"Termin zu verwalten und Ihnen Bestätigungen und Erinnerungen per E-Mail zu "
+"senden. Ihre Daten werden auf dem Server dieser Website gespeichert und "
+"nicht an Dritte weitergegeben, außer an die Dienste, die wir für die "
+"Terminbuchung nutzen. Sie können jederzeit eine Kopie Ihrer Daten oder deren "
+"Löschung verlangen."
+
+#: src/Core/PrivacyTools.php:212
+msgid "Start"
+msgstr "Beginn"
+
+#: src/Core/PrivacyTools.php:213
+msgid "End"
+msgstr "Ende"
+
+#: src/Core/PrivacyTools.php:217
+msgid "Booked at"
+msgstr "Gebucht am"

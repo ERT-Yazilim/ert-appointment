@@ -13,6 +13,7 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ert-appointment\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #. Plugin Name of the plugin
 #: ert-appointment.php
@@ -1619,4 +1620,35 @@ msgstr ""
 
 #: assets/js/blocks/booking-block.js:86
 msgid "Booking Mode Override"
+msgstr ""
+
+#: src/Core/PrivacyTools.php:171
+#, php-format
+msgid "%d upcoming appointment was kept. Cancel it, then erase the data again."
+msgid_plural "%d upcoming appointments were kept. Cancel them, then erase the data again."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Core/PrivacyTools.php:194
+msgid "Appointment Booking by ERT stores the data entered in the booking form in this site's database. It does not send it to the plugin author or to other services, does not store IP addresses and sets no cookies. Booking data stays until you delete the appointment; the email log is cleared after 90 days. Pro integrations you turn on (payments, calendar, video, SMS, WhatsApp) send the data they need to those services; list them in your policy."
+msgstr ""
+
+#: src/Core/PrivacyTools.php:196
+msgid "Suggested text:"
+msgstr ""
+
+#: src/Core/PrivacyTools.php:197
+msgid "When you book an appointment on this site, we store your name, email address, phone number, the answers you give in the booking form, and the date and time of your appointment. We use them to manage your appointment and to send you confirmations and reminders by email. Your data is stored on this website's server and is not shared with third parties, except the services we use to run bookings. You can ask us for a copy of your data or ask us to delete it at any time."
+msgstr ""
+
+#: src/Core/PrivacyTools.php:212
+msgid "Start"
+msgstr ""
+
+#: src/Core/PrivacyTools.php:213
+msgid "End"
+msgstr ""
+
+#: src/Core/PrivacyTools.php:217
+msgid "Booked at"
 msgstr ""

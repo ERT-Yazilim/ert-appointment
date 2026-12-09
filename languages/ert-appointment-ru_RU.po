@@ -12,6 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: ert-appointment\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #. Plugin Name of the plugin
 #: ert-appointment.php
@@ -1648,3 +1649,66 @@ msgstr "Form"
 #: assets/js/blocks/booking-block.js:86
 msgid "Booking Mode Override"
 msgstr "Booking Mode Override"
+
+#: src/Core/PrivacyTools.php:171
+#, php-format
+msgid "%d upcoming appointment was kept. Cancel it, then erase the data again."
+msgid_plural ""
+"%d upcoming appointments were kept. Cancel them, then erase the data again."
+msgstr[0] ""
+"%d предстоящая запись сохранена. Отмените её, затем снова удалите данные."
+msgstr[1] ""
+"%d предстоящие записи сохранены. Отмените их, затем снова удалите данные."
+msgstr[2] ""
+"%d предстоящих записей сохранено. Отмените их, затем снова удалите данные."
+
+#: src/Core/PrivacyTools.php:194
+msgid ""
+"Appointment Booking by ERT stores the data entered in the booking form in "
+"this site's database. It does not send it to the plugin author or to other "
+"services, does not store IP addresses and sets no cookies. Booking data "
+"stays until you delete the appointment; the email log is cleared after 90 "
+"days. Pro integrations you turn on (payments, calendar, video, SMS, "
+"WhatsApp) send the data they need to those services; list them in your "
+"policy."
+msgstr ""
+"Appointment Booking by ERT хранит данные из формы записи в базе данных этого "
+"сайта. Он не передаёт их автору плагина или другим сервисам, не хранит IP-"
+"адреса и не использует cookie. Данные записи хранятся, пока вы не удалите "
+"запись; журнал писем очищается через 90 дней. Включённые вами интеграции Pro "
+"(платежи, календарь, видео, SMS, WhatsApp) передают этим сервисам нужные им "
+"данные; перечислите их в своей политике."
+
+#: src/Core/PrivacyTools.php:196
+msgid "Suggested text:"
+msgstr "Предлагаемый текст:"
+
+#: src/Core/PrivacyTools.php:197
+msgid ""
+"When you book an appointment on this site, we store your name, email "
+"address, phone number, the answers you give in the booking form, and the "
+"date and time of your appointment. We use them to manage your appointment "
+"and to send you confirmations and reminders by email. Your data is stored on "
+"this website's server and is not shared with third parties, except the "
+"services we use to run bookings. You can ask us for a copy of your data or "
+"ask us to delete it at any time."
+msgstr ""
+"Когда вы записываетесь на приём на этом сайте, мы сохраняем ваше имя, адрес "
+"электронной почты, номер телефона, ответы в форме записи, а также дату и "
+"время приёма. Мы используем их, чтобы управлять вашей записью и отправлять "
+"вам подтверждения и напоминания по электронной почте. Ваши данные хранятся "
+"на сервере этого сайта и не передаются третьим лицам, кроме сервисов, "
+"которые мы используем для записи. Вы можете в любое время запросить копию "
+"своих данных или их удаление."
+
+#: src/Core/PrivacyTools.php:212
+msgid "Start"
+msgstr "Начало"
+
+#: src/Core/PrivacyTools.php:213
+msgid "End"
+msgstr "Окончание"
+
+#: src/Core/PrivacyTools.php:217
+msgid "Booked at"
+msgstr "Дата записи"

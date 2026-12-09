@@ -12,6 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: ert-appointment\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Plugin Name of the plugin
 #: ert-appointment.php
@@ -1661,3 +1662,66 @@ msgstr "Form"
 #: assets/js/blocks/booking-block.js:86
 msgid "Booking Mode Override"
 msgstr "Booking Mode Override"
+
+#: src/Core/PrivacyTools.php:171
+#, php-format
+msgid "%d upcoming appointment was kept. Cancel it, then erase the data again."
+msgid_plural ""
+"%d upcoming appointments were kept. Cancel them, then erase the data again."
+msgstr[0] ""
+"Se ha conservado %d cita próxima. Cancélala y vuelve a borrar los datos."
+msgstr[1] ""
+"Se han conservado %d citas próximas. Cancélalas y vuelve a borrar los datos."
+
+#: src/Core/PrivacyTools.php:194
+msgid ""
+"Appointment Booking by ERT stores the data entered in the booking form in "
+"this site's database. It does not send it to the plugin author or to other "
+"services, does not store IP addresses and sets no cookies. Booking data "
+"stays until you delete the appointment; the email log is cleared after 90 "
+"days. Pro integrations you turn on (payments, calendar, video, SMS, "
+"WhatsApp) send the data they need to those services; list them in your "
+"policy."
+msgstr ""
+"Appointment Booking by ERT guarda los datos introducidos en el formulario de "
+"reserva en la base de datos de este sitio. No los envía al autor del plugin "
+"ni a otros servicios, no guarda direcciones IP y no usa cookies. Los datos "
+"de las reservas se conservan hasta que borres la cita; el registro de "
+"correos se vacía a los 90 días. Las integraciones Pro que actives (pagos, "
+"calendario, vídeo, SMS, WhatsApp) envían a esos servicios los datos que "
+"necesitan; inclúyelos en tu política."
+
+#: src/Core/PrivacyTools.php:196
+msgid "Suggested text:"
+msgstr "Texto sugerido:"
+
+#: src/Core/PrivacyTools.php:197
+msgid ""
+"When you book an appointment on this site, we store your name, email "
+"address, phone number, the answers you give in the booking form, and the "
+"date and time of your appointment. We use them to manage your appointment "
+"and to send you confirmations and reminders by email. Your data is stored on "
+"this website's server and is not shared with third parties, except the "
+"services we use to run bookings. You can ask us for a copy of your data or "
+"ask us to delete it at any time."
+msgstr ""
+"Cuando reservas una cita en este sitio, guardamos tu nombre, tu dirección de "
+"correo electrónico, tu número de teléfono, las respuestas que das en el "
+"formulario de reserva y la fecha y hora de tu cita. Los usamos para "
+"gestionar tu cita y enviarte confirmaciones y recordatorios por correo "
+"electrónico. Tus datos se guardan en el servidor de este sitio web y no se "
+"comparten con terceros, salvo con los servicios que usamos para gestionar "
+"las reservas. Puedes pedirnos en cualquier momento una copia de tus datos o "
+"que los borremos."
+
+#: src/Core/PrivacyTools.php:212
+msgid "Start"
+msgstr "Inicio"
+
+#: src/Core/PrivacyTools.php:213
+msgid "End"
+msgstr "Fin"
+
+#: src/Core/PrivacyTools.php:217
+msgid "Booked at"
+msgstr "Reservada el"

@@ -12,6 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: ert-appointment\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Plugin Name of the plugin
 #: ert-appointment.php
@@ -1649,3 +1650,65 @@ msgstr "Form"
 #: assets/js/blocks/booking-block.js:86
 msgid "Booking Mode Override"
 msgstr "Randevu Modu Geçersiz Kılma"
+
+#: src/Core/PrivacyTools.php:171
+#, php-format
+msgid "%d upcoming appointment was kept. Cancel it, then erase the data again."
+msgid_plural ""
+"%d upcoming appointments were kept. Cancel them, then erase the data again."
+msgstr[0] ""
+"%d yaklaşan randevu korundu. Önce iptal edin, sonra verileri yeniden silin."
+msgstr[1] ""
+"%d yaklaşan randevu korundu. Önce iptal edin, sonra verileri yeniden silin."
+
+#: src/Core/PrivacyTools.php:194
+msgid ""
+"Appointment Booking by ERT stores the data entered in the booking form in "
+"this site's database. It does not send it to the plugin author or to other "
+"services, does not store IP addresses and sets no cookies. Booking data "
+"stays until you delete the appointment; the email log is cleared after 90 "
+"days. Pro integrations you turn on (payments, calendar, video, SMS, "
+"WhatsApp) send the data they need to those services; list them in your "
+"policy."
+msgstr ""
+"Appointment Booking by ERT, randevu formuna girilen verileri bu sitenin "
+"veritabanında saklar. Bu verileri eklenti geliştiricisine veya başka "
+"hizmetlere göndermez, IP adresi saklamaz ve çerez oluşturmaz. Randevu "
+"verileri siz randevuyu silene kadar kalır; e-posta kaydı 90 gün sonra "
+"temizlenir. Açtığınız Pro entegrasyonları (ödeme, takvim, görüntülü görüşme, "
+"SMS, WhatsApp) gereken verileri ilgili hizmetlere gönderir; bunları "
+"politikanızda listeleyin."
+
+#: src/Core/PrivacyTools.php:196
+msgid "Suggested text:"
+msgstr "Önerilen metin:"
+
+#: src/Core/PrivacyTools.php:197
+msgid ""
+"When you book an appointment on this site, we store your name, email "
+"address, phone number, the answers you give in the booking form, and the "
+"date and time of your appointment. We use them to manage your appointment "
+"and to send you confirmations and reminders by email. Your data is stored on "
+"this website's server and is not shared with third parties, except the "
+"services we use to run bookings. You can ask us for a copy of your data or "
+"ask us to delete it at any time."
+msgstr ""
+"Bu sitede randevu aldığınızda adınızı, e-posta adresinizi, telefon "
+"numaranızı, randevu formunda verdiğiniz yanıtları ve randevunuzun tarih ve "
+"saatini saklarız. Bunları randevunuzu yönetmek ve size e-postayla onay ve "
+"hatırlatma göndermek için kullanırız. Verileriniz bu web sitesinin "
+"sunucusunda saklanır ve randevuları yürütmek için kullandığımız hizmetler "
+"dışında üçüncü kişilerle paylaşılmaz. Dilediğiniz zaman verilerinizin bir "
+"kopyasını veya silinmesini talep edebilirsiniz."
+
+#: src/Core/PrivacyTools.php:212
+msgid "Start"
+msgstr "Başlangıç"
+
+#: src/Core/PrivacyTools.php:213
+msgid "End"
+msgstr "Bitiş"
+
+#: src/Core/PrivacyTools.php:217
+msgid "Booked at"
+msgstr "Randevu alma zamanı"
