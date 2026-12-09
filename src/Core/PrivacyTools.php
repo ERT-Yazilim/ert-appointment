@@ -25,8 +25,9 @@ final class PrivacyTools {
 
 	private const PER_PAGE = 50;
 
-	/** Statuses whose upcoming appointments are not erased. */
-	private const ACTIVE_STATUSES = array( 'pending', 'confirmed' );
+	/** Upcoming appointments with these statuses are not erased. */
+	private const KEPT_STATUS_A = 'pending';
+	private const KEPT_STATUS_B = 'confirmed';
 
 	public function register(): void {
 		add_filter( 'wp_privacy_personal_data_exporters', array( $this, 'addExporter' ) );
@@ -64,6 +65,7 @@ final class PrivacyTools {
 	public function export( string $email, int $page = 1 ): array {
 		global $wpdb;
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy export from the plugin's own table, must read live data.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				'SELECT id, customer_name, customer_email, customer_phone, start_datetime, end_datetime,
@@ -103,37 +105,41 @@ final class PrivacyTools {
 	public function erase( string $email, int $page = 1 ): array {
 		global $wpdb;
 
-		$table  = $wpdb->prefix . 'erta_appointments';
-		$now    = current_time( 'mysql' );
-		$active = "'" . implode( "','", self::ACTIVE_STATUSES ) . "'";
+		$table = $wpdb->prefix . 'erta_appointments';
+		$now   = current_time( 'mysql' );
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $active is built from class constants.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy erasure in the plugin's own table, must read live data.
 		$ids = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT id FROM %i
+				'SELECT id FROM %i
 				  WHERE customer_email = %s
-				    AND NOT ( status IN ( {$active} ) AND end_datetime >= %s )
-				  ORDER BY id LIMIT %d",
+				    AND NOT ( status IN ( %s, %s ) AND end_datetime >= %s )
+				  ORDER BY id LIMIT %d',
 				$table,
 				$email,
+				self::KEPT_STATUS_A,
+				self::KEPT_STATUS_B,
 				$now,
 				self::PER_PAGE
 			)
 		);
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy erasure in the plugin's own table, must read live data.
 		$retained = (int) $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM %i
-				  WHERE customer_email = %s AND status IN ( {$active} ) AND end_datetime >= %s",
+				'SELECT COUNT(*) FROM %i
+				  WHERE customer_email = %s AND status IN ( %s, %s ) AND end_datetime >= %s',
 				$table,
 				$email,
+				self::KEPT_STATUS_A,
+				self::KEPT_STATUS_B,
 				$now
 			)
 		);
-		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
 		$removed = false;
 		foreach ( $ids as $id ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy erasure in the plugin's own table.
 			$removed = (bool) $wpdb->update(
 				$table,
 				array(
@@ -153,6 +159,7 @@ final class PrivacyTools {
 		$done = count( $ids ) < self::PER_PAGE;
 
 		if ( $done ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy erasure in the plugin's own log table.
 			$logs = (int) $wpdb->query(
 				$wpdb->prepare(
 					'DELETE FROM %i WHERE recipient = %s',
