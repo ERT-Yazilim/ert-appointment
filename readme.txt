@@ -150,7 +150,7 @@ By default, appointments and settings are kept, so you can reinstall without los
 
 = Is it GDPR-friendly? =
 
-Customer details (name, email, phone and form answers) are stored only in your own database and are not sent anywhere else. Mention the booking form in your privacy policy, as you would for any form that collects personal data.
+Customer details (name, email, phone and form answers) are stored only in your own database and are not sent anywhere else. Mention the booking form in your privacy policy, as you would for any form that collects personal data. Appointments are included in **Tools → Export Personal Data** and **Erase Personal Data**, and **Settings → Privacy** suggests text for your policy. The [privacy notice](https://www.ertyazilim.com/en/plugins/ert-appointment/privacy/) lists everything the plugin stores and for how long.
 
 = Which hooks are available for developers? =
 

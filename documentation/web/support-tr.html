@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Appointment Booking by ERT — Destek</title>
+<style>
+body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem;
+       font: 16px/1.6 system-ui, sans-serif; color: #1e1e1e; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left;
+         vertical-align: top; }
+code { background: #f2f2f2; padding: 0 .2em; }
+</style>
+</head>
+<body>
+<p><em>Appointment Booking by ERT 1.0.5 ve ERT Appointment Pro 1.1.1 için geçerlidir · Son güncelleme: 10 Aralık 2026</em></p>
+<h2 id="sormadan-önce">Sormadan önce</h2>
+<p>Soruların çoğunun yanıtı <a href="https://www.ertyazilim.com/eklentiler/ert-appointment/kilavuz/">kılavuzda</a> var. Kılavuzun <strong>Sorun giderme</strong> bölümü en sık karşılaşılan sorunları kapsar:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sorun</th>
+<th>Neye bakmalı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hiç saat gösterilmiyor</td>
+<td>O günün çalışma saatleri, özel günler, <strong>Rezervasyon Kapanış Süresi</strong>, <strong>Maks. İleri Tarih</strong> ve randevu başlangıç–bitiş tarihleri.</td>
+</tr>
+<tr>
+<td>E-postalar gelmiyor</td>
+<td>Şablon <strong>Aktif</strong> mi; site e-posta gönderebiliyor mu (bir SMTP eklentisi kurun); istenmeyen posta klasörü.</td>
+</tr>
+<tr>
+<td>Hatırlatmalar geç geliyor</td>
+<td>WP-Cron ziyaretlere bağlıdır; sunucuda bir cron görevi kurun.</td>
+</tr>
+<tr>
+<td>Panelde “erişim izni yok” hatası</td>
+<td><strong>Ayarlar → Kurulum Kontrol Listesi</strong>’ni açıp <strong>Şimdi Onar</strong>’a tıklayın.</td>
+</tr>
+<tr>
+<td>Müşteriler iptal edemiyor</td>
+<td>Yayında bir sayfada <code>[erta_my_appointments]</code> kısa kodu olmalı; <strong>Ayarlar</strong>’daki iptal kurallarını kontrol edin; e-posta şablonunda <code>{{manage_url}}</code> bulunmalı.</td>
+</tr>
+<tr>
+<td>Pro özellikleri görünmüyor</td>
+<td>Ücretsiz eklenti 1.0.5 veya üstü ve etkin mi; lisans <strong>ERT Randevular → Lisans</strong> ekranında etkin mi.</td>
+</tr>
+</tbody>
+</table>
+<p>WordPress’in, ücretsiz eklentinin ve Pro’nun güncel olduğunu da kontrol edin: birçok sorun yeni sürümlerde düzeltilmiştir (bkz. <a href="https://www.ertyazilim.com/eklentiler/ert-appointment/degisiklikler/">Değişiklikler</a>).</p>
+<h2 id="nereye-sorulur">Nereye sorulur</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Kullandığınız</th>
+<th>Nereye</th>
+<th>Dil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yalnızca ücretsiz eklenti</td>
+<td><a href="https://wordpress.org/support/plugin/ert-appointment/">WordPress.org destek forumu</a></td>
+<td>İngilizce</td>
+</tr>
+<tr>
+<td>ERT Appointment Pro</td>
+<td><a href="mailto:destek@ertyazilim.com">destek@ertyazilim.com</a></td>
+<td>Türkçe veya İngilizce</td>
+</tr>
+</tbody>
+</table>
+<p>WordPress.org forum kuralları ücretli ürünlere orada destek verilmesine izin vermez; Pro ile ilgili sorularınızı lütfen e-postayla gönderin. İş günlerinde yanıtlıyoruz.</p>
+<h2 id="mesajınıza-ekleyin">Mesajınıza ekleyin</h2>
+<p>Ne kadar çok bilgi gönderirseniz o kadar hızlı yardımcı olabiliriz:</p>
+<ul>
+<li>ne yaptığınız, ne beklediğiniz ve bunun yerine ne olduğu;</li>
+<li>WordPress, PHP, ücretsiz eklenti ve Pro sürümleri (<strong>Araçlar → Site Sağlığı → Bilgi</strong>);</li>
+<li>temanız ve kullandığınız önbellek, güvenlik veya SMTP eklentileri;</li>
+<li>bir ekran görüntüsü ya da hata iletisinin tam metni;</li>
+<li>Pro için: lisansın kullanıldığı alan adı. <strong>Lisans anahtarınızı, şifrelerinizi veya müşterilerinizin kişisel verilerini asla göndermeyin.</strong></li>
+</ul>
+<h2 id="hata-bildirimi-ve-özellik-istekleri">Hata bildirimi ve özellik istekleri</h2>
+<p>Aynı kanallardan gönderebilirsiniz. Düzeltilen hatalar ve yeni özellikler <a href="https://www.ertyazilim.com/eklentiler/ert-appointment/degisiklikler/">Değişiklikler</a> sayfasında listelenir.</p>
+<h2 id="güvenlik-sorunları">Güvenlik sorunları</h2>
+<p>Bir güvenlik açığı bulursanız lütfen forumda paylaşmayın. Konu satırına “Güvenlik” yazarak <a href="mailto:destek@ertyazilim.com">destek@ertyazilim.com</a> adresine bildirin; herhangi bir şey kamuya açıklanmadan önce size yanıt veririz.</p>
+<h2 id="ilgili-sayfalar">İlgili sayfalar</h2>
+<ul>
+<li><a href="https://www.ertyazilim.com/eklentiler/ert-appointment/kilavuz/">Kılavuz</a></li>
+<li><a href="https://www.ertyazilim.com/eklentiler/ert-appointment/gizlilik/">Gizlilik bildirimi</a></li>
+<li><a href="https://www.ertyazilim.com/eklentiler/ert-appointment/kosullar/">Kullanım koşulları</a></li>
+</ul>
+</body>
+</html>

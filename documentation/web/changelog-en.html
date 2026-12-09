@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Appointment Booking by ERT — Changelog</title>
+<style>
+body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem;
+       font: 16px/1.6 system-ui, sans-serif; color: #1e1e1e; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left;
+         vertical-align: top; }
+code { background: #f2f2f2; padding: 0 .2em; }
+</style>
+</head>
+<body>
+<p><em>Appointment Booking by ERT 1.0.5 and ERT Appointment Pro 1.1.1 · Last updated: 10 December 2026</em></p>
+<p>This page lists what changed in each version, in plain words. Update from <strong>Dashboard → Updates</strong>: the free plugin updates from WordPress.org, the Pro add-on from ertyazilim.com once its licence is activated.</p>
+<p><strong>Update order:</strong> when a Pro version needs a newer free plugin, update the free plugin first. Pro 1.1.0 and later need the free plugin 1.0.5 or later.</p>
+<h2 id="free-plugin-appointment-booking-by-ert">Free plugin (Appointment Booking by ERT)</h2>
+<h3 id="first-release-on-wordpress.org">1.0.5 — first release on WordPress.org</h3>
+<p><strong>New</strong></p>
+<ul>
+<li>Customers get a secure link in their appointment emails to view, cancel or reschedule the appointment without an account.</li>
+<li>Cancellation rules: allow or block online cancelling and rescheduling, with a deadline in hours before the appointment.</li>
+<li>Email sender name and address, and the address that receives admin notifications, can be set in Settings.</li>
+<li>Fully booked days are marked in the booking calendar.</li>
+<li>Appointments are included in <strong>Tools → Export Personal Data</strong> and <strong>Erase Personal Data</strong>, and the plugin suggests text for your privacy policy.</li>
+<li>“Delete all data when the plugin is deleted” setting under <strong>Settings → General</strong>.</li>
+<li>Frontend Style settings are available in the free plugin.</li>
+<li>Block editor labels are translated.</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>Two customers could book the same time.</li>
+<li>Times in emails, and rescheduled appointments, could be shifted by the site’s time zone offset.</li>
+<li>Appointment length, booking cutoff and maximum advance settings were not applied on new installs.</li>
+<li>Special days showed as open, and active email templates showed as off.</li>
+<li>Wide tables made the admin screens scroll sideways.</li>
+<li>Several texts were not translated; all six bundled languages are complete.</li>
+</ul>
+<p><strong>Changed</strong></p>
+<ul>
+<li>The free plugin now focuses on a single booking calendar. Staff, departments, payments, integrations and reports are part of the Pro add-on. If you used these in an earlier version, install Pro to keep them.</li>
+</ul>
+<p>Earlier versions were not published on WordPress.org.</p>
+<h2 id="pro-add-on-ert-appointment-pro">Pro add-on (ERT Appointment Pro)</h2>
+<h3 id="december-2026">1.1.1 — 10 December 2026</h3>
+<ul>
+<li><strong>Fixed:</strong> deleting Pro did not remove its data. It now follows the free plugin’s “Delete all data when the plugin is deleted” setting.</li>
+<li><strong>New:</strong> waitlist entries for days that have passed are deleted automatically every day.</li>
+<li><strong>New:</strong> waitlist entries are included in WordPress’s Export and Erase Personal Data tools.</li>
+</ul>
+<h3 id="december-2026-1">1.1.0 — 4 December 2026</h3>
+<p>Needs the free plugin 1.0.5 or later. Pro shows a notice and stays inactive on older versions.</p>
+<p><strong>New</strong></p>
+<ul>
+<li>Staff and department management, with the booking flows that use them: by staff member, by department, or by department and staff member. A page can lock the booking to one department or staff member.</li>
+<li>Staff panel: a month calendar of the staff member’s appointments, and <strong>My Working Hours</strong> for their own hours, breaks and days off.</li>
+<li>Waitlist on fully booked days. When a time is freed, everyone waiting whose preference matches gets an email; the first to book gets the time. Limits against abuse can be set under <strong>Settings → Advanced → Waitlist</strong>.</li>
+<li>Department managers: give any WordPress user the right to edit a department’s hours, or to view, confirm and cancel its appointments.</li>
+<li>Staff can open their panel on WooCommerce sites.</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>Bookings without a staff member showed an error to the customer and sent no confirmation email, although the appointment was saved.</li>
+<li>The staff calendar stayed blank on sites whose language has a region, such as Turkish (Turkey).</li>
+<li>The waitlist table was missing on sites that activated Pro after the free plugin.</li>
+</ul>
+<h3 id="december-2026-2">1.0.4 — 3 December 2026</h3>
+<ul>
+<li><strong>New:</strong> automatic updates from ertyazilim.com for licensed sites.</li>
+<li><strong>New:</strong> the licence page shows your plan.</li>
+<li><strong>Fixed:</strong> missing translations on the licence page.</li>
+</ul>
+<h3 id="may-2026">1.0.3 — 29 May 2026</h3>
+<ul>
+<li><strong>Fixed:</strong> a PHP 8.4 warning, admin screens that sometimes failed to load, and date filters in reports.</li>
+</ul>
+<h3 id="february-2025">1.0.0 — 27 February 2025</h3>
+<p>First release: online payments (PayTR, iyzico, Stripe, PayPal), Google Calendar and Zoom integration, SMS notifications (Twilio, NetGSM), waitlist and reports.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a href="https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/">User guide</a></li>
+<li><a href="https://www.ertyazilim.com/en/plugins/ert-appointment/privacy/">Privacy notice</a></li>
+<li><a href="https://www.ertyazilim.com/en/plugins/ert-appointment/support/">Support</a></li>
+</ul>
+</body>
+</html>

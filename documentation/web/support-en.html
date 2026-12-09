@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Appointment Booking by ERT — Support</title>
+<style>
+body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem;
+       font: 16px/1.6 system-ui, sans-serif; color: #1e1e1e; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left;
+         vertical-align: top; }
+code { background: #f2f2f2; padding: 0 .2em; }
+</style>
+</head>
+<body>
+<p><em>Appointment Booking by ERT 1.0.5 and ERT Appointment Pro 1.1.1 · Last updated: 10 December 2026</em></p>
+<h2 id="before-you-ask">Before you ask</h2>
+<p>Most questions are answered in the <a href="https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/">user guide</a>. Its <strong>Troubleshooting</strong> section covers the most common problems:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No times are offered</td>
+<td>Working hours for that weekday, special days, <strong>Booking Cutoff</strong>, <strong>Maximum Advance</strong> and the booking start and end dates.</td>
+</tr>
+<tr>
+<td>Emails do not arrive</td>
+<td>The template is <strong>Active</strong>; the site can send mail (install an SMTP plugin); the spam folder.</td>
+</tr>
+<tr>
+<td>Reminders arrive late</td>
+<td>WP-Cron depends on visits; set up a server cron job.</td>
+</tr>
+<tr>
+<td>“Access denied” in the admin</td>
+<td>Open <strong>Settings → Installation Checklist</strong> and click <strong>Repair Now</strong>.</td>
+</tr>
+<tr>
+<td>Customers cannot cancel</td>
+<td>A published page must contain <code>[erta_my_appointments]</code>; check the cancellation rules in <strong>Settings</strong>; the email template must contain <code>{{manage_url}}</code>.</td>
+</tr>
+<tr>
+<td>Pro features are missing</td>
+<td>The free plugin is version 1.0.5 or later and active; the licence is active under <strong>ERT Appointments → License</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>Also check that WordPress, the free plugin and Pro are up to date: many problems are already fixed in a newer version (see the <a href="https://www.ertyazilim.com/en/plugins/ert-appointment/changelog/">changelog</a>).</p>
+<h2 id="where-to-ask">Where to ask</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>You use</th>
+<th>Where</th>
+<th>Language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The free plugin only</td>
+<td><a href="https://wordpress.org/support/plugin/ert-appointment/">Support forum on WordPress.org</a></td>
+<td>English</td>
+</tr>
+<tr>
+<td>ERT Appointment Pro</td>
+<td><a href="mailto:destek@ertyazilim.com">destek@ertyazilim.com</a></td>
+<td>Turkish or English</td>
+</tr>
+</tbody>
+</table>
+<p>WordPress.org forum rules do not allow support for paid products there, so please send questions about Pro by email. We answer on working days.</p>
+<h2 id="what-to-include">What to include</h2>
+<p>The more of this you send, the faster we can help:</p>
+<ul>
+<li>what you did, what you expected and what happened instead;</li>
+<li>WordPress, PHP, free plugin and Pro versions (<strong>Tools → Site Health → Info</strong>);</li>
+<li>your theme and any caching, security or SMTP plugins;</li>
+<li>a screenshot or the exact error message;</li>
+<li>for Pro: the domain where the licence is used. <strong>Never send your licence key, passwords or customers’ personal data.</strong></li>
+</ul>
+<h2 id="bug-reports-and-feature-requests">Bug reports and feature requests</h2>
+<p>Send them through the same channels. Fixed bugs and new features are listed in the <a href="https://www.ertyazilim.com/en/plugins/ert-appointment/changelog/">changelog</a>.</p>
+<h2 id="security-issues">Security issues</h2>
+<p>If you find a security problem, please do not post it on the forum. Email <a href="mailto:destek@ertyazilim.com">destek@ertyazilim.com</a> with the subject “Security”, and we will reply before anything is made public.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a href="https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/">User guide</a></li>
+<li><a href="https://www.ertyazilim.com/en/plugins/ert-appointment/privacy/">Privacy notice</a></li>
+<li><a href="https://www.ertyazilim.com/en/plugins/ert-appointment/terms/">Terms of use</a></li>
+</ul>
+</body>
+</html>
