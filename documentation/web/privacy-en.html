@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Appointment Booking by ERT — Privacy Notice</title>
+<style>
+body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem;
+       font: 16px/1.6 system-ui, sans-serif; color: #1e1e1e; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left;
+         vertical-align: top; }
+code { background: #f2f2f2; padding: 0 .2em; }
+</style>
+</head>
+<body>
+<p><em>Applies to Appointment Booking by ERT 1.0.5 and ERT Appointment Pro 1.1.0 · Last updated: 9 December 2026</em></p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>The plugin stores booking data in your own WordPress database. ERT Yazılım does not receive it and cannot see it.</li>
+<li>The free plugin does not contact any outside service, does not track visitors and sets no cookies of its own.</li>
+<li>The Pro add-on contacts ertyazilim.com only to check its licence and look for updates. No customer data is sent.</li>
+<li>Pro integrations that you switch on (payments, Google Calendar, Zoom, SMS, WhatsApp) send the data they need to that service.</li>
+</ul>
+<h2 id="who-is-responsible-for-the-data">Who is responsible for the data</h2>
+<p>The plugin is software that runs on your website. As the site owner you decide which data your booking form collects and what it is used for, so under the GDPR and Turkey’s KVKK you are the data controller. ERT Yazılım does not host, receive or process your customers’ data.</p>
+<p>Tell your visitors about the booking form in your site’s privacy policy; a suggested paragraph is at the end of this notice.</p>
+<h2 id="what-the-free-plugin-stores">What the free plugin stores</h2>
+<p>All of the following is stored in your WordPress database:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Data</th>
+<th>When</th>
+<th>How long</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer name, email address and phone number</td>
+<td>Each booking</td>
+<td>Until you delete the appointment</td>
+</tr>
+<tr>
+<td>Answers to the extra fields you add to the booking form</td>
+<td>Each booking</td>
+<td>Until you delete the appointment</td>
+</tr>
+<tr>
+<td>Customer’s note, cancellation reason, your internal notes</td>
+<td>When entered</td>
+<td>Until you delete the appointment</td>
+</tr>
+<tr>
+<td>WordPress user ID, if the customer was logged in</td>
+<td>Each booking</td>
+<td>Until you delete the appointment</td>
+</tr>
+<tr>
+<td>Date, time and status of the appointment, and which appointment it replaced</td>
+<td>Each booking or change</td>
+<td>Until you delete the appointment</td>
+</tr>
+<tr>
+<td>Email log: recipient address, email type, sent or failed, error message</td>
+<td>Each email</td>
+<td>Deleted automatically after 90 days</td>
+</tr>
+</tbody>
+</table>
+<p>The plugin does not store IP addresses, does not use analytics and sets no cookies. Logged-in users keep WordPress’s own login cookies.</p>
+<p><strong>Emails.</strong> Confirmations, reminders and status emails are sent through your site’s normal mail system (your hosting or an SMTP plugin). Each email can contain a personal link where the customer can view, cancel or reschedule the appointment. The link is signed and only works for that one appointment, but anyone who has the email can use it.</p>
+<h2 id="what-the-pro-add-on-adds">What the Pro add-on adds</h2>
+<p><strong>Stored in your WordPress database:</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Data</th>
+<th>When</th>
+<th>How long</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Waitlist: name, email, phone, the day and part of the day wanted, the page where the form was filled in, notification status</td>
+<td>Each waitlist sign-up</td>
+<td>Until the plugin’s data is deleted</td>
+</tr>
+<tr>
+<td>Payments: amount, payment provider, payment status, the provider’s transaction ID</td>
+<td>Each payment</td>
+<td>Until you delete the appointment</td>
+</tr>
+<tr>
+<td>Department managers: which user manages which department, with which permissions</td>
+<td>When you assign one</td>
+<td>Until you remove the assignment</td>
+</tr>
+<tr>
+<td>Google Calendar: access tokens of the connected account; its email address</td>
+<td>When an account is connected</td>
+<td>Tokens until disconnected; the email address for 1 hour</td>
+</tr>
+<tr>
+<td>Waitlist sign-up limit: a one-way scrambled (HMAC) form of the visitor’s IP address, as a counter</td>
+<td>Each waitlist sign-up</td>
+<td>1 hour</td>
+</tr>
+</tbody>
+</table>
+<p>Card details are always entered on the payment provider’s own page or form. They never reach your site and the plugin never stores them.</p>
+<p><strong>Sent to other services, only if you switch them on:</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Service</th>
+<th>Data sent</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERT Yazılım licence server (ertyazilim.com)</td>
+<td>Licence key, site address, product name, plugin, WordPress and PHP versions</td>
+<td>When the licence is activated, once a day, and when updates are checked</td>
+</tr>
+<tr>
+<td>Stripe, PayPal, iyzico, PayTR</td>
+<td>Amount, description, customer name and email; iyzico and PayTR also receive the customer’s IP address and phone number, as they require</td>
+<td>When the customer pays or you issue a refund</td>
+</tr>
+<tr>
+<td>Google Calendar</td>
+<td>Event with the customer’s name in the title, time, appointment details; the customer as a guest (name and email)</td>
+<td>When an appointment is created, changed or cancelled</td>
+</tr>
+<tr>
+<td>Zoom</td>
+<td>Meeting title, time, and the customer’s note as the agenda</td>
+<td>When an appointment with a Zoom meeting is confirmed</td>
+</tr>
+<tr>
+<td>Twilio, NetGSM (SMS)</td>
+<td>Customer’s phone number and the message text</td>
+<td>When an SMS notification is sent</td>
+</tr>
+<tr>
+<td>Meta WhatsApp Cloud API</td>
+<td>Customer’s phone number and the message text</td>
+<td>When a WhatsApp notification is sent</td>
+</tr>
+</tbody>
+</table>
+<p>These services handle the data under their own privacy policies. If you use them, check that your agreement with each provider covers this processing.</p>
+<h2 id="deleting-data">Deleting data</h2>
+<ul>
+<li><strong>Appointments</strong> stay until you delete them in the admin panel.</li>
+<li><strong>The email log</strong> is cleared of entries older than 90 days every day.</li>
+<li><strong>Removing the plugin:</strong> with <strong>Settings → General → Delete all data when the plugin is deleted</strong> turned on, deleting the plugin from WordPress removes its tables, settings and scheduled tasks. With it off, the data stays so that a reinstall keeps your appointments.</li>
+<li><strong>Requests from customers</strong> (a copy of their data, or erasure): search the Appointments screen for the customer’s email address; you can open each appointment to send its details, or delete it there. There is no export button yet. The plugin does not yet connect to WordPress’s <em>Tools → Export / Erase Personal Data</em> screens.</li>
+</ul>
+<h2 id="text-for-your-sites-privacy-policy">Text for your site’s privacy policy</h2>
+<p>You can adapt this paragraph for your own privacy policy:</p>
+<blockquote>
+<p>When you book an appointment on this site, we store your name, email address, phone number, the answers you give in the booking form, and the date and time of your appointment. We use them to manage your appointment and to send you confirmations and reminders by email. Your data is stored on this website’s server and is not shared with third parties, except the services listed below that we use to run bookings. You can ask us for a copy of your data or ask us to delete it at any time.</p>
+</blockquote>
+<p>If you use Pro integrations, list the services you switched on (for example the payment provider or Google Calendar) in that paragraph.</p>
+<h2 id="contact">Contact</h2>
+<p>Questions about this notice: destek@ertyazilim.com</p>
+</body>
+</html>
