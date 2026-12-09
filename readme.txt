@@ -2,7 +2,7 @@
 Contributors: ertyazilim
 Tags: appointment, booking, scheduling, calendar, reservation
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.0.5
 Requires PHP: 8.1
 License: GPLv2 or later
@@ -15,6 +15,8 @@ Self-hosted appointment booking: working hours, time slots, custom booking forms
 **Appointment Booking by ERT** adds a complete, self-hosted booking system to your WordPress site. Visitors pick a free time slot, fill in your form and receive an email confirmation. You manage everything from a modern admin panel inside WordPress.
 
 Everything runs on your own site: no external account, no third-party booking service and no data leaving your server.
+
+Step-by-step setup and every screen are explained in the [user guide](https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/).
 
 = What you get =
 
@@ -78,6 +80,8 @@ The free plugin is a complete booking system for a single calendar. If you need 
 * Online payments (PayTR, iyzico, Stripe, PayPal) and a payments screen
 * Google Calendar sync and Zoom meetings
 * SMS (Twilio, NetGSM) and WhatsApp notifications
+* Waitlist: customers can join a waiting list on fully booked days
+* Department managers: put any user in charge of a department's calendar and appointments, with separate permissions
 * Reports
 
 Pro is sold separately and is not required: nothing in this plugin is locked or time-limited.
@@ -96,7 +100,13 @@ Consultants and coaches · therapists and clinics · beauty and wellness · tuto
 6. Create a page containing `[erta_my_appointments]` (for example with the slug `my-appointments`). The manage link in the emails opens this page.
 7. Optionally set the cancellation rules and the email sender under **Settings**.
 
+The [user guide](https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/) walks through each step.
+
 == Frequently Asked Questions ==
+
+= Where is the documentation? =
+
+The [user guide](https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/) covers installation, every admin screen, the customer's view and troubleshooting.
 
 = Do I need an account or a paid plan? =
 

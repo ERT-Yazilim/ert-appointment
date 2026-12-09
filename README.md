@@ -4,7 +4,7 @@ Self-hosted appointment booking for WordPress: working hours, time slots, custom
 
 This is the free plugin published on WordPress.org (slug `ert-appointment`). The user-facing description, FAQ and changelog are in [`readme.txt`](readme.txt). This file is for developers.
 
-User guides (English and Turkish) are in [`documentation/`](documentation/). The Markdown files are the source; `python scripts/build-user-guides.py` regenerates the DOCX files next to them (requires pandoc). The folder is not part of the plugin ZIP.
+User guides and the privacy notice (English and Turkish) are in [`documentation/`](documentation/) and published at [ertyazilim.com/en/plugins/ert-appointment/user-guide/](https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/) and [ertyazilim.com/eklentiler/ert-appointment/kilavuz/](https://www.ertyazilim.com/eklentiler/ert-appointment/kilavuz/). The Markdown files are the source; `python scripts/build-user-guides.py` regenerates the DOCX files and the website copies in `documentation/web/` (paste one into the page's block editor). Website pages follow `/eklentiler/ert-appointment/{kilavuz,degisiklikler,gizlilik,kosullar,destek}/` and `/en/plugins/ert-appointment/{user-guide,changelog,privacy,terms,support}/`. Requires pandoc. The folder is not part of the plugin ZIP.
 
 ## Requirements
 
