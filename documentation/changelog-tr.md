@@ -3,7 +3,7 @@ title: "Appointment Booking by ERT — Değişiklikler"
 lang: tr
 ---
 
-*Appointment Booking by ERT 1.0.5 ve ERT Appointment Pro 1.1.1 · Son güncelleme: 10 Aralık 2026*
+*Appointment Booking by ERT 1.0.5 ve ERT Appointment Pro 1.1.2 · Son güncelleme: 11 Aralık 2026*
 
 Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncellemeleri **Pano → Güncellemeler** ekranından yapın: ücretsiz eklenti WordPress.org'dan, Pro eklentisi ise lisansı etkinleştirildikten sonra ertyazilim.com'dan güncellenir.
 
@@ -40,6 +40,10 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 Önceki sürümler WordPress.org'da yayınlanmadı.
 
 # Pro eklentisi (ERT Appointment Pro)
+
+## 1.1.2 — 11 Aralık 2026
+
+- **Düzeltilen:** Pro'daki satın alma bağlantıları eski bir mağaza adresini yönlendirmeyle açıyordu. Artık doğrudan ürün sayfasını açar.
 
 ## 1.1.1 — 10 Aralık 2026
 

@@ -3,7 +3,7 @@ title: "Appointment Booking by ERT — Gizlilik Bildirimi"
 lang: tr
 ---
 
-*Appointment Booking by ERT 1.0.5 ve ERT Appointment Pro 1.1.1 için geçerlidir · Son güncelleme: 9 Aralık 2026*
+*Appointment Booking by ERT 1.0.5 ve ERT Appointment Pro 1.1.2 için geçerlidir · Son güncelleme: 11 Aralık 2026*
 
 # Özet
 

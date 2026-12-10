@@ -3,7 +3,7 @@ title: "Appointment Booking by ERT — Changelog"
 lang: en
 ---
 
-*Appointment Booking by ERT 1.0.5 and ERT Appointment Pro 1.1.1 · Last updated: 10 December 2026*
+*Appointment Booking by ERT 1.0.5 and ERT Appointment Pro 1.1.2 · Last updated: 11 December 2026*
 
 This page lists what changed in each version, in plain words. Update from **Dashboard → Updates**: the free plugin updates from WordPress.org, the Pro add-on from ertyazilim.com once its licence is activated.
 
@@ -40,6 +40,10 @@ This page lists what changed in each version, in plain words. Update from **Dash
 Earlier versions were not published on WordPress.org.
 
 # Pro add-on (ERT Appointment Pro)
+
+## 1.1.2 — 11 December 2026
+
+- **Fixed:** the purchase links in Pro opened an old store address through a redirect. They now open the product page directly.
 
 ## 1.1.1 — 10 December 2026
 
