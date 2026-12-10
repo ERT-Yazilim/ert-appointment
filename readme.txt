@@ -73,7 +73,7 @@ Step-by-step setup and every screen are explained in the [user guide](https://ww
 
 = ERT Appointment Pro (optional) =
 
-The free plugin is a complete booking system for a single calendar. If you need more, the separate [ERT Appointment Pro](https://www.ertyazilim.com/magaza/appointment-booking-pro) add-on adds:
+The free plugin is a complete booking system for a single calendar. If you need more, the separate [ERT Appointment Pro](https://www.ertyazilim.com/magaza/ert-appointment-pro/) add-on adds:
 
 * Staff and departments, with per-staff working hours, settings and a staff self-service panel
 * Booking flows with department and/or staff selection, plus preselected or locked choices per page
