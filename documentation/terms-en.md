@@ -3,7 +3,7 @@ title: "Appointment Booking by ERT — Terms of Use"
 lang: en
 ---
 
-*Appointment Booking by ERT 1.0.5 and ERT Appointment Pro 1.1.1 · Last updated: 10 December 2026*
+*Appointment Booking by ERT 1.0.5 and ERT Appointment Pro 1.1.2 · Last updated: 11 December 2026*
 
 These terms cover the free plugin **Appointment Booking by ERT** and the paid add-on **ERT Appointment Pro**, both made by ERT Yazılım (Pamukkale, Denizli, Türkiye). Purchases on ertyazilim.com are also covered by the store's [Distance Sales Agreement](https://www.ertyazilim.com/mesafeli-satis-sozlesmesi/) and [Refund and Cancellation Policy](https://www.ertyazilim.com/geri-odeme-iade-iptal-politikasi/).
 

@@ -3,7 +3,7 @@ title: "Appointment Booking by ERT — Privacy Notice"
 lang: en
 ---
 
-*Applies to Appointment Booking by ERT 1.0.5 and ERT Appointment Pro 1.1.1 · Last updated: 9 December 2026*
+*Applies to Appointment Booking by ERT 1.0.5 and ERT Appointment Pro 1.1.2 · Last updated: 11 December 2026*
 
 # Summary
 
