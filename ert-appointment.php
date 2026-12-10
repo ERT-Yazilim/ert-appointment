@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Appointment Booking by ERT
- * Plugin URI:        https://www.ertyazilim.com/magaza/wordpress-icin-randevu-rezervasyon-sistemi/
+ * Plugin URI:        https://www.ertyazilim.com/en/plugins/ert-appointment/
  * Description:       A powerful, extensible appointment booking system for WordPress. Manage working hours, custom forms and email notifications.
  * Version:           1.0.5
  * Requires at least: 6.2
@@ -114,7 +114,7 @@ add_filter('plugin_action_links_' . ERTA_BASENAME, function (array $links): arra
         return $links;
     }
 
-    $buyProLink = '<a href="' . esc_url('https://www.ertyazilim.com/magaza/appointment-booking-pro') . '" target="_blank" rel="noopener noreferrer" style="font-weight:600;">'
+    $buyProLink = '<a href="' . esc_url('https://www.ertyazilim.com/magaza/ert-appointment-pro/') . '" target="_blank" rel="noopener noreferrer" style="font-weight:600;">'
         . esc_html__('Buy PRO', 'ert-appointment')
         . '</a>';
 
@@ -128,7 +128,7 @@ add_filter('plugin_row_meta', function (array $meta, string $pluginFile): array 
         return $meta;
     }
 
-    $meta[] = '<a href="' . esc_url('https://www.ertyazilim.com/magaza/appointment-booking-pro') . '" target="_blank" rel="noopener noreferrer">'
+    $meta[] = '<a href="' . esc_url('https://www.ertyazilim.com/magaza/ert-appointment-pro/') . '" target="_blank" rel="noopener noreferrer">'
         . esc_html__('Buy PRO', 'ert-appointment')
         . '</a>';
 
