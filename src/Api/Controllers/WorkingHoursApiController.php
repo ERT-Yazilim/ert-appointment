@@ -13,7 +13,8 @@ use WP_REST_Response;
  * REST endpoints for working hours, breaks, and special days.
  *
  * All endpoints require 'erta_manage_all' capability (admin only).
- * Scope-aware: each record can be global / department / provider level.
+ * Scope-aware: records are global; extensions may register further scopes
+ * through the erta_settings_scopes filter.
  *
  * Routes:
  *  GET  /erta/v1/admin/working-hours?scope=&scope_id=
@@ -303,9 +304,12 @@ final class WorkingHoursApiController {
 		$scope   = sanitize_text_field( $request->get_param( 'scope' ) ?? 'global' );
 		$scopeId = (int) ( $request->get_param( 'scope_id' ) ?? 0 );
 
-		$allowed = array( 'global', 'department', 'provider' );
+		$allowed = array_map( 'sanitize_key', (array) apply_filters( 'erta_settings_scopes', array( 'global' ) ) );
 		if ( ! in_array( $scope, $allowed, true ) ) {
 			$scope = 'global';
+		}
+		if ( $scope === 'global' ) {
+			$scopeId = 0;
 		}
 
 		return array( $scope, $scopeId );
@@ -317,9 +321,8 @@ final class WorkingHoursApiController {
 	 */
 	private function bustAvailabilityCache( string $scope, int $scopeId ): void {
 		global $wpdb;
-		$prefix = $scope === 'provider'
-			? "erta_slots_{$scopeId}_"
-			: 'erta_slots_';
+		// Any change can affect every calendar, so clear all cached slot lists.
+		$prefix = 'erta_slots_';
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- batch transient invalidation by prefix.
 		$wpdb->query(

@@ -10,8 +10,7 @@ defined( 'ABSPATH' ) || exit;
  * Thin wrapper around WordPress transients with in-process request cache.
  *
  * The in-process layer avoids redundant DB/cache-backend hits within the
- * same PHP request (e.g. multiple calls to getAvailableSlots() for the same
- * provider on a page that lists many providers).
+ * same PHP request (e.g. repeated slot lookups for the same day).
  */
 final class TransientCache {
 

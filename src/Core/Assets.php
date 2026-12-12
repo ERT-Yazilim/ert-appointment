@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ERTAppointment\Core;
 
 use ERTAppointment\Settings\SettingsManager;
+use ERTAppointment\Api\Controllers\NotificationTemplateApiController;
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -50,10 +51,14 @@ final class Assets {
 			$this->assetVersion( 'assets/css/frontend.css' )
 		);
 
-		$this->enqueueModuleScript(
-			'erta-frontend',
-			ERTA_URL . 'assets/dist/frontend.js'
-		);
+		/**
+		 * Filters the booking widget script URL, so an extension can load its own widget bundle.
+		 *
+		 * @param string $src Script URL.
+		 */
+		$src = (string) apply_filters( 'erta_booking_script_src', ERTA_URL . 'assets/dist/frontend.js' );
+
+		$this->enqueueModuleScript( 'erta-frontend', esc_url_raw( $src ) );
 
 		wp_localize_script( 'erta-frontend', 'ertaData', $this->frontendConfig() );
 
@@ -164,7 +169,7 @@ final class Assets {
 	 * @return array<string, mixed>
 	 */
 	private function frontendConfig(): array {
-		return array(
+		$config = array(
 			'restUrl'    => esc_url_raw( rest_url( 'erta/v1/' ) ),
 			'nonce'      => wp_create_nonce( 'wp_rest' ),
 			'siteUrl'    => get_site_url(),
@@ -174,9 +179,16 @@ final class Assets {
 			'dateInputLang' => $this->resolveDateInputLang(),
 			'locale'     => determine_locale(),
 			'i18n'       => $this->frontendI18n(),
-			// Lets the widget skip the departments request when no add-on provides it.
-			'departmentsAvailable' => $this->adminFeatures()['departments'] ?? false,
 		);
+
+		/**
+		 * Filters the data passed to the booking widget script.
+		 *
+		 * @param array<string, mixed> $config Widget config.
+		 */
+		$filtered = apply_filters( 'erta_frontend_config', $config );
+
+		return is_array( $filtered ) ? $filtered : $config;
 	}
 
 	/**
@@ -195,26 +207,31 @@ final class Assets {
 			'locale'     => determine_locale(),
 			'siteName'       => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
 			'siteAdminEmail' => (string) get_option( 'admin_email' ),
-			// Used only to decide whether upgrade prompts are shown.
-			'isPro'      => $this->isProActive(),
-			'bookingModes'         => \ERTAppointment\Settings\ResolvedConfig::availableBookingModes(),
-			'notificationChannels' => array_values( (array) apply_filters( 'erta_notification_channel_keys', array( 'email' ) ) ),
-			'features'             => $this->adminFeatures(),
+			// Controls only whether the single upgrade link in the admin menu is shown.
+			'showUpgradeLink'        => (bool) apply_filters( 'erta_show_upgrade_link', true ),
+			'notificationChannels'   => NotificationTemplateApiController::allowedChannels(),
+			'notificationEvents'     => NotificationTemplateApiController::allowedEvents(),
+			'notificationRecipients' => NotificationTemplateApiController::allowedRecipients(),
+			'notificationLabels'     => $this->notificationLabels(),
 			'i18n'       => $this->adminI18n(),
 		);
 	}
 
 	/**
-	 * Optional admin UI features that add-ons can switch on.
+	 * Display labels for notification keys added by extensions.
 	 *
-	 * @return array<string, bool>
+	 * @return array<string, string>
 	 */
-	private function adminFeatures(): array {
-		$features = (array) apply_filters( 'erta_admin_features', array(
-			'providers'   => false,
-			'departments' => false,
-		) );
-		return array_map( 'boolval', $features );
+	private function notificationLabels(): array {
+		$labels = (array) apply_filters( 'erta_notification_labels', array() );
+		$out    = array();
+		foreach ( $labels as $key => $label ) {
+			$key = sanitize_key( (string) $key );
+			if ( $key !== '' ) {
+				$out[ $key ] = sanitize_text_field( (string) $label );
+			}
+		}
+		return $out;
 	}
 
 	private function resolveDateInputFormatMode(): string {
@@ -286,13 +303,6 @@ final class Assets {
 	}
 
 	/**
-	 * Returns whether the Pro add-on is active.
-	 */
-	private function isProActive(): bool {
-		return apply_filters( 'erta_is_pro_active', false );
-	}
-
-	/**
 	 * Frontend translation strings (passed to Vue i18n).
 	 *
 	 * @return array<string, string>
@@ -300,8 +310,6 @@ final class Assets {
 	private function frontendI18n(): array {
 		return array(
 			// ── Booking steps ──────────────────────────────────────────────
-			'selectDepartment'      => __( 'Select Department/Service', 'ert-appointment' ),
-			'selectProvider'        => __( 'Select Person', 'ert-appointment' ),
 			'selectDate'            => __( 'Choose a Date', 'ert-appointment' ),
 			'selectTime'            => __( 'Choose a Time', 'ert-appointment' ),
 			'fillDetails'           => __( 'Your Details', 'ert-appointment' ),
@@ -320,10 +328,6 @@ final class Assets {
 			'bookAnother'           => __( 'Book Another Appointment', 'ert-appointment' ),
 			'book-again'            => __( 'Book Again', 'ert-appointment' ),
 
-			// ── Payment ────────────────────────────────────────────────────
-			'goToPayment'           => __( 'Go to Payment', 'ert-appointment' ),
-			'completePayment'       => __( 'Complete Payment', 'ert-appointment' ),
-			'redirectingToPayment'  => __( 'Redirecting to payment…', 'ert-appointment' ),
 
 			// ── Availability ───────────────────────────────────────────────
 			'noSlots'               => __( 'No available slots on this day.', 'ert-appointment' ),
@@ -338,6 +342,8 @@ final class Assets {
 			'fullName'              => __( 'Full Name', 'ert-appointment' ),
 			'emailAddress'          => __( 'Email Address', 'ert-appointment' ),
 			'phoneNumber'           => __( 'Phone Number', 'ert-appointment' ),
+			'notes'                 => __( 'Notes', 'ert-appointment' ),
+			'datetime'              => __( 'Date & Time', 'ert-appointment' ),
 
 			// ── My Appointments ────────────────────────────────────────────
 			'myAppointments'        => __( 'My Appointments', 'ert-appointment' ),
@@ -379,14 +385,10 @@ final class Assets {
 			// ── Navigation ─────────────────────────────────────────────────
 			'dashboard'               => __( 'Dashboard', 'ert-appointment' ),
 			'appointments'            => __( 'Appointments', 'ert-appointment' ),
-			'departments'             => __( 'Departments', 'ert-appointment' ),
-			'providers'               => __( 'Staff', 'ert-appointment' ),
 			'forms'                   => __( 'Forms', 'ert-appointment' ),
 			'workingHours'            => __( 'Working Hours', 'ert-appointment' ),
 			'notifications'           => __( 'Notifications', 'ert-appointment' ),
-			'reports'                 => __( 'Reports', 'ert-appointment' ),
 			'settings'                => __( 'Settings', 'ert-appointment' ),
-			'proBadge'                => __( 'PRO', 'ert-appointment' ),
 
 			// ── Actions ────────────────────────────────────────────────────
 			'save'                    => __( 'Save', 'ert-appointment' ),
@@ -402,8 +404,6 @@ final class Assets {
 			'book'                    => __( 'Book Now', 'ert-appointment' ),
 			'apply'                   => __( 'Apply', 'ert-appointment' ),
 			'select'                  => __( 'Select', 'ert-appointment' ),
-			'selectDepartment'        => __( 'Select Department/Service', 'ert-appointment' ),
-			'selectProvider'          => __( 'Select Person', 'ert-appointment' ),
 			'loading'                 => __( 'Loading…', 'ert-appointment' ),
 			'saved'                   => __( 'Saved.', 'ert-appointment' ),
 			'error'                   => __( 'An error occurred.', 'ert-appointment' ),
@@ -434,8 +434,6 @@ final class Assets {
 
 			// ── Settings ───────────────────────────────────────────────────
 			'general'                 => __( 'General', 'ert-appointment' ),
-			'payment'                 => __( 'Payment', 'ert-appointment' ),
-			'integrations'            => __( 'Integrations', 'ert-appointment' ),
 			'slotDuration'            => __( 'Appointment Duration (minutes)', 'ert-appointment' ),
 			'bufferBefore'            => __( 'Early Arrival Time (minutes)', 'ert-appointment' ),
 			'bufferAfter'             => __( 'Gap Between Appointments (minutes)', 'ert-appointment' ),
@@ -444,11 +442,6 @@ final class Assets {
 			'minNoticeDesc'           => __( 'How many hours before the appointment the booking window closes.', 'ert-appointment' ),
 			'maxAdvance'              => __( 'Maximum Advance (days)', 'ert-appointment' ),
 			'autoConfirm'             => __( 'Auto-confirm bookings', 'ert-appointment' ),
-			'currency'                => __( 'Currency', 'ert-appointment' ),
-			'currencyTRY'             => __( 'TRY — Turkish Lira', 'ert-appointment' ),
-			'currencyUSD'             => __( 'USD — US Dollar', 'ert-appointment' ),
-			'currencyEUR'             => __( 'EUR — Euro', 'ert-appointment' ),
-			'currencyGBP'             => __( 'GBP — Pound', 'ert-appointment' ),
 			'bookingStartDate'        => __( 'Booking Start Date', 'ert-appointment' ),
 			'bookingEndDate'          => __( 'Booking End Date', 'ert-appointment' ),
 			'dateInputFormat'         => __( 'Date Input Format', 'ert-appointment' ),
@@ -463,7 +456,7 @@ final class Assets {
 			'allowCustomerCancel'       => __( 'Customers can cancel online', 'ert-appointment' ),
 			'allowCustomerReschedule'   => __( 'Customers can reschedule online', 'ert-appointment' ),
 			'changeDeadlineHours'       => __( 'Change deadline (hours before)', 'ert-appointment' ),
-			'changeDeadlineHoursDesc'   => __( 'Customers cannot cancel or reschedule within this many hours of the appointment. 0 = until it starts. Staff and administrators are not limited.', 'ert-appointment' ),
+			'changeDeadlineHoursDesc'   => __( 'Customers cannot cancel or reschedule within this many hours of the appointment. 0 = until it starts. Administrators are not limited.', 'ert-appointment' ),
 			'emailSender'               => __( 'Email sender', 'ert-appointment' ),
 			'emailFromName'             => __( 'Sender name', 'ert-appointment' ),
 			'emailFromAddress'          => __( 'Sender email', 'ert-appointment' ),
@@ -476,28 +469,6 @@ final class Assets {
 			'bookingFormIntroColor'   => __( 'Booking Form Intro Box Color', 'ert-appointment' ),
 			'postBookingInstructions' => __( 'Post Booking Instructions', 'ert-appointment' ),
 			'postBookingInstructionsColor' => __( 'Post Booking Instructions Box Color', 'ert-appointment' ),
-			'allowGeneralBooking'     => __( 'Allow General Booking', 'ert-appointment' ),
-			'bookingMode'             => __( 'Booking Mode', 'ert-appointment' ),
-			'bookingModeGeneral'      => __( 'General booking (no department, no provider)', 'ert-appointment' ),
-			'bookingModeDeptOnly'     => __( 'Department-based (without provider selection)', 'ert-appointment' ),
-			'bookingModeDeptProvider' => __( 'Department-based (with provider selection)', 'ert-appointment' ),
-			'bookingModeProvider'     => __( 'Provider-based (without department step)', 'ert-appointment' ),
-			// Booking mode hints
-			'bookingModeProviderHint'     => __( 'Customer selects a provider then picks a date and time. No department step. Best for solo practitioners.', 'ert-appointment' ),
-			'bookingModeGeneralHint'      => __( 'Customer goes straight to date/time selection. No department or provider step. Best for single-resource businesses.', 'ert-appointment' ),
-			'bookingModeDeptOnlyHint'     => __( 'Customer selects a department/service only. The system finds available slots across all providers in that department. Pro required.', 'ert-appointment' ),
-			'bookingModeDeptProviderHint' => __( 'Customer selects a department first then a provider. Full selection flow. Pro required.', 'ert-appointment' ),
-			// Dept provider assignment
-			// Search widget
-			'enableSearch'                => __( 'Enable Search Widget', 'ert-appointment' ),
-			'enableSearchHelp'            => __( 'Show a search panel above the booking form so customers can filter by date, department or provider before picking a slot.', 'ert-appointment' ),
-			'searchWidget'                => __( 'Find an Appointment', 'ert-appointment' ),
-			'searchFilter'                => __( 'Filter', 'ert-appointment' ),
-			'searchResults'               => __( 'Available Slots', 'ert-appointment' ),
-			'searchNoResults'             => __( 'No available slots found for the selected filters.', 'ert-appointment' ),
-			'searchSelectDate'            => __( 'Select a date to see available times.', 'ert-appointment' ),
-			'anyDepartment'               => __( 'Any department', 'ert-appointment' ),
-			'anyProvider'                 => __( 'Any provider', 'ert-appointment' ),
 			'settingsSaved'           => __( 'Settings saved.', 'ert-appointment' ),
 			'msg'                     => __( 'Message', 'ert-appointment' ),
 			'global'                  => __( 'Global', 'ert-appointment' ),
@@ -519,12 +490,10 @@ final class Assets {
 			'completed'               => __( 'Completed', 'ert-appointment' ),
 			'rescheduled'             => __( 'Rescheduled', 'ert-appointment' ),
 			'no_show'                 => __( 'No Show', 'ert-appointment' ),
-			'paid'                    => __( 'Paid', 'ert-appointment' ),
 			'appointment'             => __( 'Appointment', 'ert-appointment' ),
 			'newAppointment'          => __( 'New Appointment', 'ert-appointment' ),
 			'noAppointments'          => __( 'No appointments found.', 'ert-appointment' ),
 			'allStatuses'             => __( 'All Statuses', 'ert-appointment' ),
-			'allDepartments'          => __( 'All Departments', 'ert-appointment' ),
 			'searchCustomer'          => __( 'Search customer…', 'ert-appointment' ),
 			'cancelAppointment'       => __( 'Cancel Appointment', 'ert-appointment' ),
 			'cancelReason'            => __( 'Reason for cancellation…', 'ert-appointment' ),
@@ -542,16 +511,9 @@ final class Assets {
 			'bulkDelete'              => __( 'Bulk Delete', 'ert-appointment' ),
 			'pendingApproval'         => __( 'Pending Approval', 'ert-appointment' ),
 			'latestAppointments'      => __( 'Latest Appointments', 'ert-appointment' ),
-			'free'                    => __( 'Free', 'ert-appointment' ),
 			'bulkFailed'              => __( 'Some bulk operations failed.', 'ert-appointment' ),
 
-			// ── Departments ────────────────────────────────────────────────
-			'department'              => __( 'Department', 'ert-appointment' ),
-			'departmentsProOnly'      => __( 'Departments management is available in Pro.', 'ert-appointment' ),
-			'providersProDesc'        => __( 'Staff management with per-staff working hours and settings is available with ERT Appointment Pro.', 'ert-appointment' ),
 
-			// ── Providers ──────────────────────────────────────────────────
-			'provider'                => __( 'Staff Member', 'ert-appointment' ),
 			'customer'                => __( 'Customer', 'ert-appointment' ),
 
 			// ── Forms ──────────────────────────────────────────────────────
@@ -581,9 +543,7 @@ final class Assets {
 			'global'                  => __( 'Global', 'ert-appointment' ),
 			'scope'                   => __( 'Scope', 'ert-appointment' ),
 			'editScope'               => __( 'Edit Scope', 'ert-appointment' ),
-			'globalScopeHint'         => __( 'These hours apply to all providers by default.', 'ert-appointment' ),
-			'departmentScopeHint'     => __( 'These hours override the global hours for this department.', 'ert-appointment' ),
-			'providerScopeHint'       => __( 'These hours override department and global hours for this provider.', 'ert-appointment' ),
+			'globalScopeHint'         => __( 'These hours apply by default.', 'ert-appointment' ),
 			'workingHoursHint'        => __( 'Set the days and hours when appointments can be booked.', 'ert-appointment' ),
 			'breaksHint'              => __( 'Breaks block off time within working hours (e.g. lunch).', 'ert-appointment' ),
 			'specialDaysHint'         => __( 'Special days override regular hours for a specific date.', 'ert-appointment' ),
@@ -600,9 +560,7 @@ final class Assets {
 			'noSpecialDays'           => __( 'No special days defined.', 'ert-appointment' ),
 			'customHours'             => __( 'Custom Hours', 'ert-appointment' ),
 			'calendar'                => __( 'Calendar', 'ert-appointment' ),
-			'selectScopeItem'         => __( 'Select a provider or department…', 'ert-appointment' ),
-
-			// ── Integrations ───────────────────────────────────────────────
+			'selectScopeItem'         => __( 'Select an item…', 'ert-appointment' ),
 
 			// ── Notifications ──────────────────────────────────────────────
 			'addTemplate'             => __( 'Add Template', 'ert-appointment' ),
@@ -612,10 +570,7 @@ final class Assets {
 			'templateChannel'         => __( 'Template Channel', 'ert-appointment' ),
 			'templateRecipient'       => __( 'Template Recipient', 'ert-appointment' ),
 			'channelEmail'            => __( 'Email', 'ert-appointment' ),
-			'channelSms'              => __( 'SMS', 'ert-appointment' ),
-			'channelWhatsapp'         => __( 'WhatsApp', 'ert-appointment' ),
 			'recipientCustomer'       => __( 'Customer', 'ert-appointment' ),
-			'recipientProvider'       => __( 'Provider', 'ert-appointment' ),
 			'recipientAdmin'          => __( 'Admin', 'ert-appointment' ),
 			'notifEventPending'       => __( 'New Booking (Pending)', 'ert-appointment' ),
 			'notifEventConfirmed'     => __( 'Booking Confirmed', 'ert-appointment' ),
@@ -626,7 +581,6 @@ final class Assets {
 			'notifEventReminder'      => __( 'Reminder', 'ert-appointment' ),
 			'notifEventReminder24h'   => __( '24h Reminder', 'ert-appointment' ),
 			'notifEventReminder1h'    => __( '1h Reminder', 'ert-appointment' ),
-			'notifEventWaitlist'      => __( 'Waitlist Slot Available', 'ert-appointment' ),
 			'subject'                 => __( 'Subject', 'ert-appointment' ),
 			'body'                    => __( 'Body', 'ert-appointment' ),
 			'active'                  => __( 'Active', 'ert-appointment' ),
@@ -642,22 +596,9 @@ final class Assets {
 			'templateBodyHint'        => __( 'Use the placeholders above to personalise the message.', 'ert-appointment' ),
 			'emailSubjectPlaceholder' => __( 'Enter email subject…', 'ert-appointment' ),
 
-			// ── Reports ────────────────────────────────────────────────────
-			'reportsProDesc'          => __( 'Detailed analytics are available with ERT Appointment Pro.', 'ert-appointment' ),
-			'paymentsProDesc'         => __( 'Payment history and revenue tracking are available with ERT Appointment Pro.', 'ert-appointment' ),
-			'proFeature'              => __( 'Pro Feature', 'ert-appointment' ),
-			'upgradeToPro'            => __( 'Upgrade to Pro', 'ert-appointment' ),
-			'paymentSettingsProDesc'  => __( 'Online payments with PayTR, iyzico, Stripe and PayPal are available with ERT Appointment Pro.', 'ert-appointment' ),
-			'integrationsProDesc'     => __( 'Google Calendar sync, Zoom meetings, SMS and WhatsApp notifications are available with ERT Appointment Pro.', 'ert-appointment' ),
-			'departmentLabel'         => __( 'Department/Service Label', 'ert-appointment' ),
-			'providerLabel'           => __( 'Person Label', 'ert-appointment' ),
 			'frontendStyle'           => __( 'Frontend Style', 'ert-appointment' ),
 
-			// ── Payments (Pro) ─────────────────────────────────────────────────
-			'payments'         => __( 'Payments', 'ert-appointment' ),
-
 			// ── Misc ───────────────────────────────────────────────────────
-			'myPanel'                 => __( 'My Panel', 'ert-appointment' ),
 			'siteName'                => get_bloginfo( 'name' ),
 		);
 	}

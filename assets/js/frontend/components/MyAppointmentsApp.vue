@@ -40,9 +40,6 @@
           <span class="erta-badge" :class="`erta-badge--${appt.status}`">{{ appt.status_label }}</span>
         </div>
 
-        <div class="erta-appt-card__body">
-          <p v-if="appt.provider_name" class="erta-appt-card__provider">{{ appt.provider_name }}</p>
-        </div>
 
         <!-- Actions: what the customer may still do online (Settings → cancellation rules) -->
         <div v-if="appt.customer_can_cancel || appt.customer_can_reschedule" class="erta-appt-card__actions">
@@ -225,15 +222,7 @@ async function loadSlots() {
   if (!appt || !newDate.value) { slotsLoading.value = false; return; }
 
   slotsLoading.value = true;
-  const cal = appt.reschedule_calendar ?? { scope: 'general', id: 0 };
-  let res;
-  if (cal.scope === 'provider') {
-    res = await api.getSlots(cal.id, newDate.value);
-  } else if (cal.scope === 'department') {
-    res = await api.getDepartmentSlots(cal.id, newDate.value);
-  } else {
-    res = await api.getGeneralSlots(newDate.value);
-  }
+  const res = await api.getSlotsAt(appt.reschedule_slots_path || 'availability/slots', newDate.value);
   if (req !== slotRequest) return;
   slotsLoading.value = false;
   if (res.error) { error.value = res.error; return; }

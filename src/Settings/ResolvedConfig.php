@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Immutable value object representing the fully-merged settings for a provider.
+ * Immutable value object representing the effective settings of a calendar.
  *
  * Consumers read settings through this object rather than querying the
  * SettingsManager directly, keeping domain code free of infrastructure concerns.
@@ -17,12 +17,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class ResolvedConfig {
 
 	/**
-	 * @param array<string, mixed> $settings   Merged global+department+provider map.
-	 * @param int|null             $departmentId  Resolved department ID, if any.
+	 * @param array<string, mixed> $settings Merged settings map.
 	 */
 	public function __construct(
-		private readonly array $settings,
-		private readonly ?int $departmentId = null
+		private readonly array $settings
 	) {}
 
 	// -------------------------------------------------------------------------
@@ -110,13 +108,6 @@ final class ResolvedConfig {
 	}
 
 	/**
-	 * Returns the maximum number of appointments allowed per slot start time.
-	 */
-	public function slotCapacity(): int {
-		return max( 1, $this->getInt( 'slot_capacity', 1 ) );
-	}
-
-	/**
 	 * Returns the required pre-appointment buffer in minutes.
 	 */
 	public function bufferBefore(): int {
@@ -193,121 +184,16 @@ final class ResolvedConfig {
 		return $this->getString( 'post_booking_instructions_color', '' );
 	}
 
-	public function allowGeneralBooking(): bool {
-		return $this->getBool( 'allow_general_booking', false );
-	}
-
-	public function bookingMode(): string {
-		$mode = $this->getString( 'booking_mode', '' );
-
-		if ( in_array( $mode, self::availableBookingModes(), true ) ) {
-			return $mode;
-		}
-
-		if ( $this->allowGeneralBooking() ) {
-			return 'general';
-		}
-
-		return 'general';
-	}
-
 	/**
-	 * Booking modes that can currently be used.
-	 * Core provides the provider-less `general` flow; add-ons may register more
-	 * through the `erta_booking_modes` filter.
-	 *
-	 * @return string[]
-	 */
-	public static function availableBookingModes(): array {
-		$modes = (array) apply_filters( 'erta_booking_modes', array( 'general' ) );
-		return array_values( array_unique( array_map( 'sanitize_key', $modes ) ) );
-	}
-
-	public function generalProviderId(): int {
-		return $this->getInt( 'general_provider_id', 0 );
-	}
-
-	/**
-	 * Returns working hours for a given ISO day of week (1=Monday...7=Sunday).
+	 * Returns the default working hours for a given ISO day of week
+	 * (1=Monday...7=Sunday) from the default_working_hours setting.
 	 * Returns null if the day is not configured.
+	 *
+	 * @return array{start: string, end: string, open?: bool}|null
 	 */
 	public function workingHoursForDay( int $dayOfWeek ): ?array {
-		// First try to load from working_hours table (admin panel settings)
-		$workingHours = $this->loadWorkingHoursFromTable( $dayOfWeek );
-		if ( $workingHours !== null ) {
-			return $workingHours;
-		}
-
-		// Fallback to settings (for backward compatibility)
 		$hours = $this->settings['default_working_hours'] ?? array();
-		return $hours[ $dayOfWeek ] ?? null;
-	}
-
-/**
- * Loads working hours from the working_hours table with proper scope resolution.
- * Priority: provider > department > global.
- *
- * @return array<string, mixed>|null
- */
-private function loadWorkingHoursFromTable( int $dayOfWeek ): ?array {
-	global $wpdb;
-	$table = $wpdb->prefix . 'erta_working_hours';
-
-	// Check cache first
-	$cacheKey = "working_hours_{$dayOfWeek}_" . ($this->departmentId ?? 'global');
-	if ( false !== ( $cached = wp_cache_get( $cacheKey, 'erta_working_hours' ) ) ) {
-		return $cached;
-	}
-
-	// Determine scope based on context
-	$scopes = array();
-		// If we have a department context, add it
-		if ( $this->departmentId !== null ) {
-			$scopes[] = array( 'department', $this->departmentId );
-		}
-
-		// Always include global as fallback
-		$scopes[] = array( 'global', null );
-
-		foreach ( $scopes as [$scope, $scopeId] ) {
-			$scopeIdValue = $scopeId === null ? 0 : $scopeId;
-
-			// Direct database query is necessary for complex scope-based working hours resolution
-			// This query implements priority: provider > department > global
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Complex scope resolution requires direct query
-			$row = $wpdb->get_row(
-				$wpdb->prepare(
-					'SELECT * FROM %i
-                     WHERE scope = %s AND scope_id = %d AND day_of_week = %d
-                     LIMIT 1',
-					$table,
-					$scope,
-					$scopeIdValue,
-					$dayOfWeek
-				)
-			);
-
-			// Convert object to array if needed
-			if ( $row !== null && is_object( $row ) ) {
-				$row = json_decode( json_encode( $row ), true );
-			}
-
-			if ( $row !== null ) {
-				$result = array(
-					'open'  => (bool) $row['is_open'],
-					'start' => $row['open_time'],
-					'end'   => $row['close_time'],
-				);
-
-				// Cache for 1 hour
-				wp_cache_set( $cacheKey, $result, 'erta_working_hours', 3600 );
-				return $result;
-			}
-		}
-
-		// Cache null result for 10 minutes
-		wp_cache_set( $cacheKey, null, 'erta_working_hours', 600 );
-		return null;
+		return is_array( $hours ) && isset( $hours[ $dayOfWeek ] ) && is_array( $hours[ $dayOfWeek ] ) ? $hours[ $dayOfWeek ] : null;
 	}
 
 	/**
@@ -315,27 +201,6 @@ private function loadWorkingHoursFromTable( int $dayOfWeek ): ?array {
 	 */
 	public function autoConfirm(): bool {
 		return $this->getBool( 'auto_confirm', true );
-	}
-
-	/**
-	 * Whether payment is required.
-	 */
-	public function requiresPayment(): bool {
-		return $this->getBool( 'require_payment', false );
-	}
-
-	/**
-	 * Price for this provider/department (if applicable).
-	 */
-	public function price(): float {
-		return (float) ( $this->settings['price'] ?? 0.0 );
-	}
-
-	/**
-	 * The resolved department ID, if any.
-	 */
-	public function departmentId(): ?int {
-		return $this->departmentId;
 	}
 
 	/**

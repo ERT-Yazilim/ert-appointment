@@ -32,10 +32,6 @@ final class Blocks {
 						'type'    => 'number',
 						'default' => 0,
 					),
-					'bookingMode'     => array(
-						'type'    => 'string',
-						'default' => '',
-					),
 				),
 			)
 		);
@@ -54,11 +50,6 @@ final class Blocks {
 			$shortcodeAttributes['form'] = (string) $formId;
 		}
 
-		$bookingMode = isset( $attributes['bookingMode'] ) ? sanitize_key( (string) $attributes['bookingMode'] ) : '';
-		if ( $bookingMode !== '' ) {
-			$shortcodeAttributes['booking_mode'] = $bookingMode;
-		}
-
 		return $this->shortcodes->renderBookingWidget( $shortcodeAttributes );
 	}
 
@@ -71,14 +62,13 @@ final class Blocks {
 			true
 		);
 
-		wp_set_script_translations( 'erta-booking-block', 'ert-appointment', ERTA_PATH . 'languages' );
+		wp_set_script_translations( 'erta-booking-block', 'ert-appointment' );
 
 		wp_localize_script(
 			'erta-booking-block',
 			'ertaBookingBlockData',
 			array(
-				'forms'        => $this->getRegisteredForms(),
-				'bookingModes' => \ERTAppointment\Settings\ResolvedConfig::availableBookingModes(),
+				'forms' => $this->getRegisteredForms(),
 			)
 		);
 	}

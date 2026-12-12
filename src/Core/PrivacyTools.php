@@ -198,13 +198,13 @@ final class PrivacyTools {
 		}
 
 		$content = '<p class="privacy-policy-tutorial">'
-			. esc_html__( 'Appointment Booking by ERT stores the data entered in the booking form in this site\'s database. It does not send it to the plugin author or to other services, does not store IP addresses and sets no cookies. Booking data stays until you delete the appointment; the email log is cleared after 90 days. Pro integrations you turn on (payments, calendar, video, SMS, WhatsApp) send the data they need to those services; list them in your policy.', 'ert-appointment' )
+			. esc_html__( 'ERT Appointment Booking stores the data entered in the booking form in this site\'s database. It does not send it to the plugin author or to other services, does not store IP addresses and sets no cookies. Booking data stays until you delete the appointment; the email log is cleared after 90 days. If an extension you install sends booking data to another service, list that service in your policy.', 'ert-appointment' )
 			. '</p>'
 			. '<p><strong class="privacy-policy-tutorial">' . esc_html__( 'Suggested text:', 'ert-appointment' ) . ' </strong>'
 			. esc_html__( 'When you book an appointment on this site, we store your name, email address, phone number, the answers you give in the booking form, and the date and time of your appointment. We use them to manage your appointment and to send you confirmations and reminders by email. Your data is stored on this website\'s server and is not shared with third parties, except the services we use to run bookings. You can ask us for a copy of your data or ask us to delete it at any time.', 'ert-appointment' )
 			. '</p>';
 
-		wp_add_privacy_policy_content( 'Appointment Booking by ERT', wp_kses_post( $content ) );
+		wp_add_privacy_policy_content( 'ERT Appointment Booking', wp_kses_post( $content ) );
 	}
 
 	/**

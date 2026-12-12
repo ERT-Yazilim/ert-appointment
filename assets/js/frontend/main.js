@@ -14,21 +14,13 @@ import MyAppointmentsApp from './components/MyAppointmentsApp.vue';
 // ── Booking widget ─────────────────────────────────────────────────────────
 const bookingEls = document.querySelectorAll('.erta-booking-host');
 if (bookingEls.length) {
-    const asBool = (value) => value === '1' || value === 'true';
-
     bookingEls.forEach((bookingEl, index) => {
         if (bookingEl.dataset.ertaMounted === '1') {
             return;
         }
 
         const props = {
-            preselectedDepartment: bookingEl.dataset.department || null,
-            preselectedProvider:   bookingEl.dataset.provider   ? Number(bookingEl.dataset.provider) : null,
-            formOverrideId:        bookingEl.dataset.form       ? Number(bookingEl.dataset.form) : null,
-            bookingMode:           bookingEl.dataset.bookingMode || null,
-            generalBooking:        asBool(bookingEl.dataset.generalBooking),
-            lockDepartment:        asBool(bookingEl.dataset.lockDepartment),
-            lockProvider:          asBool(bookingEl.dataset.lockProvider),
+            formOverrideId: bookingEl.dataset.form ? Number(bookingEl.dataset.form) : null,
         };
 
         try {

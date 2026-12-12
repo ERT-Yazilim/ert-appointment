@@ -18,8 +18,7 @@
 }
 
 /* ── App Shell ───────────────────────────────────────────────────────────── */
-#erta-admin-app,
-#erta-provider-app {
+#erta-admin-app {
   margin: 20px 20px 20px 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
@@ -95,7 +94,6 @@
   margin-bottom: 28px;
 }
 
-/* Payments page uses .erta-stat-grid class name. Keep both for compatibility. */
 .erta-stat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -279,25 +277,21 @@ select.erta-dashboard-sort.erta-dashboard-sort--compact {
 select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2212%22%20height%3D%228%22%20viewBox%3D%220%200%2012%208%22%3E%3Cpath%20fill%3D%22%236b7280%22%20d%3D%22M6%208L0%200h12z%22/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 12px 8px; }
 
 /* Keep all form controls visually consistent inside plugin admin shells. */
-#erta-admin-app .erta-input,
-#erta-provider-app .erta-input {
+#erta-admin-app .erta-input {
   min-height: 40px;
   line-height: 1.35;
   color: var(--erta-gray-800);
   background-color: #fff;
 }
 
-#erta-admin-app textarea.erta-input,
-#erta-provider-app textarea.erta-input {
+#erta-admin-app textarea.erta-input {
   min-height: 110px;
   resize: vertical;
 }
 
 /* Override WordPress core select rules (.wp-core-ui select) safely in plugin scope. */
 .wp-core-ui #erta-admin-app select.erta-input,
-.wp-core-ui #erta-provider-app select.erta-input,
-#erta-admin-app select.erta-input,
-#erta-provider-app select.erta-input {
+#erta-admin-app select.erta-input {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
@@ -316,9 +310,7 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
 }
 
 .wp-core-ui #erta-admin-app select.erta-input:focus,
-.wp-core-ui #erta-provider-app select.erta-input:focus,
-#erta-admin-app select.erta-input:focus,
-#erta-provider-app select.erta-input:focus {
+#erta-admin-app select.erta-input:focus {
   border-color: var(--erta-primary);
   box-shadow: 0 0 0 2px #dbeafe;
 }
@@ -366,8 +358,8 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
 .erta-btn--ghost:hover { border-color: var(--erta-gray-500); }
 .erta-btn--sm       { padding: 5px 12px; font-size: .82rem; }
 
-/* ── Pro badge / lock ────────────────────────────────────────────────────── */
-.erta-pro-badge {
+/* ── Upgrade link badge ──────────────────────────────────────────────────── */
+.erta-upgrade-badge {
   display: inline-block;
   padding: 1px 7px;
   background: linear-gradient(135deg, #f59e0b, #d97706);
@@ -378,14 +370,6 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
   text-transform: uppercase;
   letter-spacing: .04em;
   margin-left: 6px;
-}
-
-.erta-pro-upgrade-card {
-  background: linear-gradient(135deg, #eff6ff, #dbeafe);
-  border: 1.5px solid #93c5fd;
-  border-radius: var(--erta-radius);
-  padding: 20px 24px;
-  text-align: center;
 }
 
 /* ── Alert / Notice ─────────────────────────────────────────────────────── */
@@ -1062,7 +1046,7 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
   color: var(--erta-gray-700);
 }
 
-.erta-sms-preview {
+.erta-text-preview {
   white-space: pre-wrap;
   font-size: .85rem;
   color: var(--erta-gray-700);
@@ -1071,38 +1055,6 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
   padding: 12px;
   min-height: 80px;
 }
-
-/* ── Pro upsell preview (static skeleton, no functionality) ─────────────── */
-.erta-upsell__stage {
-  position: relative;
-  min-height: 320px;
-}
-.erta-upsell__preview {
-  filter: blur(3px);
-  opacity: .55;
-  pointer-events: none;
-  user-select: none;
-}
-.erta-upsell__block { margin-top: 20px; }
-.erta-upsell__card {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: min(420px, calc(100% - 32px));
-  box-shadow: 0 10px 30px rgba(15, 23, 42, .12);
-}
-.erta-upsell__card h3 { margin: 0 0 8px; }
-.erta-upsell__card p { margin: 0 0 16px; }
-.erta-skel {
-  height: 12px;
-  border-radius: 6px;
-  background: var(--erta-gray-200, #e5e7eb);
-}
-.erta-skel--value { height: 28px; width: 55%; margin-bottom: 10px; background: #bfdbfe; }
-.erta-skel--label { width: 140px; max-width: 40%; }
-.erta-skel--th { width: 70%; background: var(--erta-gray-300, #d1d5db); }
-.erta-skel--input { flex: 1; height: 34px; min-width: 120px; border: 1.5px solid var(--erta-gray-200, #e5e7eb); background: #fff; }
 
 /* ── Small screens: sidebar becomes a horizontal, scrollable tab strip ──── */
 @media (max-width: 782px) {
@@ -1124,7 +1076,7 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
    The preview reuses booking-widget markup, but frontend.css is not loaded in
    wp-admin, so the few classes it needs are mirrored here. */
 .erta-style-preview .erta-step-title {
-  font-size: var(--erta-pro-title-size);
+  font-size: var(--erta-style-title-size);
   font-weight: 600;
   color: var(--erta-gray-800);
   margin: 0 0 16px;
@@ -1140,7 +1092,7 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
   gap: 4px;
   padding: 16px;
   background: #fff;
-  border: var(--erta-pro-card-border-width) solid var(--erta-pro-card-border-color);
+  border: var(--erta-style-card-border-width) solid var(--erta-style-card-border-color);
   border-radius: var(--erta-radius);
 }
 .erta-style-preview .erta-card__name { font-weight: 600; color: var(--erta-gray-800); }
@@ -1153,13 +1105,13 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
 .erta-style-preview .erta-slot {
   padding: 8px 16px;
   border: 2px solid var(--erta-gray-200);
-  border-radius: var(--erta-pro-button-radius);
+  border-radius: var(--erta-style-button-radius);
   background: #fff;
-  font-size: var(--erta-pro-body-size);
+  font-size: var(--erta-style-body-size);
 }
 .erta-style-preview .erta-slot--selected {
-  background: var(--erta-pro-primary);
-  border-color: var(--erta-pro-primary);
+  background: var(--erta-style-primary);
+  border-color: var(--erta-style-primary);
   color: #fff;
 }
 .erta-style-preview .erta-summary-bar {

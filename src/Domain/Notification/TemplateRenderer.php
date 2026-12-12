@@ -18,7 +18,7 @@ final class TemplateRenderer {
 	/**
 	 * Renders subject and body templates with the given context.
 	 *
-	 * @param string                $subject  Subject template (may be empty for SMS).
+	 * @param string                $subject  Subject template (may be empty).
 	 * @param string                $body     Body template.
 	 * @param array<string, string> $context  Key-value pairs for placeholder substitution.
 	 * @return array{subject: string, body: string}
@@ -59,12 +59,8 @@ final class TemplateRenderer {
 				'description' => __( 'Appointment time', 'ert-appointment' ),
 			),
 			array(
-				'token'       => '{{provider_name}}',
-				'description' => __( 'Provider / unit name', 'ert-appointment' ),
-			),
-			array(
 				'token'       => '{{appointment_location}}',
-				'description' => __( 'Resolved appointment location (global/department/provider)', 'ert-appointment' ),
+				'description' => __( 'Appointment location', 'ert-appointment' ),
 			),
 			array(
 				'token'       => '{{arrival_buffer}}',
@@ -109,8 +105,8 @@ final class TemplateRenderer {
 		);
 
 		/**
-		 * Pro add-ons register extra placeholder hints here so the admin
-		 * notification template editor can display them in the hint list.
+		 * Filters the placeholder hints shown in the notification template
+		 * editor. Extensions can add hints for their own placeholders.
 		 *
 		 * @param list<array{token: string, description: string}> $hints
 		 */

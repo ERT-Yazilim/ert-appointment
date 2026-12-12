@@ -17,30 +17,17 @@
       <div class="erta-scope-grid">
         <select class="erta-input" v-model="scope" @change="onScopeChanged">
           <option value="global">{{ t('global') }}</option>
-          <option v-if="hasDepartments" value="department">{{ t('department') }}</option>
-          <option v-if="hasProviders" value="provider">{{ t('provider') }}</option>
+          <option v-for="sc in extraScopes" :key="sc.key" :value="sc.key">{{ sc.label ?? sc.key }}</option>
         </select>
 
         <select
-          v-if="scope === 'department'"
+          v-if="scope !== 'global'"
           class="erta-input"
           v-model.number="scopeId"
           @change="onScopeIdChanged"
         >
-          <option :value="0">— {{ t('selectDepartment') }} —</option>
-          <option v-for="item in departments" :key="item.id" :value="item.id">
-            {{ item.name }}
-          </option>
-        </select>
-
-        <select
-          v-if="scope === 'provider'"
-          class="erta-input"
-          v-model.number="scopeId"
-          @change="onScopeIdChanged"
-        >
-          <option :value="0">— {{ t('selectProvider') }} —</option>
-          <option v-for="item in providers" :key="item.id" :value="item.id">
+          <option :value="0">— {{ activeScopeDef?.placeholder ?? activeScopeDef?.label ?? scope }} —</option>
+          <option v-for="item in scopeItems" :key="item.id" :value="item.id">
             {{ item.name }}
           </option>
         </select>
@@ -110,7 +97,6 @@
         class="erta-admin-tab" :class="{ 'erta-admin-tab--active': activeTab === tab.key }"
         @click="activeTab = tab.key">
         {{ tab.label }}
-        <span v-if="tab.upsell" class="erta-pro-badge">PRO</span>
       </button>
     </div>
 
@@ -124,13 +110,6 @@
       :context="extensionCtx"
     />
 
-    <!-- Static preview of add-on settings -->
-    <ProUpsellPage
-      v-else-if="activeTabDef?.upsell"
-      :key="'upsell-' + activeTab"
-      :variant="activeTabDef.upsell"
-      embedded
-    />
 
     <form
       v-else
@@ -173,15 +152,6 @@
             <input type="checkbox" v-model="form.auto_confirm" />
             <span class="erta-toggle__slider"></span>
           </label>
-        </div>
-        <div class="erta-form-row">
-          <label>{{ t('currency') }}</label>
-          <select class="erta-input" v-model="form.currency">
-            <option value="TRY">{{ t('currencyTRY') }}</option>
-            <option value="USD">{{ t('currencyUSD') }}</option>
-            <option value="EUR">{{ t('currencyEUR') }}</option>
-            <option value="GBP">{{ t('currencyGBP') }}</option>
-          </select>
         </div>
         <div class="erta-form-row">
           <label>{{ t('bookingStartDate') }}</label>
@@ -270,15 +240,6 @@
           <span class="erta-form-hint">{{ t('removeDataOnUninstallHint') }}</span>
         </div>
         <div class="erta-form-row">
-          <label>{{ t('bookingMode') }}</label>
-          <select class="erta-input" v-model="form.booking_mode">
-            <option v-for="mode in bookingModes" :key="mode" :value="mode">
-              {{ bookingModeLabels[mode] || mode }}
-            </option>
-          </select>
-          <span class="erta-form-hint">{{ bookingModeHints[form.booking_mode] || '' }}</span>
-        </div>
-        <div class="erta-form-row">
           <label>{{ t('appointmentLocation') }}</label>
           <input class="erta-input" type="text" v-model="form.appointment_location" />
         </div>
@@ -310,7 +271,6 @@ import { useAdminApi } from '../../composables/useAdminApi.js';
 import { useExtensions } from '../../composables/useExtensions.js';
 import DateField from '../common/DateField.vue';
 import ExtensionHost from '../common/ExtensionHost.vue';
-import ProUpsellPage from './ProUpsellPage.vue';
 
 const api       = useAdminApi();
 const t         = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
@@ -325,43 +285,21 @@ const repairingInstallation = ref(false);
 const activeTab = ref('general');
 const scope = ref('global');
 const scopeId = ref(0);
-const departments = ref([]);
-const providers = ref([]);
-const isPro            = Boolean(window.ertaAdminData?.isPro);
-const hasDepartments   = Boolean(window.ertaAdminData?.features?.departments);
-const hasProviders = Boolean(window.ertaAdminData?.features?.providers);
-const bookingModes     = window.ertaAdminData?.bookingModes ?? ['general'];
+const scopeItems = ref([]);
 const extensions       = useExtensions();
+// Settings scopes that add-ons register ({ key, label, placeholder, loadItems() }).
+const extraScopes      = computed(() => (extensions.value.settingsScopes ?? []).filter((sc) => sc.key !== 'global'));
+const activeScopeDef   = computed(() => extraScopes.value.find((sc) => sc.key === scope.value) ?? null);
 const dateInputFormatMode = window.ertaAdminData?.dateInputFormatMode || 'auto';
 const adminLocale      = window.ertaAdminData?.locale || 'en-US';
 const siteName         = window.ertaAdminData?.siteName || '';
 const siteAdminEmail   = window.ertaAdminData?.siteAdminEmail || '';
-// Sender / notification addresses are site-wide; never stored per department or staff.
+// Sender / notification addresses are site-wide; never stored on another scope.
 const GLOBAL_ONLY_KEYS = ['remove_data_on_uninstall', 'email_from_name', 'email_from_address', 'admin_email'];
-const bookingModeHints = {
-  provider_only:            t('bookingModeProviderHint'),
-  general:                  t('bookingModeGeneralHint'),
-  department_no_provider:   t('bookingModeDeptOnlyHint'),
-  department_with_provider: t('bookingModeDeptProviderHint'),
-};
-const bookingModeLabels = {
-  provider_only:            t('bookingModeProvider'),
-  general:                  t('bookingModeGeneral'),
-  department_no_provider:   t('bookingModeDeptOnly'),
-  department_with_provider: t('bookingModeDeptProvider'),
-};
-
-// Settings tabs: core "general" + add-on tabs. Without add-ons, static
-// previews advertise the Pro tabs.
-const upsellTabs = [
-  { key: 'payment',      label: t('payment'),      upsell: 'payment-settings' },
-  { key: 'integrations', label: t('integrations'), upsell: 'integrations' },
-];
+// Settings tabs: core "general" + add-on tabs.
 const tabs = computed(() => {
   const ext = extensions.value.settingsTabs.map((e) => ({ key: e.key, label: e.label ?? e.key, extension: e }));
-  const taken = new Set(ext.map((e) => e.key));
-  const previews = isPro ? [] : upsellTabs.filter((u) => !taken.has(u.key));
-  return [{ key: 'general', label: t('general') }, ...ext, ...previews];
+  return [{ key: 'general', label: t('general') }, ...ext];
 });
 const activeTabDef = computed(() => tabs.value.find((tab) => tab.key === activeTab.value));
 const extensionCtx = computed(() => ({
@@ -376,20 +314,17 @@ const defaultForm = {
   min_notice_hours: 1,
   max_advance_days: 60,
   auto_confirm: false,
-  currency: 'TRY',
   booking_start_date: '',
   booking_end_date: '',
   date_input_format_mode: 'auto',
   remove_data_on_uninstall: false,
   arrival_buffer: 0,
-  booking_mode: 'general',
   show_arrival_reminder: false,
   appointment_location: '',
   booking_form_intro: '',
   booking_form_intro_color: '#dbeafe',
   post_booking_instructions: '',
   post_booking_instructions_color: '#f3f4f6',
-  allow_general_booking: false,
   cancellation_allowed: true,
   rescheduling_allowed: true,
   cancellation_policy_hours: 0,
@@ -401,8 +336,8 @@ const defaultForm = {
 const form = ref({ ...defaultForm });
 
 onMounted(async () => {
-  await loadScopeEntities();
   parseScopeFromUrl();
+  await loadScopeItems();
   await loadSettings();
 
   // Allow deep links to a specific tab (?tab=integrations), e.g. after an
@@ -441,7 +376,6 @@ async function loadSettings() {
 function normalizeBooleanSettings() {
   const booleanKeys = [
     'auto_confirm',
-    'allow_general_booking',
     'show_arrival_reminder',
     'cancellation_allowed',
     'rescheduling_allowed',
@@ -466,14 +400,16 @@ function normalizeBooleanSettings() {
   }
 }
 
-async function loadScopeEntities() {
-  const [deptRes, provRes] = await Promise.all([
-    hasDepartments ? api.listDepartments() : Promise.resolve({ data: [] }),
-    hasProviders ? api.listProviders() : Promise.resolve({ data: [] }),
-  ]);
-
-  departments.value = deptRes.data?.items ?? deptRes.data ?? [];
-  providers.value = provRes.data?.items ?? provRes.data ?? [];
+async function loadScopeItems() {
+  scopeItems.value = [];
+  const def = activeScopeDef.value;
+  if (!def || typeof def.loadItems !== 'function') return;
+  try {
+    const items = await def.loadItems();
+    scopeItems.value = Array.isArray(items) ? items : [];
+  } catch (e) {
+    error.value = e?.message ?? String(e);
+  }
 }
 
 function parseScopeFromUrl() {
@@ -481,11 +417,11 @@ function parseScopeFromUrl() {
   const nextScope = params.get('scope');
   const nextScopeId = Number(params.get('scope_id') || 0);
 
-  if ((nextScope === 'department' && hasDepartments) || (nextScope === 'provider' && hasProviders) || nextScope === 'global') {
+  if (nextScope === 'global' || extraScopes.value.some((sc) => sc.key === nextScope)) {
     scope.value = nextScope;
   }
 
-  if (scope.value === 'department' || scope.value === 'provider') {
+  if (scope.value !== 'global') {
     scopeId.value = Number.isFinite(nextScopeId) ? nextScopeId : 0;
   }
 }
@@ -508,6 +444,7 @@ async function onScopeChanged() {
   scopeId.value = 0;
   error.value = null;
   updateUrlForScope();
+  await loadScopeItems();
   Object.assign(form.value, defaultForm);
   await loadSettings();
 }
@@ -567,7 +504,7 @@ async function save() {
   // Send only the keys this page owns; add-on tabs save their own settings.
   const payload = Object.fromEntries(
     Object.keys(defaultForm)
-      // Site-wide only keys are never stored on a department/provider scope.
+      // Site-wide only keys are never stored on another scope.
       .filter((key) => scope.value === 'global' || !GLOBAL_ONLY_KEYS.includes(key))
       .map((key) => [key, form.value[key]])
   );

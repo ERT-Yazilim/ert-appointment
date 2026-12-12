@@ -13,14 +13,13 @@ if (! defined('WP_UNINSTALL_PLUGIN')) {
 
 global $wpdb;
 
-// Scheduled events and the staff role never outlive the plugin.
+// Scheduled events and capabilities never outlive the plugin.
 wp_clear_scheduled_hook('erta_send_reminders');
 wp_clear_scheduled_hook('erta_cleanup_logs');
-remove_role('erta_provider');
 foreach (['administrator'] as $erta_role_name) {
     $erta_role = get_role($erta_role_name);
     if ($erta_role) {
-        foreach (['erta_manage_all', 'erta_view_reports', 'erta_manage_settings', 'erta_view_appointments', 'erta_manage_own_appointments'] as $erta_cap) {
+        foreach (['erta_manage_all', 'erta_manage_settings'] as $erta_cap) {
             $erta_role->remove_cap($erta_cap);
         }
     }
@@ -56,15 +55,11 @@ $erta_tables = [
     'erta_breaks',
     'erta_working_hours',
     'erta_settings',
-    'erta_provider_users',
-    'erta_providers',
-    'erta_departments',
-    'erta_oauth_tokens',
 ];
 
 foreach ($erta_tables as $erta_table) {
-    // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange -- uninstall cleanup intentionally drops plugin tables.
-    $wpdb->query("DROP TABLE IF EXISTS {$wpdb->prefix}{$erta_table}");
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange -- uninstall cleanup intentionally drops plugin tables.
+    $wpdb->query($wpdb->prepare('DROP TABLE IF EXISTS %i', $wpdb->prefix . $erta_table));
 }
 
 // Remove all options stored by the plugin.

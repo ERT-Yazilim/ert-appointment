@@ -6,151 +6,112 @@ namespace ERTAppointment\Tests\Unit\Schedule;
 
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
-use PHPUnit\Framework\MockObject\MockObject;
 use ERTAppointment\Domain\Schedule\AvailabilityService;
 use ERTAppointment\Domain\Schedule\SlotGenerator;
+use ERTAppointment\Domain\Schedule\TimeSlot;
 use ERTAppointment\Domain\Appointment\AppointmentRepository;
+use ERTAppointment\Settings\ResolvedConfig;
 use ERTAppointment\Settings\SettingsManager;
 use ERTAppointment\Infrastructure\Cache\TransientCache;
 
+/**
+ * Covers the pure slot calculation (generateFromInputs), which needs no
+ * database: opening hours, breaks, booked blocks and capacity.
+ */
 final class AvailabilityServiceTest extends TestCase
 {
     private AvailabilityService $service;
-    private MockObject $settings;
-    private MockObject $appointmentRepo;
-    private MockObject $cache;
+    private DateTimeImmutable $date;
 
     protected function setUp(): void
     {
-        $this->settings        = $this->createMock(SettingsManager::class);
-        $this->appointmentRepo = $this->createMock(AppointmentRepository::class);
-        $this->cache           = $this->createMock(TransientCache::class);
-
-        // Cache always executes callback (no caching in tests).
-        $this->cache->method('remember')
-            ->willReturnCallback(fn($key, $ttl, $cb) => $cb());
-
         $this->service = new AvailabilityService(
-            settings:              $this->settings,
             slotGenerator:         new SlotGenerator(),
-            appointmentRepository: $this->appointmentRepo,
-            cache:                 $this->cache,
+            // Final classes; the pure calculation never touches them.
+            settings:              (new \ReflectionClass(SettingsManager::class))->newInstanceWithoutConstructor(),
+            appointmentRepository: $this->createMock(AppointmentRepository::class),
+            cache:                 (new \ReflectionClass(TransientCache::class))->newInstanceWithoutConstructor(),
         );
+        $this->date = new DateTimeImmutable('2030-06-17'); // Monday, in the future
     }
 
-    public function test_returns_empty_slots_on_closed_day(): void
+    private function config(int $duration = 30, int $bufferAfter = 0): ResolvedConfig
     {
-        $config = $this->makeConfig(workingHours: null); // null = closed
-        $this->settings->method('resolveForProvider')->willReturn($config);
-        $this->mockNoSpecialDay();
-        $this->mockNoBookedBlocks();
-
-        $slots = $this->service->getAvailableSlots(1, new DateTimeImmutable('2025-06-16')); // Monday
-
-        $this->assertEmpty($slots);
+        return new ResolvedConfig([
+            'slot_duration'  => $duration,
+            'slot_interval'  => $duration,
+            'buffer_after'   => $bufferAfter,
+            'minimum_notice' => 0,
+        ]);
     }
 
-    public function test_returns_slots_on_open_day(): void
+    /** @param list<TimeSlot> $slots */
+    private function times(array $slots): array
     {
-        $config = $this->makeConfig(workingHours: ['open' => true, 'start' => '09:00', 'end' => '17:00']);
-        $this->settings->method('resolveForProvider')->willReturn($config);
-        $this->mockNoSpecialDay();
-        $this->mockNoBookedBlocks();
+        return array_map(static fn(TimeSlot $s) => $s->time, $slots);
+    }
 
-        $slots = $this->service->getAvailableSlots(1, new DateTimeImmutable('2025-06-16'));
+    private function block(string $start, string $end): array
+    {
+        $d = $this->date->format('Y-m-d');
+        return ['start' => new DateTimeImmutable("{$d} {$start}"), 'end' => new DateTimeImmutable("{$d} {$end}")];
+    }
 
-        $this->assertNotEmpty($slots);
+    public function test_closed_day_has_no_slots(): void
+    {
+        $this->assertSame([], $this->service->generateFromInputs($this->date, $this->config(), null, [], []));
+        $this->assertSame([], $this->service->generateFromInputs(
+            $this->date, $this->config(), ['open' => false, 'start' => '09:00', 'end' => '17:00'], [], []
+        ));
     }
 
     public function test_slot_count_matches_working_hours(): void
     {
-        // 09:00–17:00 = 8 hours = 16 slots of 30 min (no buffers, no breaks).
-        $config = $this->makeConfig(
-            workingHours: ['open' => true, 'start' => '09:00', 'end' => '17:00'],
-            slotDuration: 30,
-            bufferBefore: 0,
-            bufferAfter:  0,
+        // 09:00–17:00 = 16 slots of 30 minutes (no buffers, no breaks).
+        $slots = $this->service->generateFromInputs(
+            $this->date, $this->config(), ['open' => true, 'start' => '09:00', 'end' => '17:00'], [], []
         );
-        $this->settings->method('resolveForProvider')->willReturn($config);
-        $this->mockNoSpecialDay();
-        $this->mockNoBookedBlocks();
-
-        $slots = $this->service->getAvailableSlots(1, new DateTimeImmutable('2025-06-16'));
-
         $this->assertCount(16, $slots);
     }
 
-    public function test_booked_slot_is_excluded(): void
+    public function test_booked_block_is_excluded(): void
     {
-        $config = $this->makeConfig(
-            workingHours: ['open' => true, 'start' => '09:00', 'end' => '17:00'],
-            slotDuration: 30,
+        $slots = $this->service->generateFromInputs(
+            $this->date,
+            $this->config(),
+            ['open' => true, 'start' => '09:00', 'end' => '12:00'],
+            [],
+            [$this->block('09:00', '09:30')]
         );
-        $this->settings->method('resolveForProvider')->willReturn($config);
-        $this->mockNoSpecialDay();
-
-        // Block the 09:00 slot.
-        $this->appointmentRepo->method('findBookedBlocks')->willReturn([
-            ['start' => '09:00', 'end' => '09:30'],
-        ]);
-
-        $slots = $this->service->getAvailableSlots(1, new DateTimeImmutable('2025-06-16'));
-        $times = array_map(fn($s) => $s->startTime, $slots);
+        $times = $this->times($slots);
 
         $this->assertNotContains('09:00', $times);
         $this->assertContains('09:30', $times);
     }
 
-    public function test_returns_empty_on_special_closed_day(): void
+    public function test_capacity_keeps_a_time_open_until_it_is_full(): void
     {
-        $config = $this->makeConfig(workingHours: ['open' => true, 'start' => '09:00', 'end' => '17:00']);
-        $this->settings->method('resolveForProvider')->willReturn($config);
+        $hours  = ['open' => true, 'start' => '09:00', 'end' => '10:00'];
+        $booked = [$this->block('09:00', '09:30')];
 
-        // Special day marked as closed.
-        $this->mockSpecialDay(['is_closed' => true]);
-        $this->mockNoBookedBlocks();
+        $two = $this->times($this->service->generateFromInputs($this->date, $this->config(), $hours, [], $booked, 2));
+        $this->assertContains('09:00', $two);
 
-        $slots = $this->service->getAvailableSlots(1, new DateTimeImmutable('2025-06-16'));
-
-        $this->assertEmpty($slots);
+        $booked[] = $this->block('09:00', '09:30');
+        $full = $this->times($this->service->generateFromInputs($this->date, $this->config(), $hours, [], $booked, 2));
+        $this->assertNotContains('09:00', $full);
     }
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
-
-    private function makeConfig(
-        ?array $workingHours = null,
-        int $slotDuration = 30,
-        int $bufferBefore = 0,
-        int $bufferAfter  = 0,
-    ): object {
-        return new class($workingHours, $slotDuration, $bufferBefore, $bufferAfter) {
-            public function __construct(
-                private ?array $hours,
-                private int $duration,
-                private int $before,
-                private int $after,
-            ) {}
-            public function workingHoursForDay(int $day): ?array { return $this->hours; }
-            public function slotDuration(): int   { return $this->duration; }
-            public function slotInterval(): int   { return $this->duration; }
-            public function bufferBefore(): int   { return $this->before; }
-            public function bufferAfter(): int    { return $this->after; }
-            public function minimumNotice(): int  { return 0; }
-        };
-    }
-
-    private function mockNoSpecialDay(): void
+    public function test_break_removes_slots(): void
     {
-        $this->appointmentRepo->method('findSpecialDay')->willReturn(null);
-    }
-
-    private function mockSpecialDay(array $data): void
-    {
-        $this->appointmentRepo->method('findSpecialDay')->willReturn($data);
-    }
-
-    private function mockNoBookedBlocks(): void
-    {
-        $this->appointmentRepo->method('findBookedBlocks')->willReturn([]);
+        $slots = $this->service->generateFromInputs(
+            $this->date,
+            $this->config(),
+            ['open' => true, 'start' => '09:00', 'end' => '13:00'],
+            [['start' => '12:00', 'end' => '13:00']],
+            []
+        );
+        $this->assertNotContains('12:00', $this->times($slots));
+        $this->assertContains('11:30', $this->times($slots));
     }
 }

@@ -28,26 +28,12 @@ interface AppointmentRepository {
 	public function findOrFail( int $id ): Appointment;
 
 	/**
-	 * Returns all appointments for a provider within a date range.
+	 * Returns the taken time blocks of the booking calendar on a date.
+	 * Used by AvailabilityService to exclude booked times from slot generation.
 	 *
-	 * @return list<Appointment>
-	 */
-	public function findByProvider(
-		int $providerId,
-		DateTimeImmutable $from,
-		DateTimeImmutable $to
-	): array;
-
-	/**
-	 * Returns booked time blocks for a provider (or provider-less scope) on a given date.
-	 * Used by AvailabilityService to exclude already-booked times from slot generation.
-	 *
-	 * @param int|null $providerId    Specific provider ID, or null/0 for provider-less appointments
-	 *                                 (department_no_provider with assignment = none).
-	 * @param int|null $departmentId  Department ID for department_no_provider mode filtering
 	 * @return list<array{start: DateTimeImmutable, end: DateTimeImmutable}>
 	 */
-	public function findBookedBlocks( ?int $providerId, DateTimeImmutable $date, ?int $departmentId = null ): array;
+	public function findBookedBlocks( DateTimeImmutable $date ): array;
 
 	/**
 	 * Returns appointments for a customer email (all time).
@@ -58,7 +44,7 @@ interface AppointmentRepository {
 	public function findByCustomerEmail( string $email, ?array $statuses = null ): array;
 
 	/**
-	 * Returns upcoming appointments across all providers (for admin dashboard).
+	 * Returns upcoming appointments (for the admin dashboard).
 	 *
 	 * @return list<Appointment>
 	 */

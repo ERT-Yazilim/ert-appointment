@@ -194,11 +194,19 @@ final class AdminFormApiController {
 			'scope_id' => (int) ( $request->get_param( 'scope_id' ) ?? 0 ),
 			'fields'   => $fields,
 			'submit_button_text' => sanitize_text_field( (string) ( $request->get_param( 'submit_button_text' ) ?? '' ) ),
-			'department_label'   => sanitize_text_field( (string) ( $request->get_param( 'department_label' ) ?? '' ) ),
-			'provider_label'     => sanitize_text_field( (string) ( $request->get_param( 'provider_label' ) ?? '' ) ),
 			'ui_styles'          => $this->sanitizeUiStyles( $request->get_param( 'ui_styles' ) ),
-			'enable_search'      => (bool) $request->get_param( 'enable_search' ),
 		);
+
+		/**
+		 * Filters the sanitized form data before validation and saving.
+		 * Extensions may add their own sanitized keys and store them on erta_admin_form_saved.
+		 *
+		 * @param array           $data    Sanitized form data.
+		 * @param WP_REST_Request $request Current request.
+		 */
+		$filtered = apply_filters( 'erta_admin_form_data', $data, $request );
+
+		return is_array( $filtered ) ? $filtered : $data;
 	}
 
 	private function validate( array $data ): array {
@@ -208,8 +216,9 @@ final class AdminFormApiController {
 			$errors[] = 'Form name is required.';
 		}
 
-		if ( ! in_array( $data['scope'], array( 'global', 'department', 'provider' ), true ) ) {
-			$errors[] = 'scope must be global, department, or provider.';
+		$scopes = array_map( 'sanitize_key', (array) apply_filters( 'erta_settings_scopes', array( 'global' ) ) );
+		if ( ! in_array( $data['scope'], $scopes, true ) ) {
+			$errors[] = 'Invalid form scope.';
 		}
 
 		if ( empty( $data['fields'] ) ) {
@@ -282,23 +291,20 @@ final class AdminFormApiController {
 	private function decodeRow( array $row ): array {
 		$row['fields'] = json_decode( $row['fields'] ?? '[]', true ) ?? array();
 		$row['submit_button_text'] = $this->getSubmitButtonText( isset( $row['id'] ) ? (int) $row['id'] : 0 );
-		$row['department_label'] = $this->getDepartmentLabel( isset( $row['id'] ) ? (int) $row['id'] : 0 );
-		$row['provider_label'] = $this->getProviderLabel( isset( $row['id'] ) ? (int) $row['id'] : 0 );
 		$row['ui_styles']     = $this->getUiStyles( isset( $row['id'] ) ? (int) $row['id'] : 0 );
-		$row['enable_search'] = $this->getEnableSearch( isset( $row['id'] ) ? (int) $row['id'] : 0 );
-		return $row;
+
+		/**
+		 * Filters a form row returned by the admin form endpoints.
+		 *
+		 * @param array $row Decoded form row.
+		 */
+		$filtered = apply_filters( 'erta_admin_form_row', $row );
+
+		return is_array( $filtered ) ? $filtered : $row;
 	}
 
 	private function submitButtonOptionKey( int $formId ): string {
 		return 'erta_form_submit_button_' . $formId;
-	}
-
-	private function departmentLabelOptionKey( int $formId ): string {
-		return 'erta_form_department_label_' . $formId;
-	}
-
-	private function providerLabelOptionKey( int $formId ): string {
-		return 'erta_form_provider_label_' . $formId;
 	}
 
 	private function uiStylesOptionKey( int $formId ): string {
@@ -326,94 +332,6 @@ final class AdminFormApiController {
 		}
 
 		update_option( $this->submitButtonOptionKey( $formId ), $sanitized, false );
-	}
-
-	private function getDepartmentLabel( int $formId ): string {
-		if ( $formId <= 0 ) {
-			return '';
-		}
-
-		$externalValue = $this->getExternalMeta( $formId, 'department_label' );
-		if ( $externalValue !== null ) {
-			return is_string( $externalValue ) ? sanitize_text_field( $externalValue ) : '';
-		}
-
-		$value = get_option( $this->departmentLabelOptionKey( $formId ), '' );
-		return is_string( $value ) ? sanitize_text_field( $value ) : '';
-	}
-
-	private function persistDepartmentLabel( int $formId, string $departmentLabel ): void {
-		if ( $formId <= 0 ) {
-			return;
-		}
-
-		$sanitized = sanitize_text_field( $departmentLabel );
-		if ( $this->setExternalMeta( $formId, 'department_label', $sanitized ) ) {
-			return;
-		}
-
-		if ( $sanitized === '' ) {
-			$this->deleteDepartmentLabel( $formId );
-			return;
-		}
-
-		update_option( $this->departmentLabelOptionKey( $formId ), $sanitized, false );
-	}
-
-	private function deleteDepartmentLabel( int $formId ): void {
-		if ( $formId <= 0 ) {
-			return;
-		}
-
-		if ( $this->deleteExternalMeta( $formId, 'department_label' ) ) {
-			return;
-		}
-
-		delete_option( $this->departmentLabelOptionKey( $formId ) );
-	}
-
-	private function getProviderLabel( int $formId ): string {
-		if ( $formId <= 0 ) {
-			return '';
-		}
-
-		$externalValue = $this->getExternalMeta( $formId, 'provider_label' );
-		if ( $externalValue !== null ) {
-			return is_string( $externalValue ) ? sanitize_text_field( $externalValue ) : '';
-		}
-
-		$value = get_option( $this->providerLabelOptionKey( $formId ), '' );
-		return is_string( $value ) ? sanitize_text_field( $value ) : '';
-	}
-
-	private function persistProviderLabel( int $formId, string $providerLabel ): void {
-		if ( $formId <= 0 ) {
-			return;
-		}
-
-		$sanitized = sanitize_text_field( $providerLabel );
-		if ( $this->setExternalMeta( $formId, 'provider_label', $sanitized ) ) {
-			return;
-		}
-
-		if ( $sanitized === '' ) {
-			$this->deleteProviderLabel( $formId );
-			return;
-		}
-
-		update_option( $this->providerLabelOptionKey( $formId ), $sanitized, false );
-	}
-
-	private function deleteProviderLabel( int $formId ): void {
-		if ( $formId <= 0 ) {
-			return;
-		}
-
-		if ( $this->deleteExternalMeta( $formId, 'provider_label' ) ) {
-			return;
-		}
-
-		delete_option( $this->providerLabelOptionKey( $formId ) );
 	}
 
 	/**
@@ -536,41 +454,26 @@ final class AdminFormApiController {
 	}
 
 	private function persistExtraMeta( int $formId, array $data ): void {
-		$this->persistDepartmentLabel( $formId, (string) ( $data['department_label'] ?? '' ) );
-		$this->persistProviderLabel( $formId, (string) ( $data['provider_label'] ?? '' ) );
 		$this->persistUiStyles( $formId, is_array( $data['ui_styles'] ?? null ) ? $data['ui_styles'] : array() );
-		$this->persistEnableSearch( $formId, (bool) ( $data['enable_search'] ?? false ) );
+
+		/**
+		 * Fires after a form and its core meta are saved.
+		 *
+		 * @param int   $formId Form ID.
+		 * @param array $data   Sanitized form data (after erta_admin_form_data).
+		 */
+		do_action( 'erta_admin_form_saved', $formId, $data );
 	}
 
 	private function deleteExtraMeta( int $formId ): void {
-		$this->deleteDepartmentLabel( $formId );
-		$this->deleteProviderLabel( $formId );
 		$this->deleteUiStyles( $formId );
-	}
-	private function enableSearchOptionKey( int $formId ): string {
-		return 'erta_form_enable_search_' . $formId;
-	}
 
-	private function persistEnableSearch( int $formId, bool $value ): void {
-		if ( $formId <= 0 ) {
-			return;
-		}
-		if ( $this->setExternalMeta( $formId, 'enable_search', $value ) ) {
-			return;
-		}
-		update_option( $this->enableSearchOptionKey( $formId ), $value ? '1' : '0', false );
-	}
-
-	private function getEnableSearch( int $formId ): bool {
-		if ( $formId <= 0 ) {
-			return false;
-		}
-		$externalValue = $this->getExternalMeta( $formId, 'enable_search' );
-		if ( $externalValue !== null ) {
-			return (bool) $externalValue;
-		}
-		$value = get_option( $this->enableSearchOptionKey( $formId ), false );
-		return (bool) $value;
+		/**
+		 * Fires after a form and its core meta are deleted.
+		 *
+		 * @param int $formId Form ID.
+		 */
+		do_action( 'erta_admin_form_deleted', $formId );
 	}
 
 }

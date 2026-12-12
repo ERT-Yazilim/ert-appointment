@@ -5,8 +5,6 @@
 
 const BASE  = window.ertaAdminData?.restUrl ?? '/wp-json/erta/v1/';
 
-/** True inside the staff self-service panel (mounted on #erta-provider-app). */
-export const isStaffPanel = typeof document !== 'undefined' && !!document.getElementById('erta-provider-app');
 const NONCE = window.ertaAdminData?.nonce   ?? '';
 
 async function req(path, options = {}) {
@@ -27,8 +25,7 @@ export function useAdminApi() {
     // ── Appointments ──────────────────────────────────────────────────────
     const listAppointments = (params = {}) => {
         const qs = new URLSearchParams(params).toString();
-        // Staff only see their own provider's appointments.
-        return req(`${isStaffPanel ? 'provider' : 'admin'}/appointments${qs ? '?' + qs : ''}`);
+        return req(`admin/appointments${qs ? '?' + qs : ''}`);
     };
     const confirmAppointment   = (id)         => req(`appointments/${id}/confirm`,   { method: 'POST' });
     const unconfirmAppointment = (id)         => req(`appointments/${id}/unconfirm`, { method: 'POST' });
@@ -36,19 +33,6 @@ export function useAdminApi() {
     const deleteAppointment    = (id)         => req(`appointments/${id}`,           { method: 'DELETE' });
     const rescheduleAppointment = (id, dt)    => req(`appointments/${id}/reschedule`,{ method: 'POST', body: JSON.stringify({ new_start_datetime: dt }) });
     const bulkAppointments = (action, ids)    => req('admin/appointments/bulk', { method: 'POST', body: JSON.stringify({ action, ids }) });
-
-    // ── Departments (read-only; available when an add-on provides departments)
-    const listDepartments  = ()           => req('admin/departments');
-
-    // ── Providers ─────────────────────────────────────────────────────────
-    const listProviders  = (params = {}) => {
-        const qs = new URLSearchParams(params).toString();
-        return req(`admin/providers${qs ? '?' + qs : ''}`);
-    };
-    const saveProvider   = (data)  => req('admin/providers' + (data.id ? `/${data.id}` : ''), {
-        method: data.id ? 'PUT' : 'POST', body: JSON.stringify(data),
-    });
-    const deleteProvider = (id)    => req(`admin/providers/${id}`, { method: 'DELETE' });
 
     // ── Settings ──────────────────────────────────────────────────────────
     const getSettings    = (scope, scopeId) => {
@@ -106,8 +90,6 @@ export function useAdminApi() {
 
     return {
         listAppointments, confirmAppointment, unconfirmAppointment, cancelAppointment, deleteAppointment, rescheduleAppointment, bulkAppointments,
-        listDepartments,
-        listProviders, saveProvider, deleteProvider,
         getSettings, saveSettings, repairInstallation,
         getForms, saveForm, deleteForm,
         getTemplates, getPlaceholders, saveTemplate,

@@ -10,7 +10,6 @@
 
     <!-- Booking summary bar -->
     <div class="erta-summary-bar">
-      <span v-if="summary.provider">📋 {{ summary.provider }}</span>
       <span>📅 {{ summary.date }}</span>
       <span>🕐 {{ summary.time }}</span>
     </div>

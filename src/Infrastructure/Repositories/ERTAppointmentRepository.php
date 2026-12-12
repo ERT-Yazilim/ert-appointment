@@ -59,95 +59,27 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 		return $appointment;
 	}
 
-	public function findByProvider(
-		int $providerId,
-		DateTimeImmutable $from,
-		DateTimeImmutable $to
-	): array {
-		global $wpdb;
-		$table = $this->table();
-
-				$rows = $wpdb->get_results(
-						$wpdb->prepare(
-								'SELECT * FROM %i
-								 WHERE provider_id = %d
-									 AND start_datetime BETWEEN %s AND %s
-								 ORDER BY start_datetime ASC',
-								$table,
-								$providerId,
-								$from->format( 'Y-m-d H:i:s' ),
-								$to->format( 'Y-m-d H:i:s' )
-						),
-						ARRAY_A
-				);
-
-		return array_map( fn( $row ) => Appointment::fromRow( $row ), $rows );
-	}
-
-	public function findBookedBlocks( ?int $providerId, DateTimeImmutable $date, ?int $departmentId = null ): array {
+	public function findBookedBlocks( DateTimeImmutable $date ): array {
 		global $wpdb;
 
 		$table   = $this->table();
 		$dateStr = $date->format( 'Y-m-d' );
 
-		// Build the provider filter depending on whether a provider is assigned.
-		//
-		// provider_id > 0: normal provider-scoped booking (provider_only,
-		//   department_with_provider, department_no_provider with mode=auto).
-		//
-		// provider_id = null OR 0: provider-less booking (department_no_provider
-		//   with mode=none). The appointment was stored with provider_id = NULL.
-		//   We match NULL rows so these appointments correctly block their time slot.
-		if ( $providerId !== null && $providerId > 0 ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-			$rows = $wpdb->get_results(
-				$wpdb->prepare(
-					'SELECT start_datetime, end_datetime FROM %i
-					 WHERE provider_id = %d
-					   AND DATE(start_datetime) = %s
-					   AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
-					 ORDER BY start_datetime ASC',
-					$table,
-					$providerId,
-					$dateStr
-				),
-				ARRAY_A
-			);
-		} else {
-			// Provider-less: match rows where provider_id IS NULL.
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-			if ( $departmentId !== null && $departmentId > 0 ) {
-				// With department filtering
-				$rows = $wpdb->get_results(
-					$wpdb->prepare(
-						'SELECT start_datetime, end_datetime FROM %i
-						 WHERE provider_id IS NULL
-						   AND DATE(start_datetime) = %s
-						   AND department_id = %d
-						   AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
-						 ORDER BY start_datetime ASC',
-						$table,
-						$dateStr,
-						$departmentId
-					),
-					ARRAY_A
-				);
-			} else {
-				// Without department filtering
-				$rows = $wpdb->get_results(
-					$wpdb->prepare(
-						'SELECT start_datetime, end_datetime FROM %i
-						 WHERE provider_id IS NULL
-						   AND DATE(start_datetime) = %s
-						   AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
-						 ORDER BY start_datetime ASC',
-						$table,
-						$dateStr
-					),
-					ARRAY_A
-				);
-			}
-		}
+		// Appointments of the booking calendar are stored without a calendar
+		// owner (provider_id IS NULL), so only those block its times.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT start_datetime, end_datetime FROM %i
+				 WHERE provider_id IS NULL
+				   AND DATE(start_datetime) = %s
+				   AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
+				 ORDER BY start_datetime ASC',
+				$table,
+				$dateStr
+			),
+			ARRAY_A
+		);
 
 		$blocks = array_map(
 			fn( $row ) => array(
@@ -274,10 +206,6 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 		$table  = $this->table();
 		$offset = ( $page - 1 ) * $perPage;
 
-		$providerId   = (int) ( $filters['provider_id'] ?? 0 );
-		$departmentId = (int) ( $filters['department_id'] ?? 0 );
-		// Department filter: booked in the department, or with one of its staff.
-		$providers    = $wpdb->prefix . 'erta_providers';
 		$statusList   = array_values( array_map( 'sanitize_key', (array) ( $filters['status'] ?? array() ) ) );
 		$dateFrom     = (string) ( $filters['date_from'] ?? '' );
 		$dateTo       = (string) ( $filters['date_to'] ?? '' );
@@ -300,15 +228,11 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 		$total = (int) $wpdb->get_var(
 			$wpdb->prepare(
 				"SELECT COUNT(*) FROM %i
-				WHERE (%d = 0 OR provider_id = %d)
-				AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
-				AND (%s = %s OR status = %s OR status = %s OR status = %s)
+				WHERE (%s = %s OR status = %s OR status = %s OR status = %s)
 				AND (%s = %s OR start_datetime >= %s)
 				AND (%s = %s OR start_datetime <= %s)
 				AND (%s = %s OR customer_name LIKE %s OR customer_email LIKE %s)",
 				$table,
-				$providerId, $providerId,
-				$departmentId, $departmentId, $providers, $departmentId,
 				$status1, '', $status1, $status2, $status3,
 				$dateFrom, '', $dateFrom,
 				$dateTo, '', $dateTo,
@@ -320,17 +244,13 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT * FROM %i
-					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
-					AND (%s = %s OR status = %s OR status = %s OR status = %s)
+					WHERE (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
 					AND (%s = %s OR customer_name LIKE %s OR customer_email LIKE %s)
 					ORDER BY start_datetime ASC
 					LIMIT %d OFFSET %d",
 					$table,
-					$providerId, $providerId,
-					$departmentId, $departmentId, $providers, $departmentId,
 					$status1, '', $status1, $status2, $status3,
 					$dateFrom, '', $dateFrom,
 					$dateTo, '', $dateTo,
@@ -343,17 +263,13 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT * FROM %i
-					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
-					AND (%s = %s OR status = %s OR status = %s OR status = %s)
+					WHERE (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
 					AND (%s = %s OR customer_name LIKE %s OR customer_email LIKE %s)
 					ORDER BY start_datetime DESC
 					LIMIT %d OFFSET %d",
 					$table,
-					$providerId, $providerId,
-					$departmentId, $departmentId, $providers, $departmentId,
 					$status1, '', $status1, $status2, $status3,
 					$dateFrom, '', $dateFrom,
 					$dateTo, '', $dateTo,
@@ -366,17 +282,13 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT * FROM %i
-					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
-					AND (%s = %s OR status = %s OR status = %s OR status = %s)
+					WHERE (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
 					AND (%s = %s OR customer_name LIKE %s OR customer_email LIKE %s)
 					ORDER BY created_at ASC
 					LIMIT %d OFFSET %d",
 					$table,
-					$providerId, $providerId,
-					$departmentId, $departmentId, $providers, $departmentId,
 					$status1, '', $status1, $status2, $status3,
 					$dateFrom, '', $dateFrom,
 					$dateTo, '', $dateTo,
@@ -389,17 +301,13 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT * FROM %i
-					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
-					AND (%s = %s OR status = %s OR status = %s OR status = %s)
+					WHERE (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
 					AND (%s = %s OR customer_name LIKE %s OR customer_email LIKE %s)
 					ORDER BY created_at DESC
 					LIMIT %d OFFSET %d",
 					$table,
-					$providerId, $providerId,
-					$departmentId, $departmentId, $providers, $departmentId,
 					$status1, '', $status1, $status2, $status3,
 					$dateFrom, '', $dateFrom,
 					$dateTo, '', $dateTo,
@@ -412,17 +320,13 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT * FROM %i
-					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
-					AND (%s = %s OR status = %s OR status = %s OR status = %s)
+					WHERE (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
 					AND (%s = %s OR customer_name LIKE %s OR customer_email LIKE %s)
 					ORDER BY id ASC
 					LIMIT %d OFFSET %d",
 					$table,
-					$providerId, $providerId,
-					$departmentId, $departmentId, $providers, $departmentId,
 					$status1, '', $status1, $status2, $status3,
 					$dateFrom, '', $dateFrom,
 					$dateTo, '', $dateTo,
@@ -435,17 +339,13 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT * FROM %i
-					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
-					AND (%s = %s OR status = %s OR status = %s OR status = %s)
+					WHERE (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
 					AND (%s = %s OR customer_name LIKE %s OR customer_email LIKE %s)
 					ORDER BY id DESC
 					LIMIT %d OFFSET %d",
 					$table,
-					$providerId, $providerId,
-					$departmentId, $departmentId, $providers, $departmentId,
 					$status1, '', $status1, $status2, $status3,
 					$dateFrom, '', $dateFrom,
 					$dateTo, '', $dateTo,

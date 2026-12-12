@@ -9,18 +9,16 @@ defined( 'ABSPATH' ) || exit;
 use WP_REST_Request;
 use WP_REST_Response;
 use ERTAppointment\Core\Installer;
-use ERTAppointment\Settings\ResolvedConfig;
 use ERTAppointment\Settings\SettingsManager;
 
 /**
  * Admin REST endpoints for plugin settings.
  *
- * Settings are scope-aware: the same keys live at global / department / provider level,
- * with the lower scope overriding the upper one at runtime (see SettingsManager).
+ * The plugin stores its settings in the "global" scope. Add-ons may register
+ * further scopes through the `erta_settings_scopes` filter (see SettingsManager).
  *
  * Routes:
  *  GET  /erta/v1/admin/settings?scope=global
- *  GET  /erta/v1/admin/settings?scope=department&scope_id=5
  *  POST /erta/v1/admin/settings  { scope, scope_id?, settings: {...} }
  */
 final class SettingsApiController {
@@ -48,9 +46,6 @@ final class SettingsApiController {
 		'booking_end_date',
 		'date_input_format_mode',
 		'show_arrival_reminder',
-		'booking_mode',
-		'allow_general_booking',
-		'general_provider_id',
 		'appointment_location',
 		'booking_form_intro',
 		'booking_form_intro_color',
@@ -63,7 +58,6 @@ final class SettingsApiController {
 		'email_from_address',
 
 		// General
-		'currency',
 		'date_format',
 		'time_format',
 		'timezone',
@@ -88,7 +82,7 @@ final class SettingsApiController {
 		$scopeId    = $this->normalizeScopeId( $scope, $rawScopeId );
 
 		if ( $scope !== 'global' && $scopeId === null ) {
-			return new WP_REST_Response( array( 'error' => __( 'scope_id must be provided for department/provider scope.', 'ert-appointment' ) ), 400 );
+			return new WP_REST_Response( array( 'error' => __( 'scope_id must be provided for this scope.', 'ert-appointment' ) ), 400 );
 		}
 
 		$settings = $this->settingsManager->getAll( $scope, $scopeId );
@@ -112,7 +106,7 @@ final class SettingsApiController {
 		$incoming = $request->get_param( 'settings' );
 
 		if ( $scope !== 'global' && $scopeId === null ) {
-			return new WP_REST_Response( array( 'error' => __( 'scope_id must be provided for department/provider scope.', 'ert-appointment' ) ), 400 );
+			return new WP_REST_Response( array( 'error' => __( 'scope_id must be provided for this scope.', 'ert-appointment' ) ), 400 );
 		}
 
 		if ( ! is_array( $incoming ) ) {
@@ -121,12 +115,6 @@ final class SettingsApiController {
 
 		// Filter to allowed keys only.
 		$filtered = array_intersect_key( $incoming, array_flip( $this->allowedKeys() ) );
-
-		// Drop booking modes that no active component provides.
-		if ( isset( $filtered['booking_mode'] )
-			&& ! in_array( (string) $filtered['booking_mode'], ResolvedConfig::availableBookingModes(), true ) ) {
-			unset( $filtered['booking_mode'] );
-		}
 
 		// Sanitize values.
 		$sanitized = $this->sanitize( $filtered );
@@ -164,7 +152,13 @@ final class SettingsApiController {
 
 	private function parseScope( WP_REST_Request $request ): string {
 		$scope = \sanitize_key( $request->get_param( 'scope' ) ?? 'global' );
-		return in_array( $scope, array( 'global', 'department', 'provider' ), true )
+		/**
+		 * Filters the settings scopes the admin settings endpoint accepts.
+		 *
+		 * @param string[] $scopes Default: array( 'global' ).
+		 */
+		$scopes = array_map( 'sanitize_key', (array) apply_filters( 'erta_settings_scopes', array( 'global' ) ) );
+		return in_array( $scope, $scopes, true )
 			? $scope
 			: 'global';
 	}

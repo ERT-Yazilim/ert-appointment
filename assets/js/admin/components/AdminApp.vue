@@ -13,10 +13,9 @@
           >
             <span class="erta-nav__icon">{{ item.icon }}</span>
             {{ item.label }}
-            <span v-if="item.upsell" class="erta-pro-badge">PRO</span>
           </button>
         </li>
-        <li v-if="!isPro">
+        <li v-if="showUpgradeLink">
           <a
             class="erta-nav__item"
             :href="buyProUrl"
@@ -25,7 +24,7 @@
           >
             <span class="erta-nav__icon">🚀</span>
             {{ t('buyPro') }}
-            <span class="erta-pro-badge">PRO</span>
+            <span class="erta-upgrade-badge">PRO</span>
           </a>
         </li>
       </ul>
@@ -39,11 +38,6 @@
         :extension="current.extension"
         :context="extensionCtx"
       />
-      <ProUpsellPage
-        v-else-if="current.upsell"
-        :key="'upsell-' + current.page"
-        :variant="current.upsell"
-      />
       <component
         v-else
         :is="current.component"
@@ -56,12 +50,11 @@
 <script setup>
 import { ref, computed, defineAsyncComponent } from 'vue';
 import ExtensionHost from './common/ExtensionHost.vue';
-import ProUpsellPage from './pages/ProUpsellPage.vue';
 import { useExtensions } from '../composables/useExtensions.js';
 
 const props = defineProps({ page: { type: String, default: 'erta-dashboard' } });
 
-const isPro       = Boolean(window.ertaAdminData?.isPro);
+const showUpgradeLink = window.ertaAdminData?.showUpgradeLink !== false;
 const buyProUrl   = window.ertaAdminData?.buyProUrl ?? '';
 const t           = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
 const currentPage = ref(props.page);
@@ -77,14 +70,6 @@ const corePages = [
   { page: 'erta-settings',      order: 100, icon: '⚙️', label: t('settings'),      component: defineAsyncComponent(() => import('./pages/SettingsPage.vue')) },
 ];
 
-// ── Upsell placeholders (static previews; replaced when an add-on provides the page)
-const upsellPages = [
-  { page: 'erta-departments', order: 30, icon: '🏢', label: t('departments'), upsell: 'departments' },
-  { page: 'erta-providers',   order: 40, icon: '👤', label: t('providers'),   upsell: 'providers' },
-  { page: 'erta-reports',     order: 80, icon: '📈', label: t('reports'),     upsell: 'reports' },
-  { page: 'erta-payments',    order: 90, icon: '💳', label: t('payments'),    upsell: 'payments' },
-];
-
 const navItems = computed(() => {
   const extPages = extensions.value.pages.map((ext) => ({
     page: ext.page,
@@ -93,11 +78,9 @@ const navItems = computed(() => {
     label: ext.label ?? ext.page,
     extension: ext,
   }));
-  const taken = new Set([...corePages, ...extPages].map((p) => p.page));
-  const placeholders = isPro ? [] : upsellPages.filter((p) => !taken.has(p.page));
   const coreSlugs = new Set(corePages.map((p) => p.page));
 
-  return [...corePages, ...extPages.filter((p) => !coreSlugs.has(p.page)), ...placeholders]
+  return [...corePages, ...extPages.filter((p) => !coreSlugs.has(p.page))]
     .sort((a, b) => a.order - b.order);
 });
 

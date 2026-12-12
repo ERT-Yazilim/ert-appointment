@@ -16,7 +16,7 @@ use ERTAppointment\Settings\SettingsManager;
  * resolves the recipient and channel, renders the template,
  * and sends via the appropriate channel.
  *
- * Pro add-on can add channels (SMS) by filtering 'erta_notification_channels'.
+ * Extensions can add channels by filtering 'erta_notification_channels'.
  */
 final class NotificationService {
 
@@ -120,21 +120,26 @@ final class NotificationService {
 	 * Resolves the notification recipient address (email or phone).
 	 */
 	private function resolveRecipient( string $type, Appointment $appointment, string $channel = 'email' ): ?string {
-		if ( in_array( $channel, array( 'sms', 'whatsapp' ), true ) ) {
-			return match ( $type ) {
-				'customer' => $appointment->customerPhone ?: null,
-				'provider' => $this->loadProviderPhone( $appointment->providerId ),
-				'admin'    => null,
+		$recipient = null;
+		if ( $channel === 'email' ) {
+			$recipient = match ( $type ) {
+				'customer' => $appointment->customerEmail ?: null,
+				'admin'    => $this->adminEmail(),
 				default    => null,
 			};
 		}
 
-		return match ( $type ) {
-			'customer' => $appointment->customerEmail ?: null,
-			'provider' => $this->loadProviderEmail( $appointment->providerId ),
-			'admin'    => $this->adminEmail(),
-			default    => null,
-		};
+		/**
+		 * Filters the recipient address of a notification rule.
+		 *
+		 * @param string|null $recipient   Address, or null to skip the rule.
+		 * @param string      $type        Recipient type of the rule.
+		 * @param Appointment $appointment The appointment being notified.
+		 * @param string      $channel     Channel name.
+		 */
+		$recipient = apply_filters( 'erta_notification_recipient', $recipient, $type, $appointment, $channel );
+
+		return is_string( $recipient ) && $recipient !== '' ? $recipient : null;
 	}
 
 	/**
@@ -189,7 +194,6 @@ final class NotificationService {
 			'customer_phone'      => $appointment->customerPhone,
 			'appointment_date'    => $appointment->formattedDate( get_option( 'date_format', 'Y-m-d' ) ),
 			'appointment_time'    => $appointment->formattedTime( get_option( 'time_format', 'H:i' ) ),
-			'provider_name'       => $this->loadProviderName( $appointment->providerId ),
 			'appointment_location'=> $location,
 			'arrival_buffer'      => (string) $appointment->arrivalBufferMinutes,
 			'arrival_instructions'=> $arrivalInstructions,
@@ -204,10 +208,8 @@ final class NotificationService {
 		);
 
 		/**
-		 * Allows Pro add-on (or third parties) to inject extra placeholder values.
-		 *
-		 * ZoomHooks hooks here to add {{zoom_link}}, {{zoom_password}}, {{zoom_start_url}}.
-		 * Any other integration can append its own keys.
+		 * Filters the placeholder values available to notification templates.
+		 * Extensions can append their own keys.
 		 *
 		 * @param array<string,string>                   $context     Current context array.
 		 * @param \ERTAppointment\Domain\Appointment\Appointment $appointment The appointment being notified.
@@ -216,13 +218,7 @@ final class NotificationService {
 	}
 
 	private function resolveConfigForAppointment( Appointment $appointment ): \ERTAppointment\Settings\ResolvedConfig {
-		if ( $appointment->providerId !== null ) {
-			return $this->settings->resolveForProvider( $appointment->providerId );
-		}
-
-		$globalSettings = $this->settings->getAll( 'global', null );
-
-		return new \ERTAppointment\Settings\ResolvedConfig( $globalSettings, null );
+		return $this->settings->resolveFor( $appointment->providerId, $appointment->departmentId );
 	}
 
 	private function appendCustomerInfo( array $rendered, Appointment $appointment ): array {
@@ -250,71 +246,6 @@ final class NotificationService {
 		}
 
 		return $rendered;
-	}
-
-	private function loadProviderName( ?int $providerId ): string {
-		if ( $providerId === null ) {
-			return '';
-		}
-
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional lookup for provider display name.
-		return (string) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT name FROM {$wpdb->prefix}erta_providers WHERE id = %d",
-				$providerId
-			)
-		);
-	}
-
-	private function loadProviderEmail( ?int $providerId ): ?string {
-		if ( $providerId === null ) {
-			return null;
-		}
-
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional lookup for provider email.
-		$email = $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT email FROM {$wpdb->prefix}erta_providers WHERE id = %d",
-				$providerId
-			)
-		);
-
-		// Fall back to the first assigned user's email.
-		if ( ! $email ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional fallback lookup in mapping table.
-			$userId = $wpdb->get_var(
-				$wpdb->prepare(
-					"SELECT user_id FROM {$wpdb->prefix}erta_provider_users
-                     WHERE provider_id = %d ORDER BY id ASC LIMIT 1",
-					$providerId
-				)
-			);
-			if ( $userId ) {
-				$user  = get_userdata( (int) $userId );
-				$email = $user ? $user->user_email : null;
-			}
-		}
-
-		return $email ?: null;
-	}
-
-	private function loadProviderPhone( ?int $providerId ): ?string {
-		if ( $providerId === null ) {
-			return null;
-		}
-
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional lookup for provider phone.
-		$phone = $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT phone FROM {$wpdb->prefix}erta_providers WHERE id = %d",
-				$providerId
-			)
-		);
-
-		return $phone ? (string) $phone : null;
 	}
 
 	/**

@@ -12,7 +12,6 @@ use ERTAppointment\Settings\SettingsManager;
 
 /**
  * Email delivery channel using wp_mail().
- * Included in Lite; SMS channel is Pro-only.
  */
 final class EmailChannel implements ChannelInterface {
 

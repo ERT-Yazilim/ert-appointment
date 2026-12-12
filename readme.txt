@@ -1,9 +1,9 @@
-=== Appointment Booking by ERT ===
+=== ERT Appointment Booking ===
 Contributors: ertyazilim
 Tags: appointment, booking, scheduling, calendar, reservation
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 1.0.5
+Stable tag: 1.1.0
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,7 +12,7 @@ Self-hosted appointment booking: working hours, time slots, custom booking forms
 
 == Description ==
 
-**Appointment Booking by ERT** adds a complete, self-hosted booking system to your WordPress site. Visitors pick a free time slot, fill in your form and receive an email confirmation. You manage everything from a modern admin panel inside WordPress.
+**ERT Appointment Booking** adds a complete, self-hosted booking system to your WordPress site. Visitors pick a free time slot, fill in your form and receive an email confirmation. You manage everything from a modern admin panel inside WordPress.
 
 Everything runs on your own site: no external account, no third-party booking service and no data leaving your server.
 
@@ -67,7 +67,7 @@ Step-by-step setup and every screen are explained in the [user guide](https://ww
 **Built for WordPress**
 
 * `[erta_booking]` shortcode and a native block for the block editor
-* Translation-ready, with bundled Turkish, German, French, Spanish, Arabic and Russian translations
+* Translation-ready, translations are managed on translate.wordpress.org
 * REST API under `/wp-json/erta/v1/`
 * Action and filter hooks for developers (see the FAQ)
 
@@ -92,7 +92,7 @@ Consultants and coaches · therapists and clinics · beauty and wellness · tuto
 
 == Installation ==
 
-1. In your WordPress admin go to **Plugins → Add New**, search for **Appointment Booking by ERT**, then click **Install Now** and **Activate**.
+1. In your WordPress admin go to **Plugins → Add New**, search for **ERT Appointment Booking**, then click **Install Now** and **Activate**.
 2. Open **ERT Appointments → Working Hours** and set the days and hours you accept bookings.
 3. Open **ERT Appointments → Settings** and choose the slot length, buffers and whether bookings are confirmed automatically.
 4. Optionally adjust the booking form under **Forms** and the emails under **Notifications**.
@@ -142,7 +142,7 @@ The booking widget uses its own scoped styles and works with block and classic t
 
 = Is it translated into my language? =
 
-Turkish, German, French, Spanish, Arabic and Russian translations are bundled. You can help translate the plugin into other languages on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/ert-appointment/).
+Translations are delivered through translate.wordpress.org. You can help translate the plugin into other languages on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/ert-appointment/).
 
 = What happens to my data if I delete the plugin? =
 
@@ -190,6 +190,14 @@ To rebuild them:
 
 == Changelog ==
 
+= 1.1.0 =
+* Changed: plugin renamed to ERT Appointment Booking.
+* Changed: the plugin now contains only the single-calendar booking flow (date, time, form). Staff, department, payment and search code was removed; these are part of the separate Pro add-on.
+* Changed: translations are no longer bundled; they are delivered through translate.wordpress.org.
+* Fixed: rescheduling a pending appointment no longer confirms it automatically.
+* Fixed: reschedule input is validated and sanitized.
+* New: developer hooks for extensions (erta_slot_available, erta_hold_booking_confirmation, erta_admin_form_data, erta_admin_form_saved, erta_form_response, erta_booking_script_src, erta_frontend_config).
+
 = 1.0.5 =
 * New: "Delete all data when the plugin is deleted" setting. Data removal on uninstall now works as documented.
 * New: block editor labels are translated.
@@ -202,7 +210,6 @@ To rebuild them:
 * Fixed: wide tables made the admin screens scroll sideways; the table now scrolls on its own.
 * Fixed: appointment times in emails could be shifted by the site's time zone offset.
 * Fixed: rescheduling did not work for appointments without a staff member and could shift the time by the site's time zone offset.
-* Changed: the free plugin now focuses on a single booking calendar. Staff, departments, payments, integrations and reports are provided by the separate Pro add-on.
 * Changed: Frontend Style settings are available in the free plugin.
 * Fixed: bookings failed in the free plugin when no staff member was set up.
 * Fixed: two customers could book the same time, and a booked time stayed visible for a few minutes.
@@ -211,7 +218,6 @@ To rebuild them:
 * Fixed: the Back button on the first booking step and a console error about departments.
 * Fixed: staff users only see and act on their own appointments through the REST API.
 * Fixed: status filter labels and several admin texts were not translated.
-* Improved: translations updated for all six bundled languages.
 * Improved: Plugin Check compatibility (no inline styles, no hidden build files).
 
 = 1.0.4 =
@@ -235,5 +241,8 @@ To rebuild them:
 
 == Upgrade Notice ==
 
+= 1.1.0 =
+The plugin is renamed to ERT Appointment Booking and now ships only the single-calendar booking flow. If you use staff, departments or payments, install the Pro add-on.
+
 = 1.0.5 =
-Adds customer self-service via a secure email link, cancellation rules, email sender settings and a working "delete data on uninstall" option, and tightens staff access to appointments. Staff and department features now require the Pro add-on.
+Adds customer self-service via a secure email link, cancellation rules, email sender settings and a working "delete data on uninstall" option, and tightens staff access to appointments.

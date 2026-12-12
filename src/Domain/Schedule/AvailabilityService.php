@@ -15,21 +15,19 @@ use ERTAppointment\Settings\ResolvedConfig;
 use ERTAppointment\Settings\SettingsManager;
 
 /**
- * Computes available booking slots for a provider (or mode) on a given date.
+ * Computes available booking slots for the booking calendar on a given date.
  *
- * Working hours are read from the erta_working_hours table (scope-aware:
- * global → department → provider, highest specificity wins). If no DB record
- * exists for a scope the erta_settings.default_working_hours value is used as
- * the ultimate fallback. This mirrors the pattern used by loadBreaks() and
+ * Working hours are read from the erta_working_hours table. If no DB record
+ * exists the erta_settings.default_working_hours value is used as the
+ * fallback. This mirrors the pattern used by loadBreaks() and
  * loadSpecialDay().
  *
  * Public surface:
- *  - getAvailableSlots(providerId, date)         — provider_only / dept_with_provider
- *  - getAvailabilityCalendar(providerId, from, to)
- *  - getGeneralSlots(date)                        — general mode (no provider)
+ *  - getGeneralSlots(date)
  *  - getGeneralCalendar(from, to)
- *  - getDepartmentSlots(departmentId, date)       — department_no_provider (Pro)
- *  - getDepartmentCalendar(departmentId, from, to)
+ *  - getFullDays(calendar)
+ *  - computeSlots(date, config)
+ *  - generateFromInputs(...) — pure slot calculation from given inputs.
  */
 final class AvailabilityService {
 
@@ -41,60 +39,11 @@ final class AvailabilityService {
 	) {}
 
 	// -------------------------------------------------------------------------
-	// Public API — provider-scoped (provider_only / department_with_provider)
+	// Public API — booking calendar
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Returns available time slots for a specific provider on a given date.
-	 * Used for booking modes: provider_only, department_with_provider.
-	 *
-	 * @return list<TimeSlot>
-	 */
-	public function getAvailableSlots( int $providerId, DateTimeImmutable $date ): array {
-		$dateStr  = $date->format( 'Y-m-d' );
-		$cacheKey = "slots_{$providerId}_{$dateStr}";
-
-		return $this->cache->remember(
-			$cacheKey,
-			120,
-			function () use ( $providerId, $date, $dateStr ) {
-				$config = $this->settings->resolveForProvider( $providerId );
-				return $this->computeSlots( $providerId, $date, $dateStr, $config );
-			}
-		);
-	}
-
-	/**
-	 * Returns a date → slot-count map for a provider over a date range.
-	 *
-	 * @return array<string, int>
-	 */
-	public function getAvailabilityCalendar(
-		int $providerId,
-		DateTimeImmutable $from,
-		DateTimeImmutable $to
-	): array {
-		$result  = array();
-		$current = $from->setTime( 0, 0, 0 );
-		$end     = $to->setTime( 0, 0, 0 );
-
-		while ( $current <= $end ) {
-			$slots                                 = $this->getAvailableSlots( $providerId, $current );
-			$result[ $current->format( 'Y-m-d' ) ] = count( $slots );
-			$current                               = $current->modify( '+1 day' );
-		}
-
-		return $result;
-	}
-
-	// -------------------------------------------------------------------------
-	// Public API — general mode (no department, no provider shown to customer)
-	// -------------------------------------------------------------------------
-
-	/**
-	 * Returns available slots for general booking mode.
-	 * Merges slots from all active providers; de-duplicates by time keeping
-	 * the first provider available at each time.
+	 * Returns available slots of the booking calendar on a date.
 	 * Config is read from global scope only.
 	 *
 	 * @return list<TimeSlot>
@@ -107,20 +56,15 @@ final class AvailabilityService {
 			$cacheKey,
 			120,
 			function () use ( $date, $dateStr ) {
-				// General mode: use global config only, no provider/department filtering
-				$globalSettings = $this->settings->getAll( 'global', null );
-				$globalConfig   = new ResolvedConfig( $globalSettings, null );
+				$globalConfig = $this->settings->globalConfig();
 
-				// Use providerId=0 for provider-less booking (findBookedBlocks will query WHERE provider_id IS NULL)
-				$slots = $this->computeSlots( 0, $date, $dateStr, $globalConfig );
-
-				return $slots;
+				return $this->computeSlots( $date, $globalConfig );
 			}
 		);
 	}
 
 	/**
-	 * Returns a date → slot-count map for general booking mode.
+	 * Returns a date → slot-count map for the booking calendar.
 	 *
 	 * @return array<string, int>
 	 */
@@ -142,68 +86,6 @@ final class AvailabilityService {
 	}
 
 	// -------------------------------------------------------------------------
-	// Public API — department mode (Pro: department_no_provider)
-	// -------------------------------------------------------------------------
-
-	/**
-	 * Returns available slots for a department in department_no_provider mode.
-	 * Merges slots from all providers in the department; de-duplicates by time.
-	 * Internal provider assignment is not exposed to callers.
-	 *
-	 * @return list<array{time: string, datetime: string, duration_minutes: int, available: bool, provider_id: int}>
-	 */
-	public function getDepartmentSlots( int $departmentId, DateTimeImmutable $date ): array {
-		$dateStr  = $date->format( 'Y-m-d' );
-		$cacheKey = "slots_dept_{$departmentId}_{$dateStr}";
-
-		return $this->cache->remember(
-			$cacheKey,
-			120,
-			function () use ( $departmentId, $date, $dateStr ) {
-				// department_no_provider mode: use department config, no provider filtering
-				$departmentConfig = $this->settings->resolveForDepartment( $departmentId );
-
-				// Use providerId=0 for provider-less booking
-				// findBookedBlocks will query WHERE provider_id IS NULL
-				$slots = $this->computeSlots( 0, $date, $dateStr, $departmentConfig );
-
-				// Convert to array format with internal provider_id for booking
-				$result = array();
-				foreach ( $slots as $slot ) {
-					$arr                = $slot->toArray();
-					$arr['provider_id'] = 0; // Provider-less, internal assignment only
-					$result[]          = $arr;
-				}
-
-				return $result;
-			}
-		);
-	}
-
-	/**
-	 * Returns a date → slot-count map for a department.
-	 *
-	 * @return array<string, int>
-	 */
-	public function getDepartmentCalendar(
-		int $departmentId,
-		DateTimeImmutable $from,
-		DateTimeImmutable $to
-	): array {
-		$result  = array();
-		$current = $from->setTime( 0, 0, 0 );
-		$end     = $to->setTime( 0, 0, 0 );
-
-		while ( $current <= $end ) {
-			$slots                                 = $this->getDepartmentSlots( $departmentId, $current );
-			$result[ $current->format( 'Y-m-d' ) ] = count( $slots );
-			$current                               = $current->modify( '+1 day' );
-		}
-
-		return $result;
-	}
-
-	// -------------------------------------------------------------------------
 	// Fully booked days
 	// -------------------------------------------------------------------------
 
@@ -213,12 +95,10 @@ final class AvailabilityService {
 	 * outside the booking window, past the cutoff) are not included, so the
 	 * widget can tell "full" from "closed".
 	 *
-	 * @param string             $scope    'provider', 'department' or 'general'.
-	 * @param int                $scopeId  Provider or department ID (0 for general).
-	 * @param array<string, int> $calendar Date → free slot count, as returned by the *Calendar() methods.
+	 * @param array<string, int> $calendar Date → free slot count, as returned by getGeneralCalendar().
 	 * @return list<string>
 	 */
-	public function getFullDays( string $scope, int $scopeId, array $calendar ): array {
+	public function getFullDays( array $calendar ): array {
 		$full = array();
 
 		foreach ( $calendar as $dateStr => $freeCount ) {
@@ -229,20 +109,11 @@ final class AvailabilityService {
 			// Slots the day would have without any bookings. Independent of
 			// bookings, so it can be cached longer than the slot lists.
 			$possible = $this->cache->remember(
-				$this->possibleSlotsCacheKey( $scope, $scopeId, $dateStr ),
+				"slots_general_possible_{$dateStr}",
 				600,
-				function () use ( $scope, $scopeId, $dateStr ) {
-					$date = new DateTimeImmutable( $dateStr );
-					if ( $scope === 'provider' ) {
-						$config = $this->settings->resolveForProvider( $scopeId );
-						return count( $this->computeSlots( $scopeId, $date, $dateStr, $config, true ) );
-					}
-					if ( $scope === 'department' ) {
-						$config = $this->settings->resolveForDepartment( $scopeId );
-						return count( $this->computeSlots( 0, $date, $dateStr, $config, true ) );
-					}
-					$config = new ResolvedConfig( $this->settings->getAll( 'global', null ), null );
-					return count( $this->computeSlots( 0, $date, $dateStr, $config, true ) );
+				function () use ( $dateStr ) {
+					$config = $this->settings->globalConfig();
+					return count( $this->computeSlots( new DateTimeImmutable( (string) $dateStr ), $config, true ) );
 				}
 			);
 
@@ -254,280 +125,170 @@ final class AvailabilityService {
 		return $full;
 	}
 
-	/**
-	 * Same prefixes as the slot lists, so saving working hours clears it too.
-	 */
-	private function possibleSlotsCacheKey( string $scope, int $scopeId, string $dateStr ): string {
-		return match ( $scope ) {
-			'provider'   => "slots_{$scopeId}_possible_{$dateStr}",
-			'department' => "slots_dept_{$scopeId}_possible_{$dateStr}",
-			default      => "slots_general_possible_{$dateStr}",
-		};
-	}
-
 	// -------------------------------------------------------------------------
-	// Core slot computation (shared by all modes)
+	// Core slot computation
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Computes slots for a provider on a date using the given config.
-	 * This is the single source-of-truth for slot generation.
+	 * Computes the booking calendar's slots for a date.
 	 *
 	 * @return list<TimeSlot>
 	 */
-	private function computeSlots(
-		?int $providerId,
+	public function computeSlots(
 		DateTimeImmutable $date,
-		string $dateStr,
 		ResolvedConfig $config,
 		bool $ignoreBookings = false
 	): array {
-		// For provider-less bookings (dept_no_provider, mode=none), providerId
-		// is null. Internal helpers accept 0 as a "no provider" sentinel that
-		// causes them to fall through to the global/department scope.
-		$effectiveProviderId   = $providerId ?? 0;
-		$departmentId = $config->departmentId();
-
-		// Validate booking mode constraints
-		$globalMode = \sanitize_key( (string) $this->settings->getGlobal( 'booking_mode', '' ) );
-
-		// department_with_provider mode requires providerId (departmentId is optional for validation)
-		if ( $globalMode === 'department_with_provider' ) {
-			if ( $effectiveProviderId === 0 ) {
-				return array(); // Invalid state - cannot generate slots
-			}
-			// Note: Department validation is handled at the frontend/API level
-			// Here we focus on slot generation logic
-		}
-
-		// department_no_provider mode requires departmentId but no providerId
-		if ( $globalMode === 'department_no_provider' ) {
-			if ( $departmentId === null ) {
-				return array(); // Invalid state - cannot generate slots
-			}
-			if ( $effectiveProviderId !== 0 ) {
-				return array(); // Invalid state - should be provider-less
-			}
-		}
-
-		// provider_only mode requires providerId but no departmentId
-		if ( $globalMode === 'provider_only' ) {
-			if ( $effectiveProviderId === 0 ) {
-				return array(); // Invalid state - cannot generate slots
-			}
-			// departmentId can be null or ignored in provider_only mode
-		}
-
-		// general mode requires neither providerId nor departmentId
-		if ( $globalMode === 'general' ) {
-			if ( $effectiveProviderId !== 0 ) {
-				return array(); // Invalid state - should be provider-less
-			}
-			// departmentId should be null in general mode
-		}
-
-		$slotCapacity = $this->resolveSlotCapacity( $effectiveProviderId, $dateStr, $config );
-		$slotDuration = $config->slotDuration();
-		$bufferAfter  = $config->bufferAfter();
-		$effectiveSlotInterval = max(
-			$config->slotInterval(),
-			$slotDuration + max( 0, $bufferAfter )
-		);
+		$dateStr = $date->format( 'Y-m-d' );
 
 		if ( ! $this->isWithinBookingWindow( $date, $config ) ) {
 			return array();
 		}
 
-		// Special-day override (holiday / custom hours).
-		$specialDay = $this->loadSpecialDay( $effectiveProviderId, $date, $config );
-		if ( $specialDay !== null && (bool) $specialDay['is_closed'] ) {
-			return array();
-		}
+		$specialDay = $this->loadSpecialDay( $date );
+		$dayOfWeek  = (int) $date->format( 'N' ); // ISO: 1=Mon … 7=Sun
 
-		$dayOfWeek = (int) $date->format( 'N' ); // ISO: 1=Mon … 7=Sun
-
-		// Working hours: prefer DB record, fallback to default_working_hours setting.
 		if ( $specialDay !== null ) {
+			if ( (bool) $specialDay['is_closed'] ) {
+				return array();
+			}
 			$hours = array(
-				'start' => $specialDay['custom_open_time'],
-				'end'   => $specialDay['custom_close_time'],
+				'start' => (string) $specialDay['custom_open_time'],
+				'end'   => (string) $specialDay['custom_close_time'],
 				'open'  => true,
 			);
 		} else {
-			$hours = $this->loadWorkingHoursFromDb( $effectiveProviderId, $dayOfWeek, $config );
+			$hours = $this->loadWorkingHours( $dayOfWeek, $config );
 		}
 
+		$slots = $this->generateFromInputs(
+			$date,
+			$config,
+			$hours,
+			$this->loadBreaks( $dayOfWeek ),
+			$ignoreBookings ? array() : $this->appointmentRepository->findBookedBlocks( $date ),
+			$this->resolveSlotCapacity( $dateStr, $config )
+		);
+
+		/**
+		 * Filters the booking calendar's slot list for a date.
+		 *
+		 * @param list<TimeSlot>  $slots
+		 * @param string          $dateStr Date (Y-m-d).
+		 * @param ResolvedConfig  $config  Settings used for the calculation.
+		 */
+		return apply_filters( 'erta_available_slots', $slots, $dateStr, $config );
+	}
+
+	/**
+	 * Turns opening hours, breaks and booked blocks into bookable slots.
+	 *
+	 * This is a pure calculation: it reads nothing from the database, so
+	 * extensions can reuse it with their own inputs.
+	 *
+	 * @param array{start: string, end: string, open?: bool}|null           $hours        Opening hours, or null when closed.
+	 * @param list<array{start: string, end: string}>                       $breaks       Break times (H:i).
+	 * @param list<array{start: DateTimeImmutable, end: DateTimeImmutable}> $bookedBlocks Taken time blocks.
+	 * @param int                                                           $capacity     Bookings allowed per start time.
+	 * @return list<TimeSlot>
+	 */
+	public function generateFromInputs(
+		DateTimeImmutable $date,
+		ResolvedConfig $config,
+		?array $hours,
+		array $breaks,
+		array $bookedBlocks,
+		int $capacity = 1
+	): array {
 		if ( $hours === null || ! ( $hours['open'] ?? true ) ) {
 			return array(); // Non-working day.
 		}
 
-		$breaks       = $this->loadBreaks( $effectiveProviderId, $date, $config, $dayOfWeek );
-		// findBookedBlocks accepts null to query provider-less appointments.
-		// Pass departmentId from config for department_no_provider mode filtering
-		$departmentId = $config->departmentId();
-		$bookedBlocks = $ignoreBookings
-			? array()
-			: $this->appointmentRepository->findBookedBlocks( $effectiveProviderId, $date, $departmentId );
-		$bookedBlocksForGenerator = $slotCapacity > 1 ? array() : $bookedBlocks;
+		$capacity     = max( 1, $capacity );
+		$slotDuration = $config->slotDuration();
+		$bufferAfter  = $config->bufferAfter();
+		$interval     = max(
+			$config->slotInterval(),
+			$slotDuration + max( 0, $bufferAfter )
+		);
 
 		$slots = $this->slotGenerator->generate(
 			date:          $date,
 			openTime:      $hours['start'],
 			closeTime:     $hours['end'],
 			slotDuration:  $slotDuration,
-			slotInterval:  $effectiveSlotInterval,
+			slotInterval:  $interval,
 			bufferBefore:  0,
 			bufferAfter:   $bufferAfter,
 			minimumNotice: $config->minimumNotice(),
 			breaks:        $breaks,
-			bookedBlocks:  $bookedBlocksForGenerator,
+			bookedBlocks:  $capacity > 1 ? array() : $bookedBlocks,
 		);
 
-		if ( $slotCapacity > 1 ) {
+		if ( $capacity > 1 ) {
 			$bookedCountByTime = $this->countBookedStartsByTime( $bookedBlocks );
-			$slots = array_values(
+			$slots             = array_values(
 				array_filter(
 					$slots,
-					static fn( TimeSlot $slot ): bool => ( $bookedCountByTime[ $slot->time ] ?? 0 ) < $slotCapacity
+					static fn( TimeSlot $slot ): bool => ( $bookedCountByTime[ $slot->time ] ?? 0 ) < $capacity
 				)
 			);
 		}
 
-		/**
-		 * Filter: allows Pro / third-party code to modify the slot list.
-		 *
-		 * @param list<TimeSlot> $slots
-		 * @param int            $providerId
-		 * @param string         $dateStr
-		 */
-		return apply_filters( 'erta_available_slots', $slots, $effectiveProviderId, $dateStr );
+		return $slots;
 	}
 
 	// -------------------------------------------------------------------------
-	// Working hours from DB (SORUN 3 fix)
+	// Working hours
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Loads working hours for a day-of-week from erta_working_hours table.
-	 *
-	 * Priority (highest wins): provider > department > global.
-	 * If no DB record exists at any scope level, falls back to the
-	 * erta_settings.default_working_hours seed value.
-	 *
-	 * Returns array{start: string, end: string, open: bool}|null.
-	 * Returns null only when the global fallback also has no entry.
+	 * Loads the opening hours for a day of the week from the
+	 * erta_working_hours table, falling back to the default_working_hours
+	 * setting when no row exists.
 	 *
 	 * @return array{start: string, end: string, open: bool}|null
 	 */
-	private function loadWorkingHoursFromDb( int $providerId, int $dayOfWeek, ResolvedConfig $config ): ?array {
+	private function loadWorkingHours( int $dayOfWeek, ResolvedConfig $config ): ?array {
 		global $wpdb;
-		$table = $wpdb->prefix . 'erta_working_hours';
 
-		// Build scope priority list: most-specific first.
-		$scopes = array(
-			array( 'provider', $providerId ),
-			array( 'department', $config->departmentId() ),
-			array( 'global', 0 ),
+		$row = $wpdb->get_row(
+			$wpdb->prepare(
+				'SELECT is_open, open_time, close_time FROM %i
+				 WHERE scope = %s AND scope_id = %d AND day_of_week = %d
+				 LIMIT 1',
+				$wpdb->prefix . 'erta_working_hours',
+				'global',
+				0,
+				$dayOfWeek
+			),
+			\ARRAY_A
 		);
 
-		foreach ( $scopes as [ $scope, $scopeId ] ) {
-			if ( $scopeId === null ) {
-				continue; // No department assigned — skip department scope.
-			}
-
-			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is safe.
-			$row = $wpdb->get_row(
-				$wpdb->prepare(
-					'SELECT is_open, open_time, close_time FROM %i
-                     WHERE scope = %s AND scope_id = %d AND day_of_week = %d
-                     LIMIT 1',
-					$table,
-					$scope,
-					$scopeId,
-					$dayOfWeek
-				),
-				\ARRAY_A
+		if ( $row !== null ) {
+			return array(
+				'open'  => (bool) (int) $row['is_open'],
+				'start' => (string) $row['open_time'],
+				'end'   => (string) $row['close_time'],
 			);
-
-			if ( $row !== null ) {
-				return array(
-					'open'  => (bool) (int) $row['is_open'],
-					'start' => (string) $row['open_time'],
-					'end'   => (string) $row['close_time'],
-				);
-			}
 		}
 
-		// ── Fallback: erta_settings.default_working_hours ────────────────────
-		// This is the seed value from Installer::seedDefaultSettings().
-		// It uses 'open'/'start'/'end' keys (different from DB columns).
 		return $config->workingHoursForDay( $dayOfWeek );
-	}
-
-	// -------------------------------------------------------------------------
-	// Provider / department ID helpers
-	// -------------------------------------------------------------------------
-
-	/**
-	 * Returns IDs of all active providers (used by general mode).
-	 *
-	 * @return list<int>
-	 */
-	private function getAllActiveProviderIds(): array {
-		global $wpdb;
-		$ids = $wpdb->get_col(
-			"SELECT id FROM {$wpdb->prefix}erta_providers ORDER BY id ASC"
-		);
-		return array_map( 'intval', $ids ?: array() );
-	}
-
-	/**
-	 * Returns IDs of all providers belonging to a department.
-	 *
-	 * @return list<int>
-	 */
-	private function getProviderIdsForDepartment( int $departmentId ): array {
-		global $wpdb;
-		$ids = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT id FROM {$wpdb->prefix}erta_providers WHERE department_id = %d ORDER BY id ASC",
-				$departmentId
-			)
-		);
-		return array_map( 'intval', $ids ?: array() );
-	}
-
-	/**
-	 * Returns the department ID for a specific provider.
-	 *
-	 * @return int|null
-	 */
-	private function getProviderDepartmentId( int $providerId ): ?int {
-		global $wpdb;
-		$deptId = $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT department_id FROM {$wpdb->prefix}erta_providers WHERE id = %d",
-				$providerId
-			)
-		);
-		return $deptId ? (int) $deptId : null;
 	}
 
 	// -------------------------------------------------------------------------
 	// Capacity / booking-window helpers
 	// -------------------------------------------------------------------------
 
-	private function resolveSlotCapacity( int $providerId, string $dateStr, ResolvedConfig $config ): int {
+	private function resolveSlotCapacity( string $dateStr, ResolvedConfig $config ): int {
 		/**
 		 * Filters how many appointments may share one slot start time.
-		 * Core books one appointment per slot; add-ons may raise this.
 		 *
-		 * @param int            $capacity   Default 1.
-		 * @param int            $providerId Provider being queried.
-		 * @param string         $dateStr    Date (Y-m-d).
-		 * @param ResolvedConfig $config     Effective settings for the request.
+		 * @param int            $capacity Default 1.
+		 * @param string         $dateStr  Date (Y-m-d).
+		 * @param ResolvedConfig $config   Settings used for the calculation.
 		 */
-		return max( 1, (int) apply_filters( 'erta_slot_capacity', 1, $providerId, $dateStr, $config ) );
+		return max( 1, (int) apply_filters( 'erta_slot_capacity', 1, $dateStr, $config ) );
 	}
 
 	private function isWithinBookingWindow( DateTimeImmutable $date, ResolvedConfig $config ): bool {
@@ -575,96 +336,57 @@ final class AvailabilityService {
 	}
 
 	// -------------------------------------------------------------------------
-	// Special days & breaks (scope-aware DB reads)
+	// Special days & breaks
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Checks for a special-day row (priority: provider > department > global).
+	 * Returns the special-day row (holiday or custom hours) for a date.
 	 *
 	 * @return array<string, mixed>|null
 	 */
-	private function loadSpecialDay( int $providerId, DateTimeImmutable $date, ResolvedConfig $config ): ?array {
+	private function loadSpecialDay( DateTimeImmutable $date ): ?array {
 		global $wpdb;
-		$table   = $wpdb->prefix . 'erta_special_days';
-		$dateStr = $date->format( 'Y-m-d' );
 
-		$scopes = array(
-			array( 'provider', $providerId ),
-			array( 'department', $config->departmentId() ),
-			array( 'global', null ),
+		return $wpdb->get_row(
+			$wpdb->prepare(
+				'SELECT * FROM %i
+				 WHERE scope = %s AND ( scope_id = 0 OR scope_id IS NULL ) AND date = %s
+				 LIMIT 1',
+				$wpdb->prefix . 'erta_special_days',
+				'global',
+				$date->format( 'Y-m-d' )
+			),
+			\ARRAY_A
 		);
-
-		foreach ( $scopes as [ $scope, $scopeId ] ) {
-			if ( $scopeId === null && $scope !== 'global' ) {
-				continue;
-			}
-
-			$row = $wpdb->get_row(
-				$wpdb->prepare(
-					'SELECT * FROM %i
-                     WHERE scope = %s AND scope_id <=> %d AND date = %s
-                     LIMIT 1',
-					$table,
-					$scope,
-					$scopeId,
-					$dateStr
-				),
-				\ARRAY_A
-			);
-
-			if ( $row !== null ) {
-				return $row;
-			}
-		}
-
-		return null;
 	}
 
 	/**
-	 * Loads all applicable breaks for a provider on a day-of-week.
-	 * Merges all scopes (global + department + provider) additively.
+	 * Loads the breaks that apply on a day of the week.
 	 *
 	 * @return list<array{start: string, end: string}>
 	 */
-	private function loadBreaks( int $providerId, DateTimeImmutable $date, ResolvedConfig $config, int $dayOfWeek ): array {
+	private function loadBreaks( int $dayOfWeek ): array {
 		global $wpdb;
-		$table = $wpdb->prefix . 'erta_breaks';
 
-		$scopeParts = array(
-			array( 'global', null ),
-			array( 'department', $config->departmentId() ),
-			array( 'provider', $providerId ),
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT start_time, end_time FROM %i
+				 WHERE scope = %s AND ( scope_id = 0 OR scope_id IS NULL )
+				   AND (day_of_week IS NULL OR day_of_week = %d)',
+				$wpdb->prefix . 'erta_breaks',
+				'global',
+				$dayOfWeek
+			),
+			\ARRAY_A
 		);
 
-		$allBreaks = array();
-
-		foreach ( $scopeParts as [ $scope, $scopeId ] ) {
-			if ( $scopeId === null && $scope !== 'global' ) {
-				continue;
-			}
-
-			$rows = $wpdb->get_results(
-				$wpdb->prepare(
-					'SELECT * FROM %i
-                     WHERE scope = %s AND scope_id <=> %d
-                       AND (day_of_week IS NULL OR day_of_week = %d)',
-					$table,
-					$scope,
-					$scopeId,
-					$dayOfWeek
-				),
-				\ARRAY_A
-			);
-
-			foreach ( $rows as $row ) {
-				$allBreaks[] = array(
-					'start' => $row['start_time'],
-					'end'   => $row['end_time'],
-				);
-			}
-		}
-
-		return $allBreaks;
+		return array_map(
+			static fn( array $row ): array => array(
+				'start' => (string) $row['start_time'],
+				'end'   => (string) $row['end_time'],
+			),
+			$rows
+		);
 	}
 }
 

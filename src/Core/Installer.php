@@ -19,9 +19,6 @@ final class Installer {
 	private const DB_VERSION_OPTION = 'erta_db_version';
 	private const DB_VERSION        = '1.0.1';
 	private const REQUIRED_TABLES   = array(
-		'erta_departments',
-		'erta_providers',
-		'erta_provider_users',
 		'erta_settings',
 		'erta_working_hours',
 		'erta_breaks',
@@ -30,7 +27,6 @@ final class Installer {
 		'erta_appointments',
 		'erta_notification_templates',
 		'erta_notification_logs',
-		'erta_oauth_tokens',
 	);
 
 	public function __construct(
@@ -70,7 +66,7 @@ final class Installer {
 
 		/**
 		 * Fires after the plugin has been activated and tables are ready.
-		 * Extensions (Pro add-on) can hook here to run their own migrations.
+		 * Extensions can hook here to run their own migrations.
 		 */
 		do_action( 'erta_activated' );
 	}
@@ -81,10 +77,10 @@ final class Installer {
 	 */
 	public function maybeRepairInstallation(): void {
 		$installedVersion = (string) get_option( self::DB_VERSION_OPTION, '' );
-		$providerRole     = get_role( 'erta_provider' );
+		$adminRole        = get_role( 'administrator' );
 		$hasTemplates     = $this->hasNotificationTemplates();
 
-		if ( $installedVersion === self::DB_VERSION && $providerRole !== null && $hasTemplates ) {
+		if ( $installedVersion === self::DB_VERSION && ( $adminRole === null || $adminRole->has_cap( 'erta_manage_all' ) ) && $hasTemplates ) {
 			return;
 		}
 
@@ -177,24 +173,8 @@ final class Installer {
 			);
 		}
 
-		$provider = get_role( 'erta_provider' );
-		$items[]  = array(
-			'key'   => 'role_erta_provider',
-			'label' => 'Role: erta_provider',
-			'ok'    => $provider !== null,
-		);
-
-		$providerCaps = array( 'erta_view_appointments', 'erta_manage_own_appointments' );
-		foreach ( $providerCaps as $cap ) {
-			$items[] = array(
-				'key'   => 'provider_cap_' . $cap,
-				'label' => sprintf( 'Provider capability: %s', $cap ),
-				'ok'    => $provider !== null && $provider->has_cap( $cap ),
-			);
-		}
-
 		$admin     = get_role( 'administrator' );
-		$adminCaps = array( 'erta_manage_all', 'erta_view_reports', 'erta_manage_settings' );
+		$adminCaps = array( 'erta_manage_all', 'erta_manage_settings' );
 		foreach ( $adminCaps as $cap ) {
 			$items[] = array(
 				'key'   => 'admin_cap_' . $cap,
@@ -236,7 +216,7 @@ final class Installer {
 
 		/**
 		 * Fires when the plugin is deactivated.
-		 * Pro add-on uses this to clear its own cron jobs.
+		 * Extensions use this to clear their own cron jobs.
 		 */
 		do_action( 'erta_deactivated' );
 	}
@@ -257,64 +237,11 @@ final class Installer {
 		$charset = $wpdb->get_charset_collate();
 		$p       = $wpdb->prefix;
 
-		// --- Departments -----------------------------------------------------
-		dbDelta(
-			"CREATE TABLE {$p}erta_departments (
-            id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            name          VARCHAR(200)    NOT NULL,
-            slug          VARCHAR(200)    NOT NULL,
-            description   TEXT            NULL,
-            status        VARCHAR(20)     NOT NULL DEFAULT 'active',
-            sort_order    INT             NOT NULL DEFAULT 0,
-            meta          LONGTEXT        NULL COMMENT 'JSON extra data',
-            created_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            updated_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-            PRIMARY KEY  (id),
-            UNIQUE  KEY  uq_slug (slug),
-            KEY          idx_status (status)
-        ) {$charset};"
-		);
-
-		// --- Providers (individuals or units) --------------------------------
-		dbDelta(
-			"CREATE TABLE {$p}erta_providers (
-            id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            department_id BIGINT UNSIGNED NULL,
-            type          VARCHAR(20)     NOT NULL DEFAULT 'individual' COMMENT 'individual|unit',
-            name          VARCHAR(200)    NOT NULL,
-            email         VARCHAR(200)    NULL,
-            phone         VARCHAR(50)     NULL,
-            description   TEXT            NULL,
-            avatar_url    VARCHAR(500)    NULL,
-            status        VARCHAR(20)     NOT NULL DEFAULT 'active',
-            sort_order    INT             NOT NULL DEFAULT 0,
-            meta          LONGTEXT        NULL COMMENT 'JSON extra data',
-            created_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            updated_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-            PRIMARY KEY  (id),
-            KEY          idx_department (department_id),
-            KEY          idx_status (status)
-        ) {$charset};"
-		);
-
-		// --- Provider ↔ WP User assignments ----------------------------------
-		dbDelta(
-			"CREATE TABLE {$p}erta_provider_users (
-            id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            provider_id BIGINT UNSIGNED NOT NULL,
-            user_id     BIGINT UNSIGNED NOT NULL,
-            role        VARCHAR(20)     NOT NULL DEFAULT 'staff' COMMENT 'manager|staff',
-            PRIMARY KEY (id),
-            UNIQUE  KEY uq_provider_user (provider_id, user_id),
-            KEY         idx_user (user_id)
-        ) {$charset};"
-		);
-
 		// --- Settings (scoped key-value store) -------------------------------
 		dbDelta(
 			"CREATE TABLE {$p}erta_settings (
             id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            scope         VARCHAR(20)     NOT NULL COMMENT 'global|department|provider',
+            scope         VARCHAR(20)     NOT NULL COMMENT 'global or a scope registered by an extension',
             scope_id      BIGINT UNSIGNED NULL,
             setting_key   VARCHAR(100)    NOT NULL,
             setting_value LONGTEXT        NULL,
@@ -327,7 +254,7 @@ final class Installer {
 		dbDelta(
 			"CREATE TABLE {$p}erta_working_hours (
             id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            scope       VARCHAR(20)     NOT NULL COMMENT 'global|department|provider',
+            scope       VARCHAR(20)     NOT NULL COMMENT 'global or a scope registered by an extension',
             scope_id    BIGINT UNSIGNED NULL,
             day_of_week TINYINT         NOT NULL COMMENT '1=Monday...7=Sunday (ISO-8601)',
             is_open     TINYINT(1)      NOT NULL DEFAULT 1,
@@ -343,7 +270,7 @@ final class Installer {
 		dbDelta(
 			"CREATE TABLE {$p}erta_breaks (
             id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            scope       VARCHAR(20)     NOT NULL COMMENT 'global|department|provider',
+            scope       VARCHAR(20)     NOT NULL COMMENT 'global or a scope registered by an extension',
             scope_id    BIGINT UNSIGNED NULL,
             day_of_week TINYINT         NULL COMMENT 'NULL = every open day',
             start_time  TIME            NOT NULL,
@@ -359,7 +286,7 @@ final class Installer {
 		dbDelta(
 			"CREATE TABLE {$p}erta_special_days (
             id               BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            scope            VARCHAR(20)     NOT NULL COMMENT 'global|department|provider',
+            scope            VARCHAR(20)     NOT NULL COMMENT 'global or a scope registered by an extension',
             scope_id         BIGINT UNSIGNED NULL,
             date             DATE            NOT NULL,
             is_closed        TINYINT(1)      NOT NULL DEFAULT 1,
@@ -375,7 +302,7 @@ final class Installer {
 		dbDelta(
 			"CREATE TABLE {$p}erta_forms (
             id         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            scope      VARCHAR(20)     NOT NULL DEFAULT 'global' COMMENT 'global|department|provider',
+            scope      VARCHAR(20)     NOT NULL DEFAULT 'global' COMMENT 'global or a scope registered by an extension',
             scope_id   BIGINT UNSIGNED NULL,
             name       VARCHAR(200)    NOT NULL,
             fields     LONGTEXT        NOT NULL COMMENT 'JSON field definitions',
@@ -403,16 +330,11 @@ final class Installer {
 			end_datetime           DATETIME        NOT NULL,
 			duration_minutes       INT             NOT NULL,
 			status                 VARCHAR(30)     NOT NULL DEFAULT 'pending',
-			payment_status         VARCHAR(20)     NOT NULL DEFAULT 'not_required',
-			payment_amount         DECIMAL(10,2)   NULL,
-			payment_gateway        VARCHAR(50)     NULL,
-			payment_transaction_id VARCHAR(200)    NULL,
 			form_data              LONGTEXT        NULL COMMENT 'JSON submitted form values',
 			notes                  TEXT            NULL,
-			internal_notes         TEXT            NULL COMMENT 'Visible to admin/provider only',
+			internal_notes         TEXT            NULL COMMENT 'Visible to admins only',
 			cancellation_reason    TEXT            NULL,
 			rescheduled_from       BIGINT UNSIGNED NULL COMMENT 'Original appointment ID',
-			group_id               BIGINT UNSIGNED NULL COMMENT 'Pro: group appointment reference',
 			arrival_buffer_minutes INT             NOT NULL DEFAULT 0,
 			created_at             DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			updated_at             DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -420,8 +342,7 @@ final class Installer {
 			KEY         idx_provider_dt   (provider_id, start_datetime),
 			KEY         idx_status        (status),
 			KEY         idx_customer_email (customer_email),
-			KEY         idx_customer_user  (customer_user_id),
-			KEY         idx_group          (group_id)
+			KEY         idx_customer_user  (customer_user_id)
 		) {$charset};"
 	);
 
@@ -461,23 +382,6 @@ final class Installer {
         ) {$charset};"
 		);
 
-		// OAuth tokens — used by Google Calendar integration (Pro).
-		dbDelta(
-			"CREATE TABLE {$p}erta_oauth_tokens (
-            id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            user_id       BIGINT UNSIGNED NOT NULL,
-            service       VARCHAR(50)     NOT NULL COMMENT 'google_calendar',
-            access_token  TEXT            NOT NULL,
-            refresh_token TEXT            NOT NULL,
-            expires_at    DATETIME        NOT NULL,
-            created_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            updated_at    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            UNIQUE KEY  uniq_user_service (user_id, service),
-            KEY         idx_service (service)
-        ) {$charset};"
-		);
-
 		update_option( self::DB_VERSION_OPTION, self::DB_VERSION );
 	}
 
@@ -497,10 +401,7 @@ final class Installer {
 
 		$defaults = array(
 			// Feature flags
-			'departments_enabled'      => true,
-			'provider_type'            => 'individual', // individual | unit
 			'auto_confirm'             => true,
-			'require_payment'          => false,
 
 			// Scheduling defaults
 			'slot_duration'            => 30,   // minutes
@@ -558,16 +459,6 @@ final class Installer {
 			'email_from_address'       => get_option( 'admin_email' ),
 
 			// Misc
-			// Booking flow
-			// general (direct calendar) works without staff or departments.
-			'booking_mode'                 => 'general',
-			// For department_no_provider mode:
-			//   'auto' = slot's provider_id is stored internally (not shown to customer)
-			//   'none' = truly provider-less, no provider_id stored at all
-			'dept_provider_assignment_mode' => 'auto',
-
-			'currency'                 => 'USD',
-			'currency_symbol'          => '$',
 			'date_format'              => 'Y-m-d',
 			'date_input_format_mode'   => 'auto',
 			'time_format'              => 'H:i',
@@ -634,7 +525,7 @@ final class Installer {
 				'body'      => $this->getTemplateContent( 'customer-pending' ),
 				'is_active' => 1,
 			),
-			// --- Admin / provider templates ----------------------------------
+			// --- Admin templates ---------------------------------------------
 			array(
 				'event_type'     => 'appointment_confirmed',
 				'channel'   => 'email',
@@ -646,9 +537,9 @@ final class Installer {
 			array(
 				'event_type'     => 'appointment_cancelled',
 				'channel'   => 'email',
-				'recipient_type' => 'provider',
+				'recipient_type' => 'admin',
 				'subject'   => __( 'Appointment cancelled – {{customer_name}}', 'ert-appointment' ),
-				'body'      => $this->getTemplateContent( 'provider-cancelled' ),
+				'body'      => $this->getTemplateContent( 'admin-cancelled' ),
 				'is_active' => 1,
 			),
 		);
@@ -693,7 +584,6 @@ We've received your booking request. It is currently pending confirmation.
 
 📅 Date: {{appointment_date}}
 🕐 Time: {{appointment_time}}
-👤 Provider: {{provider_name}}
 
 We'll send you another email once your appointment is confirmed.
 
@@ -708,11 +598,8 @@ Your appointment is confirmed! We look forward to seeing you.
 
 📅 Date: {{appointment_date}}
 🕐 Time: {{appointment_time}}
-👤 Provider: {{provider_name}}
 
 Please arrive {{arrival_buffer}} minutes early.
-
-{{zoom_link}}
 
 To cancel or reschedule: {{manage_url}}
 
@@ -737,9 +624,6 @@ Your appointment has been rescheduled.
 
 📅 New Date: {{appointment_date}}
 🕐 New Time: {{appointment_time}}
-👤 Provider: {{provider_name}}
-
-{{zoom_link}}
 
 To manage your appointment: {{manage_url}}
 
@@ -752,11 +636,8 @@ This is a friendly reminder about your appointment tomorrow.
 
 📅 Date: {{appointment_date}}
 🕐 Time: {{appointment_time}}
-👤 Provider: {{provider_name}}
 
 Please arrive {{arrival_buffer}} minutes early.
-
-{{zoom_link}}
 
 Need to reschedule? {{manage_url}}
 
@@ -770,12 +651,11 @@ See you soon,
 📞 Phone: {{customer_phone}}
 📅 Date: {{appointment_date}}
 🕐 Time: {{appointment_time}}
-👨‍⚕️ Provider: {{provider_name}}
 📝 Notes: {{notes}}
 
 View in admin: {{admin_url}}',
 
-			'provider-cancelled'    => 'An appointment has been cancelled.
+			'admin-cancelled'       => 'An appointment has been cancelled.
 
 👤 Customer: {{customer_name}}
 📅 Date: {{appointment_date}}
@@ -860,27 +740,13 @@ View in admin: {{admin_url}}',
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Adds the erta_provider role with limited capabilities.
+	 * Grants the plugin's capabilities to administrators.
 	 */
 	private function createRoles(): void {
-		// Remove first to always reset capabilities cleanly on activation.
-		remove_role( 'erta_provider' );
-
-		add_role(
-			'erta_provider',
-			__( 'Appointment Provider', 'ert-appointment' ),
-			array(
-				'read'                         => true,
-				'erta_view_appointments'       => true,
-				'erta_manage_own_appointments' => true,
-			)
-		);
-
 		// Grant full access to admins.
 		$admin = get_role( 'administrator' );
 		if ( $admin ) {
 			$admin->add_cap( 'erta_manage_all' );
-			$admin->add_cap( 'erta_view_reports' );
 			$admin->add_cap( 'erta_manage_settings' );
 		}
 	}

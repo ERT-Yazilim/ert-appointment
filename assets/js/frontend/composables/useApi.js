@@ -4,19 +4,7 @@
  * Reads base URL and nonce from ertaData (localized by PHP Assets class).
  * All methods return { data, error } objects so callers handle errors explicitly.
  *
- * Availability endpoints are split by booking mode:
- *
- *   provider_only / department_with_provider:
- *     getCalendar(providerId, from, to)
- *     getSlots(providerId, date)
- *
- *   general (no department, no provider shown to customer):
- *     getGeneralCalendar(from, to)
- *     getGeneralSlots(date)
- *
- *   department_no_provider (Pro):
- *     getDepartmentCalendar(departmentId, from, to)
- *     getDepartmentSlots(departmentId, date)
+ * Availability: getGeneralCalendar(from, to), getGeneralSlots(date).
  */
 
 const BASE  = window.ertaData?.restUrl ?? '/wp-json/erta/v1/';
@@ -55,29 +43,7 @@ async function request(path, options = {}) {
 
 export function useApi() {
 
-    // ── Departments ───────────────────────────────────────────────────────
-    const getDepartments = () => request('departments');
-
-    // ── Providers ─────────────────────────────────────────────────────────
-    // For provider_only: no departmentId.
-    // For department_with_provider: pass departmentId to filter by department.
-    const getProviders = (departmentId = null) => {
-        const qs = departmentId ? `?department_id=${departmentId}` : '';
-        return request(`providers${qs}`);
-    };
-
-    // ── Availability — Provider-scoped ────────────────────────────────────
-    // Used for: provider_only, department_with_provider
-
-    const getCalendar = (providerId, from, to) =>
-        request(`providers/${providerId}/calendar?from=${from}&to=${to}`);
-
-    const getSlots = (providerId, date) =>
-        request(`providers/${providerId}/slots?date=${date}`);
-
-    // ── Availability — General mode ───────────────────────────────────────
-    // Used for: general (no department, no provider in the UI flow)
-    // Backend merges all providers internally.
+    // ── Availability ──────────────────────────────────────────────────────
 
     const getGeneralCalendar = (from, to) =>
         request(`availability/calendar?from=${from}&to=${to}`);
@@ -85,16 +51,15 @@ export function useApi() {
     const getGeneralSlots = (date) =>
         request(`availability/slots?date=${date}`);
 
-    // ── Availability — Department mode (Pro) ──────────────────────────────
-    // Used for: department_no_provider
-    // Backend merges all providers in the department. Slots include an
-    // internal provider_id used during booking, not shown in the UI.
-
-    const getDepartmentCalendar = (departmentId, from, to) =>
-        request(`departments/${departmentId}/calendar?from=${from}&to=${to}`);
-
-    const getDepartmentSlots = (departmentId, date) =>
-        request(`departments/${departmentId}/slots?date=${date}`);
+    // Slots from a REST path (relative to erta/v1/) given by the API itself,
+    // e.g. an appointment's reschedule_slots_path.
+    const getSlotsAt = (path, date) => {
+        const clean = String(path || '').replace(/^\/+/, '');
+        if (!/^[a-z0-9_\-\/]+$/i.test(clean)) {
+            return Promise.resolve({ data: null, error: 'Invalid path.' });
+        }
+        return request(`${clean}?date=${encodeURIComponent(date)}`);
+    };
 
     // ── Forms ─────────────────────────────────────────────────────────────
     const getForm = (scope = 'global', scopeId = null) => {
@@ -141,18 +106,10 @@ export function useApi() {
         request(`appointments/${id}/confirm`, { method: 'PUT' });
 
     return {
-        // Departments & providers
-        getDepartments,
-        getProviders,
-        // Availability — provider-scoped
-        getCalendar,
-        getSlots,
-        // Availability — general mode
+        // Availability
         getGeneralCalendar,
         getGeneralSlots,
-        // Availability — department mode (Pro)
-        getDepartmentCalendar,
-        getDepartmentSlots,
+        getSlotsAt,
         // Forms
         getForm,
         getFormById,

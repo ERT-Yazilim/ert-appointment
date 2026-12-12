@@ -15,20 +15,16 @@ use ERTAppointment\Core\RestApiRegistrar;
 use ERTAppointment\Core\Shortcodes;
 use ERTAppointment\Core\HookManager;
 use ERTAppointment\Domain\Appointment\AppointmentRepository;
-use ERTAppointment\Domain\Department\DepartmentRepository;
 use ERTAppointment\Domain\Form\FormRepository;
 use ERTAppointment\Domain\Notification\Channels\EmailChannel;
 use ERTAppointment\Domain\Notification\NotificationService;
 use ERTAppointment\Domain\Notification\TemplateRenderer;
-use ERTAppointment\Domain\Provider\ProviderRepository;
 use ERTAppointment\Domain\Appointment\AppointmentService;
 use ERTAppointment\Domain\Schedule\AvailabilityService;
 use ERTAppointment\Domain\Schedule\SlotGenerator;
 use ERTAppointment\Infrastructure\Cache\TransientCache;
 use ERTAppointment\Infrastructure\Repositories\ERTAppointmentRepository;
-use ERTAppointment\Infrastructure\Repositories\ERTDepartmentRepository;
 use ERTAppointment\Infrastructure\Repositories\ERTFormRepository;
-use ERTAppointment\Infrastructure\Repositories\ERTProviderRepository;
 use ERTAppointment\Settings\SettingsManager;
 
 /**
@@ -51,7 +47,7 @@ final class Plugin {
 
 		/**
 		 * Fires after the lite plugin has been fully bootstrapped.
-		 * Pro add-on (and other extensions) hook here to register their own
+		 * Extensions hook here to register their own
 		 * bindings and extend core behaviour.
 		 *
 		 * @param Container $container The shared DI container.
@@ -92,16 +88,6 @@ final class Plugin {
 		$this->container->bind(
 			AppointmentRepository::class,
 			ERTAppointmentRepository::class
-		);
-
-		$this->container->bind(
-			DepartmentRepository::class,
-			ERTDepartmentRepository::class
-		);
-
-		$this->container->bind(
-			ProviderRepository::class,
-			ERTProviderRepository::class
 		);
 
 		$this->container->bind(
@@ -150,7 +136,7 @@ final class Plugin {
 		$this->container->singleton(
 			NotificationService::class,
 			fn( Container $c ) => new NotificationService(
-				// Channels array — Pro add-on can push additional channels (SMS etc.)
+				// Channels array — extensions may add their own channels.
 				apply_filters(
 					'erta_notification_channels',
 					array(

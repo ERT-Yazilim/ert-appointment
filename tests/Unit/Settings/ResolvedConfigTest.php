@@ -118,24 +118,6 @@ final class ResolvedConfigTest extends TestCase
         $this->assertFalse($config->autoConfirm());
     }
 
-    public function test_requires_payment_default_is_false(): void
-    {
-        $config = new ResolvedConfig([]);
-        $this->assertFalse($config->requiresPayment());
-    }
-
-    public function test_price_default_is_zero(): void
-    {
-        $config = new ResolvedConfig([]);
-        $this->assertSame(0.0, $config->price());
-    }
-
-    public function test_price_is_cast_to_float(): void
-    {
-        $config = new ResolvedConfig(['price' => '150.50']);
-        $this->assertSame(150.5, $config->price());
-    }
-
     // ── Working hours ─────────────────────────────────────────────────────────
 
     public function test_working_hours_for_configured_day(): void
@@ -150,20 +132,6 @@ final class ResolvedConfigTest extends TestCase
     {
         $config = new ResolvedConfig([]);
         $this->assertNull($config->workingHoursForDay(7));
-    }
-
-    // ── Department scope ──────────────────────────────────────────────────────
-
-    public function test_department_id_is_null_by_default(): void
-    {
-        $config = new ResolvedConfig([]);
-        $this->assertNull($config->departmentId());
-    }
-
-    public function test_department_id_is_set_correctly(): void
-    {
-        $config = new ResolvedConfig([], departmentId: 5);
-        $this->assertSame(5, $config->departmentId());
     }
 
     // ── Serialisation ─────────────────────────────────────────────────────────

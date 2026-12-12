@@ -29,13 +29,9 @@ final class AdminMenu {
 
 		$pages = array(
 			'erta-appointments'  => __( 'Appointments', 'ert-appointment' ),
-			'erta-departments'   => __( 'Departments', 'ert-appointment' ),
-			'erta-providers'     => __( 'Providers', 'ert-appointment' ),
 			'erta-forms'         => __( 'Forms', 'ert-appointment' ),
 			'erta-working-hours' => __( 'Working Hours', 'ert-appointment' ),
 			'erta-notifications' => __( 'Notifications', 'ert-appointment' ),
-			'erta-reports'       => __( 'Reports', 'ert-appointment' ),
-			'erta-payments'      => __( 'Payments', 'ert-appointment' ),
 			'erta-settings'      => __( 'Settings', 'ert-appointment' ),
 		);
 
@@ -57,7 +53,7 @@ final class AdminMenu {
 
 		/**
 		 * Fires after core admin menu pages are registered.
-		 * Pro add-on adds its own submenu pages here.
+		 * Extensions may register their own hidden SPA pages here.
 		 *
 		 * @param Container $container Shared DI container.
 		 * @param string|null $hiddenParentSlug Use this as parent slug for hidden routes (default null).

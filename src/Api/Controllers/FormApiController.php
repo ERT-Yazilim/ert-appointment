@@ -30,19 +30,24 @@ final class FormApiController {
 			return new WP_Error( 'erta_not_found', __( 'No form found for this scope.', 'ert-appointment' ), array( 'status' => 404 ) );
 		}
 
-		return new WP_REST_Response(
-			array(
-				'id'                 => $form->id,
-				'name'               => $form->name,
-				'scope'              => $form->scope,
-				'fields'             => $form->fields,
-				'submit_button_text' => $this->getSubmitButtonText( $form->id ),
-				'department_label'   => $this->getDepartmentLabel( $form->id ),
-				'provider_label'     => $this->getProviderLabel( $form->id ),
-				'ui_styles'          => $this->getUiStyles( $form->id ),
-				'enable_search'      => $this->getEnableSearch( $form->id ),
-			)
+		$data = array(
+			'id'                 => $form->id,
+			'name'               => $form->name,
+			'scope'              => $form->scope,
+			'fields'             => $form->fields,
+			'submit_button_text' => $this->getSubmitButtonText( $form->id ),
+			'ui_styles'          => $this->getUiStyles( $form->id ),
 		);
+
+		/**
+		 * Filters the public form response.
+		 *
+		 * @param array $data   Form response data.
+		 * @param int   $formId Form ID.
+		 */
+		$filtered = apply_filters( 'erta_form_response', $data, (int) $form->id );
+
+		return new WP_REST_Response( is_array( $filtered ) ? $filtered : $data );
 	}
 
 	private function getSubmitButtonText( ?int $formId ): string {
@@ -51,34 +56,6 @@ final class FormApiController {
 		}
 
 		$value = get_option( 'erta_form_submit_button_' . (int) $formId, '' );
-		return is_string( $value ) ? sanitize_text_field( $value ) : '';
-	}
-
-	private function getDepartmentLabel( ?int $formId ): string {
-		if ( ! $formId || $formId <= 0 ) {
-			return '';
-		}
-
-		$externalValue = $this->getExternalMeta( (int) $formId, 'department_label' );
-		if ( $externalValue !== null ) {
-			return is_string( $externalValue ) ? sanitize_text_field( $externalValue ) : '';
-		}
-
-		$value = get_option( 'erta_form_department_label_' . (int) $formId, '' );
-		return is_string( $value ) ? sanitize_text_field( $value ) : '';
-	}
-
-	private function getProviderLabel( ?int $formId ): string {
-		if ( ! $formId || $formId <= 0 ) {
-			return '';
-		}
-
-		$externalValue = $this->getExternalMeta( (int) $formId, 'provider_label' );
-		if ( $externalValue !== null ) {
-			return is_string( $externalValue ) ? sanitize_text_field( $externalValue ) : '';
-		}
-
-		$value = get_option( 'erta_form_provider_label_' . (int) $formId, '' );
 		return is_string( $value ) ? sanitize_text_field( $value ) : '';
 	}
 
@@ -113,21 +90,6 @@ final class FormApiController {
 		}
 
 		return $sanitized;
-	}
-
-	/**
-	 * @return mixed
-	 */
-	private function getEnableSearch( ?int $formId ): bool {
-		if ( ! $formId || $formId <= 0 ) {
-			return false;
-		}
-		$externalValue = $this->getExternalMeta( (int) $formId, 'enable_search' );
-		if ( $externalValue !== null ) {
-			return (bool) $externalValue;
-		}
-		$value = get_option( 'erta_form_enable_search_' . (int) $formId, false );
-		return (bool) $value;
 	}
 
 	private function getExternalMeta( int $formId, string $key ): mixed {

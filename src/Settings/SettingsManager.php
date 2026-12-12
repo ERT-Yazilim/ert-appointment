@@ -13,22 +13,17 @@ use ERTAppointment\Infrastructure\Cache\TransientCache;
 /**
  * Central settings manager.
  *
- * Settings exist at three scopes and are merged in priority order:
- *   global (lowest) → department → provider (highest)
- *
- * This allows global defaults to be overridden at the department level,
- * which can in turn be overridden per-provider.
+ * Settings are stored per scope ("global" for this plugin). The booking
+ * calendar reads the global scope. Add-ons may store settings under their
+ * own scopes and merge them through the `erta_resolved_config` filter.
  *
  * All reads are cached in-process (and in the WP transient layer) to avoid
- * repeated database queries on pages that render many provider slots.
+ * repeated database queries on pages that render many slots.
  */
 final class SettingsManager {
 
 	/** In-process cache keyed by "scope:scope_id". */
 	private array $rawCache = array();
-
-	/** Resolved config objects keyed by provider ID. */
-	private array $resolvedCache = array();
 
 	public function __construct(
 		private readonly TransientCache $cache
@@ -50,58 +45,33 @@ final class SettingsManager {
 	}
 
 	/**
-	 * Reads a single department-level setting (falls back to global).
-	 *
-	 * @param mixed $default
+	 * Effective settings for the booking calendar: the global scope.
 	 */
-	public function getDepartment( int $departmentId, string $key, mixed $default = null ): mixed {
-		$settings = array_merge(
-			$this->loadScope( 'global', null ),
-			$this->loadScope( 'department', $departmentId )
-		);
-
-		return $settings[ $key ] ?? $default;
+	public function globalConfig(): ResolvedConfig {
+		return new ResolvedConfig( $this->loadScope( 'global', null ) );
 	}
 
 	/**
-	 * Returns a fully resolved ResolvedConfig for a provider,
-	 * merging global → department → provider in priority order.
+	 * Effective settings for an appointment. Appointments of this plugin use
+	 * the global settings; an add-on that stores appointments under its own
+	 * calendar IDs may return its own config through the filter.
 	 */
-	public function resolveForProvider( int $providerId ): ResolvedConfig {
-		if ( isset( $this->resolvedCache[ $providerId ] ) ) {
-			return $this->resolvedCache[ $providerId ];
+	public function resolveFor( ?int $providerId = null, ?int $departmentId = null ): ResolvedConfig {
+		$config = $this->globalConfig();
+		if ( (int) $providerId <= 0 && (int) $departmentId <= 0 ) {
+			return $config;
 		}
 
-		$global   = $this->loadScope( 'global', null );
-		$provider = $this->loadProviderMeta( $providerId );
-
-		$departmentSettings = array();
-		if ( $provider['department_id'] !== null ) {
-			$departmentSettings = $this->loadScope( 'department', (int) $provider['department_id'] );
-		}
-
-		$providerSettings = $this->loadScope( 'provider', $providerId );
-
-		// Merge — right side wins.
-		$merged = array_merge( $global, $departmentSettings, $providerSettings );
-
-		$config = new ResolvedConfig( $merged, $provider['department_id'] );
-
-		$this->resolvedCache[ $providerId ] = $config;
-
-		return $config;
-	}
-
-	/**
-	 * Returns a fully resolved ResolvedConfig for a department,
-	 * merging global → department settings.
-	 * Used when booking mode is 'department_no_provider' with assignment = 'none'.
-	 */
-	public function resolveForDepartment( int $departmentId ): \ERTAppointment\Settings\ResolvedConfig {
-		$global     = $this->loadScope( 'global', null );
-		$deptConfig = $this->loadScope( 'department', $departmentId );
-		$merged     = array_merge( $global, $deptConfig );
-		return new ResolvedConfig( $merged, $departmentId );
+		/**
+		 * Filters the settings used for an appointment of an add-on calendar.
+		 *
+		 * @param ResolvedConfig  $config       Global settings.
+		 * @param int             $providerId   Calendar ID stored on the appointment (0 if none).
+		 * @param int             $departmentId Group ID stored on the appointment (0 if none).
+		 * @param SettingsManager $manager      This settings manager.
+		 */
+		$filtered = apply_filters( 'erta_resolved_config', $config, (int) $providerId, (int) $departmentId, $this );
+		return $filtered instanceof ResolvedConfig ? $filtered : $config;
 	}
 
 	/**
@@ -292,28 +262,6 @@ final class SettingsManager {
 	}
 
 	/**
-	 * Loads minimal provider metadata (department_id) needed for scope resolution.
-	 *
-	 * @return array{department_id: int|null}
-	 */
-	private function loadProviderMeta( int $providerId ): array {
-		global $wpdb;
-		$table = $wpdb->prefix . 'erta_providers';
-		$tableSql = $table;
-
-		$row = $wpdb->get_row(
-			$wpdb->prepare(
-				'SELECT department_id FROM %i WHERE id = %d',
-				$tableSql,
-				$providerId
-			),
-			\ARRAY_A
-		);
-
-		return array( 'department_id' => $row ? ( $row['department_id'] ? (int) $row['department_id'] : null ) : null );
-	}
-
-	/**
 	 * Decodes a stored setting value. JSON arrays/objects are decoded; scalars returned as-is.
 	 */
 	private function decode( string|null $value ): mixed {
@@ -354,9 +302,6 @@ final class SettingsManager {
 
 		unset( $this->rawCache[ $cacheKey ] );
 		$this->cache->delete( $transientKey );
-
-		// Also clear any resolved provider configs (they depend on all scopes).
-		$this->resolvedCache = array();
 	}
 
 	/**

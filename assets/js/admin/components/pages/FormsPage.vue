@@ -73,32 +73,29 @@
           <label class="erta-form-label">{{ t('scope') }}</label>
           <select class="erta-input" v-model="editing.scope">
             <option value="global">{{ t('global') }}</option>
-            <option v-if="hasDepartments" value="department">{{ t('department') }}</option>
-            <option v-if="hasProviders" value="provider">{{ t('provider') }}</option>
+            <option v-for="sc in extraScopes" :key="sc.key" :value="sc.key">{{ sc.label ?? sc.key }}</option>
           </select>
+        </div>
+        <div v-if="editing.scope !== 'global'" class="erta-form-row">
+          <label class="erta-form-label">{{ t('selectScopeItem') }}</label>
+          <select class="erta-input" v-model.number="editing.scope_id" :disabled="loadingScopeItems || !scopeItems.length">
+            <option v-if="loadingScopeItems" :value="0">— {{ t('loading') }} —</option>
+            <option v-else-if="!scopeItems.length" :value="0">— {{ t('noRecords') }} —</option>
+            <option v-for="item in scopeItems" :key="item.id" :value="Number(item.id)">{{ item.name }}</option>
+          </select>
+        </div>
+        <div v-for="fs in formSettings" :key="fs.key" class="erta-form-row">
+          <label v-if="fs.type === 'checkbox'" class="erta-form-label">
+            <input type="checkbox" v-model="editing[fs.key]" /> {{ fs.label ?? fs.key }}
+          </label>
+          <template v-else>
+            <label class="erta-form-label">{{ fs.label ?? fs.key }}</label>
+            <input class="erta-input" v-model="editing[fs.key]" :placeholder="fs.placeholder ?? ''" />
+          </template>
         </div>
         <div class="erta-form-row">
           <label class="erta-form-label">{{ t('bookingButtonText') }}</label>
           <input class="erta-input" v-model="editing.submit_button_text" :placeholder="t('book')" />
-        </div>
-        <div v-if="hasDepartments" class="erta-form-row">
-          <label class="erta-form-label">{{ t('departmentLabel') }}</label>
-          <input class="erta-input" v-model="editing.department_label" :placeholder="t('selectDepartment')" />
-        </div>
-        <div v-if="hasProviders" class="erta-form-row">
-          <label class="erta-form-label">{{ t('providerLabel') }}</label>
-          <input class="erta-input" v-model="editing.provider_label" :placeholder="t('selectProvider')" />
-        </div>
-        <div class="erta-form-row">
-          <label class="erta-form-label">
-            {{ t('enableSearch') }}
-            <span class="erta-badge erta-badge--help" style="margin-left:4px;font-size:11px;cursor:help"
-              :title="t('enableSearchHelp')">?</span>
-          </label>
-          <label class="erta-toggle">
-            <input type="checkbox" v-model="editing.enable_search" />
-            <span class="erta-toggle__slider"></span>
-          </label>
         </div>
       </div>
 
@@ -147,29 +144,13 @@
         </fieldset>
 
         <div class="erta-step-actions" style="margin-top:8px; justify-content:flex-start; flex-wrap:wrap;">
-          <button v-if="hasDepartments" type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'department' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'department'">Department</button>
-          <button v-if="hasProviders" type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'provider' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'provider'">Person</button>
           <button type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'calendar' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'calendar'">Date/Time</button>
           <button type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'form' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'form'">Form</button>
           <button type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'success' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'success'">Success</button>
         </div>
 
         <div class="erta-step-panel erta-style-preview" :style="previewStyleVars" style="margin-top:10px; border:1px solid #e5e7eb;">
-          <template v-if="previewStep === 'department'">
-            <h3 class="erta-step-title">{{ editing.department_label || 'Select Department/Service' }}</h3>
-            <div class="erta-card-list">
-              <div class="erta-card"><span class="erta-card__name">Dermatology</span><span class="erta-card__desc">Skin & Care</span></div>
-              <div class="erta-card"><span class="erta-card__name">Dental</span><span class="erta-card__desc">Teeth & Smile</span></div>
-            </div>
-          </template>
-          <template v-else-if="previewStep === 'provider'">
-            <h3 class="erta-step-title">{{ editing.provider_label || 'Select Person' }}</h3>
-            <div class="erta-card-list">
-              <div class="erta-card"><span class="erta-card__name">Dr. Jane Doe</span><span class="erta-card__desc">Specialist</span></div>
-              <div class="erta-card"><span class="erta-card__name">Dr. John Smith</span><span class="erta-card__desc">Consultant</span></div>
-            </div>
-          </template>
-          <template v-else-if="previewStep === 'calendar'">
+          <template v-if="previewStep === 'calendar'">
             <h3 class="erta-step-title">Choose a Date & Time</h3>
             <div class="erta-slot-grid">
               <span class="erta-slot">09:00</span>
@@ -353,14 +334,20 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted, computed, watch } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
+import { useExtensions } from '../../composables/useExtensions.js';
 
 const api     = useAdminApi();
 const t       = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
-const hasDepartments = Boolean(window.ertaAdminData?.features?.departments);
-const hasProviders = Boolean(window.ertaAdminData?.features?.providers);
-const firstPreviewStep = hasDepartments ? 'department' : (hasProviders ? 'provider' : 'calendar');
+const extensions = useExtensions();
+const extraScopes = computed(() => (extensions.value.settingsScopes ?? []).filter((sc) => sc.key !== 'global'));
+// Extra per-form settings that add-ons register ({ key, label, type: 'text'|'checkbox', placeholder }).
+// Each value is sent with the form under its own key.
+const formSettings = computed(() => extensions.value.formSettings ?? []);
+const scopeItems = ref([]);
+const loadingScopeItems = ref(false);
+const firstPreviewStep = 'calendar';
 
 const loading    = ref(true);
 const saving     = ref(false);
@@ -418,6 +405,28 @@ const DEFAULT_FIELDS = () => [
 // ── Lifecycle ──────────────────────────────────────────────────────────────
 onMounted(load);
 
+// Items of the chosen add-on scope (e.g. which record a form belongs to).
+watch(() => [editing.value, editing.value?.scope], async ([form, scopeKey], [oldForm, oldKey] = []) => {
+  if (!form) return;
+  scopeItems.value = [];
+  if (!scopeKey || scopeKey === 'global') { form.scope_id = 0; return; }
+  const def = extraScopes.value.find((sc) => sc.key === scopeKey);
+  if (!def || typeof def.loadItems !== 'function') return;
+  loadingScopeItems.value = true;
+  try {
+    const items = await def.loadItems();
+    scopeItems.value = Array.isArray(items) ? items : [];
+  } catch (e) {
+    scopeItems.value = [];
+  }
+  loadingScopeItems.value = false;
+  const ids = scopeItems.value.map((i) => Number(i.id));
+  if (form !== editing.value) return;
+  // Only a scope change on the same form clears the chosen item.
+  if (form === oldForm && oldKey !== scopeKey) form.scope_id = 0;
+  if (!ids.includes(Number(form.scope_id)) && ids.length) form.scope_id = ids[0];
+});
+
 async function load() {
   loading.value = true;
   const { data } = await api.getForms();
@@ -430,10 +439,8 @@ function openNew() {
   editing.value  = {
     name: '',
     scope: 'global',
+    scope_id: 0,
     submit_button_text: '',
-    department_label: '',
-    provider_label: '',
-    enable_search: false,
     ui_styles: {
       primary_color: '#2563eb',
       panel_background: '#ffffff',
@@ -454,8 +461,7 @@ function openNew() {
 function openEdit(f) {
   editing.value  = JSON.parse(JSON.stringify(f));
   editing.value.submit_button_text = editing.value.submit_button_text ?? '';
-  editing.value.department_label = editing.value.department_label ?? '';
-  editing.value.provider_label = editing.value.provider_label ?? '';
+  editing.value.scope_id = Number(editing.value.scope_id ?? 0);
   editing.value.ui_styles = {
     primary_color: '#2563eb',
     panel_background: '#ffffff',
@@ -475,15 +481,15 @@ function openEdit(f) {
 const previewStyleVars = computed(() => {
   const styles = editing.value?.ui_styles ?? {};
   return {
-    '--erta-pro-primary': styles.primary_color || '#2563eb',
-    '--erta-pro-panel-bg': styles.panel_background || '#ffffff',
-    '--erta-pro-panel-radius': styles.panel_radius || '8px',
-    '--erta-pro-button-radius': styles.button_radius || '6px',
-    '--erta-pro-input-radius': styles.input_radius || '6px',
-    '--erta-pro-title-size': styles.title_font_size || '1.2rem',
-    '--erta-pro-body-size': styles.body_font_size || '0.95rem',
-    '--erta-pro-card-border-width': styles.card_border_width || '2px',
-    '--erta-pro-card-border-color': styles.card_border_color || '#e5e7eb',
+    '--erta-style-primary': styles.primary_color || '#2563eb',
+    '--erta-style-panel-bg': styles.panel_background || '#ffffff',
+    '--erta-style-panel-radius': styles.panel_radius || '8px',
+    '--erta-style-button-radius': styles.button_radius || '6px',
+    '--erta-style-input-radius': styles.input_radius || '6px',
+    '--erta-style-title-size': styles.title_font_size || '1.2rem',
+    '--erta-style-body-size': styles.body_font_size || '0.95rem',
+    '--erta-style-card-border-width': styles.card_border_width || '2px',
+    '--erta-style-card-border-color': styles.card_border_color || '#e5e7eb',
   };
 });
 

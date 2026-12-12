@@ -59,11 +59,8 @@ import { ref, computed, watch, onMounted, nextTick } from 'vue';
 import { formatMonthYearSafe } from '../../utils/locale.js';
 
 const props = defineProps({
-  provider:      { type: Object, default: null },
   availableDates: { type: Array, default: () => [] },
   fullDates:     { type: Array, default: () => [] },
-  // { bookingMode, providerId, departmentId } — passed to add-ons for full days.
-  flowContext:   { type: Object, default: () => ({}) },
   canGoBack:     { type: Boolean, default: true },
 });
 
@@ -153,9 +150,6 @@ async function selectDay(day) {
       detail: {
         date: day.date,
         container,
-        bookingMode:  props.flowContext.bookingMode ?? '',
-        providerId:   Number(props.flowContext.providerId || 0),
-        departmentId: Number(props.flowContext.departmentId || 0),
       },
     }));
     return;

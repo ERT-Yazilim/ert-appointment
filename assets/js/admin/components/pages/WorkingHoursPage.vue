@@ -22,8 +22,7 @@
         <label class="erta-form-label">{{ t('editScope') }}</label>
         <select class="erta-input erta-input--narrow" v-model="scope" @change="loadScope">
           <option value="global">{{ t('global') }}</option>
-          <option v-if="hasDepartments" value="department">{{ t('department') }}</option>
-          <option v-if="hasProviders" value="provider">{{ t('provider') }}</option>
+          <option v-for="sc in extraScopes" :key="sc.key" :value="sc.key">{{ sc.label ?? sc.key }}</option>
         </select>
         <label v-if="scope !== 'global'" class="erta-form-label">{{ t('selectScopeItem') }}</label>
         <select
@@ -188,14 +187,17 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
+import { useExtensions } from '../../composables/useExtensions.js';
 import DateField from '../common/DateField.vue';
 
 const api = useAdminApi();
 const t   = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
 const dateInputFormatMode = window.ertaAdminData?.dateInputFormatMode || 'auto';
 const adminLocale = window.ertaAdminData?.locale || 'en-US';
-const hasDepartments = Boolean(window.ertaAdminData?.features?.departments);
-const hasProviders = Boolean(window.ertaAdminData?.features?.providers);
+// Scopes that add-ons register ({ key, label, hint, loadItems() }).
+const extensions = useExtensions();
+const extraScopes = computed(() => (extensions.value.settingsScopes ?? []).filter((sc) => sc.key !== 'global'));
+const activeScopeDef = computed(() => extraScopes.value.find((sc) => sc.key === scope.value) ?? null);
 
 // ── State ──────────────────────────────────────────────────────────────────
 const scope      = ref('global');
@@ -220,9 +222,8 @@ const tabs = [
 
 // ── Scope hint ─────────────────────────────────────────────────────────────
 const scopeHint = computed(() => {
-  if (scope.value === 'global')     return t('globalScopeHint');
-  if (scope.value === 'department') return t('departmentScopeHint');
-  return t('providerScopeHint');
+  if (scope.value === 'global') return t('globalScopeHint');
+  return activeScopeDef.value?.hint ?? '';
 });
 
 // ── Day names (ISO: 1=Mon … 7=Sun) ────────────────────────────────────────
@@ -239,7 +240,7 @@ onMounted(async () => {
 });
 
 watch(scope, async () => {
-  if ((!hasDepartments && scope.value === 'department') || (!hasProviders && scope.value === 'provider')) {
+  if (scope.value !== 'global' && !activeScopeDef.value) {
     scope.value = 'global';
     return;
   }
@@ -252,7 +253,7 @@ watch(scope, async () => {
 async function loadScopeItems() {
   loadingScopeItems.value = true;
 
-  if ((!hasDepartments && scope.value === 'department') || (!hasProviders && scope.value === 'provider')) {
+  if (scope.value !== 'global' && !activeScopeDef.value) {
     scope.value = 'global';
   }
 
@@ -262,12 +263,12 @@ async function loadScopeItems() {
     return;
   }
 
-  if (scope.value === 'department') {
-    const { data } = await api.listDepartments();
-    scopeItems.value = data?.items ?? data ?? [];
-  } else {
-    const { data } = await api.listProviders();
-    scopeItems.value = data?.items ?? data ?? [];
+  try {
+    const items = typeof activeScopeDef.value?.loadItems === 'function' ? await activeScopeDef.value.loadItems() : [];
+    scopeItems.value = Array.isArray(items) ? items : [];
+  } catch (e) {
+    scopeItems.value = [];
+    error.value = e?.message ?? String(e);
   }
 
   if (scopeItems.value.length && !scopeId.value) {
