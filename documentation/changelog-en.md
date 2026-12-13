@@ -47,6 +47,32 @@ Earlier versions were not published on WordPress.org.
 
 # Pro add-on (ERT Appointment Pro)
 
+## 1.2.0 — coming soon
+
+Needs the free plugin 1.1.0 or later.
+
+**Important:** online payments are switched off in this version. The payment part was rewritten so that an appointment is confirmed only after the payment has been verified. Each payment provider returns in a later version, once it has been tested. Payment data of existing appointments is kept.
+
+**New**
+
+- Departments and staff members have their own working hours, breaks, special days, booking form and settings on one screen.
+- Staff can connect their own Google Calendar in their panel. Other appointments go to the calendar the administrator connected.
+- Left-over Zoom meetings and calendar events are removed automatically.
+
+**Fixed**
+
+- Calendar events were created at the wrong time on sites outside the UTC time zone.
+- The confirmation email was sent before the Zoom link was ready.
+- SMS messages refused by Twilio or NetGSM were logged as sent.
+- Totals and date filters on the Reports and Payments screens.
+
+**Changed**
+
+- The booking flow is chosen under **Settings → Advanced**.
+- When automatic confirmation is off, a confirmed appointment moved by the customer waits for approval again.
+- Customers are no longer added as guests to calendar events, and the Zoom host link can no longer be used in emails.
+- Google sign-in is safer: the link works once, for a short time, and tokens no longer pass through our licence server.
+
 ## 1.1.2 — 11 December 2026
 
 - **Fixed:** the purchase links in Pro opened an old store address through a redirect. They now open the product page directly.

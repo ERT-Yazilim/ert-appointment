@@ -47,6 +47,32 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 
 # Pro eklentisi (ERT Appointment Pro)
 
+## 1.2.0 — yakında
+
+Ücretsiz eklentinin 1.1.0 veya daha yeni sürümünü gerektirir.
+
+**Önemli:** Bu sürümde çevrim içi ödeme kapalıdır. Ödeme bölümü, randevu ancak ödeme doğrulandıktan sonra onaylanacak şekilde yeniden yazıldı. Her ödeme sağlayıcısı, testleri tamamlandığında sonraki bir sürümde geri gelecek. Mevcut randevuların ödeme bilgileri korunur.
+
+**Yeni**
+
+- Bölümlerin ve personelin kendi çalışma saatleri, molaları, özel günleri, randevu formu ve ayarları tek ekranda düzenlenir.
+- Personel kendi Google Takvim'ini kendi panelinden bağlayabilir. Diğer randevular yöneticinin bağladığı takvime eklenir.
+- Geride kalan Zoom toplantıları ve takvim etkinlikleri otomatik silinir.
+
+**Düzeltilen**
+
+- Saat dilimi UTC olmayan sitelerde takvim etkinlikleri yanlış saatte oluşuyordu.
+- Onay e-postası Zoom bağlantısı hazır olmadan gönderiliyordu.
+- Twilio veya NetGSM'in reddettiği SMS'ler gönderildi olarak kaydediliyordu.
+- Raporlar ve Ödemeler ekranlarındaki toplamlar ve tarih filtreleri.
+
+**Değişen**
+
+- Randevu akışı **Ayarlar → Gelişmiş** altından seçilir.
+- Otomatik onay kapalıyken müşterinin taşıdığı onaylı randevu yeniden onay bekler.
+- Müşteriler artık takvim etkinliklerine konuk olarak eklenmez; Zoom'un toplantı sahibi bağlantısı e-postalarda kullanılamaz.
+- Google hesabı bağlama daha güvenli: bağlantı bir kez ve kısa süre çalışır, erişim anahtarları artık lisans sunucumuzdan geçmez.
+
 ## 1.1.2 — 11 Aralık 2026
 
 - **Düzeltilen:** Pro'daki satın alma bağlantıları eski bir mağaza adresini yönlendirmeyle açıyordu. Artık doğrudan ürün sayfasını açar.
