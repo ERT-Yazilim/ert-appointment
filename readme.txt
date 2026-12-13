@@ -79,7 +79,6 @@ The free plugin is a complete booking system for a single calendar. If you need 
 
 * Staff and departments, with per-staff working hours, settings and a staff self-service panel
 * Booking flows with department and/or staff selection, plus preselected or locked choices per page
-* Online payments (PayTR, iyzico, Stripe, PayPal) and a payments screen
 * Google Calendar sync and Zoom meetings
 * SMS (Twilio, NetGSM) and WhatsApp notifications
 * Waitlist: customers can join a waiting list on fully booked days

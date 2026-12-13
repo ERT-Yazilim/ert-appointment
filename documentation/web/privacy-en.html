@@ -19,7 +19,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <li>The plugin stores booking data in your own WordPress database. ERT Yazılım does not receive it and cannot see it.</li>
 <li>The free plugin does not contact any outside service, does not track visitors and sets no cookies of its own.</li>
 <li>The Pro add-on contacts ertyazilim.com only to check its licence and look for updates. No customer data is sent.</li>
-<li>Pro integrations that you switch on (payments, Google Calendar, Zoom, SMS, WhatsApp) send the data they need to that service.</li>
+<li>Pro integrations that you switch on (Google Calendar, Zoom, SMS, WhatsApp) send the data they need to that service.</li>
 </ul>
 <h2 id="who-is-responsible-for-the-data">Who is responsible for the data</h2>
 <p>The plugin is software that runs on your website. As the site owner you decide which data your booking form collects and what it is used for, so under the GDPR and Turkey’s KVKK you are the data controller. ERT Yazılım does not host, receive or process your customers’ data.</p>
@@ -96,7 +96,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <td>Deleted automatically the day after the requested day</td>
 </tr>
 <tr>
-<td>Payments: amount, payment provider, payment status, the provider’s transaction ID</td>
+<td>Payments (made with versions before 1.2.0): amount, payment provider, payment status, the provider’s transaction ID</td>
 <td>Each payment</td>
 <td>Until you delete the appointment</td>
 </tr>
@@ -108,7 +108,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <tr>
 <td>Google Calendar: access tokens of the connected account; its email address</td>
 <td>When an account is connected</td>
-<td>Tokens until disconnected; the email address for 1 hour</td>
+<td>Until the account is disconnected</td>
 </tr>
 <tr>
 <td>Waitlist sign-up limit: a one-way scrambled (HMAC) form of the visitor’s IP address, as a counter</td>
@@ -117,7 +117,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 </tr>
 </tbody>
 </table>
-<p>Card details are always entered on the payment provider’s own page or form. They never reach your site and the plugin never stores them.</p>
+<p>Online payments are switched off in Pro 1.2.0, so no data is sent to payment providers. This notice will be updated when they return.</p>
 <p><strong>Sent to other services, only if you switch them on:</strong></p>
 <table>
 <colgroup>
@@ -139,18 +139,13 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <td>When the licence is activated, once a day, and when updates are checked</td>
 </tr>
 <tr>
-<td>Stripe, PayPal, iyzico, PayTR</td>
-<td>Amount, description, customer name and email; iyzico and PayTR also receive the customer’s IP address and phone number, as they require</td>
-<td>When the customer pays or you issue a refund</td>
-</tr>
-<tr>
 <td>Google Calendar</td>
-<td>Event with the customer’s name in the title, time, appointment details; the customer as a guest (name and email)</td>
-<td>When an appointment is created, changed or cancelled</td>
+<td>Event with the customer’s name in the title, the time and, in the description, the customer’s email, phone number and note. Customers are not added as guests.</td>
+<td>When an appointment is confirmed, changed or cancelled</td>
 </tr>
 <tr>
 <td>Zoom</td>
-<td>Meeting title, time, and the customer’s note as the agenda</td>
+<td>Meeting title with the customer’s name, time and duration</td>
 <td>When an appointment with a Zoom meeting is confirmed</td>
 </tr>
 <tr>
@@ -183,7 +178,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <blockquote>
 <p>When you book an appointment on this site, we store your name, email address, phone number, the answers you give in the booking form, and the date and time of your appointment. We use them to manage your appointment and to send you confirmations and reminders by email. Your data is stored on this website’s server and is not shared with third parties, except the services listed below that we use to run bookings. You can ask us for a copy of your data or ask us to delete it at any time.</p>
 </blockquote>
-<p>If you use Pro integrations, list the services you switched on (for example the payment provider or Google Calendar) in that paragraph.</p>
+<p>If you use Pro integrations, list the services you switched on (for example Google Calendar or Zoom) in that paragraph.</p>
 <h2 id="contact">Contact</h2>
 <p>Questions about this notice: destek@ertyazilim.com</p>
 </body>

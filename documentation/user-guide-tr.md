@@ -8,7 +8,7 @@ lang: tr
 
 Bu kılavuz, WordPress için ücretsiz randevu eklentisi **ERT Appointment Booking**'in kurulumunu ve kullanımını anlatır. 1.1.0 sürümünü kapsar.
 
-Ücretsiz eklenti tek bir randevu takvimi sunar. Personel, bölümler, ödemeler ve entegrasyonlar ayrı satılan **ERT Appointment Pro** eklentisiyle gelir; onun ayrı bir kılavuzu vardır.
+Ücretsiz eklenti tek bir randevu takvimi sunar. Personel, bölümler ve entegrasyonlar ayrı satılan **ERT Appointment Pro** eklentisiyle gelir; onun ayrı bir kılavuzu vardır.
 
 Geliştirici bilgileri (hook'lar, betiklerin derlenmesi) eklentinin WordPress.org sayfasındaki SSS bölümünde ve eklentideki `readme.txt` dosyasındadır.
 
@@ -261,7 +261,7 @@ Zamanlanmış görevler ve geçici veriler eklenti silindiğinde her durumda kal
 
 - kendi çalışma saatleri ve ayarları olan personel ve bölümler, personel paneli;
 - bölüm veya personel seçimli randevu akışları, sayfa bazında ön seçili veya kilitli seçimler;
-- çevrim içi ödeme (PayTR, iyzico, Stripe, PayPal) ve ödemeler ekranı;
+- çevrim içi ödeme (PayTR, iyzico, Stripe, PayPal): Pro 1.2.0'da yok, sonraki bir sürüm için planlanıyor;
 - Google Takvim eşitleme, Zoom toplantıları, SMS (Twilio, NetGSM) ve WhatsApp bildirimleri;
 - dolu günlerde bekleme listesi;
 - bölüm sorumluları: herhangi bir kullanıcıya bir bölümün takvimini ve randevularını ayrı ayrı yetkilerle yönetme imkânı;

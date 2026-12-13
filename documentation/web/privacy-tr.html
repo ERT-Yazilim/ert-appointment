@@ -19,7 +19,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <li>Eklenti randevu verilerini sizin WordPress veritabanınızda saklar. ERT Yazılım bu verileri almaz ve göremez.</li>
 <li>Ücretsiz eklenti hiçbir dış hizmete bağlanmaz, ziyaretçileri izlemez ve kendi çerezini oluşturmaz.</li>
 <li>Pro eklentisi yalnızca lisansını doğrulamak ve güncellemeleri denetlemek için ertyazilim.com’a bağlanır. Müşteri verisi gönderilmez.</li>
-<li>Açtığınız Pro entegrasyonları (ödeme, Google Takvim, Zoom, SMS, WhatsApp) ilgili hizmete gereken veriyi gönderir.</li>
+<li>Açtığınız Pro entegrasyonları (Google Takvim, Zoom, SMS, WhatsApp) ilgili hizmete gereken veriyi gönderir.</li>
 </ul>
 <h2 id="verilerden-kim-sorumlu">Verilerden kim sorumlu</h2>
 <p>Eklenti, sizin web sitenizde çalışan bir yazılımdır. Randevu formunun hangi verileri toplayacağına ve bunların ne için kullanılacağına site sahibi olarak siz karar verirsiniz. Bu nedenle KVKK ve GDPR kapsamında veri sorumlusu sizsiniz. ERT Yazılım müşterilerinizin verilerini barındırmaz, almaz ve işlemez.</p>
@@ -96,7 +96,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <td>İstenen günün ertesi günü otomatik silinir</td>
 </tr>
 <tr>
-<td>Ödemeler: tutar, ödeme sağlayıcısı, ödeme durumu, sağlayıcının işlem numarası</td>
+<td>Ödemeler (1.2.0 öncesi sürümlerle alınanlar): tutar, ödeme sağlayıcısı, ödeme durumu, sağlayıcının işlem numarası</td>
 <td>Her ödemede</td>
 <td>Randevuyu silene kadar</td>
 </tr>
@@ -108,7 +108,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <tr>
 <td>Google Takvim: bağlanan hesabın erişim anahtarları; e-posta adresi</td>
 <td>Hesap bağlandığında</td>
-<td>Anahtarlar bağlantı kesilene kadar; e-posta adresi 1 saat</td>
+<td>Hesabın bağlantısı kesilene kadar</td>
 </tr>
 <tr>
 <td>Bekleme listesi kayıt sınırı: ziyaretçinin IP adresinin geri çevrilemeyen (HMAC) biçimi, sayaç olarak</td>
@@ -117,7 +117,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 </tr>
 </tbody>
 </table>
-<p>Kart bilgileri her zaman ödeme sağlayıcısının kendi sayfasında veya formunda girilir. Sitenize hiç ulaşmaz ve eklenti tarafından saklanmaz.</p>
+<p>Pro 1.2.0’da çevrim içi ödeme kapalıdır; bu nedenle ödeme sağlayıcılarına veri gönderilmez. Ödeme geri geldiğinde bu bildirim güncellenecek.</p>
 <p><strong>Yalnızca açarsanız diğer hizmetlere gönderilenler:</strong></p>
 <table>
 <colgroup>
@@ -139,18 +139,13 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <td>Lisans etkinleştirilirken, günde bir kez ve güncelleme denetiminde</td>
 </tr>
 <tr>
-<td>Stripe, PayPal, iyzico, PayTR</td>
-<td>Tutar, açıklama, müşterinin adı ve e-postası; iyzico ve PayTR, zorunlu tuttukları için müşterinin IP adresini ve telefon numarasını da alır</td>
-<td>Müşteri ödeme yaptığında veya iade yaptığınızda</td>
-</tr>
-<tr>
 <td>Google Takvim</td>
-<td>Başlığında müşterinin adı olan etkinlik, saat, randevu ayrıntıları; davetli olarak müşteri (ad ve e-posta)</td>
-<td>Randevu oluşturulduğunda, değiştiğinde veya iptal edildiğinde</td>
+<td>Başlığında müşterinin adı olan etkinlik, saat ve açıklamada müşterinin e-postası, telefonu ve notu. Müşteri davetli olarak eklenmez.</td>
+<td>Randevu onaylandığında, değiştiğinde veya iptal edildiğinde</td>
 </tr>
 <tr>
 <td>Zoom</td>
-<td>Toplantı başlığı, saat ve gündem olarak müşteri notu</td>
+<td>Müşterinin adını içeren toplantı başlığı, saat ve süre</td>
 <td>Zoom toplantılı bir randevu onaylandığında</td>
 </tr>
 <tr>
@@ -183,7 +178,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <blockquote>
 <p>Bu sitede randevu aldığınızda adınızı, e-posta adresinizi, telefon numaranızı, randevu formunda verdiğiniz yanıtları ve randevunuzun tarih ve saatini saklarız. Bunları randevunuzu yönetmek ve size e-postayla onay ve hatırlatma göndermek için kullanırız. Verileriniz bu web sitesinin sunucusunda saklanır ve randevuları yürütmek için kullandığımız aşağıda listelenen hizmetler dışında üçüncü kişilerle paylaşılmaz. Dilediğiniz zaman verilerinizin bir kopyasını veya silinmesini talep edebilirsiniz.</p>
 </blockquote>
-<p>Pro entegrasyonlarını kullanıyorsanız, açtığınız hizmetleri (ör. ödeme sağlayıcısı veya Google Takvim) bu paragrafta listeleyin.</p>
+<p>Pro entegrasyonlarını kullanıyorsanız, açtığınız hizmetleri (ör. Google Takvim veya Zoom) bu paragrafta listeleyin.</p>
 <h2 id="iletişim">İletişim</h2>
 <p>Bu bildirimle ilgili sorular: destek@ertyazilim.com</p>
 </body>

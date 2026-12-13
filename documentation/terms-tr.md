@@ -34,13 +34,15 @@ Pro; WordPress 6.2 veya üstü, PHP 8.1 veya üstü ve ücretsiz eklentinin 1.1.
 
 # Üçüncü taraf hizmetler
 
-Ödemeler (PayTR, iyzico, Stripe, PayPal), Google Takvim, Zoom, SMS ve WhatsApp yalnızca bu sağlayıcılarda açtığınız hesaplarla çalışır. Bu hizmetlerin koşulları, ücretleri ve erişilebilirliği sizinle sağlayıcı arasındadır. ERT Yazılım bu hizmetlerdeki kesintilerden, ücretlerden veya değişikliklerden sorumlu değildir.
+Google Takvim, Zoom, SMS ve WhatsApp yalnızca bu sağlayıcılarda açtığınız hesaplarla çalışır. Bu hizmetlerin koşulları, ücretleri ve erişilebilirliği sizinle sağlayıcı arasındadır. ERT Yazılım bu hizmetlerdeki kesintilerden, ücretlerden veya değişikliklerden sorumlu değildir.
+
+Çevrim içi ödeme Pro 1.2.0'da yer almaz. Sonraki bir sürüm için planlanıyor; tarih taahhüt etmiyoruz.
 
 # Sizin sorumluluklarınız
 
 - Randevu formunun topladığı kişisel veriler için veri sorumlusu sizsiniz. Sitenizin gizlilik politikasında ve aydınlatma metninde randevu formundan söz edin.
 - Sitenizin ve veritabanınızın düzenli yedeğini alın; mümkünse güncellemeleri önce bir test kopyasında deneyin.
-- Ödeme, bildirim ve iptal ayarlarının işletmenizin kurallarına uyduğunu kontrol edin.
+- Bildirim ve iptal ayarlarının işletmenizin kurallarına uyduğunu kontrol edin.
 
 # Garanti ve sorumluluk
 

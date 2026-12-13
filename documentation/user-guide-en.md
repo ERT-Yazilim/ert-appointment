@@ -8,7 +8,7 @@ lang: en
 
 This guide explains how to set up and use **ERT Appointment Booking**, the free appointment booking plugin for WordPress. It covers version 1.1.0.
 
-The free plugin offers one booking calendar. Staff, departments, payments and integrations come with the separate **ERT Appointment Pro** add-on, which has its own guide.
+The free plugin offers one booking calendar. Staff, departments and integrations come with the separate **ERT Appointment Pro** add-on, which has its own guide.
 
 Developer information (hooks, building the scripts) is in the FAQ of the plugin's WordPress.org page and in the plugin's `readme.txt`.
 
@@ -261,7 +261,7 @@ The optional Pro add-on extends the free plugin with:
 
 - staff and departments, with their own working hours and settings, and a staff panel;
 - booking flows with department or staff selection, and preselected or locked choices per page;
-- online payments (PayTR, iyzico, Stripe, PayPal) and a payments screen;
+- online payments (PayTR, iyzico, Stripe, PayPal): not in Pro 1.2.0, planned for a later version;
 - Google Calendar sync, Zoom meetings, SMS (Twilio, NetGSM) and WhatsApp notifications;
 - a waitlist on fully booked days;
 - department managers: let any user manage a department's calendar and appointments, with separate permissions;
