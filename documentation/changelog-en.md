@@ -57,6 +57,8 @@ Needs the free plugin 1.1.0 or later.
 
 - Departments and staff members have their own working hours, breaks, special days, booking form and settings on one screen.
 - Staff can connect their own Google Calendar in their panel. Other appointments go to the calendar the administrator connected.
+- WhatsApp notifications are sent as templates approved by Meta. A template can be chosen for the customer and the staff member for each notification, and a test message can be sent.
+- A default country code is added to phone numbers written without one (SMS and WhatsApp).
 - Left-over Zoom meetings and calendar events are removed automatically.
 
 **Fixed**
@@ -68,6 +70,7 @@ Needs the free plugin 1.1.0 or later.
 
 **Changed**
 
+- WhatsApp messages are no longer sent as free text, which Meta often did not deliver. If you use WhatsApp, choose templates under **Settings → Integrations**.
 - The booking flow is chosen under **Settings → Advanced**.
 - When automatic confirmation is off, a confirmed appointment moved by the customer waits for approval again.
 - Customers are no longer added as guests to calendar events, and the Zoom host link can no longer be used in emails.

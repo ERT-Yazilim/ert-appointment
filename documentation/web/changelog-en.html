@@ -50,13 +50,15 @@ code { background: #f2f2f2; padding: 0 .2em; }
 </ul>
 <p>Earlier versions were not published on WordPress.org.</p>
 <h2 id="pro-add-on-ert-appointment-pro">Pro add-on (ERT Appointment Pro)</h2>
-<h3 id="pro-1.2.0">1.2.0 — coming soon</h3>
+<h3 id="coming-soon">1.2.0 — coming soon</h3>
 <p>Needs the free plugin 1.1.0 or later.</p>
 <p><strong>Important:</strong> online payments are switched off in this version. The payment part was rewritten so that an appointment is confirmed only after the payment has been verified. Each payment provider returns in a later version, once it has been tested. Payment data of existing appointments is kept.</p>
 <p><strong>New</strong></p>
 <ul>
 <li>Departments and staff members have their own working hours, breaks, special days, booking form and settings on one screen.</li>
 <li>Staff can connect their own Google Calendar in their panel. Other appointments go to the calendar the administrator connected.</li>
+<li>WhatsApp notifications are sent as templates approved by Meta. A template can be chosen for the customer and the staff member for each notification, and a test message can be sent.</li>
+<li>A default country code is added to phone numbers written without one (SMS and WhatsApp).</li>
 <li>Left-over Zoom meetings and calendar events are removed automatically.</li>
 </ul>
 <p><strong>Fixed</strong></p>
@@ -68,6 +70,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 </ul>
 <p><strong>Changed</strong></p>
 <ul>
+<li>WhatsApp messages are no longer sent as free text, which Meta often did not deliver. If you use WhatsApp, choose templates under <strong>Settings → Integrations</strong>.</li>
 <li>The booking flow is chosen under <strong>Settings → Advanced</strong>.</li>
 <li>When automatic confirmation is off, a confirmed appointment moved by the customer waits for approval again.</li>
 <li>Customers are no longer added as guests to calendar events, and the Zoom host link can no longer be used in emails.</li>

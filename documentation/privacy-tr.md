@@ -57,7 +57,7 @@ Pro 1.2.0'da çevrim içi ödeme kapalıdır; bu nedenle ödeme sağlayıcılar�
 | Google Takvim | Başlığında müşterinin adı olan etkinlik, saat ve açıklamada müşterinin e-postası, telefonu ve notu. Müşteri davetli olarak eklenmez. | Randevu onaylandığında, değiştiğinde veya iptal edildiğinde |
 | Zoom | Müşterinin adını içeren toplantı başlığı, saat ve süre | Zoom toplantılı bir randevu onaylandığında |
 | Twilio, NetGSM (SMS) | Müşterinin telefon numarası ve mesaj metni | SMS bildirimi gönderildiğinde |
-| Meta WhatsApp Cloud API | Müşterinin telefon numarası ve mesaj metni | WhatsApp bildirimi gönderildiğinde |
+| Meta WhatsApp Cloud API | Müşterinin veya personelin telefon numarası ve seçtiğiniz şablondaki bilgiler (ör. ad, tarih, saat) | WhatsApp bildirimi gönderildiğinde |
 
 Bu hizmetler verileri kendi gizlilik politikalarına göre işler. Kullanıyorsanız, her sağlayıcıyla yaptığınız sözleşmenin bu işlemeyi kapsadığından ve yurt dışına aktarım için gereken koşulların sağlandığından emin olun.
 

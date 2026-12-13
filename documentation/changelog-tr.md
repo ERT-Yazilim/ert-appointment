@@ -57,6 +57,8 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 
 - Bölümlerin ve personelin kendi çalışma saatleri, molaları, özel günleri, randevu formu ve ayarları tek ekranda düzenlenir.
 - Personel kendi Google Takvim'ini kendi panelinden bağlayabilir. Diğer randevular yöneticinin bağladığı takvime eklenir.
+- WhatsApp bildirimleri Meta'da onaylanmış şablonlarla gönderilir. Her bildirim için müşteriye ve personele gidecek şablon seçilir, test mesajı gönderilebilir.
+- Varsayılan ülke kodu, ülke kodu olmadan yazılan telefon numaralarına eklenir (SMS ve WhatsApp).
 - Geride kalan Zoom toplantıları ve takvim etkinlikleri otomatik silinir.
 
 **Düzeltilen**
@@ -68,6 +70,7 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 
 **Değişen**
 
+- WhatsApp mesajları artık düz metin olarak gönderilmez. Meta bu mesajları çoğu zaman iletmiyordu; WhatsApp kullanıyorsanız **Ayarlar → Entegrasyonlar** altında şablon seçin.
 - Randevu akışı **Ayarlar → Gelişmiş** altından seçilir.
 - Otomatik onay kapalıyken müşterinin taşıdığı onaylı randevu yeniden onay bekler.
 - Müşteriler artık takvim etkinliklerine konuk olarak eklenmez; Zoom'un toplantı sahibi bağlantısı e-postalarda kullanılamaz.

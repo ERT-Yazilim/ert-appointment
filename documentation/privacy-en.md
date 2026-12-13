@@ -57,7 +57,7 @@ Online payments are switched off in Pro 1.2.0, so no data is sent to payment pro
 | Google Calendar | Event with the customer's name in the title, the time and, in the description, the customer's email, phone number and note. Customers are not added as guests. | When an appointment is confirmed, changed or cancelled |
 | Zoom | Meeting title with the customer's name, time and duration | When an appointment with a Zoom meeting is confirmed |
 | Twilio, NetGSM (SMS) | Customer's phone number and the message text | When an SMS notification is sent |
-| Meta WhatsApp Cloud API | Customer's phone number and the message text | When a WhatsApp notification is sent |
+| Meta WhatsApp Cloud API | Phone number of the customer or staff member and the details used in the template you chose (e.g. name, date, time) | When a WhatsApp notification is sent |
 
 These services handle the data under their own privacy policies. If you use them, check that your agreement with each provider covers this processing.
 
