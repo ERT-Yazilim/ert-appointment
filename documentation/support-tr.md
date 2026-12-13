@@ -1,9 +1,9 @@
 ---
-title: "Appointment Booking by ERT — Destek"
+title: "ERT Appointment Booking — Destek"
 lang: tr
 ---
 
-*Appointment Booking by ERT 1.0.5 ve ERT Appointment Pro 1.1.2 için geçerlidir · Son güncelleme: 11 Aralık 2026*
+*ERT Appointment Booking 1.1.0 ve ERT Appointment Pro 1.2.0 için geçerlidir · Son güncelleme: 13 Aralık 2026*
 
 # Sormadan önce
 
@@ -16,7 +16,7 @@ Soruların çoğunun yanıtı [kılavuzda](https://www.ertyazilim.com/eklentiler
 | Hatırlatmalar geç geliyor | WP-Cron ziyaretlere bağlıdır; sunucuda bir cron görevi kurun. |
 | Panelde "erişim izni yok" hatası | **Ayarlar → Kurulum Kontrol Listesi**'ni açıp **Şimdi Onar**'a tıklayın. |
 | Müşteriler iptal edemiyor | Yayında bir sayfada `[erta_my_appointments]` kısa kodu olmalı; **Ayarlar**'daki iptal kurallarını kontrol edin; e-posta şablonunda `{{manage_url}}` bulunmalı. |
-| Pro özellikleri görünmüyor | Ücretsiz eklenti 1.0.5 veya üstü ve etkin mi; lisans **ERT Randevular → Lisans** ekranında etkin mi. |
+| Pro özellikleri görünmüyor | Ücretsiz eklenti 1.1.0 veya üstü ve etkin mi; lisans **ERT Randevular → Lisans** ekranında etkin mi. |
 
 WordPress'in, ücretsiz eklentinin ve Pro'nun güncel olduğunu da kontrol edin: birçok sorun yeni sürümlerde düzeltilmiştir (bkz. [Değişiklikler](https://www.ertyazilim.com/eklentiler/ert-appointment/degisiklikler/)).
 

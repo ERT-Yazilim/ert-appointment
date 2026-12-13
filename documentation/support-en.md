@@ -1,9 +1,9 @@
 ---
-title: "Appointment Booking by ERT — Support"
+title: "ERT Appointment Booking — Support"
 lang: en
 ---
 
-*Appointment Booking by ERT 1.0.5 and ERT Appointment Pro 1.1.2 · Last updated: 11 December 2026*
+*ERT Appointment Booking 1.1.0 and ERT Appointment Pro 1.2.0 · Last updated: 13 December 2026*
 
 # Before you ask
 
@@ -16,7 +16,7 @@ Most questions are answered in the [user guide](https://www.ertyazilim.com/en/pl
 | Reminders arrive late | WP-Cron depends on visits; set up a server cron job. |
 | "Access denied" in the admin | Open **Settings → Installation Checklist** and click **Repair Now**. |
 | Customers cannot cancel | A published page must contain `[erta_my_appointments]`; check the cancellation rules in **Settings**; the email template must contain `{{manage_url}}`. |
-| Pro features are missing | The free plugin is version 1.0.5 or later and active; the licence is active under **ERT Appointments → License**. |
+| Pro features are missing | The free plugin is version 1.1.0 or later and active; the licence is active under **ERT Appointments → License**. |
 
 Also check that WordPress, the free plugin and Pro are up to date: many problems are already fixed in a newer version (see the [changelog](https://www.ertyazilim.com/en/plugins/ert-appointment/changelog/)).
 

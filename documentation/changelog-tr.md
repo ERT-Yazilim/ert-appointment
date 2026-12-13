@@ -1,17 +1,17 @@
 ---
-title: "Appointment Booking by ERT — Değişiklikler"
+title: "ERT Appointment Booking — Değişiklikler"
 lang: tr
 ---
 
-*Appointment Booking by ERT 1.0.5 ve ERT Appointment Pro 1.1.2 · Son güncelleme: 11 Aralık 2026*
+*ERT Appointment Booking 1.1.0 ve ERT Appointment Pro 1.2.0 · Son güncelleme: 13 Aralık 2026*
 
 Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncellemeleri **Pano → Güncellemeler** ekranından yapın: ücretsiz eklenti WordPress.org'dan, Pro eklentisi ise lisansı etkinleştirildikten sonra ertyazilim.com'dan güncellenir.
 
-**Güncelleme sırası:** Bir Pro sürümü ücretsiz eklentinin daha yeni bir sürümünü gerektiriyorsa önce ücretsiz eklentiyi güncelleyin. Pro 1.1.0 ve sonrası, ücretsiz eklentinin 1.0.5 veya daha yeni sürümünü gerektirir.
+**Güncelleme sırası:** Bir Pro sürümü ücretsiz eklentinin daha yeni bir sürümünü gerektiriyorsa önce ücretsiz eklentiyi güncelleyin. Pro 1.2.0, ücretsiz eklentinin 1.1.0 veya daha yeni sürümünü gerektirir.
 
-# Ücretsiz eklenti (Appointment Booking by ERT)
+# Ücretsiz eklenti (ERT Appointment Booking)
 
-## 1.0.5 — WordPress.org'daki ilk sürüm
+## 1.1.0 — WordPress.org'daki ilk sürüm
 
 **Yeni**
 
@@ -22,20 +22,26 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 - Randevular **Araçlar → Kişisel verileri dışa aktar** ve **Kişisel verileri sil** araçlarına dahildir; eklenti gizlilik politikanız için metin önerir.
 - **Ayarlar → Genel** altında "Eklenti silindiğinde tüm verileri sil" ayarı.
 - Ön yüz stil ayarları ücretsiz eklentide de kullanılabilir.
-- Blok düzenleyicideki etiketler çevrilir.
+- Randevular tamamlandı veya gelmedi olarak işaretlenebilir; istenirse e-posta gönderilir.
+- Saat düğmelerinin kenarlık kalınlığı ve rengi Ön Yüz Stili'nden ayarlanabilir.
 
 **Düzeltilen**
 
 - İki müşteri aynı saate randevu alabiliyordu.
+- Onay bekleyen randevu başka bir saate taşınınca onaylanmış sayılıyordu.
+- Boş saat olsa bile bugün seçilemiyordu.
 - E-postalardaki saatler ve ertelenen randevular, sitenin saat dilimi farkı kadar kayabiliyordu.
 - Randevu süresi, son randevu alma süresi ve en uzak randevu tarihi ayarları yeni kurulumlarda uygulanmıyordu.
 - Özel günler açık, etkin e-posta şablonları kapalı görünüyordu.
 - Geniş tablolar yönetim ekranlarını yana kaydırıyordu.
-- Bazı metinler çevrilmiyordu; paketle gelen altı dilin çevirisi tamamlandı.
+- Bazı metinler çevrilemiyordu; gün adları ve tarihler artık site dilini izler.
 
 **Değişen**
 
-- Ücretsiz eklenti artık tek bir randevu takvimine odaklanır. Personel, bölümler, ödemeler, entegrasyonlar ve raporlar Pro eklentisindedir. Bunları önceki bir sürümde kullandıysanız korumak için Pro'yu kurun.
+- Eklentinin yeni adı **ERT Appointment Booking** (önceki: Appointment Booking by ERT).
+- Ücretsiz eklenti tek takvimde eksiksiz bir randevu akışı sunar. Personel, bölümler, ödemeler, entegrasyonlar ve raporlar Pro eklentisindedir.
+- Otomatik onay kapalıyken müşterinin taşıdığı onaylı randevu yeniden onay bekler.
+- Çeviriler translate.wordpress.org üzerinden gelir.
 
 Önceki sürümler WordPress.org'da yayınlanmadı.
 

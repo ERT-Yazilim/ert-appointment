@@ -1,17 +1,17 @@
 ---
-title: "Appointment Booking by ERT — Changelog"
+title: "ERT Appointment Booking — Changelog"
 lang: en
 ---
 
-*Appointment Booking by ERT 1.0.5 and ERT Appointment Pro 1.1.2 · Last updated: 11 December 2026*
+*ERT Appointment Booking 1.1.0 and ERT Appointment Pro 1.2.0 · Last updated: 13 December 2026*
 
 This page lists what changed in each version, in plain words. Update from **Dashboard → Updates**: the free plugin updates from WordPress.org, the Pro add-on from ertyazilim.com once its licence is activated.
 
-**Update order:** when a Pro version needs a newer free plugin, update the free plugin first. Pro 1.1.0 and later need the free plugin 1.0.5 or later.
+**Update order:** when a Pro version needs a newer free plugin, update the free plugin first. Pro 1.2.0 needs the free plugin 1.1.0 or later.
 
-# Free plugin (Appointment Booking by ERT)
+# Free plugin (ERT Appointment Booking)
 
-## 1.0.5 — first release on WordPress.org
+## 1.1.0 — first release on WordPress.org
 
 **New**
 
@@ -22,20 +22,26 @@ This page lists what changed in each version, in plain words. Update from **Dash
 - Appointments are included in **Tools → Export Personal Data** and **Erase Personal Data**, and the plugin suggests text for your privacy policy.
 - "Delete all data when the plugin is deleted" setting under **Settings → General**.
 - Frontend Style settings are available in the free plugin.
-- Block editor labels are translated.
+- Appointments can be marked as completed or as a no-show, with an optional email.
+- Border width and colour of the time slots can be set under Frontend Style.
 
 **Fixed**
 
 - Two customers could book the same time.
+- A pending appointment was confirmed by moving it to another time.
+- Today could not be chosen even when times were still free.
 - Times in emails, and rescheduled appointments, could be shifted by the site's time zone offset.
 - Appointment length, booking cutoff and maximum advance settings were not applied on new installs.
 - Special days showed as open, and active email templates showed as off.
 - Wide tables made the admin screens scroll sideways.
-- Several texts were not translated; all six bundled languages are complete.
+- Several texts could not be translated; weekday names and dates follow the site language.
 
 **Changed**
 
-- The free plugin now focuses on a single booking calendar. Staff, departments, payments, integrations and reports are part of the Pro add-on. If you used these in an earlier version, install Pro to keep them.
+- The plugin is now called **ERT Appointment Booking** (before: Appointment Booking by ERT).
+- The free plugin has one complete booking flow on a single calendar. Staff, departments, payments, integrations and reports are part of the Pro add-on.
+- When automatic confirmation is off, a confirmed appointment moved by the customer waits for approval again.
+- Translations come from translate.wordpress.org.
 
 Earlier versions were not published on WordPress.org.
 

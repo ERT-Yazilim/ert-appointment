@@ -1,4 +1,4 @@
-# Changelog — Appointment Booking by ERT (Lite)
+# Changelog — ERT Appointment Booking
 
 All notable changes to this plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
@@ -6,7 +6,42 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.0.5] — Unreleased (WordPress.org submission)
+## [1.1.0] — Unreleased (WordPress.org submission)
+
+The plugin was renamed from "Appointment Booking by ERT" to **ERT Appointment Booking** and reduced to one complete booking flow on a single calendar.
+
+### Removed
+
+- All code for staff, departments, payments and the other booking flows, including code that was switched off or only reachable through a filter: booking mode, admin feature and slot capacity filters, department/staff settings scopes, the provider and department columns, the `providers`, `provider/appointments` and scoped form routes, the search widget, and the currency setting. ERT Appointment Pro contains its own implementation.
+- The "Buy PRO" menu item, "PRO" badges and preview pages. One "Pro" link in the plugins list remains.
+- Bundled translations (`.po`, `.mo`, `.json`) from the ZIP; translate.wordpress.org delivers them.
+
+### Added
+
+- Appointments can be marked as completed or as a no-show (`/appointments/{id}/complete`, `/no-show`; actions `erta_appointment_completed`, `erta_appointment_no_show`). The notification templates for these events existed before but were never sent.
+- Frontend Style: border width and color of the time slots.
+- General hooks: `erta_booked_blocks`, `erta_slot_available`, `erta_booking_request_error`, `erta_booking_config`, `erta_appointment_config`, `erta_appointment_insert_data`, `erta_appointment_response`, `erta_hold_booking_confirmation`, `erta_admin_appointment_filters`, `erta_admin_appointment_query`, `erta_admin_form_data`, `erta_admin_form_row`, `erta_admin_form_saved`, `erta_admin_form_deleted`, `erta_form_response`, `erta_booking_widget_attributes`, `erta_booking_script_src`, `erta_frontend_config`.
+
+### Changed
+
+- New, smaller database layout (DB version 1.1.0): one row per setting, per weekday and per special day. Earlier versions were never published, so there is no migration from them.
+- When automatic confirmation is off, a confirmed appointment that the customer moves waits for approval again.
+- `[erta_my_appointments]` lists the appointments booked while logged in, matched on the user account instead of the email address.
+- The booking form and style texts in the admin panel are translatable.
+
+### Fixed
+
+- Rescheduling a pending appointment confirmed it automatically, and the reschedule input was neither validated nor sanitized.
+- Saving a form could fail, and saving settings could overwrite other settings.
+- Opening hours with a closing time before the opening time were accepted; they are now rejected with a 422 response.
+- Today could not be chosen in the booking calendar even when times were free.
+- Weekday names were always English; dates were shown as `YYYY-MM-DD`.
+- On/off switches in the admin panel were drawn twice, and the "No Show" status had no badge style.
+- Transients stayed in the database after uninstalling.
+
+---
+
+## [1.0.5] — Not published
 
 ### Added
 

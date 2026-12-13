@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Appointment Booking by ERT — User Guide</title>
+<title>ERT Appointment Booking — User Guide</title>
 <style>
 body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem;
        font: 16px/1.6 system-ui, sans-serif; color: #1e1e1e; }
@@ -14,9 +14,9 @@ code { background: #f2f2f2; padding: 0 .2em; }
 </head>
 <body>
 <h2 id="about-this-guide">About this guide</h2>
-<p>This guide explains how to set up and use <strong>Appointment Booking by ERT</strong>, the free appointment booking plugin for WordPress. It covers version 1.0.5.</p>
+<p>This guide explains how to set up and use <strong>ERT Appointment Booking</strong>, the free appointment booking plugin for WordPress. It covers version 1.1.0.</p>
 <p>The free plugin offers one booking calendar. Staff, departments, payments and integrations come with the separate <strong>ERT Appointment Pro</strong> add-on, which has its own guide.</p>
-<p>Developer information (REST API, hooks, building the scripts) is in <code>README.md</code> inside the plugin.</p>
+<p>Developer information (hooks, building the scripts) is in the FAQ of the plugin’s WordPress.org page and in the plugin’s <code>readme.txt</code>.</p>
 <h2 id="requirements">Requirements</h2>
 <table>
 <thead>
@@ -44,7 +44,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <h2 id="installation">Installation</h2>
 <ol type="1">
 <li>In the WordPress admin, go to <strong>Plugins → Add New</strong>.</li>
-<li>Search for <strong>Appointment Booking by ERT</strong>, click <strong>Install Now</strong>, then <strong>Activate</strong>.</li>
+<li>Search for <strong>ERT Appointment Booking</strong>, click <strong>Install Now</strong>, then <strong>Activate</strong>.</li>
 <li>A new <strong>ERT Appointments</strong> menu appears in the admin sidebar.</li>
 </ol>
 <p>To install from a ZIP file, use <strong>Plugins → Add New → Upload Plugin</strong>.</p>
@@ -106,6 +106,10 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <td>Moves a confirmed appointment back to <em>Pending</em>.</td>
 </tr>
 <tr>
+<td><strong>Mark as completed</strong> / <strong>Customer did not come</strong></td>
+<td>Available once a confirmed appointment has started. Sets the final status and sends the matching email, if you created a template for it.</td>
+</tr>
+<tr>
 <td><strong>Cancel Appointment</strong></td>
 <td>Asks for an optional reason, frees the time slot and sends the “Booking Cancelled” email. The reason is available as <code>{{cancellation_reason}}</code>.</td>
 </tr>
@@ -143,7 +147,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 </tr>
 <tr>
 <td>Rescheduled</td>
-<td>Moved to a new date or time.</td>
+<td>The old entry of an appointment that was moved; the new time is a separate entry.</td>
 </tr>
 <tr>
 <td>Completed / No Show</td>
@@ -168,12 +172,11 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <li>Use <strong>Add Field</strong> to add fields. Available types: Text, Email, Phone, Number, Date, Textarea, Dropdown and Checkbox.</li>
 <li>For each field set the <strong>Field Label</strong>, <strong>Placeholder</strong>, <strong>Help Text</strong> and whether it is <strong>Required</strong>. Dropdown fields also need <strong>Options</strong> (label and value).</li>
 <li>Optionally change the <strong>Booking Button Text</strong>, the label of the submit button.</li>
-<li>Optionally tick <strong>Enable Search Widget</strong> to show a “Find an Appointment” panel above the form, where customers filter available slots by date.</li>
 <li>Check the <strong>Preview</strong> and click <strong>Save</strong>.</li>
 </ol>
 <p>Keep the name and email fields: the email address is needed to send confirmations.</p>
 <p><strong>Frontend Style</strong></p>
-<p>The <strong>Frontend Style</strong> panel on the Forms screen sets the colours and spacing of the booking widget, so it matches your theme.</p>
+<p>The <strong>Frontend Style</strong> panel on the Forms screen sets the colours, corners, font sizes and time slot borders of the booking widget, so it matches your theme. The preview below it shows the result for each step.</p>
 <h3 id="notifications">Notifications</h3>
 <p>The Notifications screen lists the email templates. Each template has an event, a recipient (customer or admin), a subject and a body.</p>
 <table>
@@ -269,6 +272,14 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <td>Personal, secure link where the customer can view, cancel or reschedule this appointment without logging in</td>
 </tr>
 <tr>
+<td><code>{{booking_url}}</code></td>
+<td>The page with your booking form</td>
+</tr>
+<tr>
+<td><code>{{admin_url}}</code></td>
+<td>The appointment list in the admin panel (for admin emails)</td>
+</tr>
+<tr>
 <td><code>{{site_name}}</code>, <code>{{site_url}}</code></td>
 <td>Your site</td>
 </tr>
@@ -316,10 +327,6 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <td>On: bookings are confirmed immediately. Off: they stay <em>Pending</em> until you confirm them.</td>
 </tr>
 <tr>
-<td>Currency</td>
-<td>Currency shown in prices (used by Pro payments).</td>
-</tr>
-<tr>
 <td>Booking Start Date / Booking End Date</td>
 <td>Optional period outside which no bookings are accepted, for example a season.</td>
 </tr>
@@ -353,7 +360,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 </tr>
 <tr>
 <td>Sender name / Sender email / Admin notification email</td>
-<td>See <em>Sender and delivery</em>. Site-wide only.</td>
+<td>See <em>Sender and delivery</em>.</td>
 </tr>
 <tr>
 <td>Delete all data when the plugin is deleted</td>
@@ -361,8 +368,8 @@ code { background: #f2f2f2; padding: 0 .2em; }
 </tr>
 </tbody>
 </table>
-<p>The cancellation rules apply only to customers. You and assigned staff can always cancel or move an appointment from the admin panel.</p>
-<p>The <strong>Payment</strong> and <strong>Integrations</strong> tabs show what the Pro add-on adds; they have no settings in the free plugin.</p>
+<p>The cancellation rules apply only to customers. You can always cancel an appointment from the admin panel.</p>
+<p>When <strong>Auto-confirm bookings</strong> is off, a confirmed appointment that the customer moves to another time goes back to <em>Pending</em> and waits for your approval again.</p>
 <h2 id="showing-the-booking-form">Showing the booking form</h2>
 <h3 id="block">Block</h3>
 <p>In the block editor, add the <strong>ERT Appointment Booking</strong> block to a page. Its settings in the sidebar let you choose a form.</p>
@@ -389,14 +396,14 @@ code { background: #f2f2f2; padding: 0 .2em; }
 </tr>
 <tr>
 <td><code>[erta_my_appointments]</code></td>
-<td>The customer page: the appointment from the email link, or all appointments of a logged-in customer</td>
+<td>The customer page: the appointment from the email link, or the appointments a customer booked while logged in</td>
 </tr>
 </tbody>
 </table>
 <h2 id="the-customers-view">The customer’s view</h2>
 <h3 id="booking">Booking</h3>
 <ol type="1">
-<li>The customer chooses a date in the calendar. Closed days are not selectable. Open days on which every time is already booked are marked <strong>Fully booked</strong>; choosing one shows a note asking for another day (with Pro, a waitlist form).</li>
+<li>The customer chooses a date in the calendar. Closed days are not selectable. Open days on which every time is already booked are marked <strong>Fully booked</strong>; choosing one shows a note asking for another day.</li>
 <li>The customer picks an available time.</li>
 <li>The customer fills in the form and clicks the booking button.</li>
 <li>A confirmation screen appears, showing the <strong>Post Booking Instructions</strong>, and an email is sent.</li>
@@ -408,12 +415,12 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <li>Create a page containing <code>[erta_my_appointments]</code> (for example with the slug <code>my-appointments</code>). The plugin finds this page automatically.</li>
 <li>Every confirmation email contains a personal link (the <code>{{manage_url}}</code> placeholder). It opens that page and shows the appointment, without logging in. The link is signed and works only for that appointment.</li>
 <li><strong>Cancel</strong> asks for an optional reason and frees the time.</li>
-<li><strong>Reschedule</strong> asks for a new date and then shows only free times on that day. After confirming, the customer receives a new confirmation email with a new link.</li>
-<li>Logged-in customers who open the page directly see all their <strong>Upcoming</strong> and <strong>Past</strong> appointments.</li>
+<li><strong>Reschedule</strong> asks for a new date and then shows only free times on that day. After confirming, the customer receives an email with a new link.</li>
+<li>Logged-in customers who open the page directly see the <strong>Upcoming</strong> and <strong>Past</strong> appointments they booked while logged in.</li>
 </ol>
 <p>Whether the buttons appear depends on <strong>Settings → Customer cancellation &amp; rescheduling</strong>. When the deadline has passed, the customer sees a note asking them to contact you.</p>
 <h2 id="languages">Languages</h2>
-<p>The plugin is translated into Turkish, German, French, Spanish, Arabic and Russian. It follows the site language (<strong>Settings → General → Site Language</strong>) and the user’s profile language in the admin. Other languages can be contributed on translate.wordpress.org.</p>
+<p>The plugin follows the site language (<strong>Settings → General → Site Language</strong>) and the user’s profile language in the admin. Translations come from <a href="https://translate.wordpress.org/projects/wp-plugins/ert-appointment/">translate.wordpress.org</a>; WordPress installs them automatically once they are available for your language. Anyone can contribute there.</p>
 <h2 id="privacy">Privacy</h2>
 <p>Customer names, email addresses, phone numbers and form answers are stored only in your WordPress database. Mention the booking form in your privacy policy, as for any form that collects personal data.</p>
 <h2 id="uninstalling">Uninstalling</h2>
@@ -422,7 +429,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <li><strong>Deleting</strong> the plugin keeps appointments and settings by default, so a reinstall starts where you left off.</li>
 <li>To remove everything, first enable <strong>Settings → Delete all data when the plugin is deleted</strong>, then delete the plugin from the Plugins screen. Appointments, forms, settings and the plugin’s database tables are removed permanently.</li>
 </ul>
-<p>Scheduled tasks and the staff role are always removed when the plugin is deleted.</p>
+<p>Scheduled tasks and temporary data are always removed when the plugin is deleted.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <table>
 <colgroup>

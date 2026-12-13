@@ -1,16 +1,16 @@
 ---
-title: "Appointment Booking by ERT — User Guide"
-subtitle: "Version 1.0.5 · free plugin"
+title: "ERT Appointment Booking — User Guide"
+subtitle: "Version 1.1.0 · free plugin"
 lang: en
 ---
 
 # About this guide
 
-This guide explains how to set up and use **Appointment Booking by ERT**, the free appointment booking plugin for WordPress. It covers version 1.0.5.
+This guide explains how to set up and use **ERT Appointment Booking**, the free appointment booking plugin for WordPress. It covers version 1.1.0.
 
 The free plugin offers one booking calendar. Staff, departments, payments and integrations come with the separate **ERT Appointment Pro** add-on, which has its own guide.
 
-Developer information (REST API, hooks, building the scripts) is in `README.md` inside the plugin.
+Developer information (hooks, building the scripts) is in the FAQ of the plugin's WordPress.org page and in the plugin's `readme.txt`.
 
 # Requirements
 
@@ -25,7 +25,7 @@ The plugin needs no external account and sends no data to outside services. Emai
 # Installation
 
 1. In the WordPress admin, go to **Plugins → Add New**.
-2. Search for **Appointment Booking by ERT**, click **Install Now**, then **Activate**.
+2. Search for **ERT Appointment Booking**, click **Install Now**, then **Activate**.
 3. A new **ERT Appointments** menu appears in the admin sidebar.
 
 To install from a ZIP file, use **Plugins → Add New → Upload Plugin**.
@@ -80,6 +80,7 @@ The appointment list shows every booking with its customer, date and time, durat
 |---|---|
 | **Confirm** | Status becomes *Confirmed*; the customer receives the "Booking Confirmed" email. |
 | **Undo Confirm** | Moves a confirmed appointment back to *Pending*. |
+| **Mark as completed** / **Customer did not come** | Available once a confirmed appointment has started. Sets the final status and sends the matching email, if you created a template for it. |
 | **Cancel Appointment** | Asks for an optional reason, frees the time slot and sends the "Booking Cancelled" email. The reason is available as `{{cancellation_reason}}`. |
 | **Delete** | Removes the appointment permanently. |
 
@@ -92,7 +93,7 @@ The appointment list shows every booking with its customer, date and time, durat
 | Pending | Booked, waiting for confirmation (when auto-confirm is off). |
 | Confirmed | Accepted. Reminder emails are sent for confirmed appointments only. |
 | Cancelled | Cancelled by you or by the customer. The slot is bookable again. |
-| Rescheduled | Moved to a new date or time. |
+| Rescheduled | The old entry of an appointment that was moved; the new time is a separate entry. |
 | Completed / No Show | Final statuses for past appointments. |
 
 ## Working Hours
@@ -116,14 +117,13 @@ The form builder controls what customers fill in after choosing a time.
 3. Use **Add Field** to add fields. Available types: Text, Email, Phone, Number, Date, Textarea, Dropdown and Checkbox.
 4. For each field set the **Field Label**, **Placeholder**, **Help Text** and whether it is **Required**. Dropdown fields also need **Options** (label and value).
 5. Optionally change the **Booking Button Text**, the label of the submit button.
-6. Optionally tick **Enable Search Widget** to show a "Find an Appointment" panel above the form, where customers filter available slots by date.
-7. Check the **Preview** and click **Save**.
+6. Check the **Preview** and click **Save**.
 
 Keep the name and email fields: the email address is needed to send confirmations.
 
 **Frontend Style**
 
-The **Frontend Style** panel on the Forms screen sets the colours and spacing of the booking widget, so it matches your theme.
+The **Frontend Style** panel on the Forms screen sets the colours, corners, font sizes and time slot borders of the booking widget, so it matches your theme. The preview below it shows the result for each step.
 
 ## Notifications
 
@@ -155,6 +155,8 @@ The Notifications screen lists the email templates. Each template has an event, 
 | `{{notes}}` | Customer's notes |
 | `{{cancellation_reason}}` | Reason entered when cancelling |
 | `{{manage_url}}` | Personal, secure link where the customer can view, cancel or reschedule this appointment without logging in |
+| `{{booking_url}}` | The page with your booking form |
+| `{{admin_url}}` | The appointment list in the admin panel (for admin emails) |
 | `{{site_name}}`, `{{site_url}}` | Your site |
 
 ### Reminders and WP-Cron
@@ -175,7 +177,6 @@ Set the sender under **Settings → Email sender**: **Sender name**, **Sender em
 | Booking Cutoff (hours) | How many hours before an appointment booking closes. |
 | Maximum Advance (days) | How far ahead customers can book. |
 | Auto-confirm bookings | On: bookings are confirmed immediately. Off: they stay *Pending* until you confirm them. |
-| Currency | Currency shown in prices (used by Pro payments). |
 | Booking Start Date / Booking End Date | Optional period outside which no bookings are accepted, for example a season. |
 | Date Input Format | How date pickers are shown: automatic (site language), day/month/year, month/day/year or year/month/day. |
 | Appointment Location | Address or place of the appointment, available in emails. |
@@ -184,12 +185,12 @@ Set the sender under **Settings → Email sender**: **Sender name**, **Sender em
 | Customers can cancel online | Off: the **Cancel** button is hidden from customers; they have to contact you. |
 | Customers can reschedule online | Off: the **Reschedule** button is hidden from customers. |
 | Change deadline (hours before) | Customers cannot cancel or reschedule within this many hours of the appointment. `0` = until it starts. |
-| Sender name / Sender email / Admin notification email | See *Sender and delivery*. Site-wide only. |
+| Sender name / Sender email / Admin notification email | See *Sender and delivery*. |
 | Delete all data when the plugin is deleted | See *Uninstalling*. |
 
-The cancellation rules apply only to customers. You and assigned staff can always cancel or move an appointment from the admin panel.
+The cancellation rules apply only to customers. You can always cancel an appointment from the admin panel.
 
-The **Payment** and **Integrations** tabs show what the Pro add-on adds; they have no settings in the free plugin.
+When **Auto-confirm bookings** is off, a confirmed appointment that the customer moves to another time goes back to *Pending* and waits for your approval again.
 
 # Showing the booking form
 
@@ -203,13 +204,13 @@ In the block editor, add the **ERT Appointment Booking** block to a page. Its se
 |---|---|
 | `[erta_booking]` | Booking widget with the default form |
 | `[erta_booking form="ID"]` | Booking widget with a specific form (the ID is shown on the Forms screen) |
-| `[erta_my_appointments]` | The customer page: the appointment from the email link, or all appointments of a logged-in customer |
+| `[erta_my_appointments]` | The customer page: the appointment from the email link, or the appointments a customer booked while logged in |
 
 # The customer's view
 
 ## Booking
 
-1. The customer chooses a date in the calendar. Closed days are not selectable. Open days on which every time is already booked are marked **Fully booked**; choosing one shows a note asking for another day (with Pro, a waitlist form).
+1. The customer chooses a date in the calendar. Closed days are not selectable. Open days on which every time is already booked are marked **Fully booked**; choosing one shows a note asking for another day.
 2. The customer picks an available time.
 3. The customer fills in the form and clicks the booking button.
 4. A confirmation screen appears, showing the **Post Booking Instructions**, and an email is sent.
@@ -223,14 +224,14 @@ Customers manage their appointments themselves, with or without an account:
 1. Create a page containing `[erta_my_appointments]` (for example with the slug `my-appointments`). The plugin finds this page automatically.
 2. Every confirmation email contains a personal link (the `{{manage_url}}` placeholder). It opens that page and shows the appointment, without logging in. The link is signed and works only for that appointment.
 3. **Cancel** asks for an optional reason and frees the time.
-4. **Reschedule** asks for a new date and then shows only free times on that day. After confirming, the customer receives a new confirmation email with a new link.
-5. Logged-in customers who open the page directly see all their **Upcoming** and **Past** appointments.
+4. **Reschedule** asks for a new date and then shows only free times on that day. After confirming, the customer receives an email with a new link.
+5. Logged-in customers who open the page directly see the **Upcoming** and **Past** appointments they booked while logged in.
 
 Whether the buttons appear depends on **Settings → Customer cancellation & rescheduling**. When the deadline has passed, the customer sees a note asking them to contact you.
 
 # Languages
 
-The plugin is translated into Turkish, German, French, Spanish, Arabic and Russian. It follows the site language (**Settings → General → Site Language**) and the user's profile language in the admin. Other languages can be contributed on translate.wordpress.org.
+The plugin follows the site language (**Settings → General → Site Language**) and the user's profile language in the admin. Translations come from [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/ert-appointment/); WordPress installs them automatically once they are available for your language. Anyone can contribute there.
 
 # Privacy
 
@@ -242,7 +243,7 @@ Customer names, email addresses, phone numbers and form answers are stored only 
 - **Deleting** the plugin keeps appointments and settings by default, so a reinstall starts where you left off.
 - To remove everything, first enable **Settings → Delete all data when the plugin is deleted**, then delete the plugin from the Plugins screen. Appointments, forms, settings and the plugin's database tables are removed permanently.
 
-Scheduled tasks and the staff role are always removed when the plugin is deleted.
+Scheduled tasks and temporary data are always removed when the plugin is deleted.
 
 # Troubleshooting
 
