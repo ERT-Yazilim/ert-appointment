@@ -34,15 +34,15 @@ Pro needs WordPress 6.2 or later, PHP 8.1 or later and the free plugin, version 
 
 # Third-party services
 
-Google Calendar, Zoom, SMS and WhatsApp work only with accounts you open with those providers. Their terms, fees and availability are between you and the provider. ERT Yazılım is not responsible for their outages, charges or changes to their services.
+iyzico, Google Calendar, Zoom, SMS and WhatsApp work only with accounts you open with those providers. Their terms, fees and availability are between you and the provider. ERT Yazılım is not responsible for their outages, charges or changes to their services.
 
-Online payments are not part of Pro 1.2.0. They are planned for a later version; we do not promise a date.
+iyzico is the only payment provider in Pro 1.2.0. Others are planned for a later version; we do not promise a date.
 
 # Your responsibilities
 
 - You are the data controller for the personal data your booking form collects. Mention the booking form in your site's privacy policy.
 - Keep regular backups of your site and database, and test updates on a staging copy when you can.
-- Check that notification and cancellation settings match your business rules.
+- Check that payment, notification and cancellation settings match your business rules.
 
 # Warranty and liability
 

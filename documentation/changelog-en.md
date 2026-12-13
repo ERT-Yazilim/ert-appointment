@@ -51,7 +51,7 @@ Earlier versions were not published on WordPress.org.
 
 Needs the free plugin 1.1.0 or later.
 
-**Important:** online payments are switched off in this version. The payment part was rewritten so that an appointment is confirmed only after the payment has been verified. Each payment provider returns in a later version, once it has been tested. Payment data of existing appointments is kept.
+**Important:** iyzico is the only payment provider in this version. The payment part was rewritten so that an appointment is confirmed only after the payment has been verified. PayTR, Stripe and PayPal return in a later version, once they have been tested. Payment data of existing appointments is kept.
 
 **New**
 

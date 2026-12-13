@@ -19,7 +19,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <li>The plugin stores booking data in your own WordPress database. ERT Yazılım does not receive it and cannot see it.</li>
 <li>The free plugin does not contact any outside service, does not track visitors and sets no cookies of its own.</li>
 <li>The Pro add-on contacts ertyazilim.com only to check its licence and look for updates. No customer data is sent.</li>
-<li>Pro integrations that you switch on (Google Calendar, Zoom, SMS, WhatsApp) send the data they need to that service.</li>
+<li>Pro integrations that you switch on (iyzico, Google Calendar, Zoom, SMS, WhatsApp) send the data they need to that service.</li>
 </ul>
 <h2 id="who-is-responsible-for-the-data">Who is responsible for the data</h2>
 <p>The plugin is software that runs on your website. As the site owner you decide which data your booking form collects and what it is used for, so under the GDPR and Turkey’s KVKK you are the data controller. ERT Yazılım does not host, receive or process your customers’ data.</p>
@@ -96,7 +96,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <td>Deleted automatically the day after the requested day</td>
 </tr>
 <tr>
-<td>Payments (made with versions before 1.2.0): amount, payment provider, payment status, the provider’s transaction ID</td>
+<td>Payments: amount, payment provider, payment status, the provider’s transaction ID</td>
 <td>Each payment</td>
 <td>Until you delete the appointment</td>
 </tr>
@@ -117,7 +117,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 </tr>
 </tbody>
 </table>
-<p>Online payments are switched off in Pro 1.2.0, so no data is sent to payment providers. This notice will be updated when they return.</p>
+<p>Card details are entered on iyzico’s own page. They never reach your site and the plugin never stores them.</p>
 <p><strong>Sent to other services, only if you switch them on:</strong></p>
 <table>
 <colgroup>
@@ -137,6 +137,11 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <td>ERT Yazılım licence server (ertyazilim.com)</td>
 <td>Licence key, site address, product name, plugin, WordPress and PHP versions</td>
 <td>When the licence is activated, once a day, and when updates are checked</td>
+</tr>
+<tr>
+<td>iyzico</td>
+<td>Amount, description, and the customer’s name, email, phone number and IP address</td>
+<td>When the customer goes to the payment page, when the payment is checked, and when it is refunded</td>
 </tr>
 <tr>
 <td>Google Calendar</td>
@@ -178,7 +183,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <blockquote>
 <p>When you book an appointment on this site, we store your name, email address, phone number, the answers you give in the booking form, and the date and time of your appointment. We use them to manage your appointment and to send you confirmations and reminders by email. Your data is stored on this website’s server and is not shared with third parties, except the services listed below that we use to run bookings. You can ask us for a copy of your data or ask us to delete it at any time.</p>
 </blockquote>
-<p>If you use Pro integrations, list the services you switched on (for example Google Calendar or Zoom) in that paragraph.</p>
+<p>If you use Pro integrations, list the services you switched on (for example iyzico or Google Calendar) in that paragraph.</p>
 <h2 id="contact">Contact</h2>
 <p>Questions about this notice: destek@ertyazilim.com</p>
 </body>

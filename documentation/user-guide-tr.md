@@ -261,7 +261,7 @@ Zamanlanmış görevler ve geçici veriler eklenti silindiğinde her durumda kal
 
 - kendi çalışma saatleri ve ayarları olan personel ve bölümler, personel paneli;
 - bölüm veya personel seçimli randevu akışları, sayfa bazında ön seçili veya kilitli seçimler;
-- çevrim içi ödeme (PayTR, iyzico, Stripe, PayPal): Pro 1.2.0'da yok, sonraki bir sürüm için planlanıyor;
+- iyzico ile çevrim içi ödeme (PayTR, Stripe ve PayPal sonraki bir sürüm için planlanıyor);
 - Google Takvim eşitleme, Zoom toplantıları, SMS (Twilio, NetGSM) ve WhatsApp bildirimleri;
 - dolu günlerde bekleme listesi;
 - bölüm sorumluları: herhangi bir kullanıcıya bir bölümün takvimini ve randevularını ayrı ayrı yetkilerle yönetme imkânı;

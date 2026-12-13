@@ -10,7 +10,7 @@ lang: en
 - The plugin stores booking data in your own WordPress database. ERT Yazılım does not receive it and cannot see it.
 - The free plugin does not contact any outside service, does not track visitors and sets no cookies of its own.
 - The Pro add-on contacts ertyazilim.com only to check its licence and look for updates. No customer data is sent.
-- Pro integrations that you switch on (Google Calendar, Zoom, SMS, WhatsApp) send the data they need to that service.
+- Pro integrations that you switch on (iyzico, Google Calendar, Zoom, SMS, WhatsApp) send the data they need to that service.
 
 # Who is responsible for the data
 
@@ -42,18 +42,19 @@ The plugin does not store IP addresses, does not use analytics and sets no cooki
 | Data | When | How long |
 |---|---|---|
 | Waitlist: name, email, phone, the day and part of the day wanted, the page where the form was filled in, notification status | Each waitlist sign-up | Deleted automatically the day after the requested day |
-| Payments (made with versions before 1.2.0): amount, payment provider, payment status, the provider's transaction ID | Each payment | Until you delete the appointment |
+| Payments: amount, payment provider, payment status, the provider's transaction ID | Each payment | Until you delete the appointment |
 | Department managers: which user manages which department, with which permissions | When you assign one | Until you remove the assignment |
 | Google Calendar: access tokens of the connected account; its email address | When an account is connected | Until the account is disconnected |
 | Waitlist sign-up limit: a one-way scrambled (HMAC) form of the visitor's IP address, as a counter | Each waitlist sign-up | 1 hour |
 
-Online payments are switched off in Pro 1.2.0, so no data is sent to payment providers. This notice will be updated when they return.
+Card details are entered on iyzico's own page. They never reach your site and the plugin never stores them.
 
 **Sent to other services, only if you switch them on:**
 
 | Service | Data sent | When |
 |---|---|---|
 | ERT Yazılım licence server (ertyazilim.com) | Licence key, site address, product name, plugin, WordPress and PHP versions | When the licence is activated, once a day, and when updates are checked |
+| iyzico | Amount, description, and the customer's name, email, phone number and IP address | When the customer goes to the payment page, when the payment is checked, and when it is refunded |
 | Google Calendar | Event with the customer's name in the title, the time and, in the description, the customer's email, phone number and note. Customers are not added as guests. | When an appointment is confirmed, changed or cancelled |
 | Zoom | Meeting title with the customer's name, time and duration | When an appointment with a Zoom meeting is confirmed |
 | Twilio, NetGSM (SMS) | Customer's phone number and the message text | When an SMS notification is sent |
@@ -77,7 +78,7 @@ You can adapt this paragraph for your own privacy policy:
 
 > When you book an appointment on this site, we store your name, email address, phone number, the answers you give in the booking form, and the date and time of your appointment. We use them to manage your appointment and to send you confirmations and reminders by email. Your data is stored on this website's server and is not shared with third parties, except the services listed below that we use to run bookings. You can ask us for a copy of your data or ask us to delete it at any time.
 
-If you use Pro integrations, list the services you switched on (for example Google Calendar or Zoom) in that paragraph.
+If you use Pro integrations, list the services you switched on (for example iyzico or Google Calendar) in that paragraph.
 
 # Contact
 

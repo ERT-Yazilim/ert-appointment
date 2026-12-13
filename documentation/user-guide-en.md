@@ -261,7 +261,7 @@ The optional Pro add-on extends the free plugin with:
 
 - staff and departments, with their own working hours and settings, and a staff panel;
 - booking flows with department or staff selection, and preselected or locked choices per page;
-- online payments (PayTR, iyzico, Stripe, PayPal): not in Pro 1.2.0, planned for a later version;
+- online payments with iyzico (PayTR, Stripe and PayPal are planned for a later version);
 - Google Calendar sync, Zoom meetings, SMS (Twilio, NetGSM) and WhatsApp notifications;
 - a waitlist on fully booked days;
 - department managers: let any user manage a department's calendar and appointments, with separate permissions;
