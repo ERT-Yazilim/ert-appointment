@@ -59,7 +59,7 @@ final class ManageLink {
 				"SELECT ID FROM {$wpdb->posts}
 				 WHERE post_type = 'page' AND post_status = 'publish' AND post_content LIKE %s
 				 ORDER BY ID ASC LIMIT 1",
-				'%' . $wpdb->esc_like( '[erta_my_appointments' ) . '%'
+				'%[erta_my_appointments%' // "_" matches any character, so [erta-my-appointments] is found too.
 			)
 		);
 

@@ -10,7 +10,7 @@
 
     <!-- Booking summary bar -->
     <div class="erta-summary-bar">
-      <span>📅 {{ summary.date }}</span>
+      <span>📅 {{ formatCalendarDate(summary.date) }}</span>
       <span>🕐 {{ summary.time }}</span>
     </div>
 
@@ -24,7 +24,7 @@
           <div class="erta-datetime-badge">
             <span class="erta-datetime-part erta-datetime-part--date">
               <span class="erta-datetime-icon" aria-hidden="true">📅</span>
-              <span>{{ summary.date }}</span>
+              <span>{{ formatCalendarDate(summary.date) }}</span>
             </span>
             <span class="erta-datetime-sep" aria-hidden="true">&bull;</span>
             <span class="erta-datetime-part erta-datetime-part--time">
@@ -118,6 +118,7 @@
 </template>
 
 <script setup>
+import { formatCalendarDate } from '../../utils/locale.js';
 import { ref, computed, watch } from 'vue';
 
 const props = defineProps({

@@ -19,8 +19,6 @@
  *   settingsTabs  — extra tabs on the Settings page ({ key, label, mount })
  *   appointmentColumns — extra columns in the Appointments list
  *                   ({ key, label, value(appointment) → string })
- *   settingsScopes — extra scopes for the Settings and Working Hours pages
- *                   ({ key, label, placeholder, loadItems() → Promise<[{ id, name }]> })
  *   appointmentFilters — extra filters in the Appointments list
  *                   ({ key, label, options: [{ value, label }] }); the chosen
  *                   value is sent as the query parameter `key`.
@@ -36,7 +34,7 @@
 import { ref } from 'vue';
 
 const COLLECTIONS = ['pages', 'settingsTabs'];
-const DATA_COLLECTIONS = ['appointmentColumns', 'appointmentFilters', 'settingsScopes', 'formSettings'];
+const DATA_COLLECTIONS = ['appointmentColumns', 'appointmentFilters', 'formSettings'];
 
 function snapshot() {
   const src = window.ertaAdminExtensions || {};

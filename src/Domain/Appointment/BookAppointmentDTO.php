@@ -15,8 +15,6 @@ use DateTimeImmutable;
 final class BookAppointmentDTO {
 
 	public function __construct(
-		public readonly ?int $providerId,
-		public readonly ?int $departmentId,
 		public readonly ?int $formId,
 		public readonly ?int $customerUserId,
 		public readonly string $customerName,

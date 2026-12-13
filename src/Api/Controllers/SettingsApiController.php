@@ -9,38 +9,30 @@ defined( 'ABSPATH' ) || exit;
 use WP_REST_Request;
 use WP_REST_Response;
 use ERTAppointment\Core\Installer;
+use ERTAppointment\Domain\Schedule\AvailabilityService;
 use ERTAppointment\Settings\SettingsManager;
 
 /**
  * Admin REST endpoints for plugin settings.
  *
- * The plugin stores its settings in the "global" scope. Add-ons may register
- * further scopes through the `erta_settings_scopes` filter (see SettingsManager).
- *
  * Routes:
- *  GET  /erta/v1/admin/settings?scope=global
- *  POST /erta/v1/admin/settings  { scope, scope_id?, settings: {...} }
+ *  GET  /erta/v1/admin/settings
+ *  POST /erta/v1/admin/settings  { settings: {...} }
  */
 final class SettingsApiController {
 
 	/**
-	 * Setting keys core accepts; everything else is silently ignored.
-	 * Add-ons extend the list through the `erta_settings_allowed_keys` filter.
+	 * Setting keys the endpoint accepts; everything else is ignored.
+	 * Add-ons that keep their settings in the same table add their keys
+	 * through the `erta_settings_allowed_keys` filter.
 	 */
 	private const CORE_KEYS = array(
 		// Scheduling
 		'slot_duration_minutes',
-		'slot_duration',
-		'buffer_before_minutes',
-		'buffer_before',
 		'buffer_after_minutes',
-		'buffer_after',
 		'min_notice_hours',
-		'minimum_notice',
 		'max_advance_days',
-		'maximum_advance',
 		'auto_confirm',
-		'arrival_buffer_minutes',
 		'arrival_buffer',
 		'booking_start_date',
 		'booking_end_date',
@@ -57,10 +49,7 @@ final class SettingsApiController {
 		'email_from_name',
 		'email_from_address',
 
-		// General
-		'date_format',
-		'time_format',
-		'timezone',
+		// Customer changes
 		'cancellation_allowed',
 		'cancellation_policy_hours',
 		'rescheduling_allowed',
@@ -71,27 +60,16 @@ final class SettingsApiController {
 
 	public function __construct(
 		private readonly SettingsManager $settingsManager,
-		private readonly Installer $installer
+		private readonly Installer $installer,
+		private readonly AvailabilityService $availabilityService
 	) {}
 
 	// ── GET ───────────────────────────────────────────────────────────────
 
 	public function get( WP_REST_Request $request ): WP_REST_Response {
-		$scope   = $this->parseScope( $request );
-		$rawScopeId = (int) ( $request->get_param( 'scope_id' ) ?? 0 );
-		$scopeId    = $this->normalizeScopeId( $scope, $rawScopeId );
-
-		if ( $scope !== 'global' && $scopeId === null ) {
-			return new WP_REST_Response( array( 'error' => __( 'scope_id must be provided for this scope.', 'ert-appointment' ) ), 400 );
-		}
-
-		$settings = $this->settingsManager->getAll( $scope, $scopeId );
-
 		return new WP_REST_Response(
 			array(
-				'scope'        => $scope,
-				'scope_id'     => $scopeId ?? 0,
-				'settings'     => $settings,
+				'settings'     => $this->settingsManager->all(),
 				'installation' => $this->installer->getInstallationChecklist(),
 			)
 		);
@@ -100,14 +78,7 @@ final class SettingsApiController {
 	// ── POST (save) ───────────────────────────────────────────────────────
 
 	public function save( WP_REST_Request $request ): WP_REST_Response {
-		$scope    = $this->parseScope( $request );
-		$scopeId  = (int) ( $request->get_param( 'scope_id' ) ?? 0 );
-		$scopeId  = $this->normalizeScopeId( $scope, $scopeId );
 		$incoming = $request->get_param( 'settings' );
-
-		if ( $scope !== 'global' && $scopeId === null ) {
-			return new WP_REST_Response( array( 'error' => __( 'scope_id must be provided for this scope.', 'ert-appointment' ) ), 400 );
-		}
 
 		if ( ! is_array( $incoming ) ) {
 			return new WP_REST_Response( array( 'error' => __( 'Settings must be an object.', 'ert-appointment' ) ), 400 );
@@ -117,10 +88,10 @@ final class SettingsApiController {
 		$filtered = array_intersect_key( $incoming, array_flip( $this->allowedKeys() ) );
 
 		// Sanitize values.
-		$sanitized = $this->sanitize( $filtered );
+		$sanitized = self::sanitize( $filtered );
 
-		// Persist — bulkSet handles cache invalidation internally.
-		$this->settingsManager->bulkSet( $scope, $scopeId, $sanitized );
+		$this->settingsManager->setMany( $sanitized );
+		$this->availabilityService->clearCache();
 
 		return new WP_REST_Response(
 			array(
@@ -150,24 +121,32 @@ final class SettingsApiController {
 		return array_values( array_unique( (array) apply_filters( 'erta_settings_allowed_keys', self::CORE_KEYS ) ) );
 	}
 
-	private function parseScope( WP_REST_Request $request ): string {
-		$scope = \sanitize_key( $request->get_param( 'scope' ) ?? 'global' );
-		/**
-		 * Filters the settings scopes the admin settings endpoint accepts.
-		 *
-		 * @param string[] $scopes Default: array( 'global' ).
-		 */
-		$scopes = array_map( 'sanitize_key', (array) apply_filters( 'erta_settings_scopes', array( 'global' ) ) );
-		return in_array( $scope, $scopes, true )
-			? $scope
-			: 'global';
-	}
-
-	private function sanitize( array $data ): array {
+	/**
+	 * Sanitizes setting values by key.
+	 *
+	 * @param array<string, mixed> $data
+	 * @return array<string, mixed>
+	 */
+	public static function sanitize( array $data ): array {
 		$out = array();
 		foreach ( $data as $key => $value ) {
+			if ( ! is_scalar( $value ) && $value !== null ) {
+				continue;
+			}
 			// Key-specific rules first, so they also apply to numeric/boolean input.
 			$out[ $key ] = match ( true ) {
+				$key === 'slot_duration_minutes'
+					=> max( 5, min( 1440, (int) $value ) ),
+				in_array( $key, array( 'buffer_after_minutes', 'arrival_buffer' ), true )
+					=> max( 0, min( 1440, (int) $value ) ),
+				$key === 'min_notice_hours'
+					=> max( 0, min( 8760, (int) $value ) ),
+				$key === 'max_advance_days'
+					=> max( 0, min( 3650, (int) $value ) ),
+				in_array( $key, array( 'booking_start_date', 'booking_end_date' ), true )
+					=> self::sanitizeDate( (string) $value ),
+				in_array( $key, array( 'booking_form_intro', 'post_booking_instructions' ), true )
+					=> sanitize_textarea_field( (string) $value ),
 				in_array( $key, array( 'admin_email', 'email_from_address' ), true )
 					=> sanitize_email( (string) $value ),
 				$key === 'email_from_name'
@@ -180,24 +159,20 @@ final class SettingsApiController {
 				is_int( $value )                                          => (int) $value,
 				is_float( $value )                                        => (float) $value,
 				in_array( $key, array( 'booking_form_intro_color', 'post_booking_instructions_color' ), true )
-					=> $this->sanitizeColor( (string) $value ),
+					=> self::sanitizeColor( (string) $value ),
 				default                                                 => sanitize_text_field( (string) $value ),
 			};
 		}
 		return $out;
 	}
 
-	private function sanitizeColor( string $value ): string {
+	private static function sanitizeDate( string $value ): string {
+		return preg_match( '/^\d{4}-\d{2}-\d{2}$/', $value ) === 1 ? $value : '';
+	}
+
+	private static function sanitizeColor( string $value ): string {
 		$normalized = \sanitize_hex_color( $value );
 
 		return $normalized ?: '';
-	}
-
-	private function normalizeScopeId( string $scope, int $scopeId ): ?int {
-		if ( $scope === 'global' ) {
-			return null;
-		}
-
-		return $scopeId > 0 ? $scopeId : null;
 	}
 }

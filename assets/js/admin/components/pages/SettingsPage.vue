@@ -12,28 +12,6 @@
     <div v-if="saved" class="erta-alert erta-alert--success">{{ t('settingsSaved') }}</div>
     <div v-if="error"  class="erta-alert erta-alert--error">{{ error }}</div>
 
-    <div class="erta-scope-row">
-      <label>{{ t('scope') }}</label>
-      <div class="erta-scope-grid">
-        <select class="erta-input" v-model="scope" @change="onScopeChanged">
-          <option value="global">{{ t('global') }}</option>
-          <option v-for="sc in extraScopes" :key="sc.key" :value="sc.key">{{ sc.label ?? sc.key }}</option>
-        </select>
-
-        <select
-          v-if="scope !== 'global'"
-          class="erta-input"
-          v-model.number="scopeId"
-          @change="onScopeIdChanged"
-        >
-          <option :value="0">— {{ activeScopeDef?.placeholder ?? activeScopeDef?.label ?? scope }} —</option>
-          <option v-for="item in scopeItems" :key="item.id" :value="item.id">
-            {{ item.name }}
-          </option>
-        </select>
-      </div>
-    </div>
-
     <div v-if="installation" class="erta-install-checklist-wrap">
       <button
         type="button"
@@ -107,7 +85,6 @@
       v-else-if="activeTabDef?.extension"
       :key="'ext-' + activeTab"
       :extension="activeTabDef.extension"
-      :context="extensionCtx"
     />
 
 
@@ -210,28 +187,26 @@
             <p class="description">{{ t('changeDeadlineHoursDesc') }}</p>
           </div>
         </div>
-        <template v-if="scope === 'global'">
-          <h3 class="erta-settings-subhead">{{ t('emailSender') }}</h3>
-          <div class="erta-form-row">
-            <label>{{ t('emailFromName') }}</label>
-            <input class="erta-input" type="text" v-model="form.email_from_name" :placeholder="siteName" />
+        <h3 class="erta-settings-subhead">{{ t('emailSender') }}</h3>
+        <div class="erta-form-row">
+          <label>{{ t('emailFromName') }}</label>
+          <input class="erta-input" type="text" v-model="form.email_from_name" :placeholder="siteName" />
+        </div>
+        <div class="erta-form-row">
+          <label>{{ t('emailFromAddress') }}</label>
+          <div>
+            <input class="erta-input" type="email" v-model="form.email_from_address" :placeholder="siteAdminEmail" />
+            <p class="description">{{ t('emailFromAddressDesc') }}</p>
           </div>
-          <div class="erta-form-row">
-            <label>{{ t('emailFromAddress') }}</label>
-            <div>
-              <input class="erta-input" type="email" v-model="form.email_from_address" :placeholder="siteAdminEmail" />
-              <p class="description">{{ t('emailFromAddressDesc') }}</p>
-            </div>
+        </div>
+        <div class="erta-form-row">
+          <label>{{ t('adminNotificationEmail') }}</label>
+          <div>
+            <input class="erta-input" type="email" v-model="form.admin_email" :placeholder="siteAdminEmail" />
+            <p class="description">{{ t('adminNotificationEmailDesc') }}</p>
           </div>
-          <div class="erta-form-row">
-            <label>{{ t('adminNotificationEmail') }}</label>
-            <div>
-              <input class="erta-input" type="email" v-model="form.admin_email" :placeholder="siteAdminEmail" />
-              <p class="description">{{ t('adminNotificationEmailDesc') }}</p>
-            </div>
-          </div>
-        </template>
-        <div v-if="scope === 'global'" class="erta-form-row">
+        </div>
+        <div class="erta-form-row">
           <label>{{ t('removeDataOnUninstall') }}</label>
           <label class="erta-toggle">
             <input type="checkbox" v-model="form.remove_data_on_uninstall" />
@@ -283,33 +258,20 @@ const checklistOpen = ref(false);
 const checkingInstallation = ref(false);
 const repairingInstallation = ref(false);
 const activeTab = ref('general');
-const scope = ref('global');
-const scopeId = ref(0);
-const scopeItems = ref([]);
 const extensions       = useExtensions();
-// Settings scopes that add-ons register ({ key, label, placeholder, loadItems() }).
-const extraScopes      = computed(() => (extensions.value.settingsScopes ?? []).filter((sc) => sc.key !== 'global'));
-const activeScopeDef   = computed(() => extraScopes.value.find((sc) => sc.key === scope.value) ?? null);
 const dateInputFormatMode = window.ertaAdminData?.dateInputFormatMode || 'auto';
 const adminLocale      = window.ertaAdminData?.locale || 'en-US';
 const siteName         = window.ertaAdminData?.siteName || '';
 const siteAdminEmail   = window.ertaAdminData?.siteAdminEmail || '';
-// Sender / notification addresses are site-wide; never stored on another scope.
-const GLOBAL_ONLY_KEYS = ['remove_data_on_uninstall', 'email_from_name', 'email_from_address', 'admin_email'];
 // Settings tabs: core "general" + add-on tabs.
 const tabs = computed(() => {
   const ext = extensions.value.settingsTabs.map((e) => ({ key: e.key, label: e.label ?? e.key, extension: e }));
   return [{ key: 'general', label: t('general') }, ...ext];
 });
 const activeTabDef = computed(() => tabs.value.find((tab) => tab.key === activeTab.value));
-const extensionCtx = computed(() => ({
-  scope: scope.value,
-  scopeId: scope.value === 'global' ? null : (scopeId.value || null),
-}));
 
 const defaultForm = {
   slot_duration_minutes: 30,
-  buffer_before_minutes: 0,
   buffer_after_minutes: 0,
   min_notice_hours: 1,
   max_advance_days: 60,
@@ -336,8 +298,6 @@ const defaultForm = {
 const form = ref({ ...defaultForm });
 
 onMounted(async () => {
-  parseScopeFromUrl();
-  await loadScopeItems();
   await loadSettings();
 
   // Allow deep links to a specific tab (?tab=integrations), e.g. after an
@@ -351,15 +311,7 @@ onMounted(async () => {
 });
 
 async function loadSettings() {
-  const currentScope = scope.value;
-  const currentScopeId = currentScope === 'global' ? null : (scopeId.value || null);
-
-  if (currentScope !== 'global' && !currentScopeId) {
-    Object.assign(form.value, defaultForm);
-    return;
-  }
-
-  const { data, error: err } = await api.getSettings(currentScope, currentScopeId);
+  const { data, error: err } = await api.getSettings();
   if (err) {
     error.value = err;
     return;
@@ -367,7 +319,10 @@ async function loadSettings() {
 
   if (data) {
     Object.assign(form.value, defaultForm);
-    Object.assign(form.value, data.settings ?? data ?? {});
+    for (const key of Object.keys(defaultForm)) {
+      const value = data.settings?.[key];
+      if (value !== undefined && value !== null) form.value[key] = value;
+    }
     normalizeBooleanSettings();
     installation.value = data.installation ?? null;
   }
@@ -376,6 +331,7 @@ async function loadSettings() {
 function normalizeBooleanSettings() {
   const booleanKeys = [
     'auto_confirm',
+    'remove_data_on_uninstall',
     'show_arrival_reminder',
     'cancellation_allowed',
     'rescheduling_allowed',
@@ -400,65 +356,9 @@ function normalizeBooleanSettings() {
   }
 }
 
-async function loadScopeItems() {
-  scopeItems.value = [];
-  const def = activeScopeDef.value;
-  if (!def || typeof def.loadItems !== 'function') return;
-  try {
-    const items = await def.loadItems();
-    scopeItems.value = Array.isArray(items) ? items : [];
-  } catch (e) {
-    error.value = e?.message ?? String(e);
-  }
-}
-
-function parseScopeFromUrl() {
-  const params = new URLSearchParams(window.location.search);
-  const nextScope = params.get('scope');
-  const nextScopeId = Number(params.get('scope_id') || 0);
-
-  if (nextScope === 'global' || extraScopes.value.some((sc) => sc.key === nextScope)) {
-    scope.value = nextScope;
-  }
-
-  if (scope.value !== 'global') {
-    scopeId.value = Number.isFinite(nextScopeId) ? nextScopeId : 0;
-  }
-}
-
-function updateUrlForScope() {
-  const url = new URL(window.location.href);
-  url.searchParams.set('page', 'erta-settings');
-  url.searchParams.set('scope', scope.value);
-
-  if (scope.value === 'global') {
-    url.searchParams.delete('scope_id');
-  } else {
-    url.searchParams.set('scope_id', String(scopeId.value || 0));
-  }
-
-  history.replaceState({}, '', url.toString());
-}
-
-async function onScopeChanged() {
-  scopeId.value = 0;
-  error.value = null;
-  updateUrlForScope();
-  await loadScopeItems();
-  Object.assign(form.value, defaultForm);
-  await loadSettings();
-}
-
-async function onScopeIdChanged() {
-  error.value = null;
-  updateUrlForScope();
-  Object.assign(form.value, defaultForm);
-  await loadSettings();
-}
-
 async function refreshInstallationChecklist() {
   checkingInstallation.value = true;
-  const { data, error: err } = await api.getSettings('global', null);
+  const { data, error: err } = await api.getSettings();
   checkingInstallation.value = false;
 
   if (err) {
@@ -492,23 +392,9 @@ async function repairInstallationNow() {
 async function save() {
   saving.value = true;
   error.value  = null;
-  const currentScope = scope.value;
-  const currentScopeId = currentScope === 'global' ? null : (scopeId.value || null);
-
-  if (currentScope !== 'global' && !currentScopeId) {
-    saving.value = false;
-    error.value = t('selectScopeItemFirst');
-    return;
-  }
-
   // Send only the keys this page owns; add-on tabs save their own settings.
-  const payload = Object.fromEntries(
-    Object.keys(defaultForm)
-      // Site-wide only keys are never stored on another scope.
-      .filter((key) => scope.value === 'global' || !GLOBAL_ONLY_KEYS.includes(key))
-      .map((key) => [key, form.value[key]])
-  );
-  const { error: err } = await api.saveSettings(currentScope, currentScopeId, payload);
+  const payload = Object.fromEntries(Object.keys(defaultForm).map((key) => [key, form.value[key]]));
+  const { error: err } = await api.saveSettings(payload);
   saving.value = false;
   if (err) { error.value = err; return; }
   saved.value = true;

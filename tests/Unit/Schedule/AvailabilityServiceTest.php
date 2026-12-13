@@ -16,7 +16,7 @@ use ERTAppointment\Infrastructure\Cache\TransientCache;
 
 /**
  * Covers the pure slot calculation (generateFromInputs), which needs no
- * database: opening hours, breaks, booked blocks and capacity.
+ * database: opening hours, breaks and booked blocks.
  */
 final class AvailabilityServiceTest extends TestCase
 {
@@ -38,10 +38,9 @@ final class AvailabilityServiceTest extends TestCase
     private function config(int $duration = 30, int $bufferAfter = 0): ResolvedConfig
     {
         return new ResolvedConfig([
-            'slot_duration'  => $duration,
-            'slot_interval'  => $duration,
-            'buffer_after'   => $bufferAfter,
-            'minimum_notice' => 0,
+            'slot_duration_minutes' => $duration,
+            'buffer_after_minutes'  => $bufferAfter,
+            'min_notice_hours'      => 0,
         ]);
     }
 
@@ -89,17 +88,12 @@ final class AvailabilityServiceTest extends TestCase
         $this->assertContains('09:30', $times);
     }
 
-    public function test_capacity_keeps_a_time_open_until_it_is_full(): void
+    public function test_buffer_after_spaces_the_slots(): void
     {
-        $hours  = ['open' => true, 'start' => '09:00', 'end' => '10:00'];
-        $booked = [$this->block('09:00', '09:30')];
-
-        $two = $this->times($this->service->generateFromInputs($this->date, $this->config(), $hours, [], $booked, 2));
-        $this->assertContains('09:00', $two);
-
-        $booked[] = $this->block('09:00', '09:30');
-        $full = $this->times($this->service->generateFromInputs($this->date, $this->config(), $hours, [], $booked, 2));
-        $this->assertNotContains('09:00', $full);
+        $slots = $this->service->generateFromInputs(
+            $this->date, $this->config(30, 15), ['open' => true, 'start' => '09:00', 'end' => '11:00'], [], []
+        );
+        $this->assertSame(['09:00', '09:45', '10:30'], $this->times($slots));
     }
 
     public function test_break_removes_slots(): void

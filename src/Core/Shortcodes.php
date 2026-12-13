@@ -7,9 +7,6 @@ namespace ERTAppointment\Core;
 defined( 'ABSPATH' ) || exit;
 
 use ERTAppointment\Domain\Appointment\ManageLink;
-use ERTAppointment\Domain\Form\FormRepository;
-use ERTAppointment\Domain\Schedule\AvailabilityService;
-use ERTAppointment\Settings\SettingsManager;
 
 /**
  * Registers all plugin shortcodes.
@@ -19,12 +16,6 @@ use ERTAppointment\Settings\SettingsManager;
  * [erta_my_appointments]     — Customer's own appointment list
  */
 final class Shortcodes {
-
-	public function __construct(
-		private readonly AvailabilityService $availabilityService,
-		private readonly FormRepository $formRepository,
-		private readonly SettingsManager $settings,
-	) {}
 
 	public function register(): void {
 		add_shortcode( 'erta_booking', array( $this, 'renderBookingWidget' ) );

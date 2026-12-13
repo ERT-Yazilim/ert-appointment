@@ -200,6 +200,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
+import { sampleDate } from '../../utils/sampleDate.js';
 
 const api = useAdminApi();
 const t   = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
@@ -228,7 +229,7 @@ const SAMPLE = {
   customer_name:       'John Doe',
   customer_email:      'john@example.com',
   customer_phone:      '+90 555 000 00 00',
-  appointment_date:    '2025-06-15',
+  appointment_date:    sampleDate(),
   appointment_time:    '10:00',
   arrival_buffer:      '10',
   cancellation_reason: 'Schedule conflict',
@@ -248,7 +249,6 @@ const EVENT_LABEL_KEYS = {
   appointment_rescheduled:  'notifEventRescheduled',
   appointment_completed:    'notifEventCompleted',
   appointment_no_show:      'notifEventNoShow',
-  appointment_reminder:     'notifEventReminder',
   appointment_reminder_24h: 'notifEventReminder24h',
   appointment_reminder_1h:  'notifEventReminder1h',
 };
@@ -265,7 +265,6 @@ const EVENT_ICONS = {
   appointment_rescheduled:  '🔄',
   appointment_completed:    '🏁',
   appointment_no_show:      '👻',
-  appointment_reminder:     '🔔',
   appointment_reminder_24h: '🔔',
   appointment_reminder_1h:  '🔔',
 };

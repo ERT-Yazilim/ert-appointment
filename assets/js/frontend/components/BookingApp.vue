@@ -108,8 +108,8 @@ const wizardStyle = computed(() => {
   if (styles.input_radius) vars['--erta-style-input-radius'] = styles.input_radius;
   if (styles.title_font_size) vars['--erta-style-title-size'] = styles.title_font_size;
   if (styles.body_font_size) vars['--erta-style-body-size'] = styles.body_font_size;
-  if (styles.card_border_width) vars['--erta-style-card-border-width'] = styles.card_border_width;
-  if (styles.card_border_color) vars['--erta-style-card-border-color'] = styles.card_border_color;
+  if (styles.slot_border_width) vars['--erta-style-slot-border-width'] = styles.slot_border_width;
+  if (styles.slot_border_color) vars['--erta-style-slot-border-color'] = styles.slot_border_color;
 
   return vars;
 });

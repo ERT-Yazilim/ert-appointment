@@ -32,7 +32,6 @@ final class NotificationTemplateApiController {
 		'appointment_rescheduled',
 		'appointment_completed',
 		'appointment_no_show',
-		'appointment_reminder',
 		'appointment_reminder_24h',
 		'appointment_reminder_1h',
 	);
@@ -58,7 +57,15 @@ final class NotificationTemplateApiController {
 			ARRAY_A
 		);
 
-		$normalized = array_map( array( $this, 'normalizeTemplateRow' ), $rows ?: array() );
+		// Templates of an extension that is not active are kept, but not listed.
+		$rows = array_filter(
+			$rows ?: array(),
+			static fn( array $row ): bool => in_array( $row['channel'], self::allowedChannels(), true )
+				&& in_array( $row['event_type'], self::allowedEvents(), true )
+				&& in_array( $row['recipient_type'], self::allowedRecipients(), true )
+		);
+
+		$normalized = array_map( array( $this, 'normalizeTemplateRow' ), array_values( $rows ) );
 
 		return new WP_REST_Response( $normalized );
 	}
@@ -132,18 +139,18 @@ final class NotificationTemplateApiController {
 		$wpdb->insert(
 			"{$wpdb->prefix}erta_notification_templates",
 			array(
-				'event_type'      => $data['event'],
-				'channel'    => $data['channel'],
-				'recipient_type'  => $data['recipient'],
-				'subject'    => $data['subject'],
-				'body'       => $data['body'],
-				'is_active'  => (int) $data['is_active'],
-				'created_at' => current_time( 'mysql' ),
-				'updated_at' => current_time( 'mysql' ),
+				'event_type'     => $data['event'],
+				'channel'        => $data['channel'],
+				'recipient_type' => $data['recipient'],
+				'subject'        => $data['subject'],
+				'body'           => $data['body'],
+				'is_active'      => (int) $data['is_active'],
+				'created_at'     => current_time( 'mysql' ),
+				'updated_at'     => current_time( 'mysql' ),
 			)
 		);
 
-		$id  = $wpdb->insert_id;
+		$id = $wpdb->insert_id;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- fetch created row by ID.
 		$row = $wpdb->get_row(
 			$wpdb->prepare(
@@ -214,13 +221,13 @@ final class NotificationTemplateApiController {
 
 		$update = array_filter(
 			array(
-				'event_type' => $data['event'] ?? null,
-				'channel'    => $data['channel'] ?? null,
+				'event_type'     => $data['event'] ?? null,
+				'channel'        => $data['channel'] ?? null,
 				'recipient_type' => $data['recipient'] ?? null,
-				'subject'    => $data['subject'] ?? null,
-				'body'       => $data['body'] ?? null,
-				'is_active'  => isset( $data['is_active'] ) ? (int) $data['is_active'] : null,
-				'updated_at' => current_time( 'mysql' ),
+				'subject'        => $data['subject'] ?? null,
+				'body'           => $data['body'] ?? null,
+				'is_active'      => isset( $data['is_active'] ) ? (int) $data['is_active'] : null,
+				'updated_at'     => current_time( 'mysql' ),
 			),
 			fn( $v ) => $v !== null
 		);

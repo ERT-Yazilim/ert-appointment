@@ -4,7 +4,7 @@
  * Reads base URL and nonce from ertaData (localized by PHP Assets class).
  * All methods return { data, error } objects so callers handle errors explicitly.
  *
- * Availability: getGeneralCalendar(from, to), getGeneralSlots(date).
+ * Availability: getCalendar(from, to), getSlots(date).
  */
 
 const BASE  = window.ertaData?.restUrl ?? '/wp-json/erta/v1/';
@@ -45,34 +45,17 @@ export function useApi() {
 
     // ── Availability ──────────────────────────────────────────────────────
 
-    const getGeneralCalendar = (from, to) =>
+    const getCalendar = (from, to) =>
         request(`availability/calendar?from=${from}&to=${to}`);
 
-    const getGeneralSlots = (date) =>
-        request(`availability/slots?date=${date}`);
-
-    // Slots from a REST path (relative to erta/v1/) given by the API itself,
-    // e.g. an appointment's reschedule_slots_path.
-    const getSlotsAt = (path, date) => {
-        const clean = String(path || '').replace(/^\/+/, '');
-        if (!/^[a-z0-9_\-\/]+$/i.test(clean)) {
-            return Promise.resolve({ data: null, error: 'Invalid path.' });
-        }
-        return request(`${clean}?date=${encodeURIComponent(date)}`);
-    };
+    const getSlots = (date) =>
+        request(`availability/slots?date=${encodeURIComponent(date)}`);
 
     // ── Forms ─────────────────────────────────────────────────────────────
-    const getForm = (scope = 'global', scopeId = null) => {
-        const path = scopeId ? `forms/${scope}/${scopeId}` : `forms/${scope}`;
-        return request(path);
-    };
-
-    const getFormById = (formId) => {
-        const numericId = Number(formId || 0);
-        if (!numericId) {
-            return Promise.resolve({ data: null, error: 'Invalid form ID.' });
-        }
-        return request(`forms/id/${numericId}`);
+    // Without an ID: the default form.
+    const getForm = (formId = null) => {
+        const id = Number(formId || 0);
+        return request(id > 0 ? `forms/${id}` : 'forms/default');
     };
 
     // ── Appointments ──────────────────────────────────────────────────────
@@ -107,12 +90,10 @@ export function useApi() {
 
     return {
         // Availability
-        getGeneralCalendar,
-        getGeneralSlots,
-        getSlotsAt,
+        getCalendar,
+        getSlots,
         // Forms
         getForm,
-        getFormById,
         // Appointments
         bookAppointment,
         getAppointment,

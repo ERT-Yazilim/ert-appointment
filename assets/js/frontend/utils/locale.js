@@ -45,3 +45,20 @@ export function formatMonthYearSafe(value, locale = getFrontendLocale()) {
         return new Date(value).toLocaleString('en-US', { month: 'long', year: 'numeric' });
     }
 }
+
+/**
+ * Formats a "YYYY-MM-DD" calendar date, e.g. "December 17, 2026".
+ */
+export function formatCalendarDate(date, locale = getFrontendLocale()) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(String(date || ''))
+        ? formatDateSafe(`${date}T00:00:00`, locale, { dateStyle: 'long' })
+        : String(date || '');
+}
+
+/**
+ * Short weekday names, Monday first.
+ */
+export function weekdayNames(locale = getFrontendLocale()) {
+    // 1 January 2024 was a Monday.
+    return [1, 2, 3, 4, 5, 6, 7].map((day) => formatDateSafe(new Date(2024, 0, day), locale, { weekday: 'short' }));
+}

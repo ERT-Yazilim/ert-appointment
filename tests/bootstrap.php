@@ -43,14 +43,59 @@ if (! function_exists('is_email')) {
     function is_email(string $email): bool { return (bool) filter_var($email, FILTER_VALIDATE_EMAIL); }
 }
 
+if (! function_exists('esc_html')) {
+    function esc_html(string $text): string { return htmlspecialchars($text, ENT_QUOTES); }
+}
+
+if (! function_exists('rest_sanitize_boolean')) {
+    function rest_sanitize_boolean(mixed $value): bool
+    {
+        return is_string($value) ? ! in_array(strtolower($value), ['false', '0', ''], true) : (bool) $value;
+    }
+}
+
 if (! function_exists('current_time')) {
     function current_time(string $type): string {
-        return $type === 'timestamp' ? (string) time() : date('Y-m-d H:i:s');
+        $now = strtotime($GLOBALS['erta_test_now'] ?? 'now');
+
+        return match ($type) {
+            'timestamp' => (string) $now,
+            'mysql'     => date('Y-m-d H:i:s', $now),
+            default     => date($type, $now),
+        };
     }
 }
 
 if (! function_exists('wp_timezone_string')) {
     function wp_timezone_string(): string { return 'Europe/Istanbul'; }
+}
+
+if (! function_exists('wp_date')) {
+    function wp_date(string $format, ?int $timestamp = null, ?DateTimeZone $timezone = null): string
+    {
+        return (new DateTimeImmutable('@' . ($timestamp ?? time())))
+            ->setTimezone($timezone ?? new DateTimeZone('UTC'))
+            ->format($format);
+    }
+}
+
+// Transients live in an array for the duration of a test.
+if (! function_exists('get_transient')) {
+    function get_transient(string $key): mixed { return $GLOBALS['erta_test_transients'][$key] ?? false; }
+    function set_transient(string $key, mixed $value, int $ttl = 0): bool
+    {
+        $GLOBALS['erta_test_transients'][$key] = $value;
+        return true;
+    }
+    function delete_transient(string $key): bool
+    {
+        unset($GLOBALS['erta_test_transients'][$key]);
+        return true;
+    }
+}
+
+if (! defined('ARRAY_A')) {
+    define('ARRAY_A', 'ARRAY_A');
 }
 
 // Autoload

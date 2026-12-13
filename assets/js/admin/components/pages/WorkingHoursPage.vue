@@ -1,4 +1,4 @@
-<!-- WorkingHoursPage.vue — Working hours, breaks, special days per scope -->
+<!-- WorkingHoursPage.vue — Working hours, breaks, special days -->
 <template>
   <div class="erta-page">
     <div class="erta-page-header">
@@ -15,32 +15,6 @@
 
     <div v-if="saved"  class="erta-alert erta-alert--success">{{ t('saved') }}</div>
     <div v-if="error"  class="erta-alert erta-alert--error">{{ error }}</div>
-
-    <!-- Scope selector -->
-    <div class="erta-scope-bar">
-      <div class="erta-form-row erta-form-row--inline">
-        <label class="erta-form-label">{{ t('editScope') }}</label>
-        <select class="erta-input erta-input--narrow" v-model="scope" @change="loadScope">
-          <option value="global">{{ t('global') }}</option>
-          <option v-for="sc in extraScopes" :key="sc.key" :value="sc.key">{{ sc.label ?? sc.key }}</option>
-        </select>
-        <label v-if="scope !== 'global'" class="erta-form-label">{{ t('selectScopeItem') }}</label>
-        <select
-          v-if="scope !== 'global'"
-          class="erta-input erta-input--narrow"
-          v-model="scopeId"
-          :disabled="loadingScopeItems || !scopeItems.length"
-          @change="loadScope"
-        >
-          <option v-if="loadingScopeItems" value="">— {{ t('loading') }} —</option>
-          <option v-else-if="!scopeItems.length" value="">— {{ t('noRecords') }} —</option>
-          <option v-for="item in scopeItems" :key="item.id" :value="item.id">
-            {{ item.name }}
-          </option>
-        </select>
-      </div>
-      <p class="erta-scope-hint">{{ scopeHint }}</p>
-    </div>
 
     <div v-if="loading" class="erta-loading"><span class="erta-spinner"></span></div>
     <template v-else>
@@ -185,25 +159,15 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue';
+import { ref, onMounted } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
-import { useExtensions } from '../../composables/useExtensions.js';
 import DateField from '../common/DateField.vue';
 
 const api = useAdminApi();
 const t   = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
 const dateInputFormatMode = window.ertaAdminData?.dateInputFormatMode || 'auto';
 const adminLocale = window.ertaAdminData?.locale || 'en-US';
-// Scopes that add-ons register ({ key, label, hint, loadItems() }).
-const extensions = useExtensions();
-const extraScopes = computed(() => (extensions.value.settingsScopes ?? []).filter((sc) => sc.key !== 'global'));
-const activeScopeDef = computed(() => extraScopes.value.find((sc) => sc.key === scope.value) ?? null);
-
 // ── State ──────────────────────────────────────────────────────────────────
-const scope      = ref('global');
-const scopeId    = ref(null);
-const scopeItems = ref([]);
-const loadingScopeItems = ref(false);
 const loading    = ref(true);
 const saving     = ref(false);
 const saved      = ref(false);
@@ -220,81 +184,29 @@ const tabs = [
   { key: 'special', label: t('specialDays') },
 ];
 
-// ── Scope hint ─────────────────────────────────────────────────────────────
-const scopeHint = computed(() => {
-  if (scope.value === 'global') return t('globalScopeHint');
-  return activeScopeDef.value?.hint ?? '';
-});
+// ── Day names (ISO: 1=Mon … 7=Sun) in the admin language; 2024-01-01 was a Monday ──
+const weekday = new Intl.DateTimeFormat(adminLocale.replace('_', '-'), { weekday: 'long' });
+const dayName = (n) => weekday.format(new Date(2024, 0, Number(n)));
 
-// ── Day names (ISO: 1=Mon … 7=Sun) ────────────────────────────────────────
-const DAY_NAMES = {
-  1: 'Monday', 2: 'Tuesday', 3: 'Wednesday',
-  4: 'Thursday', 5: 'Friday', 6: 'Saturday', 7: 'Sunday',
-};
-function dayName(n) { return DAY_NAMES[n] ?? `Day ${n}`; }
+// ── Load ───────────────────────────────────────────────────────────────────
+onMounted(load);
 
-// ── Lifecycle ──────────────────────────────────────────────────────────────
-onMounted(async () => {
-  await loadScopeItems();
-  await loadScope();
-});
-
-watch(scope, async () => {
-  if (scope.value !== 'global' && !activeScopeDef.value) {
-    scope.value = 'global';
-    return;
-  }
-  scopeId.value = null;
-  await loadScopeItems();
-  await loadScope();
-});
-
-// ── Load helpers ───────────────────────────────────────────────────────────
-async function loadScopeItems() {
-  loadingScopeItems.value = true;
-
-  if (scope.value !== 'global' && !activeScopeDef.value) {
-    scope.value = 'global';
-  }
-
-  if (scope.value === 'global') {
-    scopeItems.value = [];
-    loadingScopeItems.value = false;
-    return;
-  }
-
-  try {
-    const items = typeof activeScopeDef.value?.loadItems === 'function' ? await activeScopeDef.value.loadItems() : [];
-    scopeItems.value = Array.isArray(items) ? items : [];
-  } catch (e) {
-    scopeItems.value = [];
-    error.value = e?.message ?? String(e);
-  }
-
-  if (scopeItems.value.length && !scopeId.value) {
-    scopeId.value = scopeItems.value[0].id;
-  }
-
-  loadingScopeItems.value = false;
-}
-
-async function loadScope() {
+async function load() {
   loading.value = true;
   error.value   = null;
 
-  const sid = scope.value === 'global' ? 0 : scopeId.value;
-
   const [hoursRes, breaksRes, specialRes] = await Promise.all([
-    api.getWorkingHours(scope.value, sid),
-    api.getBreaks(scope.value, sid),
-    api.getSpecialDays(scope.value, sid),
+    api.getWorkingHours(),
+    api.getBreaks(),
+    api.getSpecialDays(),
   ]);
 
-  const incomingHours = Array.isArray(hoursRes.data) ? hoursRes.data : [];
-  workingHours.value = incomingHours.length ? incomingHours : buildDefaultHours();
+  const failed = [hoursRes, breaksRes, specialRes].find((r) => r.error);
+  if (failed) error.value = failed.error;
+
+  workingHours.value = hoursRes.data?.length ? hoursRes.data : buildDefaultHours();
   breaks.value       = breaksRes.data ?? [];
-  // The API returns is_closed as "0"/"1"; the checkbox and v-if need a real boolean.
-  specialDays.value  = (specialRes.data ?? []).map((sd) => ({ ...sd, is_closed: sd.is_closed == 1 }));
+  specialDays.value  = specialRes.data ?? [];
   loading.value      = false;
 }
 
@@ -304,12 +216,10 @@ async function save() {
   saved.value  = false;
   error.value  = null;
 
-  const sid = scope.value === 'global' ? 0 : scopeId.value;
-
   const results = await Promise.all([
-    api.saveWorkingHours(scope.value, sid, workingHours.value),
-    api.saveBreaks(scope.value, sid, breaks.value),
-    api.saveSpecialDays(scope.value, sid, specialDays.value),
+    api.saveWorkingHours(workingHours.value),
+    api.saveBreaks(breaks.value),
+    api.saveSpecialDays(specialDays.value),
   ]);
 
   saving.value = false;

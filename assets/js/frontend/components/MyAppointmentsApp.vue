@@ -222,7 +222,7 @@ async function loadSlots() {
   if (!appt || !newDate.value) { slotsLoading.value = false; return; }
 
   slotsLoading.value = true;
-  const res = await api.getSlotsAt(appt.reschedule_slots_path || 'availability/slots', newDate.value);
+  const res = await api.getSlots(newDate.value);
   if (req !== slotRequest) return;
   slotsLoading.value = false;
   if (res.error) { error.value = res.error; return; }
@@ -254,7 +254,7 @@ async function confirmReschedule() {
   if (err) { error.value = err; return; }
 
   rescheduleTarget.value = null;
-  notice.value = t('appointmentRescheduled');
+  notice.value = t(data?.status === 'pending' ? 'rescheduleNeedsApproval' : 'appointmentRescheduled');
 
   if (linkMode && data?.id && data?.manage_token) {
     linkId.value = data.id;

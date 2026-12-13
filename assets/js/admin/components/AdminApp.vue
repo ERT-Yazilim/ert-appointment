@@ -15,18 +15,6 @@
             {{ item.label }}
           </button>
         </li>
-        <li v-if="showUpgradeLink">
-          <a
-            class="erta-nav__item"
-            :href="buyProUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span class="erta-nav__icon">🚀</span>
-            {{ t('buyPro') }}
-            <span class="erta-upgrade-badge">PRO</span>
-          </a>
-        </li>
       </ul>
     </nav>
 
@@ -54,8 +42,6 @@ import { useExtensions } from '../composables/useExtensions.js';
 
 const props = defineProps({ page: { type: String, default: 'erta-dashboard' } });
 
-const showUpgradeLink = window.ertaAdminData?.showUpgradeLink !== false;
-const buyProUrl   = window.ertaAdminData?.buyProUrl ?? '';
 const t           = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
 const currentPage = ref(props.page);
 const extensions  = useExtensions();

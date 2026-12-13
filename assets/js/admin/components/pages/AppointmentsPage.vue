@@ -66,7 +66,9 @@
                 <div class="erta-action-btns">
                   <button v-if="a.status === 'pending'"    class="erta-btn erta-btn--sm erta-btn--primary" :title="t('confirm')" @click="doConfirm(a)">✓</button>
                   <button v-if="a.status === 'confirmed'"  class="erta-btn erta-btn--sm erta-btn--ghost" :title="t('undoConfirm')" @click="doUnconfirm(a)">↩</button>
-                  <button v-if="a.status !== 'cancelled'"  class="erta-btn erta-btn--sm erta-btn--danger"  @click="openCancel(a)">✕</button>
+                  <button v-if="canClose(a)" class="erta-btn erta-btn--sm erta-btn--ghost" :title="t('markCompleted')" :aria-label="t('markCompleted')" @click="doClose(a, 'completed')">🏁</button>
+                  <button v-if="canClose(a)" class="erta-btn erta-btn--sm erta-btn--ghost" :title="t('markNoShow')" :aria-label="t('markNoShow')" @click="doClose(a, 'no_show')">🚫</button>
+                  <button v-if="a.is_cancellable" class="erta-btn erta-btn--sm erta-btn--danger" :title="t('cancelAppointment')" :aria-label="t('cancelAppointment')" @click="openCancel(a)">✕</button>
                   <button class="erta-btn erta-btn--sm erta-btn--danger" :title="t('delete')" @click="doDelete(a)">🗑</button>
                   <button class="erta-btn erta-btn--sm erta-btn--ghost" @click="openDetail(a)">👁</button>
                 </div>
@@ -114,7 +116,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
 import { useExtensions } from '../../composables/useExtensions.js';
 
@@ -126,6 +128,10 @@ const extensions   = useExtensions();
 const extraColumns = computed(() => extensions.value.appointmentColumns ?? []);
 const extraFilters = computed(() => extensions.value.appointmentFilters ?? []);
 const extraFilterValues = ref({});
+// Every filter needs a value, or its select shows no label.
+watch(extraFilters, (list) => {
+  for (const f of list) extraFilterValues.value[f.key] ??= '';
+}, { immediate: true });
 
 const loading      = ref(true);
 const error        = ref(null);
@@ -217,7 +223,7 @@ async function doConfirm(a) {
   clearAlerts();
   const { error: err } = await api.confirmAppointment(a.id);
   if (err) { error.value = err; return; }
-  a.status = 'confirmed'; a.status_label = t('confirmed');
+  setStatus(a, 'confirmed');
   showSuccess(t('appointmentConfirmed'));
 }
 
@@ -225,8 +231,25 @@ async function doUnconfirm(a) {
   clearAlerts();
   const { error: err } = await api.unconfirmAppointment(a.id);
   if (err) { error.value = err; return; }
-  a.status = 'pending'; a.status_label = t('pending');
+  setStatus(a, 'pending');
   showSuccess(t('appointmentUnconfirmed'));
+}
+
+function setStatus(a, status) {
+  a.status = status;
+  a.status_label = t(status);
+  a.is_cancellable = status === 'pending' || status === 'confirmed';
+}
+
+// A confirmed appointment is closed after its start time.
+const canClose = (a) => a.status === 'confirmed' && a.has_started;
+
+async function doClose(a, status) {
+  clearAlerts();
+  const { error: err } = status === 'completed' ? await api.completeAppointment(a.id) : await api.markNoShow(a.id);
+  if (err) { error.value = err; return; }
+  setStatus(a, status);
+  showSuccess(t('saved'));
 }
 
 function openCancel(a) { cancelTarget.value = a; cancelReason.value = ''; }
@@ -235,7 +258,7 @@ async function doCancel() {
   clearAlerts();
   const { error: err } = await api.cancelAppointment(cancelTarget.value.id, cancelReason.value);
   if (err) { error.value = err; return; }
-  cancelTarget.value.status = 'cancelled'; cancelTarget.value.status_label = t('cancelled');
+  setStatus(cancelTarget.value, 'cancelled');
   showSuccess(t('appointmentCancelled'));
   cancelTarget.value = null;
 }
@@ -287,9 +310,9 @@ async function runBulkAction() {
   if (bulkAction.value === 'delete') {
     items.value = items.value.filter((item) => !done.includes(item.id));
   } else if (bulkAction.value === 'confirm') {
-    items.value = items.value.map((item) => done.includes(item.id) ? { ...item, status: 'confirmed', status_label: t('confirmed') } : item);
+    items.value.filter((item) => done.includes(item.id)).forEach((item) => setStatus(item, 'confirmed'));
   } else if (bulkAction.value === 'reject') {
-    items.value = items.value.map((item) => done.includes(item.id) ? { ...item, status: 'cancelled', status_label: t('cancelled') } : item);
+    items.value.filter((item) => done.includes(item.id)).forEach((item) => setStatus(item, 'cancelled'));
   }
 
   selectedIds.value = selectedIds.value.filter((id) => !done.includes(id));

@@ -156,8 +156,7 @@ final class Plugin {
 				$c->make( AppointmentRepository::class ),
 				$c->make( AvailabilityService::class ),
 				$c->make( NotificationService::class ),
-				$c->make( SettingsManager::class ),
-				$c->make( TransientCache::class )
+				$c->make( SettingsManager::class )
 			)
 		);
 
@@ -175,18 +174,15 @@ final class Plugin {
 
 		$this->container->singleton(
 			Shortcodes::class,
-			fn( Container $c ) => new Shortcodes(
-				$c->make( AvailabilityService::class ),
-				$c->make( FormRepository::class ),
-				$c->make( SettingsManager::class )
-			)
+			fn() => new Shortcodes()
 		);
 
 		$this->container->singleton(
 			Blocks::class,
 			fn( Container $c ) => new Blocks(
 				$c->make( Assets::class ),
-				$c->make( Shortcodes::class )
+				$c->make( Shortcodes::class ),
+				$c->make( FormRepository::class )
 			)
 		);
 
@@ -202,14 +198,14 @@ final class Plugin {
 			fn( Container $c ) => new AdminMenu( $c )
 		);
 
-
 		// ----- Admin REST API controllers ------------------------------------
 
 		$this->container->singleton(
 			\ERTAppointment\Api\Controllers\SettingsApiController::class,
 			fn( Container $c ) => new \ERTAppointment\Api\Controllers\SettingsApiController(
 				$c->make( \ERTAppointment\Settings\SettingsManager::class ),
-				$c->make( Installer::class )
+				$c->make( Installer::class ),
+				$c->make( AvailabilityService::class )
 			)
 		);
 
@@ -229,7 +225,9 @@ final class Plugin {
 
 		$this->container->singleton(
 			\ERTAppointment\Api\Controllers\WorkingHoursApiController::class,
-			fn( Container $c ) => new \ERTAppointment\Api\Controllers\WorkingHoursApiController()
+			fn( Container $c ) => new \ERTAppointment\Api\Controllers\WorkingHoursApiController(
+				$c->make( AvailabilityService::class )
+			)
 		);
 	}
 
@@ -259,22 +257,28 @@ final class Plugin {
 		$hooks->filter( 'script_loader_tag', array( $assets, 'filterScriptTag' ), 9999, 3 );
 
 		// WP-Cron: send due reminders (24h and 1h before appointment).
-		$hooks->add( 'erta_send_reminders', function (): void {
-			$this->container->make( AppointmentService::class )->sendReminders();
-		} );
+		$hooks->add(
+			'erta_send_reminders',
+			function (): void {
+				$this->container->make( AppointmentService::class )->sendReminders();
+			}
+		);
 
 		// WP-Cron: prune old notification log entries (keep 90 days).
-		$hooks->add( 'erta_cleanup_logs', function (): void {
-			global $wpdb;
-			$cutoff = gmdate( 'Y-m-d H:i:s', strtotime( '-90 days' ) );
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional cleanup of plugin log table.
-			$wpdb->query(
-				$wpdb->prepare(
-					"DELETE FROM {$wpdb->prefix}erta_notification_logs WHERE sent_at < %s",
-					$cutoff
-				)
-			);
-		} );
+		$hooks->add(
+			'erta_cleanup_logs',
+			function (): void {
+				global $wpdb;
+				$cutoff = gmdate( 'Y-m-d H:i:s', strtotime( '-90 days' ) );
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional cleanup of plugin log table.
+				$wpdb->query(
+					$wpdb->prepare(
+						"DELETE FROM {$wpdb->prefix}erta_notification_logs WHERE sent_at < %s",
+						$cutoff
+					)
+				);
+			}
+		);
 
 		$hooks->register();
 	}

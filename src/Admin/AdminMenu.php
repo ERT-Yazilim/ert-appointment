@@ -89,7 +89,7 @@ final class AdminMenu {
 	 * The Vue router reads the ?page= query param to determine which view to show.
 	 */
 	public function renderAdminShell(): void {
-		$page = 'erta-dashboard';
+		$page      = 'erta-dashboard';
 		$pageParam = filter_input( INPUT_GET, 'page', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
 		if ( is_string( $pageParam ) && $pageParam !== '' ) {
 			$page = sanitize_key( wp_unslash( $pageParam ) );

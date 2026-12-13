@@ -160,7 +160,7 @@ final class PrivacyTools {
 
 		if ( $done ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy erasure in the plugin's own log table.
-			$logs = (int) $wpdb->query(
+			$logs    = (int) $wpdb->query(
 				$wpdb->prepare(
 					'DELETE FROM %i WHERE recipient = %s',
 					$wpdb->prefix . 'erta_notification_logs',

@@ -19,7 +19,7 @@
 	];
 
 	registerBlockType( 'ert-appointment/booking', {
-		apiVersion: 2,
+		apiVersion: 3,
 		title: __( 'ERT Appointment Booking', 'ert-appointment' ),
 		description: __( 'Embed the ERT booking form and optionally choose a saved form.', 'ert-appointment' ),
 		icon: 'calendar-alt',

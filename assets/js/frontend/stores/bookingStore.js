@@ -103,7 +103,7 @@ export const useBookingStore = defineStore('booking', () => {
         const lastDay = new Date(year, month, 0).getDate();
         const to      = `${year}-${pad(month)}-${pad(lastDay)}`;
 
-        const result = await api.getGeneralCalendar(from, to);
+        const result = await api.getCalendar(from, to);
         if (result.error) {
             error.value = result.error;
             return;
@@ -118,7 +118,7 @@ export const useBookingStore = defineStore('booking', () => {
         loading.value = true;
         slots.value   = [];
 
-        const { data, error: err } = await api.getGeneralSlots(date);
+        const { data, error: err } = await api.getSlots(date);
         loading.value = false;
         if (err) { error.value = err; return; }
 
@@ -127,9 +127,7 @@ export const useBookingStore = defineStore('booking', () => {
     }
 
     async function loadForm(formIdOverride = null) {
-        const result = formIdOverride
-            ? await api.getFormById(formIdOverride)
-            : await api.getForm('global');
+        const result = await api.getForm(formIdOverride);
 
         if (result.error) { error.value = result.error; form.value = null; return; }
         form.value = result.data;
@@ -142,6 +140,7 @@ export const useBookingStore = defineStore('booking', () => {
         error.value   = null;
 
         const payload = {
+            form_id:        form.value?.id ?? null,
             start_datetime: selectedSlot.value?.datetime,
             customer_name:  formData.value.customer_name,
             customer_email: formData.value.customer_email,

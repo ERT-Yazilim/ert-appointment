@@ -56,7 +56,7 @@
 
 <script setup>
 import { ref, computed, watch, onMounted, nextTick } from 'vue';
-import { formatMonthYearSafe } from '../../utils/locale.js';
+import { formatMonthYearSafe, weekdayNames } from '../../utils/locale.js';
 
 const props = defineProps({
   availableDates: { type: Array, default: () => [] },
@@ -75,7 +75,7 @@ const selectedDate = ref('');
 const fullDate     = ref('');
 const fullPanel    = ref(null);
 
-const dayHeaders = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+const dayHeaders = weekdayNames(); // Monday first, in the site language
 
 const monthLabel = computed(() => {
   const d = new Date(currentYear.value, currentMonth.value - 1, 1);
@@ -99,8 +99,8 @@ const daysInMonth = computed(() => {
     const n    = i + 1;
     const pad  = (v) => String(v).padStart(2, '0');
     const date = `${currentYear.value}-${pad(currentMonth.value)}-${pad(n)}`;
-    const d    = new Date(currentYear.value, currentMonth.value - 1, n);
-    const isAvailable = props.availableDates.includes(date) && d >= today;
+    // The server already leaves out days and times that can no longer be booked.
+    const isAvailable = props.availableDates.includes(date);
     const isFull      = !isAvailable && date >= formatDate(today) && props.fullDates.includes(date);
 
     return {

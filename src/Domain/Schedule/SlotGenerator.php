@@ -14,7 +14,7 @@ use DateTimeImmutable;
  * Given a day's open/close window, a list of breaks, and already-booked blocks,
  * produces an ordered list of available TimeSlot value objects.
  *
- * This class has no external dependencies and is trivially unit-testable.
+ * Apart from the site clock it has no dependencies and is trivially unit-testable.
  */
 final class SlotGenerator {
 
@@ -26,7 +26,6 @@ final class SlotGenerator {
 	 * @param string                                                        $closeTime     "HH:MM"
 	 * @param int                                                           $slotDuration  Minutes per slot
 	 * @param int                                                           $slotInterval  Minutes between slot starts
-	 * @param int                                                           $bufferBefore  Minutes blocked before each appointment
 	 * @param int                                                           $bufferAfter   Minutes blocked after each appointment
 	 * @param int                                                           $minimumNotice Minutes from now required to book
 	 * @param list<array{start: string, end: string}>                       $breaks        [{start:"HH:MM", end:"HH:MM"}]
@@ -39,14 +38,14 @@ final class SlotGenerator {
 		string $closeTime,
 		int $slotDuration,
 		int $slotInterval,
-		int $bufferBefore,
 		int $bufferAfter,
 		int $minimumNotice,
 		array $breaks,
 		array $bookedBlocks,
 	): array {
-		$dateStr          = $date->format( 'Y-m-d' );
-		$now              = new DateTimeImmutable();
+		$dateStr = $date->format( 'Y-m-d' );
+		// Slot times are the site's wall-clock times, so "now" must be too.
+		$now              = new DateTimeImmutable( (string) current_time( 'mysql' ) );
 		$earliestBookable = $now->modify( "+{$minimumNotice} minutes" );
 
 		// Convert open/close to timestamps.
@@ -66,10 +65,10 @@ final class SlotGenerator {
 			$breaks
 		);
 
-		// Pre-compute booked blocks with buffers as [startTs, endTs] pairs.
+		// Pre-compute booked blocks, each with the gap after it, as [startTs, endTs] pairs.
 		$occupiedBlocks = array_map(
 			fn( array $b ) => array(
-				$b['start']->modify( "-{$bufferBefore} minutes" )->getTimestamp(),
+				$b['start']->getTimestamp(),
 				$b['end']->modify( "+{$bufferAfter} minutes" )->getTimestamp(),
 			),
 			$bookedBlocks

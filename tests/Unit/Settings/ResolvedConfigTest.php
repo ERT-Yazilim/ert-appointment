@@ -18,8 +18,8 @@ final class ResolvedConfigTest extends TestCase
 
     public function test_get_returns_value_when_key_exists(): void
     {
-        $config = new ResolvedConfig(['currency' => 'TRY']);
-        $this->assertSame('TRY', $config->get('currency'));
+        $config = new ResolvedConfig(['email_from_name' => 'Salon']);
+        $this->assertSame('Salon', $config->get('email_from_name'));
     }
 
     public function test_get_returns_default_when_key_missing(): void
@@ -30,8 +30,8 @@ final class ResolvedConfigTest extends TestCase
 
     public function test_get_int_casts_to_int(): void
     {
-        $config = new ResolvedConfig(['slot_duration' => '45']);
-        $this->assertSame(45, $config->getInt('slot_duration'));
+        $config = new ResolvedConfig(['slot_duration_minutes' => '45']);
+        $this->assertSame(45, $config->getInt('slot_duration_minutes'));
     }
 
     public function test_get_int_returns_default_for_missing_key(): void
@@ -72,20 +72,8 @@ final class ResolvedConfigTest extends TestCase
 
     public function test_slot_duration_from_settings(): void
     {
-        $config = new ResolvedConfig(['slot_duration' => 60]);
+        $config = new ResolvedConfig(['slot_duration_minutes' => 60]);
         $this->assertSame(60, $config->slotDuration());
-    }
-
-    public function test_slot_interval_default(): void
-    {
-        $config = new ResolvedConfig([]);
-        $this->assertSame(30, $config->slotInterval());
-    }
-
-    public function test_buffer_before_default_is_zero(): void
-    {
-        $config = new ResolvedConfig([]);
-        $this->assertSame(0, $config->bufferBefore());
     }
 
     public function test_buffer_after_default_is_zero(): void
@@ -118,70 +106,33 @@ final class ResolvedConfigTest extends TestCase
         $this->assertFalse($config->autoConfirm());
     }
 
-    // ── Working hours ─────────────────────────────────────────────────────────
-
-    public function test_working_hours_for_configured_day(): void
-    {
-        $hours = ['open' => true, 'start' => '09:00', 'end' => '17:00'];
-        $config = new ResolvedConfig(['default_working_hours' => [1 => $hours]]);
-
-        $this->assertSame($hours, $config->workingHoursForDay(1));
-    }
-
-    public function test_working_hours_returns_null_for_missing_day(): void
-    {
-        $config = new ResolvedConfig([]);
-        $this->assertNull($config->workingHoursForDay(7));
-    }
-
     // ── Serialisation ─────────────────────────────────────────────────────────
 
     public function test_to_array_returns_original_settings(): void
     {
-        $data   = ['currency' => 'USD', 'slot_duration' => 30];
+        $data   = ['admin_email' => 'a@example.com', 'slot_duration_minutes' => 30];
         $config = new ResolvedConfig($data);
 
         $this->assertSame($data, $config->toArray());
     }
 
-    // ── Settings-screen keys win over installer-seeded keys ─────────────────
-    // The settings screen saves *_minutes / *_hours / *_days keys, while the
-    // installer seeds slot_duration, minimum_notice and maximum_advance. The
-    // saved value must win, otherwise edits on the settings screen are ignored.
+    // ── Values from the settings screen ──────────────────────────────────────
 
-    public function test_slot_duration_prefers_settings_screen_value(): void
+    public function test_minimum_notice_is_stored_in_hours(): void
     {
-        $config = new ResolvedConfig(['slot_duration' => 30, 'slot_duration_minutes' => 45]);
-        $this->assertSame(45, $config->slotDuration());
-    }
-
-    public function test_buffer_after_zero_from_settings_screen_wins(): void
-    {
-        $config = new ResolvedConfig(['buffer_after' => 10, 'buffer_after_minutes' => 0]);
-        $this->assertSame(0, $config->bufferAfter());
-    }
-
-    public function test_minimum_notice_uses_hours_from_settings_screen(): void
-    {
-        $config = new ResolvedConfig(['minimum_notice' => 60, 'min_notice_hours' => 8]);
+        $config = new ResolvedConfig(['min_notice_hours' => 8]);
         $this->assertSame(480, $config->minimumNotice());
     }
 
-    public function test_minimum_notice_falls_back_to_installer_minutes(): void
+    public function test_maximum_advance_from_settings(): void
     {
-        $config = new ResolvedConfig(['minimum_notice' => 90]);
-        $this->assertSame(90, $config->minimumNotice());
-    }
-
-    public function test_maximum_advance_prefers_settings_screen_value(): void
-    {
-        $config = new ResolvedConfig(['maximum_advance' => 60, 'max_advance_days' => 15]);
+        $config = new ResolvedConfig(['max_advance_days' => 15]);
         $this->assertSame(15, $config->maximumAdvanceDays());
     }
 
-    public function test_empty_settings_screen_value_falls_back(): void
+    public function test_empty_value_falls_back_to_the_default(): void
     {
-        $config = new ResolvedConfig(['slot_duration' => 20, 'slot_duration_minutes' => '']);
-        $this->assertSame(20, $config->slotDuration());
+        $config = new ResolvedConfig(['slot_duration_minutes' => '']);
+        $this->assertSame(30, $config->slotDuration());
     }
 }

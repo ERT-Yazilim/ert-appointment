@@ -45,8 +45,8 @@
   --erta-style-input-radius: 6px;
   --erta-style-title-size: 1.2rem;
   --erta-style-body-size: .95rem;
-  --erta-style-card-border-width: 2px;
-  --erta-style-card-border-color: var(--erta-gray-200);
+  --erta-style-slot-border-width: 2px;
+  --erta-style-slot-border-color: var(--erta-gray-200);
 }
 
 #erta-booking-app.erta-booking-host .erta-booking-wizard {
@@ -207,7 +207,7 @@
 
 .erta-slot {
   padding: 8px 16px;
-  border: 2px solid var(--erta-gray-200);
+  border: var(--erta-style-slot-border-width) solid var(--erta-style-slot-border-color);
   border-radius: 6px;
   background: #fff;
   font-size: .9rem;
@@ -442,7 +442,7 @@
 .erta-badge--cancelled   { background: #fee2e2; color: #991b1b; }
 .erta-badge--completed   { background: #e0e7ff; color: #3730a3; }
 .erta-badge--rescheduled { background: #fce7f3; color: #9d174d; }
-.erta-badge--no-show     { background: var(--erta-gray-100); color: var(--erta-gray-500); }
+.erta-badge--no_show     { background: var(--erta-gray-100); color: var(--erta-gray-500); }
 
 /* ── My Appointments ─────────────────────────────────────────────────────── */
 .erta-section-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 16px; }

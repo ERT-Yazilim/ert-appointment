@@ -85,7 +85,11 @@ final class TransientCache {
 	public function deleteByPrefix( string $prefix ): void {
 		global $wpdb;
 
-		unset( $this->memory[ $prefix ] ); // best-effort in-memory clear
+		foreach ( array_keys( $this->memory ) as $key ) {
+			if ( str_starts_with( (string) $key, $prefix ) ) {
+				unset( $this->memory[ $key ] );
+			}
+		}
 
 		$like = $wpdb->esc_like( '_transient_erta_' . $prefix ) . '%';
 

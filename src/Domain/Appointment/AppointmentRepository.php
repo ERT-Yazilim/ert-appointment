@@ -31,24 +31,16 @@ interface AppointmentRepository {
 	 * Returns the taken time blocks of the booking calendar on a date.
 	 * Used by AvailabilityService to exclude booked times from slot generation.
 	 *
-	 * @return list<array{start: DateTimeImmutable, end: DateTimeImmutable}>
+	 * @return list<array{id: int, start: DateTimeImmutable, end: DateTimeImmutable}>
 	 */
 	public function findBookedBlocks( DateTimeImmutable $date ): array;
 
 	/**
-	 * Returns appointments for a customer email (all time).
-	 *
-	 * @param AppointmentStatus[]|null $statuses  Filter by statuses; null = all.
-	 * @return list<Appointment>
-	 */
-	public function findByCustomerEmail( string $email, ?array $statuses = null ): array;
-
-	/**
-	 * Returns upcoming appointments (for the admin dashboard).
+	 * Returns the appointments a user booked while logged in, newest first.
 	 *
 	 * @return list<Appointment>
 	 */
-	public function findUpcoming( int $limit = 50 ): array;
+	public function findByCustomerUserId( int $userId ): array;
 
 	/**
 	 * Returns confirmed appointments whose reminder is due within the given window.
@@ -81,13 +73,6 @@ interface AppointmentRepository {
 	 * Deletes an appointment permanently (use with caution — prefer status changes).
 	 */
 	public function delete( int $id ): bool;
-
-	/**
-	 * Counts appointments grouped by status for a given date range.
-	 *
-	 * @return array<string, int>  ['pending' => 3, 'confirmed' => 12, ...]
-	 */
-	public function countByStatus( DateTimeImmutable $from, DateTimeImmutable $to ): array;
 
 	/**
 	 * Paginated list with optional filters — used by admin appointment list page.

@@ -49,11 +49,11 @@ final class SlotGeneratorTest extends TestCase
     public function test_slot_interval_controls_density(): void
     {
         // 09:00–11:00 = 2 h.
-        // Interval 15 min → 8 slots; interval 30 min → 4 slots.
+        // Interval 15 min → 7 slots (the last starts at 10:30); interval 30 min → 4 slots.
         $dense  = $this->generate('09:00', '11:00', slotDuration: 30, slotInterval: 15);
         $sparse = $this->generate('09:00', '11:00', slotDuration: 30, slotInterval: 30);
 
-        $this->assertCount(8, $dense);
+        $this->assertCount(7, $dense);
         $this->assertCount(4, $sparse);
     }
 
@@ -181,24 +181,14 @@ final class SlotGeneratorTest extends TestCase
         $this->assertContains('12:00', $times, 'Slot after buffer window should be available');
     }
 
-    public function test_buffer_before_blocks_preceding_slot(): void
+    public function test_past_times_and_minimum_notice_are_excluded(): void
     {
-        // Booked 12:00–13:00, bufferBefore=30 → 11:30 slot is also blocked.
-        $d = $this->futureDate->format('Y-m-d');
-        $slots = $this->generate(
-            open: '09:00', close: '17:00',
-            slotDuration: 30, slotInterval: 30,
-            bufferBefore: 30,
-            bookedBlocks: [
-                [
-                    'start' => new DateTimeImmutable("{$d} 12:00"),
-                    'end'   => new DateTimeImmutable("{$d} 12:30"),
-                ],
-            ],
-        );
+        // Pretend the site's clock shows 10:10 on the generated day.
+        $GLOBALS['erta_test_now'] = $this->futureDate->format('Y-m-d') . ' 10:10:00';
+        $times = array_column($this->generate('09:00', '13:00', slotDuration: 30, minimumNotice: 60), 'time');
+        unset($GLOBALS['erta_test_now']);
 
-        $times = array_column($slots, 'time');
-        $this->assertNotContains('11:30', $times, 'Buffer before should block preceding slot');
+        $this->assertSame(['11:30', '12:00', '12:30'], $times);
     }
 
     // ── All slots marked as available ────────────────────────────────────────
@@ -245,7 +235,6 @@ final class SlotGeneratorTest extends TestCase
         string $close        = '17:00',
         int    $slotDuration = 30,
         int    $slotInterval = 30,
-        int    $bufferBefore = 0,
         int    $bufferAfter  = 0,
         int    $minimumNotice = 0,
         array  $breaks       = [],
@@ -257,7 +246,6 @@ final class SlotGeneratorTest extends TestCase
             closeTime:     $close,
             slotDuration:  $slotDuration,
             slotInterval:  $slotInterval,
-            bufferBefore:  $bufferBefore,
             bufferAfter:   $bufferAfter,
             minimumNotice: $minimumNotice,
             breaks:        $breaks,

@@ -67,7 +67,7 @@ const postInfoBoxStyle = computed(() => {
 });
 
 function formatDate(dt) {
-  return formatDateSafe(dt);
+  return formatDateSafe(dt, undefined, { dateStyle: 'long' });
 }
 
 function formatTime(dt) {

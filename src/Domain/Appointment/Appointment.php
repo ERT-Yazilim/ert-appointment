@@ -22,8 +22,6 @@ final class Appointment {
 
 	public function __construct(
 		public readonly ?int $id,
-		public readonly ?int $providerId,
-		public readonly ?int $departmentId,
 		public readonly ?int $formId,
 		public readonly ?int $customerUserId,
 		public readonly string $customerName,
@@ -56,8 +54,6 @@ final class Appointment {
 
 		return new self(
 			id:                    null,
-			providerId:            $dto->providerId,
-			departmentId:          $dto->departmentId,
 			formId:                $dto->formId,
 			customerUserId:        $dto->customerUserId,
 			customerName:          $dto->customerName,
@@ -86,8 +82,6 @@ final class Appointment {
 	public static function fromRow( array $row ): self {
 		return new self(
 			id:                    (int) $row['id'],
-			providerId:            isset( $row['provider_id'] ) ? (int) $row['provider_id'] : null,
-			departmentId:          isset( $row['department_id'] ) ? (int) $row['department_id'] : null,
 			formId:                isset( $row['form_id'] ) ? (int) $row['form_id'] : null,
 			customerUserId:        isset( $row['customer_user_id'] ) ? (int) $row['customer_user_id'] : null,
 			customerName:          (string) $row['customer_name'],
@@ -126,8 +120,14 @@ final class Appointment {
 	/**
 	 * Creates a new appointment entity representing a reschedule of this one.
 	 */
-	public function reschedule( RescheduleDTO $dto ): self {
+	public function reschedule( RescheduleDTO $dto, bool $requiresApproval = false ): self {
 		$end = $dto->newStartDatetime->modify( "+{$this->durationMinutes} minutes" );
+
+		// Moving an appointment never confirms it: a pending one stays pending,
+		// and a confirmed one needs a new approval when the caller asks for it.
+		$status = $requiresApproval || AppointmentStatus::Pending === $this->status
+			? AppointmentStatus::Pending
+			: AppointmentStatus::Confirmed;
 
 		return new self(
 			...array(
@@ -135,8 +135,7 @@ final class Appointment {
 				'id'              => null,         // new row
 				'startDatetime'   => $dto->newStartDatetime,
 				'endDatetime'     => $end,
-				// A pending appointment stays pending, so manual approval cannot be bypassed.
-				'status'          => AppointmentStatus::Pending === $this->status ? AppointmentStatus::Pending : AppointmentStatus::Confirmed,
+				'status'          => $status,
 				'rescheduledFrom' => $this->id,
 				'notes'           => $dto->notes ?? $this->notes,
 				'updatedAt'       => new DateTimeImmutable(),
@@ -164,9 +163,16 @@ final class Appointment {
 		return $this->isCancellable();
 	}
 
+	/**
+	 * Whether the start time has passed. Appointment times are the site's
+	 * wall-clock times, so they are compared with the site's clock.
+	 */
+	public function hasStarted(): bool {
+		return $this->startDatetime <= new DateTimeImmutable( (string) current_time( 'mysql' ) );
+	}
+
 	public function isUpcoming(): bool {
-		return $this->startDatetime > new DateTimeImmutable()
-			&& $this->isCancellable();
+		return ! $this->hasStarted() && $this->isCancellable();
 	}
 
 	/**
@@ -198,8 +204,6 @@ final class Appointment {
 	 */
 	public function toArray(): array {
 		return array(
-			'provider_id'            => $this->providerId,
-			'department_id'          => $this->departmentId,
 			'form_id'                => $this->formId,
 			'customer_user_id'       => $this->customerUserId,
 			'customer_name'          => $this->customerName,
@@ -226,8 +230,6 @@ final class Appointment {
 	private function toNamedArgs(): array {
 		return array(
 			'id'                   => $this->id,
-			'providerId'           => $this->providerId,
-			'departmentId'         => $this->departmentId,
 			'formId'               => $this->formId,
 			'customerUserId'       => $this->customerUserId,
 			'customerName'         => $this->customerName,

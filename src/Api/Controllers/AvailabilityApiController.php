@@ -12,7 +12,6 @@ use WP_REST_Response;
 use WP_Error;
 use ERTAppointment\Domain\Schedule\AvailabilityService;
 use ERTAppointment\Domain\Schedule\TimeSlot;
-use ERTAppointment\Settings\ResolvedConfig;
 use ERTAppointment\Settings\SettingsManager;
 
 /**
@@ -34,9 +33,8 @@ final class AvailabilityApiController {
 
 	/**
 	 * GET /erta/v1/availability/slots?date=YYYY-MM-DD
-	 *
 	 */
-	public function getGeneralSlots( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+	public function getSlots( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$dateStr = $request->get_param( 'date' );
 
 		try {
@@ -49,19 +47,16 @@ final class AvailabilityApiController {
 			);
 		}
 
-		// getGeneralSlots() returns TimeSlot objects; the widget needs the same
-		// toArray() shape as the other slot endpoints (datetime as an ISO string).
-		$slots        = array_map(
+		$slots = array_map(
 			static fn( $slot ) => $slot instanceof TimeSlot ? $slot->toArray() : $slot,
-			$this->availabilityService->getGeneralSlots( $date )
+			$this->availabilityService->getSlots( $date )
 		);
-		$globalConfig = $this->globalConfig();
 
 		return new WP_REST_Response(
 			array(
-				'date'  => $dateStr,
+				'date'  => $date->format( 'Y-m-d' ),
 				'slots' => $slots,
-				'meta'  => $this->metaFromConfig( $globalConfig ),
+				'meta'  => $this->meta(),
 			)
 		);
 	}
@@ -69,7 +64,7 @@ final class AvailabilityApiController {
 	/**
 	 * GET /erta/v1/availability/calendar?from=YYYY-MM-DD&to=YYYY-MM-DD
 	 */
-	public function getGeneralCalendar( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+	public function getCalendar( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		try {
 			$from = new DateTimeImmutable( $request->get_param( 'from' ) );
 			$to   = new DateTimeImmutable( $request->get_param( 'to' ) );
@@ -85,8 +80,7 @@ final class AvailabilityApiController {
 			$to = $from->modify( '+90 days' );
 		}
 
-		$calendar     = $this->availabilityService->getGeneralCalendar( $from, $to );
-		$globalConfig = $this->globalConfig();
+		$calendar = $this->availabilityService->getCalendar( $from, $to );
 
 		return new WP_REST_Response(
 			array(
@@ -94,7 +88,7 @@ final class AvailabilityApiController {
 				'to'           => $to->format( 'Y-m-d' ),
 				'availability' => $calendar,
 				'full_days'    => $this->availabilityService->getFullDays( $calendar ),
-				'meta'         => $this->metaFromConfig( $globalConfig ),
+				'meta'         => $this->meta(),
 			)
 		);
 	}
@@ -103,12 +97,14 @@ final class AvailabilityApiController {
 	// Helpers
 	// -------------------------------------------------------------------------
 
-	private function globalConfig(): ResolvedConfig {
-		$settings = $this->settings->getAll( 'global', null );
-		return new ResolvedConfig( $settings );
-	}
+	/**
+	 * Texts and dates the booking widget shows next to the calendar.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private function meta(): array {
+		$config = $this->settings->config();
 
-	private function metaFromConfig( ResolvedConfig $config ): array {
 		return array(
 			'booking_start_date'              => $config->bookingStartDate(),
 			'booking_end_date'                => $config->bookingEndDate(),

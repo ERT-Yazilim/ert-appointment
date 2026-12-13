@@ -143,13 +143,12 @@ final class NotificationService {
 	}
 
 	/**
-	 * Admin notification address: Settings → Admin Notification Email, then the
-	 * legacy erta_admin_email option, then the site's admin email.
+	 * Admin notification address: Settings → Admin notification email, or the
+	 * site's admin email when it is empty.
 	 */
 	private function adminEmail(): ?string {
 		foreach ( array(
-			(string) $this->settings->getGlobal( 'admin_email', '' ),
-			(string) get_option( 'erta_admin_email', '' ),
+			(string) $this->settings->get( 'admin_email', '' ),
 			(string) get_option( 'admin_email', '' ),
 		) as $candidate ) {
 			$email = sanitize_email( $candidate );
@@ -167,8 +166,8 @@ final class NotificationService {
 	 * @return array<string, string>
 	 */
 	private function buildContext( Appointment $appointment ): array {
-		$config = $this->resolveConfigForAppointment( $appointment );
-		$location = $config->appointmentLocation();
+		$config              = $this->settings->configForAppointment( $appointment );
+		$location            = $config->appointmentLocation();
 		$arrivalInstructions = '';
 
 		if ( $config->showArrivalReminder() && $appointment->arrivalBufferMinutes > 0 ) {
@@ -189,22 +188,22 @@ final class NotificationService {
 		}
 
 		$context = array(
-			'customer_name'       => $appointment->customerName,
-			'customer_email'      => $appointment->customerEmail,
-			'customer_phone'      => $appointment->customerPhone,
-			'appointment_date'    => $appointment->formattedDate( get_option( 'date_format', 'Y-m-d' ) ),
-			'appointment_time'    => $appointment->formattedTime( get_option( 'time_format', 'H:i' ) ),
-			'appointment_location'=> $location,
-			'arrival_buffer'      => (string) $appointment->arrivalBufferMinutes,
-			'arrival_instructions'=> $arrivalInstructions,
+			'customer_name'             => $appointment->customerName,
+			'customer_email'            => $appointment->customerEmail,
+			'customer_phone'            => $appointment->customerPhone,
+			'appointment_date'          => $appointment->formattedDate( get_option( 'date_format', 'Y-m-d' ) ),
+			'appointment_time'          => $appointment->formattedTime( get_option( 'time_format', 'H:i' ) ),
+			'appointment_location'      => $location,
+			'arrival_buffer'            => (string) $appointment->arrivalBufferMinutes,
+			'arrival_instructions'      => $arrivalInstructions,
 			'post_booking_instructions' => $config->postBookingInstructions(),
-			'cancellation_reason' => $appointment->cancellationReason,
-			'notes'               => $appointment->notes,
-			'site_name'           => get_bloginfo( 'name' ),
-			'site_url'            => get_bloginfo( 'url' ),
-			'manage_url'          => \ERTAppointment\Domain\Appointment\ManageLink::url( $appointment ),
-			'booking_url'         => home_url( '/booking/' ),
-			'admin_url'           => admin_url( 'admin.php?page=erta-appointments&id=' . $appointment->id ),
+			'cancellation_reason'       => $appointment->cancellationReason,
+			'notes'                     => $appointment->notes,
+			'site_name'                 => get_bloginfo( 'name' ),
+			'site_url'                  => get_bloginfo( 'url' ),
+			'manage_url'                => \ERTAppointment\Domain\Appointment\ManageLink::url( $appointment ),
+			'booking_url'               => \ERTAppointment\Domain\Appointment\BookingPage::url(),
+			'admin_url'                 => admin_url( 'admin.php?page=erta-appointments&id=' . $appointment->id ),
 		);
 
 		/**
@@ -217,12 +216,8 @@ final class NotificationService {
 		return (array) apply_filters( 'erta_template_placeholders', $context, $appointment );
 	}
 
-	private function resolveConfigForAppointment( Appointment $appointment ): \ERTAppointment\Settings\ResolvedConfig {
-		return $this->settings->resolveFor( $appointment->providerId, $appointment->departmentId );
-	}
-
 	private function appendCustomerInfo( array $rendered, Appointment $appointment ): array {
-		$context = $this->buildContext( $appointment );
+		$context    = $this->buildContext( $appointment );
 		$extraLines = array();
 
 		if ( ! empty( $context['appointment_location'] ) ) {

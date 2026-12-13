@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Core;
 
-use function esc_sql;
+defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- installer intentionally manages plugin schema/data during lifecycle and repair.
 
@@ -17,7 +17,7 @@ use ERTAppointment\Settings\SettingsManager;
 final class Installer {
 
 	private const DB_VERSION_OPTION = 'erta_db_version';
-	private const DB_VERSION        = '1.0.1';
+	private const DB_VERSION        = '1.1.0';
 	private const REQUIRED_TABLES   = array(
 		'erta_settings',
 		'erta_working_hours',
@@ -33,10 +33,6 @@ final class Installer {
 		private readonly SettingsManager $settings
 	) {}
 
-	private function tableSql( string $tableName ): string {
-		return esc_sql( $tableName );
-	}
-
 	// -------------------------------------------------------------------------
 	// Lifecycle
 	// -------------------------------------------------------------------------
@@ -47,9 +43,7 @@ final class Installer {
 	 */
 	public function activate(): void {
 		$this->runMigrations();
-		$this->repairDuplicateSettingsRows();
-		$this->seedDefaultSettings();
-		$this->seedDefaultNotificationTemplates();
+		$this->seedDefaults();
 		$this->createRoles();
 
 		flush_rewrite_rules();
@@ -85,9 +79,7 @@ final class Installer {
 		}
 
 		$this->runMigrations();
-		$this->repairDuplicateSettingsRows();
-		$this->seedDefaultSettings();
-		$this->seedDefaultNotificationTemplates();
+		$this->seedDefaults();
 		$this->createRoles();
 	}
 
@@ -96,9 +88,7 @@ final class Installer {
 	 */
 	public function repairInstallation(): void {
 		$this->runMigrations();
-		$this->repairDuplicateSettingsRows();
-		$this->seedDefaultSettings();
-		$this->seedDefaultNotificationTemplates();
+		$this->seedDefaults();
 		$this->createRoles();
 	}
 
@@ -109,44 +99,6 @@ final class Installer {
 		$count = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $table ) );
 
 		return $count > 0;
-	}
-
-	/**
-	 * One-time repair migration for duplicated settings rows.
-	 *
-	 * - Normalizes legacy global rows from NULL scope_id to 0
-	 * - Keeps only the most recent row for each (scope, scope_id, setting_key)
-	 */
-	private function repairDuplicateSettingsRows(): void {
-		if ( get_option( 'erta_settings_repaired_v1' ) ) {
-			return;
-		}
-
-		global $wpdb;
-		$table = $wpdb->prefix . 'erta_settings';
-		$tableSql = $table;
-
-		$wpdb->query(
-			$wpdb->prepare(
-				"UPDATE %i SET scope_id = 0 WHERE scope = 'global' AND scope_id IS NULL",
-				$tableSql
-			)
-		);
-
-		$wpdb->query(
-			$wpdb->prepare(
-				"DELETE s1 FROM %i s1
-			 INNER JOIN %i s2
-			   ON s1.scope = s2.scope
-			  AND ((s1.scope_id = s2.scope_id) OR (s1.scope_id IS NULL AND s2.scope_id IS NULL))
-			  AND s1.setting_key = s2.setting_key
-			  AND s1.id < s2.id",
-				$tableSql,
-				$tableSql
-			)
-		);
-
-		update_option( 'erta_settings_repaired_v1', true );
 	}
 
 	/**
@@ -168,7 +120,8 @@ final class Installer {
 
 			$items[] = array(
 				'key'   => 'table_' . $tableSuffix,
-				'label' => sprintf( 'Database table: %s', $tableName ),
+				/* translators: %s: database table name */
+				'label' => sprintf( __( 'Database table: %s', 'ert-appointment' ), $tableName ),
 				'ok'    => $exists,
 			);
 		}
@@ -178,7 +131,8 @@ final class Installer {
 		foreach ( $adminCaps as $cap ) {
 			$items[] = array(
 				'key'   => 'admin_cap_' . $cap,
-				'label' => sprintf( 'Administrator capability: %s', $cap ),
+				/* translators: %s: capability name */
+				'label' => sprintf( __( 'Administrator capability: %s', 'ert-appointment' ), $cap ),
 				'ok'    => $admin !== null && $admin->has_cap( $cap ),
 			);
 		}
@@ -186,7 +140,8 @@ final class Installer {
 		$installedVersion = (string) get_option( self::DB_VERSION_OPTION, '' );
 		$items[]          = array(
 			'key'   => 'db_version_match',
-			'label' => sprintf( 'Database version option matches plugin (%s)', self::DB_VERSION ),
+			/* translators: %s: database version */
+			'label' => sprintf( __( 'Database version matches the plugin (%s)', 'ert-appointment' ), self::DB_VERSION ),
 			'ok'    => $installedVersion === self::DB_VERSION,
 		);
 
@@ -237,90 +192,70 @@ final class Installer {
 		$charset = $wpdb->get_charset_collate();
 		$p       = $wpdb->prefix;
 
-		// --- Settings (scoped key-value store) -------------------------------
+		// --- Settings (key-value store) --------------------------------------
 		dbDelta(
 			"CREATE TABLE {$p}erta_settings (
-            id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            scope         VARCHAR(20)     NOT NULL COMMENT 'global or a scope registered by an extension',
-            scope_id      BIGINT UNSIGNED NULL,
-            setting_key   VARCHAR(100)    NOT NULL,
-            setting_value LONGTEXT        NULL,
-            PRIMARY KEY (id),
-            UNIQUE  KEY uq_scope_key (scope, scope_id, setting_key)
-        ) {$charset};"
+			setting_key   VARCHAR(100) NOT NULL,
+			setting_value LONGTEXT     NULL,
+			PRIMARY KEY  (setting_key)
+		) {$charset};"
 		);
 
 		// --- Working hours ---------------------------------------------------
 		dbDelta(
 			"CREATE TABLE {$p}erta_working_hours (
-            id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            scope       VARCHAR(20)     NOT NULL COMMENT 'global or a scope registered by an extension',
-            scope_id    BIGINT UNSIGNED NULL,
-            day_of_week TINYINT         NOT NULL COMMENT '1=Monday...7=Sunday (ISO-8601)',
-            is_open     TINYINT(1)      NOT NULL DEFAULT 1,
-            open_time   TIME            NOT NULL,
-            close_time  TIME            NOT NULL,
-            PRIMARY KEY (id),
-            KEY         idx_scope (scope, scope_id),
-            KEY         idx_day (day_of_week)
-        ) {$charset};"
+			day_of_week TINYINT    NOT NULL COMMENT '1=Monday...7=Sunday (ISO-8601)',
+			is_open     TINYINT(1) NOT NULL DEFAULT 1,
+			open_time   TIME       NOT NULL,
+			close_time  TIME       NOT NULL,
+			PRIMARY KEY  (day_of_week)
+		) {$charset};"
 		);
 
 		// --- Breaks ----------------------------------------------------------
 		dbDelta(
 			"CREATE TABLE {$p}erta_breaks (
-            id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            scope       VARCHAR(20)     NOT NULL COMMENT 'global or a scope registered by an extension',
-            scope_id    BIGINT UNSIGNED NULL,
-            day_of_week TINYINT         NULL COMMENT 'NULL = every open day',
-            start_time  TIME            NOT NULL,
-            end_time    TIME            NOT NULL,
-            name        VARCHAR(100)    NOT NULL DEFAULT '',
-            break_type  VARCHAR(20)     NOT NULL DEFAULT 'custom' COMMENT 'short|lunch|custom',
-            PRIMARY KEY (id),
-            KEY         idx_scope (scope, scope_id)
-        ) {$charset};"
+			id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			name        VARCHAR(100)    NOT NULL DEFAULT '',
+			day_of_week TINYINT         NULL COMMENT 'NULL = every open day',
+			start_time  TIME            NOT NULL,
+			end_time    TIME            NOT NULL,
+			PRIMARY KEY  (id)
+		) {$charset};"
 		);
 
 		// --- Special days (holidays, custom open/close) ----------------------
 		dbDelta(
 			"CREATE TABLE {$p}erta_special_days (
-            id               BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            scope            VARCHAR(20)     NOT NULL COMMENT 'global or a scope registered by an extension',
-            scope_id         BIGINT UNSIGNED NULL,
-            date             DATE            NOT NULL,
-            is_closed        TINYINT(1)      NOT NULL DEFAULT 1,
-            custom_open_time TIME            NULL,
-            custom_close_time TIME           NULL,
-            name             VARCHAR(200)    NOT NULL DEFAULT '',
-            PRIMARY KEY (id),
-            KEY         idx_scope_date (scope, scope_id, date)
-        ) {$charset};"
+			date              DATE         NOT NULL,
+			name              VARCHAR(200) NOT NULL DEFAULT '',
+			is_closed         TINYINT(1)   NOT NULL DEFAULT 1,
+			custom_open_time  TIME         NULL,
+			custom_close_time TIME         NULL,
+			PRIMARY KEY  (date)
+		) {$charset};"
 		);
 
 		// --- Forms -----------------------------------------------------------
 		dbDelta(
 			"CREATE TABLE {$p}erta_forms (
-            id         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            scope      VARCHAR(20)     NOT NULL DEFAULT 'global' COMMENT 'global or a scope registered by an extension',
-            scope_id   BIGINT UNSIGNED NULL,
-            name       VARCHAR(200)    NOT NULL,
-            fields     LONGTEXT        NOT NULL COMMENT 'JSON field definitions',
-            is_active  TINYINT(1)      NOT NULL DEFAULT 1,
-            created_at DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            updated_at DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            KEY        idx_scope (scope, scope_id),
-            KEY        idx_active (is_active)
-        ) {$charset};"
+			id                 BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			name               VARCHAR(200)    NOT NULL,
+			fields             LONGTEXT        NOT NULL COMMENT 'JSON field definitions',
+			submit_button_text VARCHAR(200)    NOT NULL DEFAULT '',
+			ui_styles          LONGTEXT        NULL COMMENT 'JSON colors and sizes of the widget',
+			is_active          TINYINT(1)      NOT NULL DEFAULT 1,
+			created_at         DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			updated_at         DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+			PRIMARY KEY  (id),
+			KEY idx_active (is_active)
+		) {$charset};"
 		);
 
 		// --- Appointments ----------------------------------------------------
 		dbDelta(
-		"CREATE TABLE {$p}erta_appointments (
+			"CREATE TABLE {$p}erta_appointments (
 			id                     BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-			provider_id            BIGINT UNSIGNED NULL,
-			department_id          BIGINT UNSIGNED NULL,
 			form_id                BIGINT UNSIGNED NULL,
 			customer_user_id       BIGINT UNSIGNED NULL,
 			customer_name          VARCHAR(200)    NOT NULL,
@@ -338,13 +273,13 @@ final class Installer {
 			arrival_buffer_minutes INT             NOT NULL DEFAULT 0,
 			created_at             DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			updated_at             DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-			PRIMARY KEY (id),
-			KEY         idx_provider_dt   (provider_id, start_datetime),
-			KEY         idx_status        (status),
-			KEY         idx_customer_email (customer_email),
-			KEY         idx_customer_user  (customer_user_id)
+			PRIMARY KEY  (id),
+			KEY idx_start (start_datetime),
+			KEY idx_status (status),
+			KEY idx_customer_email (customer_email),
+			KEY idx_customer_user (customer_user_id)
 		) {$charset};"
-	);
+		);
 
 		// --- Notification templates ------------------------------------------
 		dbDelta(
@@ -390,89 +325,65 @@ final class Installer {
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Inserts default plugin settings on first activation.
-	 * Skips if settings already exist (idempotent).
+	 * Fills empty tables with working defaults, so a visitor can book right
+	 * after activation. Existing data is never changed.
 	 */
+	private function seedDefaults(): void {
+		$this->seedDefaultSettings();
+		$this->seedDefaultWorkingHours();
+		$this->seedDefaultNotificationTemplates();
+		$this->seedDefaultForm();
+	}
+
 	private function seedDefaultSettings(): void {
-		// Guard: already seeded.
-		if ( get_option( 'erta_settings_seeded' ) ) {
+		global $wpdb;
+
+		if ( (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $wpdb->prefix . 'erta_settings' ) ) > 0 ) {
 			return;
 		}
 
-		$defaults = array(
-			// Feature flags
-			'auto_confirm'             => true,
-
-			// Scheduling defaults
-			'slot_duration'            => 30,   // minutes
-			'slot_interval'            => 30,   // minutes between slot starts
-			'buffer_before'            => 0,    // minutes before each appointment
-			'buffer_after'             => 0,    // minutes after each appointment
-			'minimum_notice'           => 60,   // minutes in advance required to book
-			'maximum_advance'          => 60,   // days in advance allowed to book
-			'arrival_buffer'           => 0,    // minutes customer should arrive early
-
-			// Working hours (Mon–Fri, 09:00–17:00)
-			'default_working_hours'    => array(
-				1 => array(
-					'open'  => true,
-					'start' => '09:00',
-					'end'   => '17:00',
-				),
-				2 => array(
-					'open'  => true,
-					'start' => '09:00',
-					'end'   => '17:00',
-				),
-				3 => array(
-					'open'  => true,
-					'start' => '09:00',
-					'end'   => '17:00',
-				),
-				4 => array(
-					'open'  => true,
-					'start' => '09:00',
-					'end'   => '17:00',
-				),
-				5 => array(
-					'open'  => true,
-					'start' => '09:00',
-					'end'   => '17:00',
-				),
-				6 => array(
-					'open'  => false,
-					'start' => '09:00',
-					'end'   => '17:00',
-				),
-				7 => array(
-					'open'  => false,
-					'start' => '09:00',
-					'end'   => '17:00',
-				),
-			),
-
-			// Notifications
-			'admin_email'              => get_option( 'admin_email' ),
-			'notify_admin_on_new'      => true,
-			'notify_customer_on_new'   => true,
-			'email_from_name'          => get_bloginfo( 'name' ),
-			'email_from_address'       => get_option( 'admin_email' ),
-
-			// Misc
-			'date_format'              => 'Y-m-d',
-			'date_input_format_mode'   => 'auto',
-			'time_format'              => 'H:i',
-			'remove_data_on_uninstall' => false,
+		$this->settings->setMany(
+			array(
+				'auto_confirm'              => true,
+				'slot_duration_minutes'     => 30,
+				'buffer_after_minutes'      => 0,
+				'min_notice_hours'          => 1,
+				'max_advance_days'          => 60,
+				'arrival_buffer'            => 0,
+				'cancellation_allowed'      => true,
+				'rescheduling_allowed'      => true,
+				'cancellation_policy_hours' => 0,
+				'admin_email'               => get_option( 'admin_email' ),
+				'email_from_name'           => get_bloginfo( 'name' ),
+				'email_from_address'        => get_option( 'admin_email' ),
+				'date_input_format_mode'    => 'auto',
+				'remove_data_on_uninstall'  => false,
+			)
 		);
+	}
 
-		foreach ( $defaults as $key => $value ) {
-			$this->settings->set( 'global', null, $key, $value );
+	/**
+	 * Monday to Friday, 09:00–17:00.
+	 */
+	private function seedDefaultWorkingHours(): void {
+		global $wpdb;
+		$table = $wpdb->prefix . 'erta_working_hours';
+
+		if ( (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $table ) ) > 0 ) {
+			return;
 		}
 
-		$this->seedDefaultNotificationTemplates();
-		$this->seedDefaultForm();
-
-		update_option( 'erta_settings_seeded', true );
+		for ( $day = 1; $day <= 7; $day++ ) {
+			$wpdb->insert(
+				$table,
+				array(
+					'day_of_week' => $day,
+					'is_open'     => $day <= 5 ? 1 : 0,
+					'open_time'   => '09:00',
+					'close_time'  => '17:00',
+				)
+			);
+		}
 	}
 
 	/**
@@ -481,66 +392,73 @@ final class Installer {
 	private function seedDefaultNotificationTemplates(): void {
 		global $wpdb;
 		$table = $wpdb->prefix . 'erta_notification_templates';
-		$tableSql = esc_sql( $table );
 
 		$templates = array(
 			// --- Customer templates ------------------------------------------
 			array(
 				'event_type'     => 'appointment_confirmed',
-				'channel'   => 'email',
+				'channel'        => 'email',
 				'recipient_type' => 'customer',
-				'subject'   => __( 'Your appointment is confirmed – {{appointment_date}}', 'ert-appointment' ),
-				'body'      => $this->getTemplateContent( 'customer-confirmed' ),
-				'is_active' => 1,
+				'subject'        => __( 'Your appointment is confirmed – {{appointment_date}}', 'ert-appointment' ),
+				'body'           => $this->getTemplateContent( 'customer-confirmed' ),
+				'is_active'      => 1,
 			),
 			array(
 				'event_type'     => 'appointment_cancelled',
-				'channel'   => 'email',
+				'channel'        => 'email',
 				'recipient_type' => 'customer',
-				'subject'   => __( 'Your appointment has been cancelled', 'ert-appointment' ),
-				'body'      => $this->getTemplateContent( 'customer-cancelled' ),
-				'is_active' => 1,
+				'subject'        => __( 'Your appointment has been cancelled', 'ert-appointment' ),
+				'body'           => $this->getTemplateContent( 'customer-cancelled' ),
+				'is_active'      => 1,
 			),
 			array(
 				'event_type'     => 'appointment_rescheduled',
-				'channel'   => 'email',
+				'channel'        => 'email',
 				'recipient_type' => 'customer',
-				'subject'   => __( 'Your appointment has been rescheduled – {{appointment_date}}', 'ert-appointment' ),
-				'body'      => $this->getTemplateContent( 'customer-rescheduled' ),
-				'is_active' => 1,
+				'subject'        => __( 'Your appointment has been rescheduled – {{appointment_date}}', 'ert-appointment' ),
+				'body'           => $this->getTemplateContent( 'customer-rescheduled' ),
+				'is_active'      => 1,
 			),
 			array(
 				'event_type'     => 'appointment_reminder_24h',
-				'channel'   => 'email',
+				'channel'        => 'email',
 				'recipient_type' => 'customer',
-				'subject'   => __( 'Reminder: Your appointment is tomorrow', 'ert-appointment' ),
-				'body'      => $this->getTemplateContent( 'customer-reminder' ),
-				'is_active' => 1,
+				'subject'        => __( 'Reminder: Your appointment is tomorrow', 'ert-appointment' ),
+				'body'           => $this->getTemplateContent( 'customer-reminder' ),
+				'is_active'      => 1,
 			),
 			array(
 				'event_type'     => 'appointment_pending',
-				'channel'   => 'email',
+				'channel'        => 'email',
 				'recipient_type' => 'customer',
-				'subject'   => __( 'Your booking request has been received', 'ert-appointment' ),
-				'body'      => $this->getTemplateContent( 'customer-pending' ),
-				'is_active' => 1,
+				'subject'        => __( 'Your booking request has been received', 'ert-appointment' ),
+				'body'           => $this->getTemplateContent( 'customer-pending' ),
+				'is_active'      => 1,
 			),
 			// --- Admin templates ---------------------------------------------
 			array(
-				'event_type'     => 'appointment_confirmed',
-				'channel'   => 'email',
+				'event_type'     => 'appointment_pending',
+				'channel'        => 'email',
 				'recipient_type' => 'admin',
-				'subject'   => __( 'New appointment booked – {{customer_name}}', 'ert-appointment' ),
-				'body'      => $this->getTemplateContent( 'admin-new-appointment' ),
-				'is_active' => 1,
+				'subject'        => __( 'New booking request awaiting approval – {{customer_name}}', 'ert-appointment' ),
+				'body'           => $this->getTemplateContent( 'admin-pending' ),
+				'is_active'      => 1,
+			),
+			array(
+				'event_type'     => 'appointment_confirmed',
+				'channel'        => 'email',
+				'recipient_type' => 'admin',
+				'subject'        => __( 'New appointment booked – {{customer_name}}', 'ert-appointment' ),
+				'body'           => $this->getTemplateContent( 'admin-new-appointment' ),
+				'is_active'      => 1,
 			),
 			array(
 				'event_type'     => 'appointment_cancelled',
-				'channel'   => 'email',
+				'channel'        => 'email',
 				'recipient_type' => 'admin',
-				'subject'   => __( 'Appointment cancelled – {{customer_name}}', 'ert-appointment' ),
-				'body'      => $this->getTemplateContent( 'admin-cancelled' ),
-				'is_active' => 1,
+				'subject'        => __( 'Appointment cancelled – {{customer_name}}', 'ert-appointment' ),
+				'body'           => $this->getTemplateContent( 'admin-cancelled' ),
+				'is_active'      => 1,
 			),
 		);
 
@@ -548,7 +466,7 @@ final class Installer {
 			$exists = $wpdb->get_var(
 				$wpdb->prepare(
 					'SELECT id FROM %i WHERE event_type = %s AND channel = %s AND recipient_type = %s',
-					$tableSql,
+					$table,
 					$template['event_type'],
 					$template['channel'],
 					$template['recipient_type']
@@ -575,50 +493,57 @@ final class Installer {
 	 * Templates support {{placeholder}} syntax.
 	 */
 	private function getTemplateContent( string $slug ): string {
-		$site      = '{{site_name}}';
 		$templates = array(
 
-			'customer-pending'      => "Hi {{customer_name}},
+			'customer-pending'      => __(
+				'Hi {{customer_name}},
 
-We've received your booking request. It is currently pending confirmation.
+We\'ve received your booking request. It is currently pending confirmation.
 
 📅 Date: {{appointment_date}}
 🕐 Time: {{appointment_time}}
 
-We'll send you another email once your appointment is confirmed.
+We\'ll send you another email once your appointment is confirmed.
 
 To manage your booking: {{manage_url}}
 
 Thanks,
-{$site}",
+{{site_name}}',
+				'ert-appointment'
+			),
 
-			'customer-confirmed'    => "Hi {{customer_name}},
+			'customer-confirmed'    => __(
+				'Hi {{customer_name}},
 
 Your appointment is confirmed! We look forward to seeing you.
 
 📅 Date: {{appointment_date}}
 🕐 Time: {{appointment_time}}
 
-Please arrive {{arrival_buffer}} minutes early.
-
 To cancel or reschedule: {{manage_url}}
 
 Thanks,
-{$site}",
+{{site_name}}',
+				'ert-appointment'
+			),
 
-			'customer-cancelled'    => "Hi {{customer_name}},
+			'customer-cancelled'    => __(
+				'Hi {{customer_name}},
 
 Your appointment on {{appointment_date}} at {{appointment_time}} has been cancelled.
 
 Reason: {{cancellation_reason}}
 
-We'd love to see you again. Book a new appointment here:
+We\'d love to see you again. Book a new appointment here:
 {{booking_url}}
 
 Thanks,
-{$site}",
+{{site_name}}',
+				'ert-appointment'
+			),
 
-			'customer-rescheduled'  => "Hi {{customer_name}},
+			'customer-rescheduled'  => __(
+				'Hi {{customer_name}},
 
 Your appointment has been rescheduled.
 
@@ -628,23 +553,41 @@ Your appointment has been rescheduled.
 To manage your appointment: {{manage_url}}
 
 Thanks,
-{$site}",
+{{site_name}}',
+				'ert-appointment'
+			),
 
-			'customer-reminder'     => "Hi {{customer_name}},
+			'customer-reminder'     => __(
+				'Hi {{customer_name}},
 
 This is a friendly reminder about your appointment tomorrow.
 
 📅 Date: {{appointment_date}}
 🕐 Time: {{appointment_time}}
 
-Please arrive {{arrival_buffer}} minutes early.
-
 Need to reschedule? {{manage_url}}
 
 See you soon,
-{$site}",
+{{site_name}}',
+				'ert-appointment'
+			),
 
-			'admin-new-appointment' => 'A new appointment has been booked.
+			'admin-pending'         => __(
+				'A booking request is waiting for your approval.
+
+👤 Customer: {{customer_name}}
+📧 Email: {{customer_email}}
+📞 Phone: {{customer_phone}}
+📅 Date: {{appointment_date}}
+🕐 Time: {{appointment_time}}
+📝 Notes: {{notes}}
+
+Approve or cancel it here: {{admin_url}}',
+				'ert-appointment'
+			),
+
+			'admin-new-appointment' => __(
+				'A new appointment has been booked.
 
 👤 Customer: {{customer_name}}
 📧 Email: {{customer_email}}
@@ -654,8 +597,11 @@ See you soon,
 📝 Notes: {{notes}}
 
 View in admin: {{admin_url}}',
+				'ert-appointment'
+			),
 
-			'admin-cancelled'       => 'An appointment has been cancelled.
+			'admin-cancelled'       => __(
+				'An appointment has been cancelled.
 
 👤 Customer: {{customer_name}}
 📅 Date: {{appointment_date}}
@@ -663,6 +609,8 @@ View in admin: {{admin_url}}',
 Reason: {{cancellation_reason}}
 
 View in admin: {{admin_url}}',
+				'ert-appointment'
+			),
 
 		);
 
@@ -676,9 +624,7 @@ View in admin: {{admin_url}}',
 		global $wpdb;
 		$table = $wpdb->prefix . 'erta_forms';
 
-		$exists = $wpdb->get_var(
-			$wpdb->prepare( 'SELECT id FROM %i WHERE scope = %s LIMIT 1', $table, 'global' )
-		);
+		$exists = $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i LIMIT 1', $table ) );
 		if ( $exists ) {
 			return;
 		}
@@ -726,9 +672,7 @@ View in admin: {{admin_url}}',
 		$wpdb->insert(
 			$table,
 			array(
-				'scope'     => 'global',
-				'scope_id'  => null,
-				'name'      => 'Default Booking Form',
+				'name'      => __( 'Default Booking Form', 'ert-appointment' ),
 				'fields'    => wp_json_encode( $fields ),
 				'is_active' => 1,
 			)

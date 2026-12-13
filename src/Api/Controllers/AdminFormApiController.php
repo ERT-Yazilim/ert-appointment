@@ -6,8 +6,6 @@ namespace ERTAppointment\Api\Controllers;
 
 defined( 'ABSPATH' ) || exit;
 
-// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- admin form endpoints intentionally query plugin-owned custom form table.
-
 use WP_REST_Request;
 use WP_REST_Response;
 use ERTAppointment\Domain\Form\Form;
@@ -37,39 +35,46 @@ final class AdminFormApiController {
 		'calendar',
 	);
 
+	// Colors and sizes of the booking widget that a form can set.
+	private const UI_STYLE_KEYS = array(
+		'primary_color',
+		'panel_background',
+		'panel_radius',
+		'button_radius',
+		'input_radius',
+		'title_font_size',
+		'body_font_size',
+		'slot_border_width',
+		'slot_border_color',
+	);
+
 	public function __construct(
 		private readonly FormRepository $forms
 	) {}
 
-	private function table(): string {
-		global $wpdb;
-		return $wpdb->prefix . 'erta_forms';
-	}
-
-	private function tableSql(): string {
-		return esc_sql( $this->table() );
-	}
-
 	// ── List ──────────────────────────────────────────────────────────────
 
 	public function index( WP_REST_Request $request ): WP_REST_Response {
-		global $wpdb;
-		$table = $this->table();
+		$default = $this->forms->findDefault();
 
-		// FormRepository may only have findForScope; query all directly.
-		$rows = $wpdb->get_results(
-			$wpdb->prepare( 'SELECT * FROM %i ORDER BY scope ASC, id ASC', $table ),
-			ARRAY_A
+		return new WP_REST_Response(
+			array_map( fn( Form $form ): array => $this->format( $form, $default?->id ), $this->forms->all() )
 		);
-
-		$items = array_map( fn( array $row ) => $this->decodeRow( $row ), $rows ?: array() );
-
-		return new WP_REST_Response( $items );
 	}
 
-	// ── Create ────────────────────────────────────────────────────────────
+	// ── Create / update ───────────────────────────────────────────────────
 
 	public function create( WP_REST_Request $request ): WP_REST_Response {
+		return $this->store( $request, null );
+	}
+
+	public function update( WP_REST_Request $request ): WP_REST_Response {
+		$existing = $this->forms->findById( (int) $request->get_param( 'id' ) );
+
+		return $existing === null ? $this->notFound() : $this->store( $request, $existing );
+	}
+
+	private function store( WP_REST_Request $request, ?Form $existing ): WP_REST_Response {
 		$data   = $this->extractFields( $request );
 		$errors = $this->validate( $data );
 
@@ -77,81 +82,29 @@ final class AdminFormApiController {
 			return new WP_REST_Response( array( 'error' => implode( ' ', $errors ) ), 422 );
 		}
 
-		global $wpdb;
-		$table = $this->table();
-		$wpdb->insert(
-			$table,
-			array(
-				'scope'      => $data['scope'],
-				'scope_id'   => $data['scope_id'],
-				'name'       => $data['name'],
-				'fields'     => wp_json_encode( $data['fields'] ),
-				'is_active'  => 1,
-				'created_at' => current_time( 'mysql' ),
-				'updated_at' => current_time( 'mysql' ),
+		$form = $this->forms->save(
+			new Form(
+				id:               $existing?->id,
+				name:             $data['name'],
+				fields:           $data['fields'],
+				submitButtonText: $data['submit_button_text'],
+				uiStyles:         $data['ui_styles'],
+				isActive:         $existing === null || $existing->isActive,
 			)
 		);
 
-		$id = $wpdb->insert_id;
-		$this->persistSubmitButtonText( (int) $id, (string) ( $data['submit_button_text'] ?? '' ) );
-		$this->persistExtraMeta( (int) $id, $data );
-		$formTable = $this->table();
-		$created = $wpdb->get_row(
-			$wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $formTable, (int) $id ),
-			ARRAY_A
-		);
+		/**
+		 * Fires after a form is saved.
+		 *
+		 * @param int                  $formId Form ID.
+		 * @param array<string, mixed> $data   Sanitized form data (after erta_admin_form_data).
+		 */
+		do_action( 'erta_admin_form_saved', (int) $form->id, $data );
 
 		return new WP_REST_Response(
-			$this->decodeRow( $created ?: array() ),
-			201
+			$this->format( $form, $this->forms->findDefault()?->id ),
+			$existing === null ? 201 : 200
 		);
-	}
-
-	// ── Update ────────────────────────────────────────────────────────────
-
-	public function update( WP_REST_Request $request ): WP_REST_Response {
-		$id = (int) $request->get_param( 'id' );
-
-		global $wpdb;
-		$table    = $this->table();
-		$tableSql = $this->table();
-		$existing = $wpdb->get_row(
-			$wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $tableSql, $id ),
-			ARRAY_A
-		);
-
-		if ( ! $existing ) {
-			return new WP_REST_Response( array( 'error' => 'Form not found.' ), 404 );
-		}
-
-		$data   = $this->extractFields( $request );
-		$errors = $this->validate( $data );
-
-		if ( $errors ) {
-			return new WP_REST_Response( array( 'error' => implode( ' ', $errors ) ), 422 );
-		}
-
-		$wpdb->update(
-			$table,
-			array(
-				'scope'      => $data['scope'] ?? $existing['scope'],
-				'scope_id'   => $data['scope_id'] ?? $existing['scope_id'],
-				'name'       => $data['name'] ?? $existing['name'],
-				'fields'     => wp_json_encode( $data['fields'] ?? json_decode( $existing['fields'], true ) ),
-				'updated_at' => current_time( 'mysql' ),
-			),
-			array( 'id' => $id )
-		);
-
-		$this->persistSubmitButtonText( $id, (string) ( $data['submit_button_text'] ?? '' ) );
-		$this->persistExtraMeta( $id, $data );
-
-		$updated = $wpdb->get_row(
-			$wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $tableSql, $id ),
-			ARRAY_A
-		);
-
-		return new WP_REST_Response( $this->decodeRow( $updated ) );
 	}
 
 	// ── Delete ────────────────────────────────────────────────────────────
@@ -159,20 +112,18 @@ final class AdminFormApiController {
 	public function delete( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request->get_param( 'id' );
 
-		global $wpdb;
-		$table    = $this->table();
-		$tableSql = $this->table();
-		$existing = $wpdb->get_var(
-			$wpdb->prepare( 'SELECT id FROM %i WHERE id = %d', $tableSql, $id )
-		);
-
-		if ( ! $existing ) {
-			return new WP_REST_Response( array( 'error' => 'Form not found.' ), 404 );
+		if ( $this->forms->findById( $id ) === null ) {
+			return $this->notFound();
 		}
 
-		$wpdb->delete( $table, array( 'id' => $id ) );
-		$this->deleteSubmitButtonText( $id );
-		$this->deleteExtraMeta( $id );
+		$this->forms->delete( $id );
+
+		/**
+		 * Fires after a form is deleted.
+		 *
+		 * @param int $formId Form ID.
+		 */
+		do_action( 'erta_admin_form_deleted', $id );
 
 		return new WP_REST_Response(
 			array(
@@ -184,53 +135,53 @@ final class AdminFormApiController {
 
 	// ── Helpers ───────────────────────────────────────────────────────────
 
+	/**
+	 * @return array{name: string, fields: list<array<string, mixed>>, submit_button_text: string, ui_styles: array<string, string>}
+	 */
 	private function extractFields( WP_REST_Request $request ): array {
 		$rawFields = $request->get_param( 'fields' );
-		$fields    = is_array( $rawFields ) ? $this->sanitizeFields( $rawFields ) : array();
 
-		return array(
-			'name'     => sanitize_text_field( $request->get_param( 'name' ) ?? '' ),
-			'scope'    => sanitize_key( $request->get_param( 'scope' ) ?? 'global' ),
-			'scope_id' => (int) ( $request->get_param( 'scope_id' ) ?? 0 ),
-			'fields'   => $fields,
+		$data = array(
+			'name'               => sanitize_text_field( (string) ( $request->get_param( 'name' ) ?? '' ) ),
+			'fields'             => is_array( $rawFields ) ? $this->sanitizeFields( $rawFields ) : array(),
 			'submit_button_text' => sanitize_text_field( (string) ( $request->get_param( 'submit_button_text' ) ?? '' ) ),
 			'ui_styles'          => $this->sanitizeUiStyles( $request->get_param( 'ui_styles' ) ),
 		);
 
 		/**
-		 * Filters the sanitized form data before validation and saving.
-		 * Extensions may add their own sanitized keys and store them on erta_admin_form_saved.
+		 * Filters the sanitized form data before validation and saving. An
+		 * add-on may add its own sanitized keys and store them on
+		 * erta_admin_form_saved.
 		 *
-		 * @param array           $data    Sanitized form data.
-		 * @param WP_REST_Request $request Current request.
+		 * @param array<string, mixed> $data    Sanitized form data.
+		 * @param WP_REST_Request      $request Current request.
 		 */
 		$filtered = apply_filters( 'erta_admin_form_data', $data, $request );
 
-		return is_array( $filtered ) ? $filtered : $data;
+		return is_array( $filtered ) ? array_merge( $data, $filtered ) : $data;
 	}
 
+	/**
+	 * @param array<string, mixed> $data
+	 * @return list<string>
+	 */
 	private function validate( array $data ): array {
 		$errors = array();
 
-		if ( empty( $data['name'] ) ) {
-			$errors[] = 'Form name is required.';
-		}
-
-		$scopes = array_map( 'sanitize_key', (array) apply_filters( 'erta_settings_scopes', array( 'global' ) ) );
-		if ( ! in_array( $data['scope'], $scopes, true ) ) {
-			$errors[] = 'Invalid form scope.';
+		if ( $data['name'] === '' ) {
+			$errors[] = __( 'Form name is required.', 'ert-appointment' );
 		}
 
 		if ( empty( $data['fields'] ) ) {
-			$errors[] = 'At least one field is required.';
+			$errors[] = __( 'At least one field is required.', 'ert-appointment' );
 		}
 
 		// Must have exactly one calendar placeholder.
-		$calendarCount = count( array_filter( $data['fields'], fn( $f ) => ( $f['type'] ?? '' ) === 'calendar' ) );
+		$calendarCount = count( array_filter( $data['fields'], static fn( $f ): bool => ( $f['type'] ?? '' ) === 'calendar' ) );
 		if ( $calendarCount === 0 ) {
-			$errors[] = 'Form must contain a calendar (date/time) field.';
+			$errors[] = __( 'The form must contain a date and time field.', 'ert-appointment' );
 		} elseif ( $calendarCount > 1 ) {
-			$errors[] = 'Form can only have one calendar field.';
+			$errors[] = __( 'The form can have only one date and time field.', 'ert-appointment' );
 		}
 
 		return $errors;
@@ -288,52 +239,6 @@ final class AdminFormApiController {
 		return $sanitized;
 	}
 
-	private function decodeRow( array $row ): array {
-		$row['fields'] = json_decode( $row['fields'] ?? '[]', true ) ?? array();
-		$row['submit_button_text'] = $this->getSubmitButtonText( isset( $row['id'] ) ? (int) $row['id'] : 0 );
-		$row['ui_styles']     = $this->getUiStyles( isset( $row['id'] ) ? (int) $row['id'] : 0 );
-
-		/**
-		 * Filters a form row returned by the admin form endpoints.
-		 *
-		 * @param array $row Decoded form row.
-		 */
-		$filtered = apply_filters( 'erta_admin_form_row', $row );
-
-		return is_array( $filtered ) ? $filtered : $row;
-	}
-
-	private function submitButtonOptionKey( int $formId ): string {
-		return 'erta_form_submit_button_' . $formId;
-	}
-
-	private function uiStylesOptionKey( int $formId ): string {
-		return 'erta_form_ui_styles_' . $formId;
-	}
-
-	private function getSubmitButtonText( int $formId ): string {
-		if ( $formId <= 0 ) {
-			return '';
-		}
-
-		$value = get_option( $this->submitButtonOptionKey( $formId ), '' );
-		return is_string( $value ) ? sanitize_text_field( $value ) : '';
-	}
-
-	private function persistSubmitButtonText( int $formId, string $submitButtonText ): void {
-		if ( $formId <= 0 ) {
-			return;
-		}
-
-		$sanitized = sanitize_text_field( $submitButtonText );
-		if ( $sanitized === '' ) {
-			$this->deleteSubmitButtonText( $formId );
-			return;
-		}
-
-		update_option( $this->submitButtonOptionKey( $formId ), $sanitized, false );
-	}
-
 	/**
 	 * @param mixed $styles
 	 * @return array<string, string>
@@ -343,139 +248,43 @@ final class AdminFormApiController {
 			return array();
 		}
 
-		$allowed = array(
-			'primary_color',
-			'panel_background',
-			'panel_radius',
-			'button_radius',
-			'input_radius',
-			'title_font_size',
-			'body_font_size',
-			'card_border_width',
-			'card_border_color',
-		);
-
 		$sanitized = array();
-		foreach ( $styles as $key => $value ) {
-			$key = sanitize_key( (string) $key );
-			if ( ! in_array( $key, $allowed, true ) ) {
-				continue;
+		foreach ( self::UI_STYLE_KEYS as $key ) {
+			$value = is_scalar( $styles[ $key ] ?? null ) ? sanitize_text_field( (string) $styles[ $key ] ) : '';
+			// The values become CSS custom properties: a hex color, or a length such as 8px or 1.2rem.
+			if ( preg_match( '/^(#[0-9a-f]{3,8}|\d{1,4}(\.\d{1,3})?(px|rem|em|%)?)$/i', $value ) === 1 ) {
+				$sanitized[ $key ] = $value;
 			}
-
-			$clean = sanitize_text_field( (string) $value );
-			if ( $clean === '' ) {
-				continue;
-			}
-
-			$sanitized[ $key ] = $clean;
 		}
 
 		return $sanitized;
 	}
 
 	/**
-	 * @return array<string, string>
+	 * @return array<string, mixed>
 	 */
-	private function getUiStyles( int $formId ): array {
-		if ( $formId <= 0 ) {
-			return array();
-		}
-
-		$externalValue = $this->getExternalMeta( $formId, 'ui_styles' );
-		if ( is_array( $externalValue ) ) {
-			return $this->sanitizeUiStyles( $externalValue );
-		}
-
-		$value = get_option( $this->uiStylesOptionKey( $formId ), array() );
-		if ( ! is_array( $value ) ) {
-			return array();
-		}
-
-		return $this->sanitizeUiStyles( $value );
-	}
-
-	/**
-	 * @param array<string, string> $styles
-	 */
-	private function persistUiStyles( int $formId, array $styles ): void {
-		if ( $formId <= 0 ) {
-			return;
-		}
-
-		$sanitized = $this->sanitizeUiStyles( $styles );
-		if ( $this->setExternalMeta( $formId, 'ui_styles', $sanitized ) ) {
-			return;
-		}
-
-		if ( empty( $sanitized ) ) {
-			$this->deleteUiStyles( $formId );
-			return;
-		}
-
-		update_option( $this->uiStylesOptionKey( $formId ), $sanitized, false );
-	}
-
-	private function deleteUiStyles( int $formId ): void {
-		if ( $formId <= 0 ) {
-			return;
-		}
-
-		if ( $this->deleteExternalMeta( $formId, 'ui_styles' ) ) {
-			return;
-		}
-
-		delete_option( $this->uiStylesOptionKey( $formId ) );
-	}
-
-	/**
-	 * @return mixed
-	 */
-	private function getExternalMeta( int $formId, string $key ): mixed {
-		return apply_filters( 'erta_form_meta_get', null, $formId, $key );
-	}
-
-	/**
-	 * @param mixed $value
-	 */
-	private function setExternalMeta( int $formId, string $key, mixed $value ): bool {
-		return (bool) apply_filters( 'erta_form_meta_set', false, $formId, $key, $value );
-	}
-
-	private function deleteExternalMeta( int $formId, string $key ): bool {
-		return (bool) apply_filters( 'erta_form_meta_delete', false, $formId, $key );
-	}
-
-	private function deleteSubmitButtonText( int $formId ): void {
-		if ( $formId <= 0 ) {
-			return;
-		}
-
-		delete_option( $this->submitButtonOptionKey( $formId ) );
-	}
-
-	private function persistExtraMeta( int $formId, array $data ): void {
-		$this->persistUiStyles( $formId, is_array( $data['ui_styles'] ?? null ) ? $data['ui_styles'] : array() );
+	private function format( Form $form, ?int $defaultId ): array {
+		$row = array(
+			'id'                 => $form->id,
+			'name'               => $form->name,
+			'fields'             => $form->fields,
+			'submit_button_text' => $form->submitButtonText,
+			'ui_styles'          => (object) $form->uiStyles,
+			'is_active'          => $form->isActive,
+			'is_default'         => $form->id === $defaultId,
+		);
 
 		/**
-		 * Fires after a form and its core meta are saved.
+		 * Filters a form returned by the admin form endpoints.
 		 *
-		 * @param int   $formId Form ID.
-		 * @param array $data   Sanitized form data (after erta_admin_form_data).
+		 * @param array<string, mixed> $row Form data.
 		 */
-		do_action( 'erta_admin_form_saved', $formId, $data );
+		$filtered = apply_filters( 'erta_admin_form_row', $row );
+
+		return is_array( $filtered ) ? $filtered : $row;
 	}
 
-	private function deleteExtraMeta( int $formId ): void {
-		$this->deleteUiStyles( $formId );
-
-		/**
-		 * Fires after a form and its core meta are deleted.
-		 *
-		 * @param int $formId Form ID.
-		 */
-		do_action( 'erta_admin_form_deleted', $formId );
+	private function notFound(): WP_REST_Response {
+		return new WP_REST_Response( array( 'error' => __( 'Form not found.', 'ert-appointment' ) ), 404 );
 	}
-
 }
-
-// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching

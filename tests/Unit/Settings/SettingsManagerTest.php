@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Tests\Unit\Settings;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use ERTAppointment\Infrastructure\Cache\TransientCache;
 use ERTAppointment\Settings\SettingsManager;
 
 final class SettingsManagerTest extends TestCase
@@ -13,88 +15,115 @@ final class SettingsManagerTest extends TestCase
 
     protected function setUp(): void
     {
-        // Use in-memory SQLite via wpdb stub.
-        $this->manager = new SettingsManager($this->makeWpdbStub());
+        $GLOBALS['erta_test_transients'] = [];
+        $GLOBALS['wpdb']                 = $this->makeWpdbStub();
+        $this->manager                   = new SettingsManager(new TransientCache());
     }
 
-    public function test_set_and_get_global_setting(): void
+    protected function tearDown(): void
     {
-        $this->manager->set('global', null, 'slot_duration_minutes', 45);
-        $value = $this->manager->getGlobal('slot_duration_minutes');
+        unset($GLOBALS['wpdb'], $GLOBALS['erta_test_transients']);
+    }
 
-        $this->assertSame(45, $value);
+    public function test_set_and_get(): void
+    {
+        $this->manager->set('slot_duration_minutes', 45);
+
+        $this->assertSame(45, $this->manager->get('slot_duration_minutes'));
     }
 
     public function test_get_returns_default_when_key_missing(): void
     {
-        $value = $this->manager->getGlobal('nonexistent_key', 'default_val');
-
-        $this->assertSame('default_val', $value);
+        $this->assertSame('default_val', $this->manager->get('nonexistent_key', 'default_val'));
     }
 
-    public function test_bulk_set_saves_multiple_keys(): void
+    public function test_set_many_stores_every_key_and_keeps_the_others(): void
     {
-        $this->manager->bulkSet('global', null, [
-            'auto_confirm'  => true,
-            'currency'      => 'TRY',
-            'max_advance_days' => 90,
-        ]);
+        $this->manager->set('email_from_name', 'Salon');
+        $this->manager->setMany(['auto_confirm' => false, 'max_advance_days' => 90]);
 
-        $this->assertTrue($this->manager->getGlobal('auto_confirm'));
-        $this->assertSame('TRY', $this->manager->getGlobal('currency'));
-        $this->assertSame(90, $this->manager->getGlobal('max_advance_days'));
+        $this->assertSame(
+            ['email_from_name' => 'Salon', 'auto_confirm' => false, 'max_advance_days' => 90],
+            $this->manager->all()
+        );
     }
 
-    public function test_get_all_returns_array(): void
+    public function test_a_second_write_replaces_the_value_and_the_cache(): void
     {
-        $this->manager->set('global', null, 'currency', 'USD');
-        $all = $this->manager->getAll('global', null);
+        $this->manager->set('min_notice_hours', 2);
+        $this->assertSame(120, $this->manager->config()->minimumNotice());
 
-        $this->assertIsArray($all);
-        $this->assertArrayHasKey('currency', $all);
+        $this->manager->set('min_notice_hours', 5);
+        $this->assertSame(300, $this->manager->config()->minimumNotice());
     }
 
-    public function test_department_scope_does_not_leak_to_global(): void
+    public function test_delete_removes_the_setting(): void
     {
-        $this->manager->set('global',     null, 'slot_duration_minutes', 30);
-        $this->manager->set('department', 5,    'slot_duration_minutes', 60);
+        $this->manager->set('appointment_location', 'Main street');
+        $this->manager->delete('appointment_location');
 
-        $this->assertSame(30, $this->manager->getGlobal('slot_duration_minutes'));
+        $this->assertNull($this->manager->get('appointment_location'));
+    }
+
+    /** @return array<string, array{mixed}> */
+    public static function values(): array
+    {
+        return [
+            'true'                => [true],
+            'false'               => [false],
+            'integer'             => [30],
+            'decimal'             => [1.5],
+            'text'                => ['Merhaba dünya'],
+            'empty text'          => [''],
+            'leading zero'        => ['0850'],
+            'phone'               => ['+905551112233'],
+            'list'                => [['a', 'b']],
+            'text with a bracket' => ['[note] bring your ID'],
+        ];
+    }
+
+    #[DataProvider('values')]
+    public function test_values_survive_storage(mixed $value): void
+    {
+        $this->assertSame($value, SettingsManager::decode(SettingsManager::encode($value)));
     }
 
     // ── Stub ─────────────────────────────────────────────────────────────
 
+    /** Key-value table in memory; understands the three queries SettingsManager sends. */
     private function makeWpdbStub(): object
     {
-        // Simple in-memory store so tests run without a real DB.
         return new class {
-            private array $store = [];
             public string $prefix = 'wp_';
 
-            public function get_var(string $q): mixed { return null; }
-            public function get_row(string $q): mixed  { return null; }
+            /** @var array<string, string> */
+            private array $rows = [];
 
-            public function get_results(string $q): array
+            public function prepare(string $query, mixed ...$args): array
             {
-                // Return all stored rows for the queried scope.
-                preg_match("/scope = '([^']+)' AND scope_id = '?(\w+)'?/", $q, $m);
-                $key = ($m[1] ?? '') . ':' . ($m[2] ?? 'null');
-                return $this->store[$key] ?? [];
+                return [$query, $args];
             }
 
-            public function prepare(string $q, mixed ...$args): string
+            public function query(array $prepared): int
             {
-                // Minimal sprintf-style substitution for tests.
-                return vsprintf(str_replace('%s', "'%s'", str_replace('%d', '%d', $q)), $args);
+                [, [, $key, $value]] = $prepared;
+                $this->rows[$key] = $value;
+                return 1;
             }
 
-            public function replace(string $table, array $data): void
+            public function get_results(array $prepared, string $output): array
             {
-                $key = ($data['scope'] ?? '') . ':' . ($data['scope_id'] ?? 'null');
-                $this->store[$key][] = (object) $data;
+                $out = [];
+                foreach ($this->rows as $key => $value) {
+                    $out[] = ['setting_key' => $key, 'setting_value' => $value];
+                }
+                return $out;
             }
 
-            public function delete(string $table, array $where): void {}
+            public function delete(string $table, array $where): void
+            {
+                unset($this->rows[$where['setting_key']]);
+            }
         };
     }
 }
