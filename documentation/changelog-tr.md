@@ -51,7 +51,7 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 
 Ücretsiz eklentinin 1.1.0 veya daha yeni sürümünü gerektirir.
 
-**Önemli:** Bu sürümde ödeme sağlayıcısı olarak yalnızca iyzico vardır. Ödeme bölümü, randevu ancak ödeme doğrulandıktan sonra onaylanacak şekilde yeniden yazıldı. PayTR, Stripe ve PayPal, testleri tamamlandığında sonraki bir sürümde geri gelecek. Mevcut randevuların ödeme bilgileri korunur.
+**Önemli:** Bu sürümde ödeme sağlayıcısı olarak yalnızca iyzico vardır. Ödeme bölümü, randevu ancak ödeme doğrulandıktan sonra onaylanacak şekilde yeniden yazıldı. PayTR, Stripe ve PayPal, testleri tamamlandığında sonraki bir sürümde geri gelecek. Mevcut randevuların ödeme bilgileri korunur. Daha önce PayTR, Stripe veya PayPal kullandıysanız **Ayarlar → Ödeme** sekmesinde iyzico'yu seçin veya **Onay için ödeme zorunlu** seçeneğini kapatın. Bunu yapana kadar ödeme gerektiren randevular alınamaz.
 
 **Yeni**
 
