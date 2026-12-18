@@ -6,7 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.1.0] — Unreleased (WordPress.org submission)
+## [1.1.1] — Unreleased (WordPress.org submission)
+
+### Security
+
+- `GET /appointments/{id}` no longer matches the logged-in account's email address with the customer email. Access is limited to administrators, the account that booked the appointment (`customer_user_id`), the holder of the signed manage link, and users an add-on grants the `view` action.
+- `/confirm`, `/unconfirm`, `/complete` and `/no-show` each have their own permission callback and ask `erta_user_can_manage_appointment` about their own action (`confirm`, `unconfirm`, `complete`, `no_show`). Granting `confirm` no longer allows the other three.
+- `/cancel` and `/reschedule` no longer accept every logged-in user at the REST layer: the request must come from an administrator, a user granted the `cancel` or `reschedule` action, the booking account, or the holder of the manage link. `AppointmentService` still checks the same rules as a second layer.
+
+### Changed
+
+- `erta_user_can_manage_appointment` actions: `view`, `confirm`, `unconfirm`, `complete`, `no_show`, `cancel`, `reschedule`. Add-ons that granted `confirm` for the status buttons must now also grant `unconfirm`, `complete` and `no_show`.
+
+## [1.1.0] — Not published (WordPress.org submission)
 
 The plugin was renamed from "Appointment Booking by ERT" to **ERT Appointment Booking** and reduced to one complete booking flow on a single calendar.
 
@@ -55,7 +67,7 @@ The plugin was renamed from "Appointment Booking by ERT" to **ERT Appointment Bo
 - Settings → General → "Customer cancellation & rescheduling": allow online cancellation, allow online rescheduling, change deadline in hours (`cancellation_allowed`, `rescheduling_allowed`, `cancellation_policy_hours`; per department/staff overrides supported). Enforced in `AppointmentService` for customers only; admins and assigned staff are not limited. REST responses include `customer_can_cancel`, `customer_can_reschedule` and `reschedule_calendar`.
 - Settings → General → "Email sender": sender name, sender email and admin notification email (site-wide).
 - Fully booked days: open days on which every time is taken are shown as "Fully booked" in the booking calendar (still clickable, with a note) instead of looking like closed days. Calendar responses include `full_days`.
-- Filter `erta_user_can_manage_appointment` ($allowed, $appointment, $userId, $action: view, confirm, cancel, reschedule): lets an add-on give users other than administrators and the assigned staff member staff-level rights on an appointment (used by Pro department managers).
+- Filter `erta_user_can_manage_appointment` ($allowed, $appointment, $userId, $action: view, confirm, cancel, reschedule; 1.1.1 adds unconfirm, complete, no_show): lets an add-on give users other than administrators and the assigned staff member staff-level rights on an appointment (used by Pro department managers).
 - Staff panel option `window.ertaAdminExtensions.staffPanel = { hideCorePages: true }` hides the built-in Dashboard and Upcoming screens, for users who only use add-on screens.
 - Extension points for add-ons: the `erta_frontend_enqueued` action after the booking script is enqueued, and the bubbling `erta:day-full` DOM event (`date`, `container`, `bookingMode`, `providerId`, `departmentId`) when a fully booked day is chosen.
 

@@ -16,7 +16,14 @@ if (! function_exists('__')) {
 }
 
 if (! function_exists('apply_filters')) {
-    function apply_filters(string $hook, mixed $value, mixed ...$args): mixed { return $value; }
+    // Tests register callbacks in $GLOBALS['erta_test_filters'][$hook].
+    function apply_filters(string $hook, mixed $value, mixed ...$args): mixed
+    {
+        foreach ($GLOBALS['erta_test_filters'][$hook] ?? [] as $callback) {
+            $value = $callback($value, ...$args);
+        }
+        return $value;
+    }
 }
 
 if (! function_exists('do_action')) {
@@ -96,6 +103,43 @@ if (! function_exists('get_transient')) {
 
 if (! defined('ARRAY_A')) {
     define('ARRAY_A', 'ARRAY_A');
+}
+
+// ── Users and REST requests (permission tests) ───────────────────────────
+// The current user is $GLOBALS['erta_test_user_id']; capabilities are
+// listed per user in $GLOBALS['erta_test_caps'][$userId].
+
+if (! function_exists('get_current_user_id')) {
+    function get_current_user_id(): int { return (int) ($GLOBALS['erta_test_user_id'] ?? 0); }
+}
+
+if (! function_exists('is_user_logged_in')) {
+    function is_user_logged_in(): bool { return get_current_user_id() > 0; }
+}
+
+if (! function_exists('user_can')) {
+    function user_can(mixed $user, string $capability): bool
+    {
+        return in_array($capability, $GLOBALS['erta_test_caps'][(int) $user] ?? [], true);
+    }
+}
+
+if (! function_exists('current_user_can')) {
+    function current_user_can(string $capability): bool { return user_can(get_current_user_id(), $capability); }
+}
+
+if (! function_exists('wp_salt')) {
+    function wp_salt(string $scheme = 'auth'): string { return 'erta-test-salt-' . $scheme; }
+}
+
+if (! class_exists('WP_REST_Request')) {
+    class WP_REST_Request
+    {
+        /** @param array<string, mixed> $params */
+        public function __construct(private array $params = []) {}
+
+        public function get_param(string $key): mixed { return $this->params[$key] ?? null; }
+    }
 }
 
 // Autoload

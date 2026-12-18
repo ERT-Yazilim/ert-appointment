@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T23:52:41+01:00\n"
-"Project-Id-Version: ERT Appointment Booking 1.1.0\n"
+"POT-Creation-Date: 2026-12-18T08:08:20+01:00\n"
+"Project-Id-Version: ERT Appointment Booking 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ert-appointment\n"
 "X-Domain: ert-appointment\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -161,13 +161,13 @@ msgid "Delete failed."
 msgstr ""
 
 #. translators: 1: location text, 2: minutes
-#: src/Api/Controllers/AppointmentApiController.php:501
+#: src/Api/Controllers/AppointmentApiController.php:538
 #, php-format
 msgid "Note: Please be in front of %1$s at least %2$d minutes before your appointment."
 msgstr ""
 
 #. translators: %d: minutes
-#: src/Api/Controllers/AppointmentApiController.php:508
+#: src/Api/Controllers/AppointmentApiController.php:545
 #, php-format
 msgid "Note: Please arrive at least %d minutes before your appointment."
 msgstr ""
@@ -1437,21 +1437,21 @@ msgstr ""
 msgid "You do not have permission to reschedule this appointment."
 msgstr ""
 
-#: src/Domain/Appointment/AppointmentService.php:466
-#: src/Domain/Appointment/AppointmentService.php:479
+#: src/Domain/Appointment/AppointmentService.php:472
+#: src/Domain/Appointment/AppointmentService.php:485
 msgid "This appointment can no longer be changed."
 msgstr ""
 
-#: src/Domain/Appointment/AppointmentService.php:472
+#: src/Domain/Appointment/AppointmentService.php:478
 msgid "Online cancellation is not available. Please contact us to cancel."
 msgstr ""
 
-#: src/Domain/Appointment/AppointmentService.php:475
+#: src/Domain/Appointment/AppointmentService.php:481
 msgid "Online rescheduling is not available. Please contact us to change the time."
 msgstr ""
 
 #. translators: %d: number of hours
-#: src/Domain/Appointment/AppointmentService.php:488
+#: src/Domain/Appointment/AppointmentService.php:494
 #, php-format
 msgid "Online changes close %d h before the appointment. Please contact us."
 msgstr ""

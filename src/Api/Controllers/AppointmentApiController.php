@@ -384,29 +384,15 @@ final class AppointmentApiController {
 	// Permission callbacks
 	// -------------------------------------------------------------------------
 
+	/**
+	 * GET /appointments/{id}: administrators, the account that booked the
+	 * appointment, the holder of the signed manage link, or a user an add-on
+	 * granted the 'view' action. The account e-mail address is never used
+	 * to decide ownership, because e-mail addresses on an account are not
+	 * necessarily verified.
+	 */
 	public function canViewAppointment( WP_REST_Request $request ): bool {
-		if ( current_user_can( 'erta_manage_all' ) ) {
-			return true;
-		}
-
-		$appointment = $this->repository->findById( (int) $request->get_param( 'id' ) );
-		if ( ! $appointment ) {
-			return false;
-		}
-
-		// Customer holding the signed manage link from the email.
-		if ( ManageLink::verify( $appointment, $this->manageToken( $request ) ) ) {
-			return true;
-		}
-
-		// Customer viewing their own.
-		$user = wp_get_current_user();
-		if ( $user && $user->user_email === $appointment->customerEmail ) {
-			return true;
-		}
-
-		// A user who was granted the right to manage it.
-		return AppointmentService::extensionAllows( $appointment, get_current_user_id(), 'view' );
+		return $this->canAccess( $request, 'view', true );
 	}
 
 	public function canManageAppointment( WP_REST_Request $request ): bool {
@@ -414,20 +400,71 @@ final class AppointmentApiController {
 	}
 
 	public function canConfirmAppointment( WP_REST_Request $request ): bool {
-		if ( current_user_can( 'erta_manage_all' ) ) {
-			return true;
-		}
-		$appointment = $this->repository->findById( (int) $request->get_param( 'id' ) );
-		return $appointment !== null
-			&& AppointmentService::extensionAllows( $appointment, get_current_user_id(), 'confirm' );
+		return $this->canAccess( $request, 'confirm', false );
+	}
+
+	public function canUnconfirmAppointment( WP_REST_Request $request ): bool {
+		return $this->canAccess( $request, 'unconfirm', false );
+	}
+
+	public function canCompleteAppointment( WP_REST_Request $request ): bool {
+		return $this->canAccess( $request, 'complete', false );
+	}
+
+	public function canMarkNoShow( WP_REST_Request $request ): bool {
+		return $this->canAccess( $request, 'no_show', false );
 	}
 
 	/**
-	 * Logged-in users (the service decides whether they are an administrator
-	 * or the booking customer) or anyone holding the signed manage link.
+	 * Cancelling: administrators, users granted the 'cancel' action, the
+	 * account that booked the appointment, or the holder of the manage link.
+	 * AppointmentService::cancel() checks the same rules again together with
+	 * the customer cancellation settings.
 	 */
-	public function canActOnAppointment( WP_REST_Request $request ): bool {
-		return is_user_logged_in() || $this->hasValidManageToken( $request );
+	public function canCancelAppointment( WP_REST_Request $request ): bool {
+		return $this->canAccess( $request, 'cancel', true );
+	}
+
+	/**
+	 * Rescheduling: same people as cancelling, for the 'reschedule' action.
+	 */
+	public function canRescheduleAppointment( WP_REST_Request $request ): bool {
+		return $this->canAccess( $request, 'reschedule', true );
+	}
+
+	/**
+	 * Shared check behind the permission callbacks of /appointments/{id}.
+	 *
+	 * @param string $action        One of view, confirm, unconfirm, complete,
+	 *                              no_show, cancel, reschedule. Add-ons are
+	 *                              asked about this exact action only.
+	 * @param bool   $customerMayAct Whether the booking customer (their own
+	 *                              account or the signed manage link) may
+	 *                              take the action.
+	 */
+	private function canAccess( WP_REST_Request $request, string $action, bool $customerMayAct ): bool {
+		if ( current_user_can( 'erta_manage_all' ) ) {
+			return true;
+		}
+
+		$appointment = $this->repository->findById( (int) $request->get_param( 'id' ) );
+		if ( $appointment === null ) {
+			return false;
+		}
+
+		$userId = get_current_user_id();
+
+		if ( $customerMayAct ) {
+			if ( $userId > 0 && $appointment->customerUserId !== null && $appointment->customerUserId > 0
+				&& $appointment->customerUserId === $userId ) {
+				return true;
+			}
+			if ( ManageLink::verify( $appointment, $this->manageToken( $request ) ) ) {
+				return true;
+			}
+		}
+
+		return AppointmentService::extensionAllows( $appointment, $userId, $action );
 	}
 
 	private function manageToken( WP_REST_Request $request ): string {

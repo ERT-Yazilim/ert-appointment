@@ -102,6 +102,8 @@ Authenticated requests need a `wp_rest` nonce in `X-WP-Nonce`.
 | `erta_template_placeholders`, `erta_available_placeholder_hints`, `erta_email_headers`, `erta_email_html_template` | Email content |
 | `erta_show_upgrade_link` | Whether the plugins list shows the "Pro" link |
 
+`erta_user_can_manage_appointment` ( `$allowed`, `$appointment`, `$userId`, `$action` ) is asked once per action: `view`, `confirm`, `unconfirm`, `complete`, `no_show`, `cancel`, `reschedule`. Answer for the action you are asked about; granting one does not grant another.
+
 **Admin UI registry.** Add-ons add screens without shipping code inside this plugin by pushing to `window.ertaAdminExtensions` and dispatching `erta:extensions-changed`:
 
 ```js

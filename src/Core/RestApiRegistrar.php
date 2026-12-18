@@ -146,7 +146,7 @@ final class RestApiRegistrar {
 			array(
 				'methods'             => \WP_REST_Server::EDITABLE,
 				'callback'            => fn( $req ) => $ctrl()->unconfirm( $req ),
-				'permission_callback' => fn( $req ) => $ctrl()->canConfirmAppointment( $req ),
+				'permission_callback' => fn( $req ) => $ctrl()->canUnconfirmAppointment( $req ),
 			)
 		);
 
@@ -157,7 +157,7 @@ final class RestApiRegistrar {
 			array(
 				'methods'             => \WP_REST_Server::EDITABLE,
 				'callback'            => fn( $req ) => $ctrl()->complete( $req ),
-				'permission_callback' => fn( $req ) => $ctrl()->canConfirmAppointment( $req ),
+				'permission_callback' => fn( $req ) => $ctrl()->canCompleteAppointment( $req ),
 			)
 		);
 
@@ -168,7 +168,7 @@ final class RestApiRegistrar {
 			array(
 				'methods'             => \WP_REST_Server::EDITABLE,
 				'callback'            => fn( $req ) => $ctrl()->noShow( $req ),
-				'permission_callback' => fn( $req ) => $ctrl()->canConfirmAppointment( $req ),
+				'permission_callback' => fn( $req ) => $ctrl()->canMarkNoShow( $req ),
 			)
 		);
 
@@ -179,7 +179,7 @@ final class RestApiRegistrar {
 			array(
 				'methods'             => \WP_REST_Server::EDITABLE,
 				'callback'            => fn( $req ) => $ctrl()->cancel( $req ),
-				'permission_callback' => fn( $req ) => $ctrl()->canActOnAppointment( $req ),
+				'permission_callback' => fn( $req ) => $ctrl()->canCancelAppointment( $req ),
 			)
 		);
 
@@ -190,7 +190,7 @@ final class RestApiRegistrar {
 			array(
 				'methods'             => \WP_REST_Server::EDITABLE,
 				'callback'            => fn( $req ) => $ctrl()->reschedule( $req ),
-				'permission_callback' => fn( $req ) => $ctrl()->canActOnAppointment( $req ),
+				'permission_callback' => fn( $req ) => $ctrl()->canRescheduleAppointment( $req ),
 			)
 		);
 

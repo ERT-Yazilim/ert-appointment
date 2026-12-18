@@ -3,7 +3,7 @@ Contributors: ertyazilim
 Tags: appointment, booking, scheduling, calendar, reservation
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -192,8 +192,14 @@ To rebuild them:
 
 == Changelog ==
 
-= 1.1.0 =
+= 1.1.1 =
 * First release in the WordPress.org plugin directory.
+* Security: an appointment can only be viewed by administrators, by the account that booked it, or with the manage link from the customer's email. A matching account email address no longer gives access.
+* Security: confirming, undoing a confirmation, marking as completed and marking as a no-show each check their own permission.
+* Security: cancel and reschedule requests are checked against the appointment and the person asking before they run.
+
+= 1.1.0 =
+* Version sent for the plugin directory review; not published.
 * Changed: the plugin is now called ERT Appointment Booking.
 * Changed: the plugin contains one complete booking flow (date, time, form) for a single calendar. Code for staff, departments and payments was removed.
 * Changed: translations are delivered through translate.wordpress.org instead of being bundled.
@@ -210,5 +216,5 @@ To rebuild them:
 
 == Upgrade Notice ==
 
-= 1.1.0 =
+= 1.1.1 =
 First release in the WordPress.org plugin directory.

@@ -414,7 +414,11 @@ final class AppointmentService {
 	 * manage the appointment. Such users are not limited by the customer
 	 * cancellation rules.
 	 *
-	 * @param string $action 'view', 'confirm', 'cancel' or 'reschedule'.
+	 * Each action is asked about separately; granting one action does not
+	 * grant another.
+	 *
+	 * @param string $action 'view', 'confirm', 'unconfirm', 'complete',
+	 *                       'no_show', 'cancel' or 'reschedule'.
 	 */
 	public static function extensionAllows( Appointment $appointment, int $userId, string $action ): bool {
 		if ( $userId <= 0 ) {
@@ -427,7 +431,9 @@ final class AppointmentService {
 		 * @param bool        $allowed     Default false.
 		 * @param Appointment $appointment The appointment.
 		 * @param int         $userId      WordPress user ID.
-		 * @param string      $action      'view', 'confirm', 'cancel' or 'reschedule'.
+		 * @param string      $action      'view', 'confirm', 'unconfirm', 'complete',
+		 *                                 'no_show', 'cancel' or 'reschedule'. Answer for
+		 *                                 this action only.
 		 */
 		return (bool) apply_filters( 'erta_user_can_manage_appointment', false, $appointment, $userId, $action );
 	}
