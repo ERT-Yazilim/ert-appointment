@@ -3,15 +3,15 @@ title: "ERT Appointment Booking — Değişiklikler"
 lang: tr
 ---
 
-*ERT Appointment Booking 1.1.0 ve ERT Appointment Pro 1.2.0 · Son güncelleme: 13 Aralık 2026*
+*ERT Appointment Booking 1.1.2 ve ERT Appointment Pro 1.2.0 · Son güncelleme: 19 Aralık 2026*
 
 Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncellemeleri **Pano → Güncellemeler** ekranından yapın: ücretsiz eklenti WordPress.org'dan, Pro eklentisi ise lisansı etkinleştirildikten sonra ertyazilim.com'dan güncellenir.
 
-**Güncelleme sırası:** Bir Pro sürümü ücretsiz eklentinin daha yeni bir sürümünü gerektiriyorsa önce ücretsiz eklentiyi güncelleyin. Pro 1.2.0, ücretsiz eklentinin 1.1.0 veya daha yeni sürümünü gerektirir.
+**Güncelleme sırası:** Bir Pro sürümü ücretsiz eklentinin daha yeni bir sürümünü gerektiriyorsa önce ücretsiz eklentiyi güncelleyin. Pro 1.2.0, ücretsiz eklentinin 1.1.2 veya daha yeni sürümünü gerektirir.
 
 # Ücretsiz eklenti (ERT Appointment Booking)
 
-## 1.1.0 — WordPress.org'daki ilk sürüm
+## 1.1.2 — WordPress.org'daki ilk sürüm
 
 **Yeni**
 
@@ -25,6 +25,12 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 - Randevular tamamlandı veya gelmedi olarak işaretlenebilir; istenirse e-posta gönderilir.
 - Saat düğmelerinin kenarlık kalınlığı ve rengi Ön Yüz Stili'nden ayarlanabilir.
 
+**Güvenlik**
+
+- Bir randevuyu yalnızca yöneticiler, randevuyu alan hesap veya müşterinin e-postasındaki güvenli bağlantıyı açan kişi görebilir. Aynı e-posta adresine sahip başka bir hesap randevuyu açamaz.
+- Onaylama, onayı geri alma, tamamlandı ve gelmedi olarak işaretleme işlemlerinin her biri kendi iznini denetler. İptal ve erteleme istekleri randevuya ve isteyen kişiye göre denetlenir.
+- Bildirimler ekranındaki e-posta şablonu önizlemesi korumalı bir çerçevede gösterilir; şablona yazılan HTML yönetim ekranında çalışamaz.
+
 **Düzeltilen**
 
 - İki müşteri aynı saate randevu alabiliyordu.
@@ -35,6 +41,8 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 - Özel günler açık, etkin e-posta şablonları kapalı görünüyordu.
 - Geniş tablolar yönetim ekranlarını yana kaydırıyordu.
 - Bazı metinler çevrilemiyordu; gün adları ve tarihler artık site dilini izler.
+- Randevular ve Pano ekranlarındaki tarihler WordPress kullanıcısının dili yerine tarayıcının dilini izliyordu.
+- Eklentinin tabloları eksikse günlüğe veritabanı hatası yazılıyordu; eklenti artık kurulumunu onarır.
 
 **Değişen**
 
@@ -49,7 +57,7 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 
 ## 1.2.0 — yakında
 
-Ücretsiz eklentinin 1.1.0 veya daha yeni sürümünü gerektirir.
+Ücretsiz eklentinin 1.1.2 veya daha yeni sürümünü gerektirir.
 
 **Önemli:** Bu sürümde ödeme sağlayıcısı olarak yalnızca iyzico vardır. Ödeme bölümü, randevu ancak ödeme doğrulandıktan sonra onaylanacak şekilde yeniden yazıldı. PayTR, Stripe ve PayPal, testleri tamamlandığında sonraki bir sürümde geri gelecek. Mevcut randevuların ödeme bilgileri korunur. Daha önce PayTR, Stripe veya PayPal kullandıysanız **Ayarlar → Ödeme** sekmesinde iyzico'yu seçin veya **Onay için ödeme zorunlu** seçeneğini kapatın. Bunu yapana kadar ödeme gerektiren randevular alınamaz.
 

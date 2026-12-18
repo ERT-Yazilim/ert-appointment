@@ -1,12 +1,12 @@
 ---
 title: "ERT Appointment Booking — Kullanım Kılavuzu"
-subtitle: "Sürüm 1.1.0 · ücretsiz eklenti"
+subtitle: "Sürüm 1.1.2 · ücretsiz eklenti"
 lang: tr
 ---
 
 # Bu kılavuz hakkında
 
-Bu kılavuz, WordPress için ücretsiz randevu eklentisi **ERT Appointment Booking**'in kurulumunu ve kullanımını anlatır. 1.1.0 sürümünü kapsar.
+Bu kılavuz, WordPress için ücretsiz randevu eklentisi **ERT Appointment Booking**'in kurulumunu ve kullanımını anlatır. 1.1.2 sürümünü kapsar.
 
 Ücretsiz eklenti tek bir randevu takvimi sunar. Personel, bölümler ve entegrasyonlar ayrı satılan **ERT Appointment Pro** eklentisiyle gelir; onun ayrı bir kılavuzu vardır.
 

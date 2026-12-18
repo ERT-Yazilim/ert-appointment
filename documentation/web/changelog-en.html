@@ -13,11 +13,11 @@ code { background: #f2f2f2; padding: 0 .2em; }
 </style>
 </head>
 <body>
-<p><em>ERT Appointment Booking 1.1.0 and ERT Appointment Pro 1.2.0 · Last updated: 13 December 2026</em></p>
+<p><em>ERT Appointment Booking 1.1.2 and ERT Appointment Pro 1.2.0 · Last updated: 19 December 2026</em></p>
 <p>This page lists what changed in each version, in plain words. Update from <strong>Dashboard → Updates</strong>: the free plugin updates from WordPress.org, the Pro add-on from ertyazilim.com once its licence is activated.</p>
-<p><strong>Update order:</strong> when a Pro version needs a newer free plugin, update the free plugin first. Pro 1.2.0 needs the free plugin 1.1.0 or later.</p>
+<p><strong>Update order:</strong> when a Pro version needs a newer free plugin, update the free plugin first. Pro 1.2.0 needs the free plugin 1.1.2 or later.</p>
 <h2 id="free-plugin-ert-appointment-booking">Free plugin (ERT Appointment Booking)</h2>
-<h3 id="first-release-on-wordpress.org">1.1.0 — first release on WordPress.org</h3>
+<h3 id="first-release-on-wordpress.org">1.1.2 — first release on WordPress.org</h3>
 <p><strong>New</strong></p>
 <ul>
 <li>Customers get a secure link in their appointment emails to view, cancel or reschedule the appointment without an account.</li>
@@ -30,6 +30,12 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <li>Appointments can be marked as completed or as a no-show, with an optional email.</li>
 <li>Border width and colour of the time slots can be set under Frontend Style.</li>
 </ul>
+<p><strong>Security</strong></p>
+<ul>
+<li>An appointment can be viewed only by administrators, by the account that booked it, or with the secure link from the customer’s email. Another account with the same email address cannot open it.</li>
+<li>Confirming, undoing a confirmation, marking as completed and marking as a no-show each check their own permission. Cancel and reschedule requests are checked against the appointment and the person asking.</li>
+<li>The email template preview on the Notifications screen is shown in a protected frame, so HTML typed into a template cannot run in the admin screen.</li>
+</ul>
 <p><strong>Fixed</strong></p>
 <ul>
 <li>Two customers could book the same time.</li>
@@ -40,6 +46,8 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <li>Special days showed as open, and active email templates showed as off.</li>
 <li>Wide tables made the admin screens scroll sideways.</li>
 <li>Several texts could not be translated; weekday names and dates follow the site language.</li>
+<li>Dates on the Appointments and Dashboard screens followed the browser’s language instead of the WordPress user’s language.</li>
+<li>If the plugin’s tables were missing, a database error was logged; the plugin now repairs its installation instead.</li>
 </ul>
 <p><strong>Changed</strong></p>
 <ul>
@@ -51,7 +59,7 @@ code { background: #f2f2f2; padding: 0 .2em; }
 <p>Earlier versions were not published on WordPress.org.</p>
 <h2 id="pro-add-on-ert-appointment-pro">Pro add-on (ERT Appointment Pro)</h2>
 <h3 id="coming-soon">1.2.0 — coming soon</h3>
-<p>Needs the free plugin 1.1.0 or later.</p>
+<p>Needs the free plugin 1.1.2 or later.</p>
 <p><strong>Important:</strong> iyzico is the only payment provider in this version. The payment part was rewritten so that an appointment is confirmed only after the payment has been verified. PayTR, Stripe and PayPal return in a later version, once they have been tested. Payment data of existing appointments is kept. If you used PayTR, Stripe or PayPal before, choose iyzico in <strong>Settings → Payment</strong> or switch off <strong>Require payment to confirm</strong>. Until then, appointments that require payment cannot be booked.</p>
 <p><strong>New</strong></p>
 <ul>

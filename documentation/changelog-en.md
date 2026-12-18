@@ -3,15 +3,15 @@ title: "ERT Appointment Booking — Changelog"
 lang: en
 ---
 
-*ERT Appointment Booking 1.1.0 and ERT Appointment Pro 1.2.0 · Last updated: 13 December 2026*
+*ERT Appointment Booking 1.1.2 and ERT Appointment Pro 1.2.0 · Last updated: 19 December 2026*
 
 This page lists what changed in each version, in plain words. Update from **Dashboard → Updates**: the free plugin updates from WordPress.org, the Pro add-on from ertyazilim.com once its licence is activated.
 
-**Update order:** when a Pro version needs a newer free plugin, update the free plugin first. Pro 1.2.0 needs the free plugin 1.1.0 or later.
+**Update order:** when a Pro version needs a newer free plugin, update the free plugin first. Pro 1.2.0 needs the free plugin 1.1.2 or later.
 
 # Free plugin (ERT Appointment Booking)
 
-## 1.1.0 — first release on WordPress.org
+## 1.1.2 — first release on WordPress.org
 
 **New**
 
@@ -25,6 +25,12 @@ This page lists what changed in each version, in plain words. Update from **Dash
 - Appointments can be marked as completed or as a no-show, with an optional email.
 - Border width and colour of the time slots can be set under Frontend Style.
 
+**Security**
+
+- An appointment can be viewed only by administrators, by the account that booked it, or with the secure link from the customer's email. Another account with the same email address cannot open it.
+- Confirming, undoing a confirmation, marking as completed and marking as a no-show each check their own permission. Cancel and reschedule requests are checked against the appointment and the person asking.
+- The email template preview on the Notifications screen is shown in a protected frame, so HTML typed into a template cannot run in the admin screen.
+
 **Fixed**
 
 - Two customers could book the same time.
@@ -35,6 +41,8 @@ This page lists what changed in each version, in plain words. Update from **Dash
 - Special days showed as open, and active email templates showed as off.
 - Wide tables made the admin screens scroll sideways.
 - Several texts could not be translated; weekday names and dates follow the site language.
+- Dates on the Appointments and Dashboard screens followed the browser's language instead of the WordPress user's language.
+- If the plugin's tables were missing, a database error was logged; the plugin now repairs its installation instead.
 
 **Changed**
 
@@ -49,7 +57,7 @@ Earlier versions were not published on WordPress.org.
 
 ## 1.2.0 — coming soon
 
-Needs the free plugin 1.1.0 or later.
+Needs the free plugin 1.1.2 or later.
 
 **Important:** iyzico is the only payment provider in this version. The payment part was rewritten so that an appointment is confirmed only after the payment has been verified. PayTR, Stripe and PayPal return in a later version, once they have been tested. Payment data of existing appointments is kept. If you used PayTR, Stripe or PayPal before, choose iyzico in **Settings → Payment** or switch off **Require payment to confirm**. Until then, appointments that require payment cannot be booked.
 

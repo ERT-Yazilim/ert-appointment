@@ -1,12 +1,12 @@
 ---
 title: "ERT Appointment Booking — User Guide"
-subtitle: "Version 1.1.0 · free plugin"
+subtitle: "Version 1.1.2 · free plugin"
 lang: en
 ---
 
 # About this guide
 
-This guide explains how to set up and use **ERT Appointment Booking**, the free appointment booking plugin for WordPress. It covers version 1.1.0.
+This guide explains how to set up and use **ERT Appointment Booking**, the free appointment booking plugin for WordPress. It covers version 1.1.2.
 
 The free plugin offers one booking calendar. Staff, departments and integrations come with the separate **ERT Appointment Pro** add-on, which has its own guide.
 

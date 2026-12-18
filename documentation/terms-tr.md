@@ -3,7 +3,7 @@ title: "ERT Appointment Booking — Kullanım Koşulları"
 lang: tr
 ---
 
-*ERT Appointment Booking 1.1.0 ve ERT Appointment Pro 1.2.0 için geçerlidir · Son güncelleme: 13 Aralık 2026*
+*ERT Appointment Booking 1.1.2 ve ERT Appointment Pro 1.2.0 için geçerlidir · Son güncelleme: 19 Aralık 2026*
 
 Bu koşullar, ERT Yazılım (Pamukkale, Denizli) tarafından geliştirilen ücretsiz **ERT Appointment Booking** eklentisini ve ücretli **ERT Appointment Pro** eklentisini kapsar. ertyazilim.com'dan yapılan satın almalar için ayrıca mağazanın [Mesafeli Satış Sözleşmesi](https://www.ertyazilim.com/mesafeli-satis-sozlesmesi/) ve [Geri Ödeme ve İade Politikası](https://www.ertyazilim.com/geri-odeme-iade-iptal-politikasi/) geçerlidir.
 
@@ -30,7 +30,7 @@ Lisans geçerliliğini yitirirse (ör. iade sonrasında ya da paket sınırı a�
 
 ## Gereksinimler
 
-Pro; WordPress 6.2 veya üstü, PHP 8.1 veya üstü ve ücretsiz eklentinin 1.1.0 veya daha yeni sürümünü gerektirir. Her Pro sürümünün gerektirdiği ücretsiz eklenti sürümü [Değişiklikler](https://www.ertyazilim.com/eklentiler/ert-appointment/degisiklikler/) sayfasında yazılıdır.
+Pro; WordPress 6.2 veya üstü, PHP 8.1 veya üstü ve ücretsiz eklentinin 1.1.2 veya daha yeni sürümünü gerektirir. Her Pro sürümünün gerektirdiği ücretsiz eklenti sürümü [Değişiklikler](https://www.ertyazilim.com/eklentiler/ert-appointment/degisiklikler/) sayfasında yazılıdır.
 
 # Üçüncü taraf hizmetler
 
