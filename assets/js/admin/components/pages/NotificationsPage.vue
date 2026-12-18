@@ -183,7 +183,18 @@
               <div class="erta-email-preview__subject">
                 <strong>{{ t('subject') }}:</strong> {{ previewSubject }}
               </div>
-              <div class="erta-email-preview__body" v-html="previewBody"></div>
+              <!--
+                The body is HTML typed by the admin and is only sanitized on save,
+                so it is rendered in a sandboxed frame: no scripts, no forms and no
+                access to the admin page.
+              -->
+              <iframe
+                class="erta-email-preview__body"
+                sandbox=""
+                referrerpolicy="no-referrer"
+                :title="t('preview')"
+                :srcdoc="previewDocument"
+              ></iframe>
             </div>
             <div v-else class="erta-text-preview">
               {{ previewBody }}
@@ -223,6 +234,15 @@ const editing      = ref(null);
 // ── Preview state ──────────────────────────────────────────────────────────
 const previewSubject = ref('');
 const previewBody    = ref('');
+
+// Full document for the sandboxed email preview frame.
+const PREVIEW_STYLE =
+  'body{margin:0;padding:12px;font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;' +
+  'color:#1d2327;white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%;height:auto}';
+const previewDocument = computed(() =>
+  `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${PREVIEW_STYLE}</style></head>` +
+  `<body>${previewBody.value}</body></html>`
+);
 
 // Sample values for live preview rendering.
 const SAMPLE = {

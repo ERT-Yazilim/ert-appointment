@@ -3,7 +3,7 @@ Contributors: ertyazilim
 Tags: appointment, booking, scheduling, calendar, reservation
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -192,8 +192,13 @@ To rebuild them:
 
 == Changelog ==
 
-= 1.1.1 =
+= 1.1.2 =
 * First release in the WordPress.org plugin directory.
+* Security: the email template preview on the Notifications screen is shown in a sandboxed frame, so HTML typed into a template cannot run scripts in the admin screen before it is saved.
+* Fixed: the installation self-check no longer queries the notification templates table when it does not exist; it repairs the installation instead of logging a database error.
+
+= 1.1.1 =
+* Version sent for the plugin directory review; not published.
 * Security: an appointment can only be viewed by administrators, by the account that booked it, or with the manage link from the customer's email. A matching account email address no longer gives access.
 * Security: confirming, undoing a confirmation, marking as completed and marking as a no-show each check their own permission.
 * Security: cancel and reschedule requests are checked against the appointment and the person asking before they run.
@@ -217,5 +222,5 @@ To rebuild them:
 
 == Upgrade Notice ==
 
-= 1.1.1 =
+= 1.1.2 =
 First release in the WordPress.org plugin directory.

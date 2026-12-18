@@ -96,6 +96,14 @@ final class Installer {
 		global $wpdb;
 
 		$table = $wpdb->prefix . 'erta_notification_templates';
+
+		// Missing table (fresh or partly removed install): report "no templates" so the
+		// repair runs, instead of querying a table that does not exist.
+		$found = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) );
+		if ( $found !== $table ) {
+			return false;
+		}
+
 		$count = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $table ) );
 
 		return $count > 0;

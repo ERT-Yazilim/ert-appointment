@@ -6,7 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.1.1] — Unreleased (WordPress.org submission)
+## [1.1.2] — Unreleased (WordPress.org submission)
+
+### Security
+
+- The email template preview on the Notifications screen is rendered in a sandboxed `<iframe srcdoc>` instead of `v-html`. Template HTML is only passed through `wp_kses_post` on save, so the unsaved draft could previously run scripts in the admin page.
+
+### Fixed
+
+- `Installer::hasNotificationTemplates()` checks that the table exists before counting rows. With a missing table (for example Plugin Check's runtime environment) it returns `false` so the repair runs, instead of logging a database error.
+
+## [1.1.1] — Not published (WordPress.org review)
 
 ### Security
 
