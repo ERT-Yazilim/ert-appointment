@@ -125,9 +125,3 @@ Needs the free plugin 1.0.5 or later. Pro shows a notice and stays inactive on o
 ## 1.0.0 — 27 February 2025
 
 First release: online payments (PayTR, iyzico, Stripe, PayPal), Google Calendar and Zoom integration, SMS notifications (Twilio, NetGSM), waitlist and reports.
-
-# Related pages
-
-- [User guide](https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/)
-- [Privacy notice](https://www.ertyazilim.com/en/plugins/ert-appointment/privacy/)
-- [Support](https://www.ertyazilim.com/en/plugins/ert-appointment/support/)

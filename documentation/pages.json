@@ -1,0 +1,27 @@
+{
+  "site": "https://www.ertyazilim.com",
+  "toc": {
+    "maxDepth": 2,
+    "title": { "en": "Contents", "tr": "" }
+  },
+  "related": {
+    "heading": { "en": "Related pages", "tr": "İlgili sayfalar" },
+    "order": ["user-guide", "changelog", "privacy", "terms", "support"]
+  },
+  "pages": {
+    "landing-en":    { "id": 2789, "path": "/en/plugins/ert-appointment/",                "handwritten": true },
+    "landing-tr":    { "id": 2795, "path": "/eklentiler/ert-appointment/",                "handwritten": true },
+    "user-guide-en": { "id": 2791, "path": "/en/plugins/ert-appointment/user-guide/",     "label": "User guide" },
+    "user-guide-tr": { "id": 2797, "path": "/eklentiler/ert-appointment/kilavuz/",        "label": "Kılavuz" },
+    "changelog-en":  { "id": 2835, "path": "/en/plugins/ert-appointment/changelog/",      "label": "Changelog" },
+    "changelog-tr":  { "id": 2822, "path": "/eklentiler/ert-appointment/degisiklikler/",  "label": "Değişiklikler" },
+    "privacy-en":    { "id": 2804, "path": "/en/plugins/ert-appointment/privacy/",        "label": "Privacy notice" },
+    "privacy-tr":    { "id": 2806, "path": "/eklentiler/ert-appointment/gizlilik/",       "label": "Gizlilik bildirimi" },
+    "terms-en":      { "id": 2837, "path": "/en/plugins/ert-appointment/terms/",          "label": "Terms of use" },
+    "terms-tr":      { "id": 2824, "path": "/eklentiler/ert-appointment/kosullar/",       "label": "Kullanım koşulları" },
+    "support-en":    { "id": 2839, "path": "/en/plugins/ert-appointment/support/",        "label": "Support",
+                       "contact_form": "[ert_contact_form id=\"form_1796936283\" application=\"ERT Appointment Booking\"]" },
+    "support-tr":    { "id": 2826, "path": "/eklentiler/ert-appointment/destek/",         "label": "Destek",
+                       "contact_form": "[ert_contact_form id=\"form_1796933801\" uygulama_urun=\"ERT Randevu Rezervasyon Eklentisi\"]" }
+  }
+}

@@ -25,9 +25,9 @@ Also check that WordPress, the free plugin and Pro are up to date: many problems
 | You use | Where | Language |
 |---|---|---|
 | The free plugin only | [Support forum on WordPress.org](https://wordpress.org/support/plugin/ert-appointment/) | English |
-| ERT Appointment Pro | [destek@ertyazilim.com](mailto:destek@ertyazilim.com) | Turkish or English |
+| ERT Appointment Pro | The form below, or [destek@ertyazilim.com](mailto:destek@ertyazilim.com) | Turkish or English |
 
-WordPress.org forum rules do not allow support for paid products there, so please send questions about Pro by email. We answer on working days.
+WordPress.org forum rules do not allow support for paid products there, so please send questions about Pro through the form or by email. We answer on working days.
 
 # What to include
 
@@ -39,6 +39,12 @@ The more of this you send, the faster we can help:
 - a screenshot or the exact error message;
 - for Pro: the domain where the licence is used. **Never send your licence key, passwords or customers' personal data.**
 
+# Send a message
+
+The product is already selected in the form.
+
+<!-- ert:contact-form -->
+
 # Bug reports and feature requests
 
 Send them through the same channels. Fixed bugs and new features are listed in the [changelog](https://www.ertyazilim.com/en/plugins/ert-appointment/changelog/).
@@ -46,9 +52,3 @@ Send them through the same channels. Fixed bugs and new features are listed in t
 # Security issues
 
 If you find a security problem, please do not post it on the forum. Email [destek@ertyazilim.com](mailto:destek@ertyazilim.com) with the subject "Security", and we will reply before anything is made public.
-
-# Related pages
-
-- [User guide](https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/)
-- [Privacy notice](https://www.ertyazilim.com/en/plugins/ert-appointment/privacy/)
-- [Terms of use](https://www.ertyazilim.com/en/plugins/ert-appointment/terms/)

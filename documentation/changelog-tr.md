@@ -125,9 +125,3 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 ## 1.0.0 — 27 Şubat 2025
 
 İlk sürüm: çevrim içi ödeme (PayTR, iyzico, Stripe, PayPal), Google Takvim ve Zoom entegrasyonu, SMS bildirimleri (Twilio, NetGSM), bekleme listesi ve raporlar.
-
-# İlgili sayfalar
-
-- [Kılavuz](https://www.ertyazilim.com/eklentiler/ert-appointment/kilavuz/)
-- [Gizlilik bildirimi](https://www.ertyazilim.com/eklentiler/ert-appointment/gizlilik/)
-- [Destek](https://www.ertyazilim.com/eklentiler/ert-appointment/destek/)
