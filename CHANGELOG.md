@@ -18,6 +18,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 - `erta_user_can_manage_appointment` actions: `view`, `confirm`, `unconfirm`, `complete`, `no_show`, `cancel`, `reschedule`. Add-ons that granted `confirm` for the status buttons must now also grant `unconfirm`, `complete` and `no_show`.
 
+### Fixed
+
+- The Appointments and Dashboard admin screens formatted dates in the browser's language. They now use the WordPress user's language (`determine_locale()`), like the other admin screens.
+
 ## [1.1.0] — Not published (WordPress.org submission)
 
 The plugin was renamed from "Appointment Booking by ERT" to **ERT Appointment Booking** and reduced to one complete booking flow on a single calendar.

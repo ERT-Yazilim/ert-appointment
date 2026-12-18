@@ -119,6 +119,7 @@
 import { ref, computed, onMounted, watch } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
 import { useExtensions } from '../../composables/useExtensions.js';
+import { formatDateTime } from '../../utils/adminLocale.js';
 
 const api = useAdminApi();
 const t   = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
@@ -216,7 +217,7 @@ function debouncedLoad() {
 }
 
 function fmt(dt) {
-  return new Date(dt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+  return formatDateTime(dt);
 }
 
 async function doConfirm(a) {

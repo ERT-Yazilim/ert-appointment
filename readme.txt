@@ -197,6 +197,7 @@ To rebuild them:
 * Security: an appointment can only be viewed by administrators, by the account that booked it, or with the manage link from the customer's email. A matching account email address no longer gives access.
 * Security: confirming, undoing a confirmation, marking as completed and marking as a no-show each check their own permission.
 * Security: cancel and reschedule requests are checked against the appointment and the person asking before they run.
+* Fixed: appointment dates on the Appointments and Dashboard screens follow the WordPress user's language instead of the browser's.
 
 = 1.1.0 =
 * Version sent for the plugin directory review; not published.

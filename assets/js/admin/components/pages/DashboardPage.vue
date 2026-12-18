@@ -116,6 +116,7 @@
 <script setup>
 import { computed, ref, onMounted } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
+import { formatDateTime } from '../../utils/adminLocale.js';
 
 const api = useAdminApi();
 const t = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
@@ -214,7 +215,7 @@ onMounted(async () => {
   };
 });
 
-function fmt(dt) { return new Date(dt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }); }
+function fmt(dt) { return formatDateTime(dt); }
 function statusLabel(appt) { return appt.status_label || t(appt.status || 'pending'); }
 
 function openCancel(appt) {
