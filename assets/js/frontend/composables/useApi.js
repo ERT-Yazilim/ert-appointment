@@ -7,18 +7,21 @@
  * Availability: getCalendar(from, to), getSlots(date).
  */
 
+import { buildRestUrl } from '../../shared/restUrl.js';
+
 const BASE  = window.ertaData?.restUrl ?? '/wp-json/erta/v1/';
 const NONCE = window.ertaData?.nonce   ?? '';
 
 /**
  * Generic fetch wrapper with WordPress nonce header.
- * @param {string} path
+ * @param {string} path Route without a query string.
  * @param {RequestInit} options
+ * @param {Object} params Query parameters.
  * @returns {Promise<{data: any, error: string|null}>}
  */
-async function request(path, options = {}) {
+async function request(path, options = {}, params = {}) {
     try {
-        const response = await fetch(`${BASE}${path}`, {
+        const response = await fetch(buildRestUrl(BASE, path, params), {
             headers: {
                 'Content-Type': 'application/json',
                 'X-WP-Nonce': NONCE,
@@ -46,10 +49,10 @@ export function useApi() {
     // ── Availability ──────────────────────────────────────────────────────
 
     const getCalendar = (from, to) =>
-        request(`availability/calendar?from=${from}&to=${to}`);
+        request('availability/calendar', {}, { from, to });
 
     const getSlots = (date) =>
-        request(`availability/slots?date=${encodeURIComponent(date)}`);
+        request('availability/slots', {}, { date });
 
     // ── Forms ─────────────────────────────────────────────────────────────
     // Without an ID: the default form.
@@ -68,7 +71,7 @@ export function useApi() {
     // `token` is the signed manage link token from the appointment email; it
     // lets a customer who is not logged in act on that one appointment.
     const getAppointment = (id, token = '') =>
-        request(`appointments/${id}${token ? `?token=${encodeURIComponent(token)}` : ''}`);
+        request(`appointments/${id}`, {}, token ? { token } : {});
 
     const cancelAppointment = (id, reason = '', token = '') =>
         request(`appointments/${id}/cancel`, {

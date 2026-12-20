@@ -3,13 +3,15 @@
  * Extends the base API with admin-only endpoints.
  */
 
+import { buildRestUrl } from '../../shared/restUrl.js';
+
 const BASE  = window.ertaAdminData?.restUrl ?? '/wp-json/erta/v1/';
 
 const NONCE = window.ertaAdminData?.nonce   ?? '';
 
-async function req(path, options = {}) {
+async function req(path, options = {}, params = {}) {
     try {
-        const res  = await fetch(`${BASE}${path}`, {
+        const res  = await fetch(buildRestUrl(BASE, path, params), {
             headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': NONCE, ...(options.headers ?? {}) },
             ...options,
         });
@@ -23,10 +25,7 @@ async function req(path, options = {}) {
 
 export function useAdminApi() {
     // ── Appointments ──────────────────────────────────────────────────────
-    const listAppointments = (params = {}) => {
-        const qs = new URLSearchParams(params).toString();
-        return req(`admin/appointments${qs ? '?' + qs : ''}`);
-    };
+    const listAppointments = (params = {}) => req('admin/appointments', {}, params);
     const confirmAppointment   = (id)         => req(`appointments/${id}/confirm`,   { method: 'POST' });
     const unconfirmAppointment = (id)         => req(`appointments/${id}/unconfirm`, { method: 'POST' });
     const completeAppointment  = (id)         => req(`appointments/${id}/complete`,  { method: 'POST' });
