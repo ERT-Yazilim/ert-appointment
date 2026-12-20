@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T00:00:00+03:00\n"
-"Project-Id-Version: ERT Appointment Booking 1.1.2\n"
+"POT-Creation-Date: 2026-12-20T16:35:16+01:00\n"
+"Project-Id-Version: ERT Appointment Booking 1.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ert-appointment\n"
 "X-Domain: ert-appointment\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -303,25 +303,25 @@ msgstr ""
 
 #: src/Core/Assets.php:337
 #: src/Core/Assets.php:517
-#: src/Core/Installer.php:636
+#: src/Core/Installer.php:644
 msgid "Full Name"
 msgstr ""
 
 #: src/Core/Assets.php:338
 #: src/Core/Assets.php:518
-#: src/Core/Installer.php:643
+#: src/Core/Installer.php:651
 msgid "Email Address"
 msgstr ""
 
 #: src/Core/Assets.php:339
 #: src/Core/Assets.php:519
-#: src/Core/Installer.php:650
+#: src/Core/Installer.php:658
 msgid "Phone Number"
 msgstr ""
 
 #: src/Core/Assets.php:340
 #: src/Core/Assets.php:417
-#: src/Core/Installer.php:657
+#: src/Core/Installer.php:665
 #: src/Core/PrivacyTools.php:222
 msgid "Notes"
 msgstr ""
@@ -1161,56 +1161,56 @@ msgid "Remove"
 msgstr ""
 
 #. translators: %s: database table name
-#: src/Core/Installer.php:124
+#: src/Core/Installer.php:132
 #, php-format
 msgid "Database table: %s"
 msgstr ""
 
 #. translators: %s: capability name
-#: src/Core/Installer.php:135
+#: src/Core/Installer.php:143
 #, php-format
 msgid "Administrator capability: %s"
 msgstr ""
 
 #. translators: %s: database version
-#: src/Core/Installer.php:144
+#: src/Core/Installer.php:152
 #, php-format
 msgid "Database version matches the plugin (%s)"
 msgstr ""
 
-#: src/Core/Installer.php:402
+#: src/Core/Installer.php:410
 msgid "Your appointment is confirmed – {{appointment_date}}"
 msgstr ""
 
-#: src/Core/Installer.php:410
+#: src/Core/Installer.php:418
 msgid "Your appointment has been cancelled"
 msgstr ""
 
-#: src/Core/Installer.php:418
+#: src/Core/Installer.php:426
 msgid "Your appointment has been rescheduled – {{appointment_date}}"
 msgstr ""
 
-#: src/Core/Installer.php:426
+#: src/Core/Installer.php:434
 msgid "Reminder: Your appointment is tomorrow"
 msgstr ""
 
-#: src/Core/Installer.php:434
+#: src/Core/Installer.php:442
 msgid "Your booking request has been received"
 msgstr ""
 
-#: src/Core/Installer.php:443
+#: src/Core/Installer.php:451
 msgid "New booking request awaiting approval – {{customer_name}}"
 msgstr ""
 
-#: src/Core/Installer.php:451
+#: src/Core/Installer.php:459
 msgid "New appointment booked – {{customer_name}}"
 msgstr ""
 
-#: src/Core/Installer.php:459
+#: src/Core/Installer.php:467
 msgid "Appointment cancelled – {{customer_name}}"
 msgstr ""
 
-#: src/Core/Installer.php:498
+#: src/Core/Installer.php:506
 msgid ""
 "Hi {{customer_name}},\n"
 "\n"
@@ -1227,7 +1227,7 @@ msgid ""
 "{{site_name}}"
 msgstr ""
 
-#: src/Core/Installer.php:515
+#: src/Core/Installer.php:523
 msgid ""
 "Hi {{customer_name}},\n"
 "\n"
@@ -1242,7 +1242,7 @@ msgid ""
 "{{site_name}}"
 msgstr ""
 
-#: src/Core/Installer.php:530
+#: src/Core/Installer.php:538
 msgid ""
 "Hi {{customer_name}},\n"
 "\n"
@@ -1257,7 +1257,7 @@ msgid ""
 "{{site_name}}"
 msgstr ""
 
-#: src/Core/Installer.php:545
+#: src/Core/Installer.php:553
 msgid ""
 "Hi {{customer_name}},\n"
 "\n"
@@ -1272,7 +1272,7 @@ msgid ""
 "{{site_name}}"
 msgstr ""
 
-#: src/Core/Installer.php:560
+#: src/Core/Installer.php:568
 msgid ""
 "Hi {{customer_name}},\n"
 "\n"
@@ -1287,7 +1287,7 @@ msgid ""
 "{{site_name}}"
 msgstr ""
 
-#: src/Core/Installer.php:575
+#: src/Core/Installer.php:583
 msgid ""
 "A booking request is waiting for your approval.\n"
 "\n"
@@ -1301,7 +1301,7 @@ msgid ""
 "Approve or cancel it here: {{admin_url}}"
 msgstr ""
 
-#: src/Core/Installer.php:589
+#: src/Core/Installer.php:597
 msgid ""
 "A new appointment has been booked.\n"
 "\n"
@@ -1315,7 +1315,7 @@ msgid ""
 "View in admin: {{admin_url}}"
 msgstr ""
 
-#: src/Core/Installer.php:603
+#: src/Core/Installer.php:611
 msgid ""
 "An appointment has been cancelled.\n"
 "\n"
@@ -1327,15 +1327,15 @@ msgid ""
 "View in admin: {{admin_url}}"
 msgstr ""
 
-#: src/Core/Installer.php:664
+#: src/Core/Installer.php:672
 msgid "Select Date"
 msgstr ""
 
-#: src/Core/Installer.php:668
+#: src/Core/Installer.php:676
 msgid "Date and time selector – renders the booking calendar widget"
 msgstr ""
 
-#: src/Core/Installer.php:675
+#: src/Core/Installer.php:683
 msgid "Default Booking Form"
 msgstr ""
 

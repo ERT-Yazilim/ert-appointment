@@ -6,7 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.1.2] — Unreleased (WordPress.org submission)
+## [1.1.3] — 2026-12-20
+
+### Fixed
+
+- With plain permalinks `rest_url()` returns `index.php?rest_route=/erta/v1/`, and requests with parameters got a second `?`. The booking calendar, the time slots, the customer's manage link and the appointment lists in the admin returned 404. All REST URLs are now built by `assets/js/shared/restUrl.js`.
+
+### Added
+
+- `npm test` checks the REST URLs for both permalink structures.
+
+## [1.1.2] — 2026-12-20
+
+First release on WordPress.org.
 
 ### Security
 
