@@ -120,9 +120,7 @@
           <div class="erta-form-row">
             <label class="erta-form-label">{{ t('templateRecipient') }}</label>
             <select class="erta-input" v-model="editing.recipient">
-              <option value="customer">{{ recipientLabel('customer') }}</option>
-              <option value="provider">{{ recipientLabel('provider') }}</option>
-              <option value="admin">{{ recipientLabel('admin') }}</option>
+              <option v-for="r in recipients" :key="r" :value="r">{{ recipientLabel(r) }}</option>
             </select>
           </div>
 
@@ -185,9 +183,20 @@
               <div class="erta-email-preview__subject">
                 <strong>{{ t('subject') }}:</strong> {{ previewSubject }}
               </div>
-              <div class="erta-email-preview__body" v-html="previewBody"></div>
+              <!--
+                The body is HTML typed by the admin and is only sanitized on save,
+                so it is rendered in a sandboxed frame: no scripts, no forms and no
+                access to the admin page.
+              -->
+              <iframe
+                class="erta-email-preview__body"
+                sandbox=""
+                referrerpolicy="no-referrer"
+                :title="t('preview')"
+                :srcdoc="previewDocument"
+              ></iframe>
             </div>
-            <div v-else class="erta-sms-preview">
+            <div v-else class="erta-text-preview">
               {{ previewBody }}
             </div>
           </div>
@@ -202,11 +211,16 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
+import { sampleDate } from '../../utils/sampleDate.js';
 
 const api = useAdminApi();
 const t   = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
 // Delivery channels available for templates (core: email; add-ons may add more).
 const channels = window.ertaAdminData?.notificationChannels ?? ['email'];
+// Recipient types (core: customer, admin; add-ons may add more).
+const recipients = window.ertaAdminData?.notificationRecipients ?? ['customer', 'admin'];
+// Labels that add-ons supply for their own events, channels and recipients.
+const extraLabels = window.ertaAdminData?.notificationLabels ?? {};
 
 const loading   = ref(true);
 const saving    = ref(false);
@@ -221,14 +235,22 @@ const editing      = ref(null);
 const previewSubject = ref('');
 const previewBody    = ref('');
 
+// Full document for the sandboxed email preview frame.
+const PREVIEW_STYLE =
+  'body{margin:0;padding:12px;font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;' +
+  'color:#1d2327;white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%;height:auto}';
+const previewDocument = computed(() =>
+  `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${PREVIEW_STYLE}</style></head>` +
+  `<body>${previewBody.value}</body></html>`
+);
+
 // Sample values for live preview rendering.
 const SAMPLE = {
   customer_name:       'John Doe',
   customer_email:      'john@example.com',
   customer_phone:      '+90 555 000 00 00',
-  appointment_date:    '2025-06-15',
+  appointment_date:    sampleDate(),
   appointment_time:    '10:00',
-  provider_name:       'Dr. Smith',
   arrival_buffer:      '10',
   cancellation_reason: 'Schedule conflict',
   notes:               '',
@@ -237,9 +259,6 @@ const SAMPLE = {
   manage_url:          window.location.origin + '/my-appointments/?id=1',
   booking_url:         window.location.origin + '/booking/',
   admin_url:           window.location.origin + '/wp-admin/',
-  zoom_link:           'https://zoom.us/j/12345678',
-  zoom_password:       '123456',
-  zoom_start_url:      'https://zoom.us/s/12345678',
 };
 
 // ── Event metadata ──────────────────────────────────────────────────────────
@@ -250,13 +269,14 @@ const EVENT_LABEL_KEYS = {
   appointment_rescheduled:  'notifEventRescheduled',
   appointment_completed:    'notifEventCompleted',
   appointment_no_show:      'notifEventNoShow',
-  appointment_reminder:     'notifEventReminder',
   appointment_reminder_24h: 'notifEventReminder24h',
   appointment_reminder_1h:  'notifEventReminder1h',
-  waitlist_available:       'notifEventWaitlist',
 };
 
-const EVENT_ORDER = Object.keys(EVENT_LABEL_KEYS);
+const EVENT_ORDER = [
+  ...Object.keys(EVENT_LABEL_KEYS),
+  ...(window.ertaAdminData?.notificationEvents ?? []).filter((e) => !(e in EVENT_LABEL_KEYS)),
+];
 
 const EVENT_ICONS = {
   appointment_pending:      '🕐',
@@ -265,38 +285,33 @@ const EVENT_ICONS = {
   appointment_rescheduled:  '🔄',
   appointment_completed:    '🏁',
   appointment_no_show:      '👻',
-  appointment_reminder:     '🔔',
   appointment_reminder_24h: '🔔',
   appointment_reminder_1h:  '🔔',
-  waitlist_available:       '📋',
 };
 
 function eventLabel(event) {
   const key = EVENT_LABEL_KEYS[event];
-  return key ? t(key) : event;
+  return key ? t(key) : (extraLabels[event] ?? event);
 }
 function eventIcon(event)  { return EVENT_ICONS[event]  ?? '📧'; }
 
 function channelLabel(channel) {
   if (channel === 'email') return t('channelEmail');
-  if (channel === 'sms') return t('channelSms');
-  if (channel === 'whatsapp') return t('channelWhatsapp');
-  return channel;
+  return extraLabels[channel] ?? channel;
 }
 
 function recipientLabel(recipient) {
   if (recipient === 'customer') return t('recipientCustomer');
-  if (recipient === 'provider') return t('recipientProvider');
   if (recipient === 'admin') return t('recipientAdmin');
-  return recipient;
+  return extraLabels[recipient] ?? recipient;
 }
 
 // ── Group templates by event ────────────────────────────────────────────────
 const grouped = computed(() => {
   const g = {};
   for (const event of EVENT_ORDER) {
-    // Templates for channels no active add-on provides (e.g. SMS after Pro is
-    // deactivated) stay in the database but are not listed, since they cannot be sent.
+    // Templates for channels that are not registered stay in the database
+    // but are not listed, since they cannot be sent.
     g[event] = templates.value.filter(t => (t.event || t.event_type) === event && channels.includes(t.channel));
   }
   return g;
@@ -412,10 +427,9 @@ async function createCustomerAdminEmailPair(event) {
   error.value = null;
   saving.value = true;
 
-  const recipients = ['customer', 'admin'];
   let created = 0;
 
-  for (const recipient of recipients) {
+  for (const recipient of ['customer', 'admin']) {
     const exists = templates.value.some((tpl) => {
       const tplEvent = tpl.event || tpl.event_type;
       const tplRecipient = tpl.recipient || tpl.recipient_type;
@@ -440,32 +454,6 @@ async function createCustomerAdminEmailPair(event) {
 
     templates.value.push(data);
     created += 1;
-  }
-
-  if (channels.includes('whatsapp')) {
-    const existsWhatsAppCustomer = templates.value.some((tpl) => {
-      const tplEvent = tpl.event || tpl.event_type;
-      const tplRecipient = tpl.recipient || tpl.recipient_type;
-      return tplEvent === event && tpl.channel === 'whatsapp' && tplRecipient === 'customer';
-    });
-
-    if (!existsWhatsAppCustomer) {
-      const { data, error: err } = await api.saveTemplate({
-        event,
-        channel: 'whatsapp',
-        recipient: 'customer',
-        subject: '',
-        body: '',
-        is_active: 0,
-      });
-
-      if (err) {
-        error.value = err;
-      } else {
-        templates.value.push(data);
-        created += 1;
-      }
-    }
   }
 
   saving.value = false;

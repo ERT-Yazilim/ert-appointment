@@ -20,7 +20,6 @@ enum AppointmentStatus: string {
 	case Completed   = 'completed';
 	case NoShow      = 'no_show';
 	case Rescheduled = 'rescheduled';
-	case Waitlisted  = 'waitlisted';   // Pro feature — stored but UI gated
 
 	/**
 	 * Returns a human-readable label.
@@ -33,7 +32,6 @@ enum AppointmentStatus: string {
 			self::Completed   => __( 'Completed', 'ert-appointment' ),
 			self::NoShow      => __( 'No Show', 'ert-appointment' ),
 			self::Rescheduled => __( 'Rescheduled', 'ert-appointment' ),
-			self::Waitlisted  => __( 'Waitlisted', 'ert-appointment' ),
 		};
 	}
 

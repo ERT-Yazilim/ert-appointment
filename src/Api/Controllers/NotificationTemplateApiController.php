@@ -14,7 +14,7 @@ use ERTAppointment\Domain\Notification\TemplateRenderer;
  * Admin REST endpoints for notification template management.
  *
  * Templates are event-based (appointment_confirmed, cancelled, etc.)
- * and channel-based (email, sms). Admin can edit subject + body per event.
+ * and channel-based. Admin can edit subject + body per event.
  *
  * Routes:
  *  GET  /erta/v1/admin/notification-templates
@@ -32,15 +32,13 @@ final class NotificationTemplateApiController {
 		'appointment_rescheduled',
 		'appointment_completed',
 		'appointment_no_show',
-		'appointment_reminder',
 		'appointment_reminder_24h',
 		'appointment_reminder_1h',
-		'waitlist_available',
 	);
 
 	private const CORE_CHANNELS = array( 'email' );
 
-	private const ALLOWED_RECIPIENTS = array( 'customer', 'provider', 'admin' );
+	private const CORE_RECIPIENTS = array( 'customer', 'admin' );
 
 	public function __construct(
 		private readonly TemplateRenderer $renderer
@@ -59,7 +57,15 @@ final class NotificationTemplateApiController {
 			ARRAY_A
 		);
 
-		$normalized = array_map( array( $this, 'normalizeTemplateRow' ), $rows ?: array() );
+		// Templates of an extension that is not active are kept, but not listed.
+		$rows = array_filter(
+			$rows ?: array(),
+			static fn( array $row ): bool => in_array( $row['channel'], self::allowedChannels(), true )
+				&& in_array( $row['event_type'], self::allowedEvents(), true )
+				&& in_array( $row['recipient_type'], self::allowedRecipients(), true )
+		);
+
+		$normalized = array_map( array( $this, 'normalizeTemplateRow' ), array_values( $rows ) );
 
 		return new WP_REST_Response( $normalized );
 	}
@@ -90,7 +96,7 @@ final class NotificationTemplateApiController {
 
 	/**
 	 * Returns all available {{placeholder}} tokens for the template editor.
-	 * Pro add-ons extend this via the 'erta_available_placeholder_hints' filter.
+	 * Extensions add hints via the 'erta_available_placeholder_hints' filter.
 	 */
 	public function placeholders( WP_REST_Request $request ): WP_REST_Response {
 		return new WP_REST_Response( $this->renderer->availablePlaceholders() );
@@ -133,18 +139,18 @@ final class NotificationTemplateApiController {
 		$wpdb->insert(
 			"{$wpdb->prefix}erta_notification_templates",
 			array(
-				'event_type'      => $data['event'],
-				'channel'    => $data['channel'],
-				'recipient_type'  => $data['recipient'],
-				'subject'    => $data['subject'],
-				'body'       => $data['body'],
-				'is_active'  => (int) $data['is_active'],
-				'created_at' => current_time( 'mysql' ),
-				'updated_at' => current_time( 'mysql' ),
+				'event_type'     => $data['event'],
+				'channel'        => $data['channel'],
+				'recipient_type' => $data['recipient'],
+				'subject'        => $data['subject'],
+				'body'           => $data['body'],
+				'is_active'      => (int) $data['is_active'],
+				'created_at'     => current_time( 'mysql' ),
+				'updated_at'     => current_time( 'mysql' ),
 			)
 		);
 
-		$id  = $wpdb->insert_id;
+		$id = $wpdb->insert_id;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- fetch created row by ID.
 		$row = $wpdb->get_row(
 			$wpdb->prepare(
@@ -215,13 +221,13 @@ final class NotificationTemplateApiController {
 
 		$update = array_filter(
 			array(
-				'event_type' => $data['event'] ?? null,
-				'channel'    => $data['channel'] ?? null,
+				'event_type'     => $data['event'] ?? null,
+				'channel'        => $data['channel'] ?? null,
 				'recipient_type' => $data['recipient'] ?? null,
-				'subject'    => $data['subject'] ?? null,
-				'body'       => $data['body'] ?? null,
-				'is_active'  => isset( $data['is_active'] ) ? (int) $data['is_active'] : null,
-				'updated_at' => current_time( 'mysql' ),
+				'subject'        => $data['subject'] ?? null,
+				'body'           => $data['body'] ?? null,
+				'is_active'      => isset( $data['is_active'] ) ? (int) $data['is_active'] : null,
+				'updated_at'     => current_time( 'mysql' ),
 			),
 			fn( $v ) => $v !== null
 		);
@@ -276,15 +282,15 @@ final class NotificationTemplateApiController {
 			// Full create: all required fields must be present.
 			if ( empty( $data['event'] ) ) {
 				$errors[] = __( 'Event is required.', 'ert-appointment' );
-			} elseif ( ! in_array( $data['event'], self::ALLOWED_EVENTS, true ) ) {
-				$errors[] = __( 'Invalid event.', 'ert-appointment' ) . ' Allowed: ' . implode( ', ', self::ALLOWED_EVENTS );
+			} elseif ( ! in_array( $data['event'], $this->allowedEvents(), true ) ) {
+				$errors[] = __( 'Invalid event.', 'ert-appointment' ) . ' Allowed: ' . implode( ', ', $this->allowedEvents() );
 			}
 
 			if ( ! in_array( $data['channel'] ?? '', $this->allowedChannels(), true ) ) {
 				$errors[] = __( 'Invalid channel.', 'ert-appointment' );
 			}
 
-			if ( ! in_array( $data['recipient'] ?? '', self::ALLOWED_RECIPIENTS, true ) ) {
+			if ( ! in_array( $data['recipient'] ?? '', $this->allowedRecipients(), true ) ) {
 				$errors[] = __( 'Invalid recipient.', 'ert-appointment' );
 			}
 
@@ -293,13 +299,13 @@ final class NotificationTemplateApiController {
 			}
 		} else {
 			// Partial update: validate only what was provided.
-			if ( isset( $data['event'] ) && ! in_array( $data['event'], self::ALLOWED_EVENTS, true ) ) {
+			if ( isset( $data['event'] ) && ! in_array( $data['event'], $this->allowedEvents(), true ) ) {
 				$errors[] = __( 'Invalid event.', 'ert-appointment' );
 			}
 			if ( isset( $data['channel'] ) && ! in_array( $data['channel'], $this->allowedChannels(), true ) ) {
 				$errors[] = __( 'Invalid channel.', 'ert-appointment' );
 			}
-			if ( isset( $data['recipient'] ) && ! in_array( $data['recipient'], self::ALLOWED_RECIPIENTS, true ) ) {
+			if ( isset( $data['recipient'] ) && ! in_array( $data['recipient'], $this->allowedRecipients(), true ) ) {
 				$errors[] = __( 'Invalid recipient.', 'ert-appointment' );
 			}
 		}
@@ -311,12 +317,32 @@ final class NotificationTemplateApiController {
 	}
 
 	/**
-	 * Channel keys a template may use. Core ships e-mail only; add-ons that
+	 * Event keys a template may use. Extensions add keys via erta_notification_event_keys.
+	 *
+	 * @return string[]
+	 */
+	public static function allowedEvents(): array {
+		$keys = (array) apply_filters( 'erta_notification_event_keys', self::ALLOWED_EVENTS );
+		return array_values( array_unique( array_map( 'sanitize_key', $keys ) ) );
+	}
+
+	/**
+	 * Recipient keys a template may use. Extensions add keys via erta_notification_recipient_keys.
+	 *
+	 * @return string[]
+	 */
+	public static function allowedRecipients(): array {
+		$keys = (array) apply_filters( 'erta_notification_recipient_keys', self::CORE_RECIPIENTS );
+		return array_values( array_unique( array_map( 'sanitize_key', $keys ) ) );
+	}
+
+	/**
+	 * Channel keys a template may use. Core ships e-mail only; extensions that
 	 * register extra delivery channels add their keys via this filter.
 	 *
 	 * @return string[]
 	 */
-	private function allowedChannels(): array {
+	public static function allowedChannels(): array {
 		$keys = (array) apply_filters( 'erta_notification_channel_keys', self::CORE_CHANNELS );
 		return array_values( array_unique( array_map( 'sanitize_key', $keys ) ) );
 	}

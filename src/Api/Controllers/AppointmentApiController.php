@@ -10,9 +10,9 @@ use DateTimeImmutable;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_Error;
+use ERTAppointment\Domain\Appointment\Appointment;
 use ERTAppointment\Domain\Appointment\AppointmentService;
 use ERTAppointment\Domain\Appointment\AppointmentRepository;
-use ERTAppointment\Domain\Appointment\AppointmentStatus;
 use ERTAppointment\Domain\Appointment\BookAppointmentDTO;
 use ERTAppointment\Domain\Appointment\ManageLink;
 use ERTAppointment\Domain\Appointment\RescheduleDTO;
@@ -25,16 +25,6 @@ use ERTAppointment\Settings\SettingsManager;
  * Route prefix: /erta/v1/appointments
  */
 final class AppointmentApiController {
-	/**
-	 * @var array<int, string>
-	 */
-	private array $providerNames = array();
-
-	/**
-	 * @var array<int, string>
-	 */
-	private array $departmentNames = array();
-
 	public function __construct(
 		private readonly AppointmentService $service,
 		private readonly AppointmentRepository $repository,
@@ -50,17 +40,8 @@ final class AppointmentApiController {
 	 * Creates a new appointment from the booking form submission.
 	 */
 	public function create( WP_REST_Request $request ): WP_REST_Response|WP_Error {
-		$data = $request->get_json_params() ?: $request->get_body_params();
-		$selection = $this->extractSelectionMeta( $data['selection'] ?? null );
-		if ( ! is_array( $data['selection'] ?? null ) ) {
-			$selection = array(
-				'department_selected' => ! empty( $data['department_id'] ),
-				'provider_selected'   => ! empty( $data['provider_id'] ),
-			);
-		}
-		$formData = is_array( $data['form_data'] ?? null ) ? $data['form_data'] : array();
-		$formData['_erta_selection'] = $selection;
-		$resolvedProviderId = ! empty( $data['resolved_provider_id'] ) ? (int) $data['resolved_provider_id'] : ( ! empty( $data['provider_id'] ) ? (int) $data['provider_id'] : 0 );
+		$data     = $request->get_json_params() ?: $request->get_body_params();
+		$formData = $this->sanitizeFormData( $data['form_data'] ?? null );
 
 		// Basic field validation.
 		$required = array( 'start_datetime', 'customer_name', 'customer_email' );
@@ -83,29 +64,8 @@ final class AppointmentApiController {
 			);
 		}
 
-		// Determine if this is a provider-less booking:
-		// - 'general' mode books against the single global calendar (no provider);
-		// - 'department_no_provider' with 'dept_provider_assignment_mode = none'
-		//   attaches the appointment to a department only.
-		$isGeneralBooking = $resolvedProviderId <= 0
-			&& empty( $data['department_id'] )
-			&& 'general' === sanitize_key( (string) $this->settings->getGlobal( 'booking_mode', 'general' ) );
-		$isProviderLess = $isGeneralBooking || (
-			$resolvedProviderId <= 0
-			&& ! empty( $data['department_id'] )
-			&& 'none' === sanitize_key( (string) $this->settings->getGlobal( 'dept_provider_assignment_mode', 'auto' ) )
-		);
-
-		if ( $resolvedProviderId <= 0 && ! $isProviderLess ) {
-			return new WP_Error(
-				'erta_missing_field',
-				__( 'Field "resolved_provider_id" is required.', 'ert-appointment' ),
-				array( 'status' => 400 )
-			);
-		}
-
 		try {
-			$start = new DateTimeImmutable( sanitize_text_field( $data['start_datetime'] ) );
+			$start = new DateTimeImmutable( sanitize_text_field( (string) $data['start_datetime'] ) );
 		} catch ( \Throwable ) {
 			return new WP_Error(
 				'erta_invalid_date',
@@ -114,22 +74,34 @@ final class AppointmentApiController {
 			);
 		}
 
-		$providerId = ! empty( $data['provider_id'] ) ? (int) $data['provider_id'] : null;
+		/**
+		 * Filters whether a booking request is refused. Return a WP_Error to
+		 * refuse it, for example from a spam check; its message is shown to
+		 * the visitor.
+		 *
+		 * @param WP_Error|null        $error Default null.
+		 * @param array<string, mixed> $data  The request body, not sanitized.
+		 */
+		$refused = apply_filters( 'erta_booking_request_error', null, $data );
+		if ( $refused instanceof WP_Error ) {
+			return $refused;
+		}
 
-		// Resolve config: if provider-less, use global/department settings.
-		if ( $isGeneralBooking ) {
-			$config   = new ResolvedConfig( $this->settings->getAll( 'global', null ), null );
-		} elseif ( $isProviderLess ) {
-			$deptId   = (int) $data['department_id'];
-			$config   = $this->settings->resolveForDepartment( $deptId );
-		} else {
-			$config   = $this->settings->resolveForProvider( $resolvedProviderId );
+		$defaultConfig = $this->settings->config();
+
+		/**
+		 * Filters the settings used for a new booking, for example a longer
+		 * appointment for some forms.
+		 *
+		 * @param ResolvedConfig       $config The plugin settings.
+		 * @param array<string, mixed> $data   The request body, not sanitized.
+		 */
+		$config = apply_filters( 'erta_booking_config', $defaultConfig, $data );
+		if ( ! $config instanceof ResolvedConfig ) {
+			$config = $defaultConfig;
 		}
 
 		$dto = new BookAppointmentDTO(
-			providerId:           $providerId,
-			resolvedProviderId:   $resolvedProviderId,
-			departmentId: ! empty( $data['department_id'] ) ? (int) $data['department_id'] : null,
 			formId: ! empty( $data['form_id'] ) ? (int) $data['form_id'] : null,
 			customerUserId:       get_current_user_id() ?: null,
 			customerName:         sanitize_text_field( $data['customer_name'] ),
@@ -137,7 +109,6 @@ final class AppointmentApiController {
 			customerPhone: ! empty( $data['customer_phone'] ) ? sanitize_text_field( $data['customer_phone'] ) : null,
 			startDatetime:        $start,
 			durationMinutes:      $config->slotDuration(),
-			price:                $config->price(),
 			formData:             $formData,
 			notes: ! empty( $data['notes'] ) ? sanitize_textarea_field( $data['notes'] ) : null,
 			arrivalBufferMinutes: $config->arrivalBuffer(),
@@ -152,12 +123,6 @@ final class AppointmentApiController {
 		}
 
 		$responseData = $this->formatAppointment( $appointment );
-
-		// If payment is required, include the redirect URL in the response.
-		if ( $appointment->paymentUrl !== null ) {
-			$responseData['payment_url']      = $appointment->paymentUrl;
-			$responseData['requires_payment'] = true;
-		}
 
 		return new WP_REST_Response( $responseData, 201 );
 	}
@@ -189,6 +154,22 @@ final class AppointmentApiController {
 		}
 	}
 
+	public function complete( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		try {
+			return new WP_REST_Response( $this->formatAppointment( $this->service->complete( (int) $request->get_param( 'id' ) ) ) );
+		} catch ( \Throwable $e ) {
+			return new WP_Error( 'erta_complete_error', $e->getMessage(), array( 'status' => 400 ) );
+		}
+	}
+
+	public function noShow( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		try {
+			return new WP_REST_Response( $this->formatAppointment( $this->service->markNoShow( (int) $request->get_param( 'id' ) ) ) );
+		} catch ( \Throwable $e ) {
+			return new WP_Error( 'erta_no_show_error', $e->getMessage(), array( 'status' => 400 ) );
+		}
+	}
+
 	public function unconfirm( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		try {
 			$appointment = $this->service->unconfirm( (int) $request->get_param( 'id' ) );
@@ -215,7 +196,7 @@ final class AppointmentApiController {
 	}
 
 	public function reschedule( WP_REST_Request $request ): WP_REST_Response|WP_Error {
-		$newDatetime = $request->get_param( 'new_start_datetime' );
+		$newDatetime = sanitize_text_field( (string) ( $request->get_param( 'new_start_datetime' ) ?? '' ) );
 
 		if ( empty( $newDatetime ) ) {
 			return new WP_Error(
@@ -228,7 +209,7 @@ final class AppointmentApiController {
 		try {
 			$dto = new RescheduleDTO(
 				newStartDatetime: new DateTimeImmutable( $newDatetime ),
-				notes:            $request->get_param( 'notes' )
+				notes:            null !== $request->get_param( 'notes' ) ? sanitize_textarea_field( (string) $request->get_param( 'notes' ) ) : null
 			);
 
 			$viaLink     = $this->hasValidManageToken( $request );
@@ -261,7 +242,7 @@ final class AppointmentApiController {
 			return new WP_Error( 'erta_not_found', __( 'Appointment not found.', 'ert-appointment' ), array( 'status' => 404 ) );
 		}
 
-		$deleted = $this->repository->delete( $id );
+		$deleted = $this->service->delete( $id );
 
 		if ( ! $deleted ) {
 			return new WP_Error( 'erta_delete_error', __( 'Appointment could not be deleted.', 'ert-appointment' ), array( 'status' => 500 ) );
@@ -297,7 +278,7 @@ final class AppointmentApiController {
 			return new WP_Error( 'erta_bad_request', __( 'Invalid bulk action.', 'ert-appointment' ), array( 'status' => 400 ) );
 		}
 
-		$done = array();
+		$done   = array();
 		$failed = array();
 
 		foreach ( $ids as $id ) {
@@ -306,10 +287,8 @@ final class AppointmentApiController {
 					$this->service->confirm( $id );
 				} elseif ( $action === 'reject' ) {
 					$this->service->cancel( $id, __( 'Cancelled by bulk action.', 'ert-appointment' ), get_current_user_id() );
-				} else {
-					if ( ! $this->repository->delete( $id ) ) {
-						throw new \RuntimeException( __( 'Delete failed.', 'ert-appointment' ) );
-					}
+				} elseif ( ! $this->service->delete( $id ) ) {
+					throw new \RuntimeException( __( 'Delete failed.', 'ert-appointment' ) );
 				}
 
 				$done[] = $id;
@@ -335,8 +314,9 @@ final class AppointmentApiController {
 	// -------------------------------------------------------------------------
 
 	public function myAppointments( WP_REST_Request $request ): WP_REST_Response {
-		$user  = wp_get_current_user();
-		$items = $this->repository->findByCustomerEmail( $user->user_email );
+		// Matched by account, not by email address: anyone could open an account
+		// with another person's address on sites that do not verify it.
+		$items = $this->repository->findByCustomerUserId( get_current_user_id() );
 
 		return new WP_REST_Response(
 			array(
@@ -351,55 +331,7 @@ final class AppointmentApiController {
 
 		$filters = array_filter(
 			array(
-				'provider_id'   => $request->get_param( 'provider_id' ),
-				'department_id' => $request->get_param( 'department_id' ),
-				'status'        => $request->get_param( 'status' ),
-				'date_from'     => $request->get_param( 'date_from' ),
-				'date_to'       => $request->get_param( 'date_to' ),
-				'search'        => $request->get_param( 'search' ),
-				'order_by'      => $request->get_param( 'order_by' ),
-				'order'         => $request->get_param( 'order' ),
-			)
-		);
-
-		$result = $this->repository->paginate( $page, $perPage, $filters );
-
-		return new WP_REST_Response(
-			array(
-				'items'       => array_map( array( $this, 'formatAppointment' ), $result['items'] ),
-				'total'       => $result['total'],
-				'page'        => $page,
-				'per_page'    => $perPage,
-				'total_pages' => (int) ceil( $result['total'] / $perPage ),
-			)
-		);
-	}
-
-	public function providerList( WP_REST_Request $request ): WP_REST_Response {
-		$providerIds = $this->providerIdsForUser( get_current_user_id() );
-		$page        = max( 1, (int) ( $request->get_param( 'page' ) ?? 1 ) );
-		$perPage     = min( 100, max( 1, (int) ( $request->get_param( 'per_page' ) ?? 20 ) ) );
-
-		if ( empty( $providerIds ) ) {
-			return new WP_REST_Response(
-				array(
-					'items'       => array(),
-					'total'       => 0,
-					'page'        => $page,
-					'per_page'    => $perPage,
-					'total_pages' => 0,
-				)
-			);
-		}
-
-		$status = $request->get_param( 'status' );
-		if ( ! $status && $request->get_param( 'upcoming' ) === 'true' ) {
-			$status = array( AppointmentStatus::Pending->value, AppointmentStatus::Confirmed->value );
-		}
-
-		$filters = array_filter(
-			array(
-				'status'    => $status,
+				'status'    => $request->get_param( 'status' ),
 				'date_from' => $request->get_param( 'date_from' ),
 				'date_to'   => $request->get_param( 'date_to' ),
 				'search'    => $request->get_param( 'search' ),
@@ -407,35 +339,35 @@ final class AppointmentApiController {
 				'order'     => $request->get_param( 'order' ),
 			)
 		);
-
-		if ( count( $providerIds ) === 1 ) {
-			$result = $this->repository->paginate( $page, $perPage, $filters + array( 'provider_id' => $providerIds[0] ) );
-		} else {
-			// Rare: one user linked to several providers. Merge the first
-			// $page * $perPage rows of each, then slice the requested page.
-			$items = array();
-			$total = 0;
-			foreach ( $providerIds as $pid ) {
-				$r      = $this->repository->paginate( 1, $page * $perPage, $filters + array( 'provider_id' => $pid ) );
-				$items  = array_merge( $items, $r['items'] );
-				$total += $r['total'];
-			}
-			$orderBy = (string) ( $filters['order_by'] ?? 'start_datetime' );
-			$desc    = strtolower( (string) ( $filters['order'] ?? 'desc' ) ) !== 'asc';
-			usort(
-				$items,
-				static function ( $a, $b ) use ( $orderBy, $desc ) {
-					$ka  = $orderBy === 'created_at' ? $a->createdAt->format( 'c' ) : $a->startDatetime->format( 'c' );
-					$kb  = $orderBy === 'created_at' ? $b->createdAt->format( 'c' ) : $b->startDatetime->format( 'c' );
-					$cmp = strcmp( $ka, $kb );
-					return $desc ? -$cmp : $cmp;
-				}
-			);
-			$result = array(
-				'items' => array_slice( $items, ( $page - 1 ) * $perPage, $perPage ),
-				'total' => $total,
-			);
+		if ( isset( $filters['date_to'] ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $filters['date_to'] ) === 1 ) {
+			$filters['date_to'] .= ' 23:59:59'; // Include the last day.
 		}
+
+		/**
+		 * Filters the conditions of the admin appointment list.
+		 *
+		 * @param array<string, mixed> $filters Conditions passed to AppointmentRepository::paginate().
+		 * @param WP_REST_Request      $request The list request.
+		 */
+		$filters = (array) apply_filters( 'erta_admin_appointment_filters', $filters, $request );
+
+		/**
+		 * Short-circuits the admin appointment list query. Return an array
+		 * with `items` (list<Appointment>) and `total` (int) to replace the
+		 * default query, for example to apply conditions the default query
+		 * does not know.
+		 *
+		 * @param array{items: list<Appointment>, total: int}|null $result  Default null.
+		 * @param int                                              $page
+		 * @param int                                              $perPage
+		 * @param array<string, mixed>                             $filters
+		 */
+		$result = apply_filters( 'erta_admin_appointment_query', null, $page, $perPage, $filters );
+		if ( ! is_array( $result ) || ! isset( $result['items'], $result['total'] ) || ! is_array( $result['items'] ) ) {
+			$result = $this->repository->paginate( $page, $perPage, $filters );
+		}
+		$result['items'] = array_values( array_filter( $result['items'], static fn( $item ): bool => $item instanceof Appointment ) );
+		$result['total'] = (int) $result['total'];
 
 		return new WP_REST_Response(
 			array(
@@ -448,69 +380,19 @@ final class AppointmentApiController {
 		);
 	}
 
-	/**
-	 * Provider records the given WP user is assigned to.
-	 *
-	 * @return int[]
-	 */
-	private function providerIdsForUser( int $userId ): array {
-		if ( $userId <= 0 ) {
-			return array();
-		}
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- small lookup table, per-request.
-		$ids = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT provider_id FROM {$wpdb->prefix}erta_provider_users WHERE user_id = %d",
-				$userId
-			)
-		);
-		return array_values( array_map( 'intval', (array) $ids ) );
-	}
-
-	/**
-	 * Whether the current user is staff assigned to the appointment's provider.
-	 */
-	private function currentUserIsAssignedStaff( int $appointmentId ): bool {
-		if ( ! current_user_can( 'erta_view_appointments' ) ) {
-			return false;
-		}
-		$appointment = $this->repository->findById( $appointmentId );
-		if ( ! $appointment || $appointment->providerId === null ) {
-			return false;
-		}
-		return in_array( (int) $appointment->providerId, $this->providerIdsForUser( get_current_user_id() ), true );
-	}
-
 	// -------------------------------------------------------------------------
 	// Permission callbacks
 	// -------------------------------------------------------------------------
 
+	/**
+	 * GET /appointments/{id}: administrators, the account that booked the
+	 * appointment, the holder of the signed manage link, or a user an add-on
+	 * granted the 'view' action. The account e-mail address is never used
+	 * to decide ownership, because e-mail addresses on an account are not
+	 * necessarily verified.
+	 */
 	public function canViewAppointment( WP_REST_Request $request ): bool {
-		if ( current_user_can( 'erta_manage_all' ) ) {
-			return true;
-		}
-
-		$appointment = $this->repository->findById( (int) $request->get_param( 'id' ) );
-		if ( ! $appointment ) {
-			return false;
-		}
-
-		// Customer holding the signed manage link from the email.
-		if ( ManageLink::verify( $appointment, $this->manageToken( $request ) ) ) {
-			return true;
-		}
-
-		// Customer viewing their own.
-		$user = wp_get_current_user();
-		if ( $user && $user->user_email === $appointment->customerEmail ) {
-			return true;
-		}
-
-		// Staff assigned to this appointment's provider, or a user an add-on
-		// grants access to (e.g. a Pro department manager).
-		return $this->currentUserIsAssignedStaff( (int) $appointment->id )
-			|| AppointmentService::extensionAllows( $appointment, get_current_user_id(), 'view' );
+		return $this->canAccess( $request, 'view', true );
 	}
 
 	public function canManageAppointment( WP_REST_Request $request ): bool {
@@ -518,24 +400,71 @@ final class AppointmentApiController {
 	}
 
 	public function canConfirmAppointment( WP_REST_Request $request ): bool {
-		if ( current_user_can( 'erta_manage_all' ) ) {
-			return true;
-		}
-		$id = (int) $request->get_param( 'id' );
-		if ( current_user_can( 'erta_manage_own_appointments' ) && $this->currentUserIsAssignedStaff( $id ) ) {
-			return true;
-		}
-		$appointment = $this->repository->findById( $id );
-		return $appointment !== null
-			&& AppointmentService::extensionAllows( $appointment, get_current_user_id(), 'confirm' );
+		return $this->canAccess( $request, 'confirm', false );
+	}
+
+	public function canUnconfirmAppointment( WP_REST_Request $request ): bool {
+		return $this->canAccess( $request, 'unconfirm', false );
+	}
+
+	public function canCompleteAppointment( WP_REST_Request $request ): bool {
+		return $this->canAccess( $request, 'complete', false );
+	}
+
+	public function canMarkNoShow( WP_REST_Request $request ): bool {
+		return $this->canAccess( $request, 'no_show', false );
 	}
 
 	/**
-	 * Logged-in users (the service decides whether they are admin, assigned
-	 * staff or the booking customer) or anyone holding the signed manage link.
+	 * Cancelling: administrators, users granted the 'cancel' action, the
+	 * account that booked the appointment, or the holder of the manage link.
+	 * AppointmentService::cancel() checks the same rules again together with
+	 * the customer cancellation settings.
 	 */
-	public function canActOnAppointment( WP_REST_Request $request ): bool {
-		return is_user_logged_in() || $this->hasValidManageToken( $request );
+	public function canCancelAppointment( WP_REST_Request $request ): bool {
+		return $this->canAccess( $request, 'cancel', true );
+	}
+
+	/**
+	 * Rescheduling: same people as cancelling, for the 'reschedule' action.
+	 */
+	public function canRescheduleAppointment( WP_REST_Request $request ): bool {
+		return $this->canAccess( $request, 'reschedule', true );
+	}
+
+	/**
+	 * Shared check behind the permission callbacks of /appointments/{id}.
+	 *
+	 * @param string $action        One of view, confirm, unconfirm, complete,
+	 *                              no_show, cancel, reschedule. Add-ons are
+	 *                              asked about this exact action only.
+	 * @param bool   $customerMayAct Whether the booking customer (their own
+	 *                              account or the signed manage link) may
+	 *                              take the action.
+	 */
+	private function canAccess( WP_REST_Request $request, string $action, bool $customerMayAct ): bool {
+		if ( current_user_can( 'erta_manage_all' ) ) {
+			return true;
+		}
+
+		$appointment = $this->repository->findById( (int) $request->get_param( 'id' ) );
+		if ( $appointment === null ) {
+			return false;
+		}
+
+		$userId = get_current_user_id();
+
+		if ( $customerMayAct ) {
+			if ( $userId > 0 && $appointment->customerUserId !== null && $appointment->customerUserId > 0
+				&& $appointment->customerUserId === $userId ) {
+				return true;
+			}
+			if ( ManageLink::verify( $appointment, $this->manageToken( $request ) ) ) {
+				return true;
+			}
+		}
+
+		return AppointmentService::extensionAllows( $appointment, $userId, $action );
 	}
 
 	private function manageToken( WP_REST_Request $request ): string {
@@ -552,6 +481,42 @@ final class AppointmentApiController {
 		return $appointment !== null && ManageLink::verify( $appointment, $token );
 	}
 
+	/**
+	 * Sanitizes the submitted form answers. Keys follow the form builder's
+	 * field IDs; keys that start with an underscore are reserved for the
+	 * server and dropped. Text is sanitized, lists keep plain text items.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private function sanitizeFormData( mixed $raw ): array {
+		if ( ! is_array( $raw ) ) {
+			return array();
+		}
+
+		$clean = array();
+		foreach ( $raw as $rawKey => $value ) {
+			$key = sanitize_key( (string) $rawKey );
+			if ( $key === '' || str_starts_with( $key, '_' ) ) {
+				continue;
+			}
+
+			if ( is_bool( $value ) || is_int( $value ) || is_float( $value ) ) {
+				$clean[ $key ] = $value;
+			} elseif ( is_string( $value ) ) {
+				$clean[ $key ] = sanitize_textarea_field( $value );
+			} elseif ( is_array( $value ) ) {
+				$clean[ $key ] = array_values(
+					array_map(
+						static fn( $item ): string => sanitize_text_field( (string) $item ),
+						array_filter( $value, 'is_scalar' )
+					)
+				);
+			}
+		}
+
+		return $clean;
+	}
+
 	// -------------------------------------------------------------------------
 	// Serialisation
 	// -------------------------------------------------------------------------
@@ -562,11 +527,8 @@ final class AppointmentApiController {
 	 * @return array<string, mixed>
 	 */
 	private function formatAppointment( \ERTAppointment\Domain\Appointment\Appointment $appointment ): array {
-		$config = $this->resolvePresentationConfig( $appointment->providerId );
-		$selection = $this->selectionMetaFromAppointment( $appointment );
-		$providerSelected = (bool) ( $selection['provider_selected'] ?? false );
-		$departmentSelected = (bool) ( $selection['department_selected'] ?? false );
-		$location = $config->appointmentLocation();
+		$config        = $this->settings->configForAppointment( $appointment );
+		$location      = $config->appointmentLocation();
 		$arrivalNotice = '';
 
 		if ( $appointment->arrivalBufferMinutes > 0 ) {
@@ -586,143 +548,42 @@ final class AppointmentApiController {
 			}
 		}
 
-		return array(
-			'id'               => $appointment->id,
-			'provider_id'      => $providerSelected ? $appointment->providerId : null,
-			'provider_name'    => $providerSelected ? $this->providerName( $appointment->providerId ) : '',
-			'department_id'    => $departmentSelected ? $appointment->departmentId : null,
-			'department_name'  => $departmentSelected ? $this->departmentName( $appointment->departmentId ) : '',
-			'customer_name'    => $appointment->customerName,
-			'customer_email'   => $appointment->customerEmail,
-			'customer_phone'   => $appointment->customerPhone,
-			'start_datetime'   => $appointment->startDatetime->format( 'Y-m-d\TH:i:s' ),
-			'end_datetime'     => $appointment->endDatetime->format( 'Y-m-d\TH:i:s' ),
-			'duration_minutes' => $appointment->durationMinutes,
-			'status'           => $appointment->status->value,
-			'status_label'     => $appointment->status->label(),
-			'payment_status'   => $appointment->paymentStatus->value,
-			'payment_amount'   => $appointment->paymentAmount,
-			'notes'            => $appointment->notes,
-			'form_data'        => $appointment->formData,
-			'arrival_buffer'   => $appointment->arrivalBufferMinutes,
-			'show_arrival_reminder' => $config->showArrivalReminder(),
-			'appointment_location' => $location,
-			'arrival_notice'   => $arrivalNotice,
-			'booking_form_intro' => $config->bookingFormIntro(),
-			'booking_form_intro_color' => $config->bookingFormIntroColor(),
-			'post_booking_instructions' => $config->postBookingInstructions(),
+		$data = array(
+			'id'                              => $appointment->id,
+			'customer_name'                   => $appointment->customerName,
+			'customer_email'                  => $appointment->customerEmail,
+			'customer_phone'                  => $appointment->customerPhone,
+			'start_datetime'                  => $appointment->startDatetime->format( 'Y-m-d\TH:i:s' ),
+			'end_datetime'                    => $appointment->endDatetime->format( 'Y-m-d\TH:i:s' ),
+			'duration_minutes'                => $appointment->durationMinutes,
+			'status'                          => $appointment->status->value,
+			'status_label'                    => $appointment->status->label(),
+			'notes'                           => $appointment->notes,
+			'form_data'                       => $appointment->formData,
+			'arrival_buffer'                  => $appointment->arrivalBufferMinutes,
+			'show_arrival_reminder'           => $config->showArrivalReminder(),
+			'appointment_location'            => $location,
+			'arrival_notice'                  => $arrivalNotice,
+			'booking_form_intro'              => $config->bookingFormIntro(),
+			'booking_form_intro_color'        => $config->bookingFormIntroColor(),
+			'post_booking_instructions'       => $config->postBookingInstructions(),
 			'post_booking_instructions_color' => $config->postBookingInstructionsColor(),
-			'is_upcoming'      => $appointment->isUpcoming(),
-			'is_cancellable'   => $appointment->isCancellable(),
-			'is_reschedulable' => $appointment->isReschedulable(),
+			'is_upcoming'                     => $appointment->isUpcoming(),
+			'has_started'                     => $appointment->hasStarted(),
+			'is_cancellable'                  => $appointment->isCancellable(),
+			'is_reschedulable'                => $appointment->isReschedulable(),
 			// What the customer may still do online (Settings → cancellation rules).
-			'customer_can_cancel'     => $this->service->customerMay( $appointment, 'cancel' ),
-			'customer_can_reschedule' => $this->service->customerMay( $appointment, 'reschedule' ),
-			// Calendar to pick a new time from when rescheduling.
-			'reschedule_calendar'     => $this->rescheduleCalendar( $appointment ),
-			'created_at'       => $appointment->createdAt->format( 'Y-m-d\TH:i:s' ),
-		);
-	}
-
-	/**
-	 * @return array{scope: string, id: int}
-	 */
-	private function rescheduleCalendar( \ERTAppointment\Domain\Appointment\Appointment $appointment ): array {
-		if ( $appointment->providerId !== null && $appointment->providerId > 0 ) {
-			return array( 'scope' => 'provider', 'id' => (int) $appointment->providerId );
-		}
-		if ( $appointment->departmentId !== null && $appointment->departmentId > 0 ) {
-			return array( 'scope' => 'department', 'id' => (int) $appointment->departmentId );
-		}
-
-		return array( 'scope' => 'general', 'id' => 0 );
-	}
-
-	private function resolvePresentationConfig( ?int $providerId ) {
-		$globalMode = sanitize_key( (string) $this->settings->getGlobal( 'booking_mode', '' ) );
-
-		if ( $globalMode === 'general' || $providerId === null || $providerId <= 0 ) {
-			$global = $this->settings->getAll( 'global', null );
-			return new ResolvedConfig( $global, null );
-		}
-
-		return $this->settings->resolveForProvider( $providerId );
-	}
-
-	/**
-	 * @param mixed $selectionInput
-	 * @return array{department_selected: bool, provider_selected: bool}
-	 */
-	private function extractSelectionMeta( mixed $selectionInput ): array {
-		$selection = is_array( $selectionInput ) ? $selectionInput : array();
-
-		return array(
-			'department_selected' => ! empty( $selection['department_selected'] ),
-			'provider_selected'   => ! empty( $selection['provider_selected'] ),
-		);
-	}
-
-	/**
-	 * @return array{department_selected: bool, provider_selected: bool}
-	 */
-	private function selectionMetaFromAppointment( \ERTAppointment\Domain\Appointment\Appointment $appointment ): array {
-		$meta = $appointment->formData['_erta_selection'] ?? null;
-		if ( ! is_array( $meta ) ) {
-			return array(
-				'department_selected' => ( $appointment->departmentId ?? 0 ) > 0,
-				'provider_selected'   => ( $appointment->providerId ?? 0 ) > 0,
-			);
-		}
-
-		return array(
-			'department_selected' => ! empty( $meta['department_selected'] ),
-			'provider_selected'   => ! empty( $meta['provider_selected'] ),
-		);
-	}
-
-	private function providerName( ?int $providerId ): string {
-		if ( $providerId <= 0 ) {
-			return '';
-		}
-
-		if ( array_key_exists( $providerId, $this->providerNames ) ) {
-			return $this->providerNames[ $providerId ];
-		}
-
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional provider name lookup.
-		$name = (string) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT name FROM {$wpdb->prefix}erta_providers WHERE id = %d",
-				$providerId
-			)
+			'customer_can_cancel'             => $this->service->customerMay( $appointment, 'cancel' ),
+			'customer_can_reschedule'         => $this->service->customerMay( $appointment, 'reschedule' ),
+			'created_at'                      => $appointment->createdAt->format( 'Y-m-d\TH:i:s' ),
 		);
 
-		$this->providerNames[ $providerId ] = $name;
-
-		return $name;
-	}
-
-	private function departmentName( ?int $departmentId ): string {
-		if ( empty( $departmentId ) ) {
-			return '';
-		}
-
-		if ( array_key_exists( $departmentId, $this->departmentNames ) ) {
-			return $this->departmentNames[ $departmentId ];
-		}
-
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional department name lookup.
-		$name = (string) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT name FROM {$wpdb->prefix}erta_departments WHERE id = %d",
-				$departmentId
-			)
-		);
-
-		$this->departmentNames[ $departmentId ] = $name;
-
-		return $name;
+		/**
+		 * Filters an appointment as the REST API returns it.
+		 *
+		 * @param array<string, mixed>                          $data        Response fields.
+		 * @param \ERTAppointment\Domain\Appointment\Appointment $appointment The appointment.
+		 */
+		return (array) apply_filters( 'erta_appointment_response', $data, $appointment );
 	}
 }

@@ -28,41 +28,19 @@ interface AppointmentRepository {
 	public function findOrFail( int $id ): Appointment;
 
 	/**
-	 * Returns all appointments for a provider within a date range.
+	 * Returns the taken time blocks of the booking calendar on a date.
+	 * Used by AvailabilityService to exclude booked times from slot generation.
+	 *
+	 * @return list<array{id: int, start: DateTimeImmutable, end: DateTimeImmutable}>
+	 */
+	public function findBookedBlocks( DateTimeImmutable $date ): array;
+
+	/**
+	 * Returns the appointments a user booked while logged in, newest first.
 	 *
 	 * @return list<Appointment>
 	 */
-	public function findByProvider(
-		int $providerId,
-		DateTimeImmutable $from,
-		DateTimeImmutable $to
-	): array;
-
-	/**
-	 * Returns booked time blocks for a provider (or provider-less scope) on a given date.
-	 * Used by AvailabilityService to exclude already-booked times from slot generation.
-	 *
-	 * @param int|null $providerId    Specific provider ID, or null/0 for provider-less appointments
-	 *                                 (department_no_provider with assignment = none).
-	 * @param int|null $departmentId  Department ID for department_no_provider mode filtering
-	 * @return list<array{start: DateTimeImmutable, end: DateTimeImmutable}>
-	 */
-	public function findBookedBlocks( ?int $providerId, DateTimeImmutable $date, ?int $departmentId = null ): array;
-
-	/**
-	 * Returns appointments for a customer email (all time).
-	 *
-	 * @param AppointmentStatus[]|null $statuses  Filter by statuses; null = all.
-	 * @return list<Appointment>
-	 */
-	public function findByCustomerEmail( string $email, ?array $statuses = null ): array;
-
-	/**
-	 * Returns upcoming appointments across all providers (for admin dashboard).
-	 *
-	 * @return list<Appointment>
-	 */
-	public function findUpcoming( int $limit = 50 ): array;
+	public function findByCustomerUserId( int $userId ): array;
 
 	/**
 	 * Returns confirmed appointments whose reminder is due within the given window.
@@ -95,13 +73,6 @@ interface AppointmentRepository {
 	 * Deletes an appointment permanently (use with caution — prefer status changes).
 	 */
 	public function delete( int $id ): bool;
-
-	/**
-	 * Counts appointments grouped by status for a given date range.
-	 *
-	 * @return array<string, int>  ['pending' => 3, 'confirmed' => 12, ...]
-	 */
-	public function countByStatus( DateTimeImmutable $from, DateTimeImmutable $to ): array;
 
 	/**
 	 * Paginated list with optional filters — used by admin appointment list page.

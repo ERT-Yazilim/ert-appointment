@@ -1,11 +1,11 @@
 ---
-title: "Appointment Booking by ERT — Terms of Use"
+title: "ERT Appointment Booking — Terms of Use"
 lang: en
 ---
 
-*Appointment Booking by ERT 1.0.5 and ERT Appointment Pro 1.1.2 · Last updated: 11 December 2026*
+*ERT Appointment Booking 1.1.2 and ERT Appointment Pro 1.2.0 · Last updated: 19 December 2026*
 
-These terms cover the free plugin **Appointment Booking by ERT** and the paid add-on **ERT Appointment Pro**, both made by ERT Yazılım (Pamukkale, Denizli, Türkiye). Purchases on ertyazilim.com are also covered by the store's [Distance Sales Agreement](https://www.ertyazilim.com/mesafeli-satis-sozlesmesi/) and [Refund and Cancellation Policy](https://www.ertyazilim.com/geri-odeme-iade-iptal-politikasi/).
+These terms cover the free plugin **ERT Appointment Booking** and the paid add-on **ERT Appointment Pro**, both made by ERT Yazılım (Pamukkale, Denizli, Türkiye). Purchases on ertyazilim.com are also covered by the store's [Distance Sales Agreement](https://www.ertyazilim.com/mesafeli-satis-sozlesmesi/) and [Refund and Cancellation Policy](https://www.ertyazilim.com/geri-odeme-iade-iptal-politikasi/).
 
 # Free plugin
 
@@ -30,11 +30,13 @@ If a licence is no longer valid (for example after a refund, or when it is used 
 
 ## Requirements
 
-Pro needs WordPress 6.2 or later, PHP 8.1 or later and the free plugin, version 1.0.5 or later. Each Pro version lists the free plugin version it needs in the [changelog](https://www.ertyazilim.com/en/plugins/ert-appointment/changelog/).
+Pro needs WordPress 6.2 or later, PHP 8.1 or later and the free plugin, version 1.1.2 or later. Each Pro version lists the free plugin version it needs in the [changelog](https://www.ertyazilim.com/en/plugins/ert-appointment/changelog/).
 
 # Third-party services
 
-Payments (PayTR, iyzico, Stripe, PayPal), Google Calendar, Zoom, SMS and WhatsApp work only with accounts you open with those providers. Their terms, fees and availability are between you and the provider. ERT Yazılım is not responsible for their outages, charges or changes to their services.
+iyzico, Google Calendar, Zoom, SMS and WhatsApp work only with accounts you open with those providers. Their terms, fees and availability are between you and the provider. ERT Yazılım is not responsible for their outages, charges or changes to their services.
+
+iyzico is the only payment provider in Pro 1.2.0. Others are planned for a later version; we do not promise a date.
 
 # Your responsibilities
 

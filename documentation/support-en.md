@@ -1,9 +1,9 @@
 ---
-title: "Appointment Booking by ERT — Support"
+title: "ERT Appointment Booking — Support"
 lang: en
 ---
 
-*Appointment Booking by ERT 1.0.5 and ERT Appointment Pro 1.1.2 · Last updated: 11 December 2026*
+*ERT Appointment Booking 1.1.2 and ERT Appointment Pro 1.2.0 · Last updated: 19 December 2026*
 
 # Before you ask
 
@@ -16,7 +16,7 @@ Most questions are answered in the [user guide](https://www.ertyazilim.com/en/pl
 | Reminders arrive late | WP-Cron depends on visits; set up a server cron job. |
 | "Access denied" in the admin | Open **Settings → Installation Checklist** and click **Repair Now**. |
 | Customers cannot cancel | A published page must contain `[erta_my_appointments]`; check the cancellation rules in **Settings**; the email template must contain `{{manage_url}}`. |
-| Pro features are missing | The free plugin is version 1.0.5 or later and active; the licence is active under **ERT Appointments → License**. |
+| Pro features are missing | The free plugin is version 1.1.2 or later and active; the licence is active under **ERT Appointments → License**. |
 
 Also check that WordPress, the free plugin and Pro are up to date: many problems are already fixed in a newer version (see the [changelog](https://www.ertyazilim.com/en/plugins/ert-appointment/changelog/)).
 
@@ -25,9 +25,9 @@ Also check that WordPress, the free plugin and Pro are up to date: many problems
 | You use | Where | Language |
 |---|---|---|
 | The free plugin only | [Support forum on WordPress.org](https://wordpress.org/support/plugin/ert-appointment/) | English |
-| ERT Appointment Pro | [destek@ertyazilim.com](mailto:destek@ertyazilim.com) | Turkish or English |
+| ERT Appointment Pro | The form below, or [destek@ertyazilim.com](mailto:destek@ertyazilim.com) | Turkish or English |
 
-WordPress.org forum rules do not allow support for paid products there, so please send questions about Pro by email. We answer on working days.
+WordPress.org forum rules do not allow support for paid products there, so please send questions about Pro through the form or by email. We answer on working days.
 
 # What to include
 
@@ -39,6 +39,12 @@ The more of this you send, the faster we can help:
 - a screenshot or the exact error message;
 - for Pro: the domain where the licence is used. **Never send your licence key, passwords or customers' personal data.**
 
+# Send a message
+
+The product is already selected in the form.
+
+<!-- ert:contact-form -->
+
 # Bug reports and feature requests
 
 Send them through the same channels. Fixed bugs and new features are listed in the [changelog](https://www.ertyazilim.com/en/plugins/ert-appointment/changelog/).
@@ -46,9 +52,3 @@ Send them through the same channels. Fixed bugs and new features are listed in t
 # Security issues
 
 If you find a security problem, please do not post it on the forum. Email [destek@ertyazilim.com](mailto:destek@ertyazilim.com) with the subject "Security", and we will reply before anything is made public.
-
-# Related pages
-
-- [User guide](https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/)
-- [Privacy notice](https://www.ertyazilim.com/en/plugins/ert-appointment/privacy/)
-- [Terms of use](https://www.ertyazilim.com/en/plugins/ert-appointment/terms/)

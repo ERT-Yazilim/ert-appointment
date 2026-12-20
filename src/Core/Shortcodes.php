@@ -7,24 +7,15 @@ namespace ERTAppointment\Core;
 defined( 'ABSPATH' ) || exit;
 
 use ERTAppointment\Domain\Appointment\ManageLink;
-use ERTAppointment\Domain\Form\FormRepository;
-use ERTAppointment\Domain\Schedule\AvailabilityService;
-use ERTAppointment\Settings\SettingsManager;
 
 /**
  * Registers all plugin shortcodes.
  *
- * [erta_booking]              — Full booking widget (Vue SPA mount point)
+ * [erta_booking]              — Booking widget (Vue SPA mount point)
+ * [erta_booking form="id"]    — Booking widget with a specific form
  * [erta_my_appointments]     — Customer's own appointment list
- * [erta_booking department="slug" provider="id"]  — Pre-filtered widget
  */
 final class Shortcodes {
-
-	public function __construct(
-		private readonly AvailabilityService $availabilityService,
-		private readonly FormRepository $formRepository,
-		private readonly SettingsManager $settings,
-	) {}
 
 	public function register(): void {
 		add_shortcode( 'erta_booking', array( $this, 'renderBookingWidget' ) );
@@ -41,72 +32,46 @@ final class Shortcodes {
 	 * Renders the booking widget SPA mount point.
 	 *
 	 * Shortcode attributes:
-	 *  - department  : pre-select department slug
-	 *  - provider    : pre-select provider ID
-	 *  - form        : override form ID
-	 *  - general_booking : skip department/provider selection when possible
-	 *  - lock_department : prevent changing preselected department
-	 *  - lock_provider   : prevent changing preselected provider
+	 *  - form : override form ID
 	 *
 	 * @param array<string, string>|string $atts
 	 */
 	public function renderBookingWidget( array|string $atts = array() ): string {
-		$atts = shortcode_atts(
+		$rawAtts = is_array( $atts ) ? $atts : array();
+		$atts    = shortcode_atts(
 			array(
-				'department' => '',
-				'provider'   => '',
-				'form'       => '',
-				'booking_mode' => '',
-				'general_booking' => '0',
-				'lock_department' => '0',
-				'lock_provider'   => '0',
+				'form' => '',
 			),
 			$atts,
 			'erta_booking'
 		);
 
-		$shortcodeGeneralBooking = ! empty( $atts['general_booking'] ) && in_array( strtolower( (string) $atts['general_booking'] ), array( '1', 'true', 'yes' ), true );
-		$legacyGeneralBooking    = (bool) $this->settings->getGlobal( 'allow_general_booking', false );
-		$settingsMode            = sanitize_key( (string) $this->settings->getGlobal( 'booking_mode', '' ) );
-		$shortcodeMode           = sanitize_key( (string) $atts['booking_mode'] );
-
-		$allowedModes = \ERTAppointment\Settings\ResolvedConfig::availableBookingModes();
-
-		if ( in_array( $shortcodeMode, $allowedModes, true ) ) {
-			$effectiveMode = $shortcodeMode;
-		} elseif ( $shortcodeGeneralBooking || $legacyGeneralBooking ) {
-			$effectiveMode = 'general';
-		} elseif ( in_array( $settingsMode, $allowedModes, true ) ) {
-			$effectiveMode = $settingsMode;
-		} else {
-			$effectiveMode = 'general';
-		}
-
-		// Build data attributes for the Vue app to pick up.
-		$dataAttrs = '';
-		if ( $atts['department'] ) {
-			$dataAttrs .= ' data-department="' . esc_attr( $atts['department'] ) . '"';
-		}
-		if ( $atts['provider'] ) {
-			$dataAttrs .= ' data-provider="' . esc_attr( $atts['provider'] ) . '"';
-		}
+		// Data attributes for the Vue app to pick up.
+		$dataAttrs = array();
 		if ( $atts['form'] ) {
-			$dataAttrs .= ' data-form="' . esc_attr( $atts['form'] ) . '"';
+			$dataAttrs['data-form'] = (string) absint( $atts['form'] );
 		}
 
-		$dataAttrs .= ' data-booking-mode="' . esc_attr( $effectiveMode ) . '"';
+		/**
+		 * Filters the data attributes of the booking widget's mount point.
+		 *
+		 * @param array<string, string> $dataAttrs Attribute name → value.
+		 * @param array<string, mixed>  $rawAtts   Attributes as written in the shortcode.
+		 */
+		$dataAttrs = (array) apply_filters( 'erta_booking_widget_attributes', $dataAttrs, $rawAtts );
 
-		if ( ! empty( $atts['lock_department'] ) && in_array( strtolower( (string) $atts['lock_department'] ), array( '1', 'true', 'yes' ), true ) ) {
-			$dataAttrs .= ' data-lock-department="1"';
-		}
-
-		if ( ! empty( $atts['lock_provider'] ) && in_array( strtolower( (string) $atts['lock_provider'] ), array( '1', 'true', 'yes' ), true ) ) {
-			$dataAttrs .= ' data-lock-provider="1"';
+		$attrHtml = '';
+		foreach ( $dataAttrs as $name => $value ) {
+			$name = sanitize_key( (string) $name );
+			if ( ! str_starts_with( $name, 'data-' ) ) {
+				continue;
+			}
+			$attrHtml .= ' ' . $name . '="' . esc_attr( (string) $value ) . '"';
 		}
 
 		ob_start();
 		?>
-		<div id="erta-booking-app" class="erta-booking-host"<?php echo wp_kses_data( $dataAttrs ); ?>>
+		<div id="erta-booking-app" class="erta-booking-host"<?php echo $attrHtml; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each name is sanitize_key()'d and each value esc_attr()'d above. ?>>
 			<noscript>
 				<?php
 				esc_html_e(

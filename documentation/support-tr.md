@@ -1,9 +1,9 @@
 ---
-title: "Appointment Booking by ERT — Destek"
+title: "ERT Appointment Booking — Destek"
 lang: tr
 ---
 
-*Appointment Booking by ERT 1.0.5 ve ERT Appointment Pro 1.1.2 için geçerlidir · Son güncelleme: 11 Aralık 2026*
+*ERT Appointment Booking 1.1.2 ve ERT Appointment Pro 1.2.0 için geçerlidir · Son güncelleme: 19 Aralık 2026*
 
 # Sormadan önce
 
@@ -16,7 +16,7 @@ Soruların çoğunun yanıtı [kılavuzda](https://www.ertyazilim.com/eklentiler
 | Hatırlatmalar geç geliyor | WP-Cron ziyaretlere bağlıdır; sunucuda bir cron görevi kurun. |
 | Panelde "erişim izni yok" hatası | **Ayarlar → Kurulum Kontrol Listesi**'ni açıp **Şimdi Onar**'a tıklayın. |
 | Müşteriler iptal edemiyor | Yayında bir sayfada `[erta_my_appointments]` kısa kodu olmalı; **Ayarlar**'daki iptal kurallarını kontrol edin; e-posta şablonunda `{{manage_url}}` bulunmalı. |
-| Pro özellikleri görünmüyor | Ücretsiz eklenti 1.0.5 veya üstü ve etkin mi; lisans **ERT Randevular → Lisans** ekranında etkin mi. |
+| Pro özellikleri görünmüyor | Ücretsiz eklenti 1.1.2 veya üstü ve etkin mi; lisans **ERT Randevular → Lisans** ekranında etkin mi. |
 
 WordPress'in, ücretsiz eklentinin ve Pro'nun güncel olduğunu da kontrol edin: birçok sorun yeni sürümlerde düzeltilmiştir (bkz. [Değişiklikler](https://www.ertyazilim.com/eklentiler/ert-appointment/degisiklikler/)).
 
@@ -25,9 +25,9 @@ WordPress'in, ücretsiz eklentinin ve Pro'nun güncel olduğunu da kontrol edin:
 | Kullandığınız | Nereye | Dil |
 |---|---|---|
 | Yalnızca ücretsiz eklenti | [WordPress.org destek forumu](https://wordpress.org/support/plugin/ert-appointment/) | İngilizce |
-| ERT Appointment Pro | [destek@ertyazilim.com](mailto:destek@ertyazilim.com) | Türkçe veya İngilizce |
+| ERT Appointment Pro | Aşağıdaki form veya [destek@ertyazilim.com](mailto:destek@ertyazilim.com) | Türkçe veya İngilizce |
 
-WordPress.org forum kuralları ücretli ürünlere orada destek verilmesine izin vermez; Pro ile ilgili sorularınızı lütfen e-postayla gönderin. İş günlerinde yanıtlıyoruz.
+WordPress.org forum kuralları ücretli ürünlere orada destek verilmesine izin vermez; Pro ile ilgili sorularınızı lütfen formla veya e-postayla gönderin. İş günlerinde yanıtlıyoruz.
 
 # Mesajınıza ekleyin
 
@@ -39,6 +39,12 @@ Ne kadar çok bilgi gönderirseniz o kadar hızlı yardımcı olabiliriz:
 - bir ekran görüntüsü ya da hata iletisinin tam metni;
 - Pro için: lisansın kullanıldığı alan adı. **Lisans anahtarınızı, şifrelerinizi veya müşterilerinizin kişisel verilerini asla göndermeyin.**
 
+# Mesaj gönderin
+
+Formda ürün zaten seçili gelir.
+
+<!-- ert:contact-form -->
+
 # Hata bildirimi ve özellik istekleri
 
 Aynı kanallardan gönderebilirsiniz. Düzeltilen hatalar ve yeni özellikler [Değişiklikler](https://www.ertyazilim.com/eklentiler/ert-appointment/degisiklikler/) sayfasında listelenir.
@@ -46,9 +52,3 @@ Aynı kanallardan gönderebilirsiniz. Düzeltilen hatalar ve yeni özellikler [D
 # Güvenlik sorunları
 
 Bir güvenlik açığı bulursanız lütfen forumda paylaşmayın. Konu satırına "Güvenlik" yazarak [destek@ertyazilim.com](mailto:destek@ertyazilim.com) adresine bildirin; herhangi bir şey kamuya açıklanmadan önce size yanıt veririz.
-
-# İlgili sayfalar
-
-- [Kılavuz](https://www.ertyazilim.com/eklentiler/ert-appointment/kilavuz/)
-- [Gizlilik bildirimi](https://www.ertyazilim.com/eklentiler/ert-appointment/gizlilik/)
-- [Kullanım koşulları](https://www.ertyazilim.com/eklentiler/ert-appointment/kosullar/)

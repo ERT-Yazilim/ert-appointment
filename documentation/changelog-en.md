@@ -1,17 +1,17 @@
 ---
-title: "Appointment Booking by ERT — Changelog"
+title: "ERT Appointment Booking — Changelog"
 lang: en
 ---
 
-*Appointment Booking by ERT 1.0.5 and ERT Appointment Pro 1.1.2 · Last updated: 11 December 2026*
+*ERT Appointment Booking 1.1.2 and ERT Appointment Pro 1.2.0 · Last updated: 19 December 2026*
 
 This page lists what changed in each version, in plain words. Update from **Dashboard → Updates**: the free plugin updates from WordPress.org, the Pro add-on from ertyazilim.com once its licence is activated.
 
-**Update order:** when a Pro version needs a newer free plugin, update the free plugin first. Pro 1.1.0 and later need the free plugin 1.0.5 or later.
+**Update order:** when a Pro version needs a newer free plugin, update the free plugin first. Pro 1.2.0 needs the free plugin 1.1.2 or later.
 
-# Free plugin (Appointment Booking by ERT)
+# Free plugin (ERT Appointment Booking)
 
-## 1.0.5 — first release on WordPress.org
+## 1.1.2 — first release on WordPress.org
 
 **New**
 
@@ -22,24 +22,67 @@ This page lists what changed in each version, in plain words. Update from **Dash
 - Appointments are included in **Tools → Export Personal Data** and **Erase Personal Data**, and the plugin suggests text for your privacy policy.
 - "Delete all data when the plugin is deleted" setting under **Settings → General**.
 - Frontend Style settings are available in the free plugin.
-- Block editor labels are translated.
+- Appointments can be marked as completed or as a no-show, with an optional email.
+- Border width and colour of the time slots can be set under Frontend Style.
+
+**Security**
+
+- An appointment can be viewed only by administrators, by the account that booked it, or with the secure link from the customer's email. Another account with the same email address cannot open it.
+- Confirming, undoing a confirmation, marking as completed and marking as a no-show each check their own permission. Cancel and reschedule requests are checked against the appointment and the person asking.
+- The email template preview on the Notifications screen is shown in a protected frame, so HTML typed into a template cannot run in the admin screen.
 
 **Fixed**
 
 - Two customers could book the same time.
+- A pending appointment was confirmed by moving it to another time.
+- Today could not be chosen even when times were still free.
 - Times in emails, and rescheduled appointments, could be shifted by the site's time zone offset.
 - Appointment length, booking cutoff and maximum advance settings were not applied on new installs.
 - Special days showed as open, and active email templates showed as off.
 - Wide tables made the admin screens scroll sideways.
-- Several texts were not translated; all six bundled languages are complete.
+- Several texts could not be translated; weekday names and dates follow the site language.
+- Dates on the Appointments and Dashboard screens followed the browser's language instead of the WordPress user's language.
+- If the plugin's tables were missing, a database error was logged; the plugin now repairs its installation instead.
 
 **Changed**
 
-- The free plugin now focuses on a single booking calendar. Staff, departments, payments, integrations and reports are part of the Pro add-on. If you used these in an earlier version, install Pro to keep them.
+- The plugin is now called **ERT Appointment Booking** (before: Appointment Booking by ERT).
+- The free plugin has one complete booking flow on a single calendar. Staff, departments, payments, integrations and reports are part of the Pro add-on.
+- When automatic confirmation is off, a confirmed appointment moved by the customer waits for approval again.
+- Translations come from translate.wordpress.org.
 
 Earlier versions were not published on WordPress.org.
 
 # Pro add-on (ERT Appointment Pro)
+
+## 1.2.0 — coming soon
+
+Needs the free plugin 1.1.2 or later.
+
+**Important:** iyzico is the only payment provider in this version. The payment part was rewritten so that an appointment is confirmed only after the payment has been verified. PayTR, Stripe and PayPal return in a later version, once they have been tested. Payment data of existing appointments is kept. If you used PayTR, Stripe or PayPal before, choose iyzico in **Settings → Payment** or switch off **Require payment to confirm**. Until then, appointments that require payment cannot be booked.
+
+**New**
+
+- Departments and staff members have their own working hours, breaks, special days, booking form and settings on one screen.
+- Staff can connect their own Google Calendar in their panel. Other appointments go to the calendar the administrator connected.
+- WhatsApp notifications are sent as templates approved by Meta. A template can be chosen for the customer and the staff member for each notification, and a test message can be sent.
+- A default country code is added to phone numbers written without one (SMS and WhatsApp).
+- Left-over Zoom meetings and calendar events are removed automatically.
+
+**Fixed**
+
+- Calendar events were created at the wrong time on sites outside the UTC time zone.
+- The confirmation email was sent before the Zoom link was ready.
+- SMS messages refused by Twilio or NetGSM were logged as sent.
+- Totals and date filters on the Reports and Payments screens.
+
+**Changed**
+
+- WhatsApp messages are no longer sent as free text, which Meta often did not deliver. If you use WhatsApp, choose templates under **Settings → Integrations**.
+- The booking flow is chosen under **Settings → Advanced**.
+- When automatic confirmation is off, a confirmed appointment moved by the customer waits for approval again.
+- Customers are no longer added as guests to calendar events, and the Zoom host link can no longer be used in emails.
+- Google sign-in is safer: the link works once, for a short time, and tokens no longer pass through our licence server.
 
 ## 1.1.2 — 11 December 2026
 
@@ -82,9 +125,3 @@ Needs the free plugin 1.0.5 or later. Pro shows a notice and stays inactive on o
 ## 1.0.0 — 27 February 2025
 
 First release: online payments (PayTR, iyzico, Stripe, PayPal), Google Calendar and Zoom integration, SMS notifications (Twilio, NetGSM), waitlist and reports.
-
-# Related pages
-
-- [User guide](https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/)
-- [Privacy notice](https://www.ertyazilim.com/en/plugins/ert-appointment/privacy/)
-- [Support](https://www.ertyazilim.com/en/plugins/ert-appointment/support/)

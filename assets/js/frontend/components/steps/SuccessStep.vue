@@ -1,18 +1,6 @@
 <template>
   <div class="erta-step-panel erta-step-success">
 
-    <!-- Payment redirect scenario -->
-    <template v-if="paymentUrl">
-      <div class="erta-success-icon erta-success-icon--pay">💳</div>
-      <h3 class="erta-success-title">{{ t('redirectingToPayment') }}</h3>
-      <p>{{ t('completePayment') }}</p>
-      <a :href="paymentUrl" class="erta-btn erta-btn--primary">
-        {{ t('goToPayment') }}
-      </a>
-    </template>
-
-    <!-- Normal success -->
-    <template v-else>
       <div class="erta-success-icon">✅</div>
       <h3 class="erta-success-title">{{ t('bookingSuccess') }}</h3>
 
@@ -48,7 +36,6 @@
       <button class="erta-btn erta-btn--ghost" @click="$emit('book-again')">
         {{ t('bookAnother') }}
       </button>
-    </template>
 
   </div>
 </template>
@@ -59,7 +46,6 @@ import { formatDateSafe, formatTimeSafe } from '../../utils/locale.js';
 
 const props = defineProps({
   appointment: { type: Object, default: null },
-  paymentUrl:  { type: String, default: null },
   appointmentLocation: { type: String, default: '' },
   arrivalNotice: { type: String, default: '' },
   postBookingInstructions: { type: String, default: '' },
@@ -81,7 +67,7 @@ const postInfoBoxStyle = computed(() => {
 });
 
 function formatDate(dt) {
-  return formatDateSafe(dt);
+  return formatDateSafe(dt, undefined, { dateStyle: 'long' });
 }
 
 function formatTime(dt) {

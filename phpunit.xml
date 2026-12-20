@@ -11,18 +11,12 @@
         <testsuite name="Unit">
             <directory>tests/Unit</directory>
         </testsuite>
-        <testsuite name="Integration">
-            <directory>tests/Integration</directory>
-        </testsuite>
     </testsuites>
 
     <source>
         <include>
             <directory suffix=".php">src</directory>
         </include>
-        <exclude>
-            <directory>src/Admin</directory>
-        </exclude>
     </source>
 
     <coverage>
@@ -32,9 +26,4 @@
         </report>
     </coverage>
 
-    <php>
-        <const name="WPA_TEST_MODE" value="true"/>
-        <const name="ABSPATH" value="/tmp/wordpress/"/>
-        <env name="WP_TESTS_DIR" value="/tmp/wordpress-tests-lib"/>
-    </php>
 </phpunit>

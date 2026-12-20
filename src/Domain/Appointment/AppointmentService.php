@@ -10,16 +10,13 @@ use DateTimeImmutable;
 use RuntimeException;
 use ERTAppointment\Domain\Schedule\AvailabilityService;
 use ERTAppointment\Domain\Notification\NotificationService;
-use ERTAppointment\Infrastructure\Cache\TransientCache;
 use ERTAppointment\Settings\SettingsManager;
 
 /**
  * Orchestrates all appointment lifecycle operations.
  *
  * This is the primary entry point for booking, confirming, cancelling,
- * and rescheduling appointments. Payment is intentionally kept out of this
- * class and delegated via a WordPress filter so that the Pro add-on can
- * inject payment logic without modifying core code.
+ * and rescheduling appointments.
  */
 final class AppointmentService {
 
@@ -28,7 +25,6 @@ final class AppointmentService {
 		private readonly AvailabilityService $availabilityService,
 		private readonly NotificationService $notificationService,
 		private readonly SettingsManager $settings,
-		private readonly TransientCache $cache,
 	) {}
 
 	// -------------------------------------------------------------------------
@@ -39,71 +35,49 @@ final class AppointmentService {
 	 * Books a new appointment.
 	 *
 	 * Steps:
-	 *  1. Validate slot is still available (concurrency-safe check).
-	 *  2. Build the Appointment entity.
-	 *  3. Persist.
-	 *  4. Trigger payment flow if required (via filter — Pro handles this).
-	 *  5. Auto-confirm if configured.
-	 *  6. Dispatch notifications.
-	 *  7. Bust slot cache.
+	 *  1. Validate the slot is still available (race condition guard).
+	 *  2. Build and persist the Appointment entity.
+	 *  3. Auto-confirm if configured, otherwise leave it pending and send the "pending" emails.
+	 *  4. Clear the slot cache.
 	 *
 	 * @throws SlotNotAvailableException  When the chosen slot is no longer open.
 	 * @throws \RuntimeException          On any other failure.
 	 */
 	public function book( BookAppointmentDTO $dto ): Appointment {
-		// 1. Re-check availability (race condition guard).
-		// General bookings (no provider, no department) are checked against the
-		// single global calendar. Provider-less department bookings cannot be
-		// checked against a specific provider, so they skip the assertion.
-		if ( $dto->resolvedProviderId > 0 ) {
-			$this->assertSlotAvailable( $dto->resolvedProviderId, $dto->startDatetime, $dto->durationMinutes );
-		} elseif ( $dto->departmentId === null ) {
-			$this->assertGeneralSlotAvailable( $dto->startDatetime );
-		}
-
-		// 2. Resolve settings for price / arrival buffer.
-		if ( $dto->resolvedProviderId > 0 ) {
-			$config = $this->settings->resolveForProvider( $dto->resolvedProviderId );
-		} elseif ( $dto->departmentId !== null ) {
-			$config = $this->settings->resolveForDepartment( $dto->departmentId );
-		} else {
-			$globalSettings = $this->settings->getAll( 'global', null );
-			$config = new \ERTAppointment\Settings\ResolvedConfig( $globalSettings, null );
-		}
-
-		// 3. Build entity.
 		$appointment = Appointment::create( $dto );
+		$this->assertSlotAvailable( $appointment );
 
-		// 4. Persist so we have an ID.
 		$appointment = $this->repository->save( $appointment );
 
 		/**
-		 * Filter: allows the Pro add-on to initiate a payment and attach a URL.
-		 * The filter receives the saved Appointment and should return either
-		 * the same appointment (if payment is not required) or a new instance
-		 * with a paymentUrl set and payment_status = 'pending'.
+		 * Filters a newly saved appointment.
 		 *
-		 * @param Appointment $appointment
+		 * @param Appointment     $appointment
 		 * @param SettingsManager $settings
 		 */
 		$appointment = apply_filters( 'erta_after_booking_saved', $appointment, $this->settings );
 
-		if ( $appointment->requiresPayment() && $appointment->paymentUrl !== null ) {
-			// Payment pending — do not confirm yet; return with redirect URL.
-			$this->repository->save( $appointment->withPayment( PaymentStatus::Pending ) );
+		/**
+		 * Filters whether the confirmation step is held back for a new
+		 * appointment, for example while an extension waits for another step.
+		 * When held back, the appointment stays as it is and no notification
+		 * is sent here.
+		 *
+		 * @param bool        $hold        Default false.
+		 * @param Appointment $appointment
+		 */
+		if ( (bool) apply_filters( 'erta_hold_booking_confirmation', false, $appointment ) ) {
+			$this->availabilityService->clearCache();
 			return $appointment;
 		}
 
-		// 5. Auto-confirm.
-		if ( $config->autoConfirm() ) {
-			$appointment = $this->confirm( $appointment->id );
+		if ( $this->settings->configForAppointment( $appointment )->autoConfirm() ) {
+			$appointment = $this->confirm( (int) $appointment->id );
 		} else {
-			// Notify admin for manual review.
 			$this->notificationService->dispatch( 'appointment_pending', $appointment );
 		}
 
-		// 6. Bust slot cache for this provider + date.
-		$this->bustSlotCache( $dto->resolvedProviderId, $dto->startDatetime );
+		$this->availabilityService->clearCache();
 
 		return $appointment;
 	}
@@ -113,13 +87,26 @@ final class AppointmentService {
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Confirms a pending appointment.
+	 * Confirms a pending appointment. A cancelled or moved appointment cannot
+	 * be confirmed again, because its time may have been given away.
+	 *
+	 * @throws RuntimeException When the appointment is not pending.
 	 */
 	public function confirm( int $appointmentId ): Appointment {
 		$appointment = $this->repository->findOrFail( $appointmentId );
 
 		if ( $appointment->status === AppointmentStatus::Confirmed ) {
 			return $appointment; // Idempotent.
+		}
+
+		if ( $appointment->status !== AppointmentStatus::Pending ) {
+			throw new RuntimeException(
+				sprintf(
+					/* translators: %s appointment status */
+					esc_html__( 'Cannot confirm an appointment with status "%s".', 'ert-appointment' ),
+					esc_html( $appointment->status->label() )
+				)
+			);
 		}
 
 		$appointment = $appointment->withStatus( AppointmentStatus::Confirmed );
@@ -194,15 +181,14 @@ final class AppointmentService {
 		$appointment = $this->repository->save( $appointment );
 
 		/**
-		 * Filter: Pro add-on can hook here to process refunds before notifications.
+		 * Filters a cancelled appointment before notifications are sent.
 		 *
 		 * @param Appointment $appointment
 		 */
 		$appointment = apply_filters( 'erta_before_cancel_notifications', $appointment );
 
 		$this->notificationService->dispatch( 'appointment_cancelled', $appointment );
-		// Provider-less (general) bookings live in the general slot cache.
-		$this->bustSlotCache( (int) $appointment->providerId, $appointment->startDatetime );
+		$this->availabilityService->clearCache();
 
 		/**
 		 * Fires after an appointment is cancelled.
@@ -232,29 +218,26 @@ final class AppointmentService {
 			);
 		}
 
-		// Validate new slot: the staff member's calendar, or the single general
-		// calendar for provider-less general bookings. Provider-less department
-		// bookings have no calendar to check against (same rule as book()).
-		if ( $original->providerId !== null && $original->providerId > 0 ) {
-			$this->assertSlotAvailable(
-				$original->providerId,
-				$dto->newStartDatetime,
-				$original->durationMinutes
-			);
-		} elseif ( $original->departmentId === null ) {
-			$this->assertGeneralSlotAvailable( $dto->newStartDatetime );
-		}
+		// With manual approval, a time picked by the customer needs a new approval,
+		// even if the original appointment was already confirmed.
+		$requiresApproval = $role === 'customer' && ! $this->settings->configForAppointment( $original )->autoConfirm();
 
-		// Mark original as rescheduled, create new confirmed appointment.
+		// Build the new appointment from the original before its status changes,
+		// so a pending appointment stays pending after the move.
+		$rescheduled = $original->reschedule( $dto, $requiresApproval );
+		$this->assertSlotAvailable( $rescheduled );
+
 		$original = $original->withStatus( AppointmentStatus::Rescheduled );
 		$this->repository->save( $original );
 
-		$rescheduled = $original->reschedule( $dto );
 		$rescheduled = $this->repository->save( $rescheduled );
 
-		$this->notificationService->dispatch( 'appointment_rescheduled', $rescheduled );
-		$this->bustSlotCache( (int) $original->providerId, $original->startDatetime );
-		$this->bustSlotCache( (int) $rescheduled->providerId, $rescheduled->startDatetime );
+		// The customer is told that the new time is confirmed only after approval.
+		$this->notificationService->dispatch(
+			$requiresApproval ? 'appointment_pending' : 'appointment_rescheduled',
+			$rescheduled
+		);
+		$this->availabilityService->clearCache();
 
 		do_action( 'erta_appointment_rescheduled', $rescheduled, $original );
 
@@ -262,26 +245,60 @@ final class AppointmentService {
 	}
 
 	/**
-	 * Marks an appointment as completed.
+	 * Marks a confirmed appointment as completed after it has started.
+	 *
+	 * @throws RuntimeException When the appointment is not confirmed or has not started.
 	 */
 	public function complete( int $appointmentId ): Appointment {
-		$appointment = $this->repository->findOrFail( $appointmentId );
-		$appointment = $appointment->withStatus( AppointmentStatus::Completed );
-		$appointment = $this->repository->save( $appointment );
-
-		do_action( 'erta_appointment_completed', $appointment );
-
-		return $appointment;
+		return $this->close( $appointmentId, AppointmentStatus::Completed, 'appointment_completed' );
 	}
 
 	/**
-	 * Marks an appointment as no-show.
+	 * Records that the customer of a confirmed appointment did not come.
+	 *
+	 * @throws RuntimeException When the appointment is not confirmed or has not started.
 	 */
 	public function markNoShow( int $appointmentId ): Appointment {
-		$appointment = $this->repository->findOrFail( $appointmentId );
-		$appointment = $appointment->withStatus( AppointmentStatus::NoShow );
+		return $this->close( $appointmentId, AppointmentStatus::NoShow, 'appointment_no_show' );
+	}
 
-		return $this->repository->save( $appointment );
+	/**
+	 * Deletes an appointment permanently and frees its time.
+	 */
+	public function delete( int $appointmentId ): bool {
+		$deleted = $this->repository->delete( $appointmentId );
+		$this->availabilityService->clearCache();
+
+		return $deleted;
+	}
+
+	private function close( int $appointmentId, AppointmentStatus $status, string $event ): Appointment {
+		$appointment = $this->repository->findOrFail( $appointmentId );
+
+		if ( $appointment->status === $status ) {
+			return $appointment; // Idempotent.
+		}
+
+		if ( $appointment->status !== AppointmentStatus::Confirmed || ! $appointment->hasStarted() ) {
+			throw new RuntimeException(
+				esc_html__( 'Only a confirmed appointment whose start time has passed can be closed.', 'ert-appointment' )
+			);
+		}
+
+		$appointment = $this->repository->save( $appointment->withStatus( $status ) );
+
+		$this->notificationService->dispatch( $event, $appointment );
+		$this->availabilityService->clearCache();
+
+		/**
+		 * Fires after an appointment was closed: erta_appointment_completed or
+		 * erta_appointment_no_show.
+		 *
+		 * @param Appointment $appointment
+		 */
+		do_action( 'erta_' . $event, $appointment );
+
+		return $appointment;
 	}
 
 	// -------------------------------------------------------------------------
@@ -294,8 +311,11 @@ final class AppointmentService {
 	 * Called hourly by the 'erta_send_reminders' WP-Cron event.
 	 *
 	 * Two reminder windows are checked on every run:
-	 *  • 24-hour: appointments starting in 23h 30m – 24h 30m from now.
-	 *  • 1-hour:  appointments starting in  0h 45m –  1h 15m from now.
+	 *  • 24-hour: appointments starting in 23h 00m – 24h 30m from now.
+	 *  • 1-hour:  appointments starting in  0h 15m –  1h 30m from now.
+	 *
+	 * Each window is longer than the hour between two runs, so no appointment
+	 * falls between them when WP-Cron runs a little late.
 	 *
 	 * Deduplication is handled at the repository level: an appointment only
 	 * appears in the result if its notification event has NOT yet been logged.
@@ -304,13 +324,13 @@ final class AppointmentService {
 		$windows = array(
 			array(
 				'event'   => 'appointment_reminder_24h',
-				'fromMin' => 23 * 60 + 30,   // 23 h 30 min
+				'fromMin' => 23 * 60,        // 23 h 00 min
 				'toMin'   => 24 * 60 + 30,   // 24 h 30 min
 			),
 			array(
 				'event'   => 'appointment_reminder_1h',
-				'fromMin' => 45,             //  0 h 45 min
-				'toMin'   => 75,             //  1 h 15 min
+				'fromMin' => 15,             //  0 h 15 min
+				'toMin'   => 90,             //  1 h 30 min
 			),
 		);
 
@@ -332,62 +352,40 @@ final class AppointmentService {
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Throws if the chosen slot is not available.
+	 * Throws if the time of a new or moved appointment is no longer free.
 	 *
 	 * @throws SlotNotAvailableException
 	 */
-	private function assertSlotAvailable(
-		int $providerId,
-		DateTimeImmutable $start,
-		int $durationMinutes
-	): void {
-		$date  = $start->setTime( 0, 0, 0 );
-		$slots = $this->availabilityService->getAvailableSlots( $providerId, $date );
-		$time  = $start->format( 'H:i' );
+	private function assertSlotAvailable( Appointment $appointment ): void {
+		/**
+		 * Filters whether the time of an appointment is free. Return a bool to
+		 * decide, or null to check the booking calendar.
+		 *
+		 * @param bool|null   $available   Default null.
+		 * @param Appointment $appointment The appointment to be saved. It has no ID yet; for a
+		 *                                 moved appointment, rescheduledFrom is the original ID.
+		 */
+		$available = apply_filters( 'erta_slot_available', null, $appointment );
 
-		foreach ( $slots as $slot ) {
-			if ( $slot->time === $time && $slot->durationMinutes >= $durationMinutes ) {
-				return; // Slot found and available.
-			}
+		if ( $available === null ) {
+			$available = $this->availabilityService->hasSlot( $appointment->startDatetime );
 		}
 
-		throw new SlotNotAvailableException(
-			esc_html__( 'The selected time slot is no longer available. Please choose another.', 'ert-appointment' )
-		);
-	}
-
-	/**
-	 * Same guard as assertSlotAvailable() for the provider-less general calendar.
-	 * The cached slot list is dropped first so a slot taken moments ago is not
-	 * reported as free.
-	 *
-	 * @throws SlotNotAvailableException
-	 */
-	private function assertGeneralSlotAvailable( DateTimeImmutable $start ): void {
-		$date = $start->setTime( 0, 0, 0 );
-		$this->cache->delete( "slots_general_{$date->format('Y-m-d')}" );
-		$time = $start->format( 'H:i' );
-
-		foreach ( $this->availabilityService->getGeneralSlots( $date ) as $slot ) {
-			$slotTime = is_array( $slot ) ? ( $slot['time'] ?? '' ) : $slot->time;
-			if ( $slotTime === $time ) {
-				return;
-			}
+		if ( ! $available ) {
+			throw new SlotNotAvailableException(
+				esc_html__( 'The selected time slot is no longer available. Please choose another.', 'ert-appointment' )
+			);
 		}
-
-		throw new SlotNotAvailableException(
-			esc_html__( 'The selected time slot is no longer available. Please choose another.', 'ert-appointment' )
-		);
 	}
 
 	/**
 	 * Checks whether the acting user may cancel/reschedule and returns the role
-	 * the action is taken in: 'admin', 'staff' or 'customer'.
+	 * the action is taken in: 'admin', 'manager' or 'customer'.
 	 *
-	 * Admins can act on any appointment, staff on appointments of the staff
-	 * record they are assigned to, customers on their own appointment: either
-	 * logged in as the booking user, or holding the signed manage link
-	 * ($verifiedCustomer, see ManageLink).
+	 * Admins can act on any appointment; users who were granted rights through
+	 * the erta_user_can_manage_appointment filter act as managers; customers
+	 * act on their own appointment, either logged in as the booking user or
+	 * holding the signed manage link ($verifiedCustomer, see ManageLink).
 	 *
 	 * @throws RuntimeException
 	 */
@@ -396,24 +394,8 @@ final class AppointmentService {
 			return 'admin';
 		}
 
-		if ( $actorUserId > 0 && $appointment->providerId !== null ) {
-			global $wpdb;
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional permission check on mapping table.
-			$isProvider = $wpdb->get_var(
-				$wpdb->prepare(
-					"SELECT id FROM {$wpdb->prefix}erta_provider_users
-					 WHERE provider_id = %d AND user_id = %d",
-					$appointment->providerId,
-					$actorUserId
-				)
-			);
-			if ( $isProvider ) {
-				return 'staff';
-			}
-		}
-
 		if ( $actorUserId > 0 && self::extensionAllows( $appointment, $actorUserId, $action ) ) {
-			return 'staff';
+			return 'manager';
 		}
 
 		if ( $verifiedCustomer || ( $actorUserId > 0 && $appointment->customerUserId === $actorUserId ) ) {
@@ -428,24 +410,30 @@ final class AppointmentService {
 	}
 
 	/**
-	 * Whether an add-on grants the user staff-level rights on the appointment
-	 * (for example a department manager in Pro). Such users are not limited by
-	 * the customer cancellation rules.
+	 * Whether a user who is not an administrator was granted the right to
+	 * manage the appointment. Such users are not limited by the customer
+	 * cancellation rules.
 	 *
-	 * @param string $action 'view', 'confirm', 'cancel' or 'reschedule'.
+	 * Each action is asked about separately; granting one action does not
+	 * grant another.
+	 *
+	 * @param string $action 'view', 'confirm', 'unconfirm', 'complete',
+	 *                       'no_show', 'cancel' or 'reschedule'.
 	 */
 	public static function extensionAllows( Appointment $appointment, int $userId, string $action ): bool {
 		if ( $userId <= 0 ) {
 			return false;
 		}
 		/**
-		 * Filters whether a user who is neither an administrator nor the
-		 * appointment's assigned staff member may manage the appointment.
+		 * Filters whether a user who is not an administrator may manage the
+		 * appointment, for example a receptionist.
 		 *
 		 * @param bool        $allowed     Default false.
 		 * @param Appointment $appointment The appointment.
 		 * @param int         $userId      WordPress user ID.
-		 * @param string      $action      'view', 'confirm', 'cancel' or 'reschedule'.
+		 * @param string      $action      'view', 'confirm', 'unconfirm', 'complete',
+		 *                                 'no_show', 'cancel' or 'reschedule'. Answer for
+		 *                                 this action only.
 		 */
 		return (bool) apply_filters( 'erta_user_can_manage_appointment', false, $appointment, $userId, $action );
 	}
@@ -471,7 +459,7 @@ final class AppointmentService {
 	}
 
 	/**
-	 * Settings that limit customer changes (global → department → staff):
+	 * Settings that limit customer changes:
 	 *  - cancellation_allowed      bool, default true
 	 *  - rescheduling_allowed      bool, default true
 	 *  - cancellation_policy_hours int,  default 0 — changes close this many
@@ -484,7 +472,7 @@ final class AppointmentService {
 			return __( 'This appointment can no longer be changed.', 'ert-appointment' );
 		}
 
-		$config = $this->configFor( $appointment );
+		$config = $this->settings->configForAppointment( $appointment );
 
 		if ( $action === 'cancel' && ! $config->getBool( 'cancellation_allowed', true ) ) {
 			return __( 'Online cancellation is not available. Please contact us to cancel.', 'ert-appointment' );
@@ -493,12 +481,12 @@ final class AppointmentService {
 			return __( 'Online rescheduling is not available. Please contact us to change the time.', 'ert-appointment' );
 		}
 
-		// Appointment times are stored as site-local wall-clock times.
-		$now = new DateTimeImmutable( current_time( 'mysql' ) );
-		if ( $appointment->startDatetime <= $now ) {
+		if ( $appointment->hasStarted() ) {
 			return __( 'This appointment can no longer be changed.', 'ert-appointment' );
 		}
 
+		// Appointment times are stored as site-local wall-clock times.
+		$now   = new DateTimeImmutable( (string) current_time( 'mysql' ) );
 		$hours = max( 0, $config->getInt( 'cancellation_policy_hours', 0 ) );
 		if ( $hours > 0 && $appointment->startDatetime->getTimestamp() - $now->getTimestamp() < $hours * HOUR_IN_SECONDS ) {
 			return sprintf(
@@ -509,27 +497,5 @@ final class AppointmentService {
 		}
 
 		return null;
-	}
-
-	private function configFor( Appointment $appointment ): \ERTAppointment\Settings\ResolvedConfig {
-		if ( $appointment->providerId !== null && $appointment->providerId > 0 ) {
-			return $this->settings->resolveForProvider( $appointment->providerId );
-		}
-		if ( $appointment->departmentId !== null && $appointment->departmentId > 0 ) {
-			return $this->settings->resolveForDepartment( $appointment->departmentId );
-		}
-
-		return new \ERTAppointment\Settings\ResolvedConfig( $this->settings->getAll( 'global', null ), null );
-	}
-
-	// -------------------------------------------------------------------------
-	// Cache helpers
-	// -------------------------------------------------------------------------
-
-	private function bustSlotCache( int $providerId, DateTimeImmutable $date ): void {
-		$day = $date->format( 'Y-m-d' );
-		$this->cache->delete( "slots_{$providerId}_{$day}" );
-		// The general calendar uses its own key and must reflect the new booking too.
-		$this->cache->delete( "slots_general_{$day}" );
 	}
 }

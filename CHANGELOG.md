@@ -1,4 +1,4 @@
-# Changelog — Appointment Booking by ERT (Lite)
+# Changelog — ERT Appointment Booking
 
 All notable changes to this plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
@@ -6,7 +6,80 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.0.5] — Unreleased (WordPress.org submission)
+## [1.1.3] — 2026-12-20
+
+### Fixed
+
+- With plain permalinks `rest_url()` returns `index.php?rest_route=/erta/v1/`, and requests with parameters got a second `?`. The booking calendar, the time slots, the customer's manage link and the appointment lists in the admin returned 404. All REST URLs are now built by `assets/js/shared/restUrl.js`.
+
+### Added
+
+- `npm test` checks the REST URLs for both permalink structures.
+
+## [1.1.2] — 2026-12-20
+
+First release on WordPress.org.
+
+### Security
+
+- The email template preview on the Notifications screen is rendered in a sandboxed `<iframe srcdoc>` instead of `v-html`. Template HTML is only passed through `wp_kses_post` on save, so the unsaved draft could previously run scripts in the admin page.
+
+### Fixed
+
+- `Installer::hasNotificationTemplates()` checks that the table exists before counting rows. With a missing table (for example Plugin Check's runtime environment) it returns `false` so the repair runs, instead of logging a database error.
+
+## [1.1.1] — Not published (WordPress.org review)
+
+### Security
+
+- `GET /appointments/{id}` no longer matches the logged-in account's email address with the customer email. Access is limited to administrators, the account that booked the appointment (`customer_user_id`), the holder of the signed manage link, and users an add-on grants the `view` action.
+- `/confirm`, `/unconfirm`, `/complete` and `/no-show` each have their own permission callback and ask `erta_user_can_manage_appointment` about their own action (`confirm`, `unconfirm`, `complete`, `no_show`). Granting `confirm` no longer allows the other three.
+- `/cancel` and `/reschedule` no longer accept every logged-in user at the REST layer: the request must come from an administrator, a user granted the `cancel` or `reschedule` action, the booking account, or the holder of the manage link. `AppointmentService` still checks the same rules as a second layer.
+
+### Changed
+
+- `erta_user_can_manage_appointment` actions: `view`, `confirm`, `unconfirm`, `complete`, `no_show`, `cancel`, `reschedule`. Add-ons that granted `confirm` for the status buttons must now also grant `unconfirm`, `complete` and `no_show`.
+
+### Fixed
+
+- The Appointments and Dashboard admin screens formatted dates in the browser's language. They now use the WordPress user's language (`determine_locale()`), like the other admin screens.
+
+## [1.1.0] — Not published (WordPress.org submission)
+
+The plugin was renamed from "Appointment Booking by ERT" to **ERT Appointment Booking** and reduced to one complete booking flow on a single calendar.
+
+### Removed
+
+- All code for staff, departments, payments and the other booking flows, including code that was switched off or only reachable through a filter: booking mode, admin feature and slot capacity filters, department/staff settings scopes, the provider and department columns, the `providers`, `provider/appointments` and scoped form routes, the search widget, and the currency setting. ERT Appointment Pro contains its own implementation.
+- The "Buy PRO" menu item, "PRO" badges and preview pages. One "Pro" link in the plugins list remains.
+- Bundled translations (`.po`, `.mo`, `.json`) from the ZIP; translate.wordpress.org delivers them.
+
+### Added
+
+- Appointments can be marked as completed or as a no-show (`/appointments/{id}/complete`, `/no-show`; actions `erta_appointment_completed`, `erta_appointment_no_show`). The notification templates for these events existed before but were never sent.
+- Frontend Style: border width and color of the time slots.
+- General hooks: `erta_booked_blocks`, `erta_slot_available`, `erta_booking_request_error`, `erta_booking_config`, `erta_appointment_config`, `erta_appointment_insert_data`, `erta_appointment_response`, `erta_hold_booking_confirmation`, `erta_admin_appointment_filters`, `erta_admin_appointment_query`, `erta_admin_form_data`, `erta_admin_form_row`, `erta_admin_form_saved`, `erta_admin_form_deleted`, `erta_form_response`, `erta_booking_widget_attributes`, `erta_booking_script_src`, `erta_frontend_config`.
+
+### Changed
+
+- New, smaller database layout (DB version 1.1.0): one row per setting, per weekday and per special day. Earlier versions were never published, so there is no migration from them.
+- When automatic confirmation is off, a confirmed appointment that the customer moves waits for approval again.
+- `[erta_my_appointments]` lists the appointments booked while logged in, matched on the user account instead of the email address.
+- The booking form and style texts in the admin panel are translatable.
+
+### Fixed
+
+- Rescheduling a pending appointment confirmed it automatically, and the reschedule input was neither validated nor sanitized.
+- Saving a form could fail, and saving settings could overwrite other settings.
+- Opening hours with a closing time before the opening time were accepted; they are now rejected with a 422 response.
+- Today could not be chosen in the booking calendar even when times were free.
+- Weekday names were always English; dates were shown as `YYYY-MM-DD`.
+- On/off switches in the admin panel were drawn twice, and the "No Show" status had no badge style.
+- Transients stayed in the database after uninstalling.
+
+---
+
+## [1.0.5] — Not published
 
 ### Added
 
@@ -20,7 +93,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - Settings → General → "Customer cancellation & rescheduling": allow online cancellation, allow online rescheduling, change deadline in hours (`cancellation_allowed`, `rescheduling_allowed`, `cancellation_policy_hours`; per department/staff overrides supported). Enforced in `AppointmentService` for customers only; admins and assigned staff are not limited. REST responses include `customer_can_cancel`, `customer_can_reschedule` and `reschedule_calendar`.
 - Settings → General → "Email sender": sender name, sender email and admin notification email (site-wide).
 - Fully booked days: open days on which every time is taken are shown as "Fully booked" in the booking calendar (still clickable, with a note) instead of looking like closed days. Calendar responses include `full_days`.
-- Filter `erta_user_can_manage_appointment` ($allowed, $appointment, $userId, $action: view, confirm, cancel, reschedule): lets an add-on give users other than administrators and the assigned staff member staff-level rights on an appointment (used by Pro department managers).
+- Filter `erta_user_can_manage_appointment` ($allowed, $appointment, $userId, $action: view, confirm, cancel, reschedule; 1.1.1 adds unconfirm, complete, no_show): lets an add-on give users other than administrators and the assigned staff member staff-level rights on an appointment (used by Pro department managers).
 - Staff panel option `window.ertaAdminExtensions.staffPanel = { hideCorePages: true }` hides the built-in Dashboard and Upcoming screens, for users who only use add-on screens.
 - Extension points for add-ons: the `erta_frontend_enqueued` action after the booking script is enqueued, and the bubbling `erta:day-full` DOM event (`date`, `container`, `bookingMode`, `providerId`, `departmentId`) when a fully booked day is chosen.
 

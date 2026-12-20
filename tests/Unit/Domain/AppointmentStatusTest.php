@@ -116,7 +116,7 @@ final class AppointmentStatusTest extends TestCase
     {
         $active   = AppointmentStatus::activeStatuses();
         $terminal = AppointmentStatus::terminalStatuses();
-        $overlap  = array_intersect($active, $terminal);
+        $overlap  = array_filter($active, static fn(AppointmentStatus $s): bool => in_array($s, $terminal, true));
 
         $this->assertEmpty($overlap, 'A status should not appear in both active and terminal lists');
     }

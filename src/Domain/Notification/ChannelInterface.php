@@ -8,13 +8,13 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Contract for notification delivery channels.
- * Implementations: EmailChannel (lite), SmsChannel (pro).
+ * Implementations: EmailChannel; extensions may add more.
  */
 interface ChannelInterface {
 
 	/**
 	 * Returns the channel identifier used in notification rules.
-	 * e.g. 'email', 'sms'
+	 * e.g. 'email'
 	 */
 	public function getName(): string;
 

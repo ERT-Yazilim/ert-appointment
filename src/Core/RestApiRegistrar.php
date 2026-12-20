@@ -11,7 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 use ERTAppointment\Api\Controllers\AppointmentApiController;
 use ERTAppointment\Api\Controllers\AvailabilityApiController;
 use ERTAppointment\Api\Controllers\FormApiController;
-use ERTAppointment\Api\Controllers\ProviderApiController;
 use ERTAppointment\Api\Controllers\WorkingHoursApiController;
 use ERTAppointment\Api\Controllers\SettingsApiController;
 use ERTAppointment\Api\Controllers\AdminFormApiController;
@@ -34,7 +33,6 @@ final class RestApiRegistrar {
 				$this->registerAvailabilityRoutes();
 				$this->registerAppointmentRoutes();
 				$this->registerFormRoutes();
-				$this->registerProviderRoutes();
 				$this->registerWorkingHoursRoutes();
 				$this->registerAdminSettingsRoutes();
 				$this->registerAdminFormRoutes();
@@ -56,51 +54,20 @@ final class RestApiRegistrar {
 	private function registerAvailabilityRoutes(): void {
 		$ctrl = fn() => $this->container->make( AvailabilityApiController::class );
 
-		// ── Provider-scoped (provider_only / department_with_provider) ────────
-
-		// GET /erta/v1/providers/{id}/slots?date=YYYY-MM-DD
-		register_rest_route(
-			'erta/v1',
-			'/providers/(?P<id>\d+)/slots',
-			array(
-				'methods'             => 'GET',
-				'callback'            => fn( $req ) => $ctrl()->getSlots( $req ),
-				'permission_callback' => '__return_true',
-				'args'                => array(
-					'id'   => array( 'required' => true, 'type' => 'integer' ),
-					'date' => array( 'required' => true, 'type' => 'string', 'format' => 'date' ),
-				),
-			)
-		);
-
-		// GET /erta/v1/providers/{id}/calendar?from=&to=
-		register_rest_route(
-			'erta/v1',
-			'/providers/(?P<id>\d+)/calendar',
-			array(
-				'methods'             => 'GET',
-				'callback'            => fn( $req ) => $ctrl()->getCalendar( $req ),
-				'permission_callback' => '__return_true',
-				'args'                => array(
-					'id'   => array( 'required' => true, 'type' => 'integer' ),
-					'from' => array( 'required' => true, 'type' => 'string', 'format' => 'date' ),
-					'to'   => array( 'required' => true, 'type' => 'string', 'format' => 'date' ),
-				),
-			)
-		);
-
-		// ── General mode (booking_mode = general — no provider step) ──────────
-
 		// GET /erta/v1/availability/slots?date=YYYY-MM-DD
 		register_rest_route(
 			'erta/v1',
 			'/availability/slots',
 			array(
 				'methods'             => 'GET',
-				'callback'            => fn( $req ) => $ctrl()->getGeneralSlots( $req ),
+				'callback'            => fn( $req ) => $ctrl()->getSlots( $req ),
 				'permission_callback' => '__return_true',
 				'args'                => array(
-					'date' => array( 'required' => true, 'type' => 'string', 'format' => 'date' ),
+					'date' => array(
+						'required' => true,
+						'type'     => 'string',
+						'format'   => 'date',
+					),
 				),
 			)
 		);
@@ -111,17 +78,22 @@ final class RestApiRegistrar {
 			'/availability/calendar',
 			array(
 				'methods'             => 'GET',
-				'callback'            => fn( $req ) => $ctrl()->getGeneralCalendar( $req ),
+				'callback'            => fn( $req ) => $ctrl()->getCalendar( $req ),
 				'permission_callback' => '__return_true',
 				'args'                => array(
-					'from' => array( 'required' => true, 'type' => 'string', 'format' => 'date' ),
-					'to'   => array( 'required' => true, 'type' => 'string', 'format' => 'date' ),
+					'from' => array(
+						'required' => true,
+						'type'     => 'string',
+						'format'   => 'date',
+					),
+					'to'   => array(
+						'required' => true,
+						'type'     => 'string',
+						'format'   => 'date',
+					),
 				),
 			)
 		);
-
-		// Department-mode routes (departments/{id}/slots|calendar) are added by
-		// add-ons through the erta_rest_api_init action.
 	}
 
 	private function registerAppointmentRoutes(): void {
@@ -174,7 +146,29 @@ final class RestApiRegistrar {
 			array(
 				'methods'             => \WP_REST_Server::EDITABLE,
 				'callback'            => fn( $req ) => $ctrl()->unconfirm( $req ),
-				'permission_callback' => fn( $req ) => $ctrl()->canConfirmAppointment( $req ),
+				'permission_callback' => fn( $req ) => $ctrl()->canUnconfirmAppointment( $req ),
+			)
+		);
+
+		// EDITABLE /erta/v1/appointments/{id}/complete
+		register_rest_route(
+			'erta/v1',
+			'/appointments/(?P<id>\d+)/complete',
+			array(
+				'methods'             => \WP_REST_Server::EDITABLE,
+				'callback'            => fn( $req ) => $ctrl()->complete( $req ),
+				'permission_callback' => fn( $req ) => $ctrl()->canCompleteAppointment( $req ),
+			)
+		);
+
+		// EDITABLE /erta/v1/appointments/{id}/no-show
+		register_rest_route(
+			'erta/v1',
+			'/appointments/(?P<id>\d+)/no-show',
+			array(
+				'methods'             => \WP_REST_Server::EDITABLE,
+				'callback'            => fn( $req ) => $ctrl()->noShow( $req ),
+				'permission_callback' => fn( $req ) => $ctrl()->canMarkNoShow( $req ),
 			)
 		);
 
@@ -185,7 +179,7 @@ final class RestApiRegistrar {
 			array(
 				'methods'             => \WP_REST_Server::EDITABLE,
 				'callback'            => fn( $req ) => $ctrl()->cancel( $req ),
-				'permission_callback' => fn( $req ) => $ctrl()->canActOnAppointment( $req ),
+				'permission_callback' => fn( $req ) => $ctrl()->canCancelAppointment( $req ),
 			)
 		);
 
@@ -196,7 +190,7 @@ final class RestApiRegistrar {
 			array(
 				'methods'             => \WP_REST_Server::EDITABLE,
 				'callback'            => fn( $req ) => $ctrl()->reschedule( $req ),
-				'permission_callback' => fn( $req ) => $ctrl()->canActOnAppointment( $req ),
+				'permission_callback' => fn( $req ) => $ctrl()->canRescheduleAppointment( $req ),
 			)
 		);
 
@@ -231,52 +225,26 @@ final class RestApiRegistrar {
 				'permission_callback' => fn() => current_user_can( 'erta_manage_all' ),
 			)
 		);
-
-		// GET /erta/v1/provider/appointments  — provider's own appointments
-		register_rest_route(
-			'erta/v1',
-			'/provider/appointments',
-			array(
-				'methods'             => 'GET',
-				'callback'            => fn( $req ) => $ctrl()->providerList( $req ),
-				'permission_callback' => fn() => current_user_can( 'erta_view_appointments' ),
-			)
-		);
 	}
 
 	private function registerFormRoutes(): void {
 		$ctrl = fn() => $this->container->make( FormApiController::class );
 
-		// GET /erta/v1/forms/{scope}/{scope_id?}
+		// GET /erta/v1/forms/default  — form used when a page does not name one
 		register_rest_route(
 			'erta/v1',
-			'/forms/(?P<scope>[a-z]+)(?:/(?P<scope_id>\d+))?',
+			'/forms/default',
 			array(
 				'methods'             => 'GET',
-				'callback'            => fn( $req ) => $ctrl()->get( $req ),
-				'permission_callback' => '__return_true',
-			)
-		);
-	}
-
-	private function registerProviderRoutes(): void {
-		$ctrl = fn() => $this->container->make( ProviderApiController::class );
-
-		// GET /erta/v1/providers?department_id=
-		register_rest_route(
-			'erta/v1',
-			'/providers',
-			array(
-				'methods'             => 'GET',
-				'callback'            => fn( $req ) => $ctrl()->index( $req ),
+				'callback'            => fn() => $ctrl()->getDefault(),
 				'permission_callback' => '__return_true',
 			)
 		);
 
-		// GET /erta/v1/providers/{id}
+		// GET /erta/v1/forms/{id}
 		register_rest_route(
 			'erta/v1',
-			'/providers/(?P<id>\d+)',
+			'/forms/(?P<id>\d+)',
 			array(
 				'methods'             => 'GET',
 				'callback'            => fn( $req ) => $ctrl()->get( $req ),
@@ -304,16 +272,6 @@ final class RestApiRegistrar {
 					'methods'             => 'GET',
 					'callback'            => fn( $req ) => $ctrl()->get( $req ),
 					'permission_callback' => $admin,
-					'args'                => array(
-						'scope'    => array(
-							'type'    => 'string',
-							'default' => 'global',
-						),
-						'scope_id' => array(
-							'type'    => 'integer',
-							'default' => 0,
-						),
-					),
 				),
 				array(
 					'methods'             => 'POST',

@@ -29,24 +29,24 @@
 
 /* The customer page reuses the wizard's buttons and slot grid. */
 .erta-my-appointments {
-  --erta-pro-primary: var(--erta-primary);
-  --erta-pro-button-radius: 6px;
-  --erta-pro-input-radius: 6px;
+  --erta-style-primary: var(--erta-primary);
+  --erta-style-button-radius: 6px;
+  --erta-style-input-radius: 6px;
 }
 
 .erta-booking-wizard {
   max-width: 680px;
   margin: 0 auto;
   font-family: inherit;
-  --erta-pro-primary: var(--erta-primary);
-  --erta-pro-panel-bg: #fff;
-  --erta-pro-panel-radius: var(--erta-radius);
-  --erta-pro-button-radius: 6px;
-  --erta-pro-input-radius: 6px;
-  --erta-pro-title-size: 1.2rem;
-  --erta-pro-body-size: .95rem;
-  --erta-pro-card-border-width: 2px;
-  --erta-pro-card-border-color: var(--erta-gray-200);
+  --erta-style-primary: var(--erta-primary);
+  --erta-style-panel-bg: #fff;
+  --erta-style-panel-radius: var(--erta-radius);
+  --erta-style-button-radius: 6px;
+  --erta-style-input-radius: 6px;
+  --erta-style-title-size: 1.2rem;
+  --erta-style-body-size: .95rem;
+  --erta-style-slot-border-width: 2px;
+  --erta-style-slot-border-color: var(--erta-gray-200);
 }
 
 #erta-booking-app.erta-booking-host .erta-booking-wizard {
@@ -83,14 +83,14 @@
 }
 
 .erta-step--active, .erta-step--completed {
-  background: var(--erta-pro-primary);
+  background: var(--erta-style-primary);
 }
 
 /* ── Step Panels ─────────────────────────────────────────────────────────── */
 .erta-step-panel {
   animation: erta-fade-in .22s ease;
-  background: var(--erta-pro-panel-bg);
-  border-radius: var(--erta-pro-panel-radius);
+  background: var(--erta-style-panel-bg);
+  border-radius: var(--erta-style-panel-radius);
   padding: 12px;
 }
 
@@ -100,7 +100,7 @@
 }
 
 .erta-step-title {
-  font-size: var(--erta-pro-title-size);
+  font-size: var(--erta-style-title-size);
   font-weight: 600;
   color: var(--erta-gray-800);
   margin: 0 0 16px;
@@ -111,44 +111,6 @@
   margin: -10px 0 16px;
   font-size: .9rem;
 }
-
-/* ── Card Lists (departments / providers) ────────────────────────────────── */
-.erta-card-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;
-}
-
-.erta-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px;
-  background: #fff;
-  border: var(--erta-pro-card-border-width) solid var(--erta-pro-card-border-color);
-  border-radius: var(--erta-radius);
-  cursor: pointer;
-  text-align: left;
-  transition: border-color var(--erta-transition), box-shadow var(--erta-transition);
-}
-
-.erta-card:hover {
-  border-color: var(--erta-pro-primary);
-  box-shadow: var(--erta-shadow);
-}
-
-.erta-card--provider { flex-direction: row; align-items: flex-start; }
-
-.erta-card__avatar {
-  width: 48px; height: 48px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-  margin-right: 12px;
-}
-
-.erta-card__name { font-weight: 600; color: var(--erta-gray-800); }
-.erta-card__desc { font-size: .85rem; color: var(--erta-gray-500); }
 
 /* ── Calendar ────────────────────────────────────────────────────────────── */
 .erta-calendar-nav {
@@ -194,13 +156,13 @@
 
 .erta-calendar-cell--available {
   background: #dbeafe;
-  color: var(--erta-pro-primary);
+  color: var(--erta-style-primary);
   font-weight: 600;
 }
 
 .erta-calendar-cell--available:hover,
 .erta-calendar-cell--selected {
-  background: var(--erta-pro-primary);
+  background: var(--erta-style-primary);
   color: #fff;
 }
 
@@ -210,7 +172,7 @@
 }
 
 /* Open but fully booked: struck through, still clickable (shows the
-   "fully booked" panel, where add-ons can offer a waitlist). */
+   "fully booked" panel, which extensions can fill). */
 .erta-calendar-cell--full {
   background: #f3f4f6;
   color: var(--erta-gray-500);
@@ -230,7 +192,7 @@
 .erta-calendar-cell--today {
   font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: var(--erta-pro-primary);
+  text-decoration-color: var(--erta-style-primary);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
@@ -245,7 +207,7 @@
 
 .erta-slot {
   padding: 8px 16px;
-  border: 2px solid var(--erta-gray-200);
+  border: var(--erta-style-slot-border-width) solid var(--erta-style-slot-border-color);
   border-radius: 6px;
   background: #fff;
   font-size: .9rem;
@@ -253,8 +215,8 @@
   transition: all var(--erta-transition);
 }
 
-.erta-slot:hover { border-color: var(--erta-pro-primary); color: var(--erta-pro-primary); }
-.erta-slot--selected { background: var(--erta-pro-primary); border-color: var(--erta-pro-primary); color: #fff; }
+.erta-slot:hover { border-color: var(--erta-style-primary); color: var(--erta-style-primary); }
+.erta-slot--selected { background: var(--erta-style-primary); border-color: var(--erta-style-primary); color: #fff; }
 .erta-slot:disabled { opacity: .4; cursor: not-allowed; }
 
 .erta-no-slots {
@@ -293,8 +255,8 @@
 .erta-input {
   padding: 10px 12px;
   border: 1.5px solid var(--erta-gray-200);
-  border-radius: var(--erta-pro-input-radius);
-  font-size: var(--erta-pro-body-size);
+  border-radius: var(--erta-style-input-radius);
+  font-size: var(--erta-style-body-size);
   width: 100%;
   box-sizing: border-box;
   transition: border-color var(--erta-transition);
@@ -305,7 +267,7 @@
   min-height: var(--erta-form-control-height);
   height: var(--erta-form-control-height);
   border: var(--erta-form-control-border) !important;
-  border-radius: var(--erta-pro-input-radius, var(--erta-form-control-radius)) !important;
+  border-radius: var(--erta-style-input-radius, var(--erta-form-control-radius)) !important;
   background: var(--erta-form-control-bg) !important;
   color: var(--erta-gray-800);
   box-shadow: none !important;
@@ -346,11 +308,11 @@
 #erta-booking-app.erta-booking-host .erta-form .erta-input:focus,
 #erta-my-appointments-app.erta-my-appointments-host .erta-form .erta-input:focus {
   outline: none;
-  border-color: var(--erta-pro-primary);
+  border-color: var(--erta-style-primary);
   box-shadow: 0 0 0 2px #dbeafe;
 }
 
-.erta-input:focus { outline: none; border-color: var(--erta-pro-primary); }
+.erta-input:focus { outline: none; border-color: var(--erta-style-primary); }
 .erta-input--error { border-color: var(--erta-danger); }
 
 .erta-field-error { font-size: .8rem; color: var(--erta-danger); }
@@ -361,7 +323,7 @@
   gap: 10px;
   padding: 8px 14px;
   background: #dbeafe;
-  color: var(--erta-pro-primary);
+  color: var(--erta-style-primary);
   border-radius: 6px;
   font-weight: 600;
   font-size: .9rem;
@@ -432,8 +394,8 @@
   align-items: center;
   gap: 6px;
   padding: 10px 22px;
-  border-radius: var(--erta-pro-button-radius);
-  font-size: var(--erta-pro-body-size);
+  border-radius: var(--erta-style-button-radius);
+  font-size: var(--erta-style-body-size);
   font-weight: 500;
   cursor: pointer;
   border: none;
@@ -441,7 +403,7 @@
 }
 
 .erta-btn:disabled { opacity: .5; cursor: not-allowed; }
-.erta-btn--primary { background: var(--erta-pro-primary); color: #fff; }
+.erta-btn--primary { background: var(--erta-style-primary); color: #fff; }
 .erta-btn--primary:hover:not(:disabled) { background: var(--erta-primary-dark); }
 .erta-btn--ghost { background: transparent; border: 1.5px solid var(--erta-gray-200); color: var(--erta-gray-800); }
 .erta-btn--ghost:hover { border-color: var(--erta-gray-500); }
@@ -480,7 +442,7 @@
 .erta-badge--cancelled   { background: #fee2e2; color: #991b1b; }
 .erta-badge--completed   { background: #e0e7ff; color: #3730a3; }
 .erta-badge--rescheduled { background: #fce7f3; color: #9d174d; }
-.erta-badge--no-show     { background: var(--erta-gray-100); color: var(--erta-gray-500); }
+.erta-badge--no_show     { background: var(--erta-gray-100); color: var(--erta-gray-500); }
 
 /* ── My Appointments ─────────────────────────────────────────────────────── */
 .erta-section-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 16px; }
@@ -511,7 +473,6 @@
 .erta-appt-card__header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
 .erta-appt-card__date { font-weight: 600; }
 .erta-appt-card__time { color: var(--erta-gray-500); }
-.erta-appt-card__provider { margin: 0; color: var(--erta-gray-500); font-size: .9rem; }
 .erta-appt-card__actions { display: flex; gap: 8px; margin-top: 12px; }
 .erta-appt-card__note { margin: 10px 0 0; color: var(--erta-gray-500); font-size: .85rem; }
 .erta-modal .erta-slot-grid { margin: 8px 0 4px; }

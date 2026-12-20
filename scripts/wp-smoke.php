@@ -43,7 +43,7 @@ echo "activate=ok\n";
 $after = is_plugin_active($pluginFile) ? 'active' : 'inactive';
 echo "after={$after}\n";
 
-$rest = new WP_REST_Request('GET', '/erta/v1/departments');
+$rest = new WP_REST_Request('GET', '/erta/v1/forms/default');
 $response = rest_do_request($rest);
 $server = rest_get_server();
 $data = $server->response_to_data($response, false);

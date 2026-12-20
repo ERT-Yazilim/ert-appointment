@@ -56,14 +56,11 @@
 
 <script setup>
 import { ref, computed, watch, onMounted, nextTick } from 'vue';
-import { formatMonthYearSafe } from '../../utils/locale.js';
+import { formatMonthYearSafe, weekdayNames } from '../../utils/locale.js';
 
 const props = defineProps({
-  provider:      { type: Object, default: null },
   availableDates: { type: Array, default: () => [] },
   fullDates:     { type: Array, default: () => [] },
-  // { bookingMode, providerId, departmentId } — passed to add-ons for full days.
-  flowContext:   { type: Object, default: () => ({}) },
   canGoBack:     { type: Boolean, default: true },
 });
 
@@ -78,7 +75,7 @@ const selectedDate = ref('');
 const fullDate     = ref('');
 const fullPanel    = ref(null);
 
-const dayHeaders = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+const dayHeaders = weekdayNames(); // Monday first, in the site language
 
 const monthLabel = computed(() => {
   const d = new Date(currentYear.value, currentMonth.value - 1, 1);
@@ -102,8 +99,8 @@ const daysInMonth = computed(() => {
     const n    = i + 1;
     const pad  = (v) => String(v).padStart(2, '0');
     const date = `${currentYear.value}-${pad(currentMonth.value)}-${pad(n)}`;
-    const d    = new Date(currentYear.value, currentMonth.value - 1, n);
-    const isAvailable = props.availableDates.includes(date) && d >= today;
+    // The server already leaves out days and times that can no longer be booked.
+    const isAvailable = props.availableDates.includes(date);
     const isFull      = !isAvailable && date >= formatDate(today) && props.fullDates.includes(date);
 
     return {
@@ -153,9 +150,6 @@ async function selectDay(day) {
       detail: {
         date: day.date,
         container,
-        bookingMode:  props.flowContext.bookingMode ?? '',
-        providerId:   Number(props.flowContext.providerId || 0),
-        departmentId: Number(props.flowContext.departmentId || 0),
       },
     }));
     return;

@@ -6,317 +6,165 @@ namespace ERTAppointment\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
-// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- settings manager performs intentional reads/writes on plugin-owned custom tables.
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- settings manager performs intentional reads/writes on the plugin's own settings table.
 
+use ERTAppointment\Domain\Appointment\Appointment;
 use ERTAppointment\Infrastructure\Cache\TransientCache;
 
 /**
- * Central settings manager.
+ * Plugin settings, stored as key-value pairs in the erta_settings table.
  *
- * Settings exist at three scopes and are merged in priority order:
- *   global (lowest) → department → provider (highest)
- *
- * This allows global defaults to be overridden at the department level,
- * which can in turn be overridden per-provider.
- *
- * All reads are cached in-process (and in the WP transient layer) to avoid
- * repeated database queries on pages that render many provider slots.
+ * Reads are cached for the request and in a transient, so pages that compute
+ * many time slots do not repeat the query.
  */
 final class SettingsManager {
 
-	/** In-process cache keyed by "scope:scope_id". */
-	private array $rawCache = array();
+	private const CACHE_KEY = 'settings';
 
-	/** Resolved config objects keyed by provider ID. */
-	private array $resolvedCache = array();
+	/** @var array<string, mixed>|null Settings loaded in this request. */
+	private ?array $loaded = null;
 
 	public function __construct(
 		private readonly TransientCache $cache
 	) {}
 
 	// -------------------------------------------------------------------------
-	// Public API
+	// Reads
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Reads a single global setting.
+	 * Reads a single setting.
 	 *
 	 * @param mixed $default
 	 */
-	public function getGlobal( string $key, mixed $default = null ): mixed {
-		$settings = $this->loadScope( 'global', null );
-
-		return $settings[ $key ] ?? $default;
+	public function get( string $key, mixed $default = null ): mixed {
+		return $this->all()[ $key ] ?? $default;
 	}
 
 	/**
-	 * Reads a single department-level setting (falls back to global).
+	 * Returns all stored settings.
 	 *
-	 * @param mixed $default
+	 * @return array<string, mixed>
 	 */
-	public function getDepartment( int $departmentId, string $key, mixed $default = null ): mixed {
-		$settings = array_merge(
-			$this->loadScope( 'global', null ),
-			$this->loadScope( 'department', $departmentId )
+	public function all(): array {
+		if ( $this->loaded !== null ) {
+			return $this->loaded;
+		}
+
+		$cached = $this->cache->get( self::CACHE_KEY );
+		if ( is_array( $cached ) ) {
+			$this->loaded = $cached;
+			return $cached;
+		}
+
+		global $wpdb;
+		$rows = $wpdb->get_results(
+			$wpdb->prepare( 'SELECT setting_key, setting_value FROM %i', $this->table() ),
+			\ARRAY_A
 		);
 
-		return $settings[ $key ] ?? $default;
-	}
-
-	/**
-	 * Returns a fully resolved ResolvedConfig for a provider,
-	 * merging global → department → provider in priority order.
-	 */
-	public function resolveForProvider( int $providerId ): ResolvedConfig {
-		if ( isset( $this->resolvedCache[ $providerId ] ) ) {
-			return $this->resolvedCache[ $providerId ];
+		$settings = array();
+		foreach ( (array) $rows as $row ) {
+			$settings[ (string) $row['setting_key'] ] = self::decode( $row['setting_value'] );
 		}
 
-		$global   = $this->loadScope( 'global', null );
-		$provider = $this->loadProviderMeta( $providerId );
+		$this->cache->set( self::CACHE_KEY, $settings, 300 );
+		$this->loaded = $settings;
 
-		$departmentSettings = array();
-		if ( $provider['department_id'] !== null ) {
-			$departmentSettings = $this->loadScope( 'department', (int) $provider['department_id'] );
-		}
-
-		$providerSettings = $this->loadScope( 'provider', $providerId );
-
-		// Merge — right side wins.
-		$merged = array_merge( $global, $departmentSettings, $providerSettings );
-
-		$config = new ResolvedConfig( $merged, $provider['department_id'] );
-
-		$this->resolvedCache[ $providerId ] = $config;
-
-		return $config;
+		return $settings;
 	}
 
 	/**
-	 * Returns a fully resolved ResolvedConfig for a department,
-	 * merging global → department settings.
-	 * Used when booking mode is 'department_no_provider' with assignment = 'none'.
+	 * The settings as a typed object with defaults.
 	 */
-	public function resolveForDepartment( int $departmentId ): \ERTAppointment\Settings\ResolvedConfig {
-		$global     = $this->loadScope( 'global', null );
-		$deptConfig = $this->loadScope( 'department', $departmentId );
-		$merged     = array_merge( $global, $deptConfig );
-		return new ResolvedConfig( $merged, $departmentId );
+	public function config(): ResolvedConfig {
+		return new ResolvedConfig( $this->all() );
 	}
 
 	/**
-	 * Writes a setting to the database (upsert).
+	 * The settings that apply to one appointment: cancellation rules,
+	 * approval, location and the texts shown to the customer.
+	 */
+	public function configForAppointment( Appointment $appointment ): ResolvedConfig {
+		$config = $this->config();
+
+		/**
+		 * Filters the settings that apply to an appointment, for example to
+		 * use another cancellation deadline or location for some appointments.
+		 *
+		 * @param ResolvedConfig $config      The plugin settings.
+		 * @param Appointment    $appointment The appointment.
+		 */
+		$filtered = apply_filters( 'erta_appointment_config', $config, $appointment );
+
+		return $filtered instanceof ResolvedConfig ? $filtered : $config;
+	}
+
+	// -------------------------------------------------------------------------
+	// Writes
+	// -------------------------------------------------------------------------
+
+	/**
+	 * Stores a setting.
 	 *
-	 * @param mixed $value  Scalar or array; will be JSON-encoded if array.
+	 * @param mixed $value Scalar or array; arrays are stored as JSON.
 	 */
-	public function set( string $scope, ?int $scopeId, string $key, mixed $value ): void {
+	public function set( string $key, mixed $value ): void {
+		$this->setMany( array( $key => $value ) );
+	}
+
+	/**
+	 * Stores several settings.
+	 *
+	 * @param array<string, mixed> $settings
+	 */
+	public function setMany( array $settings ): void {
 		global $wpdb;
 
-		$scopeId = $this->normalizeScopeId( $scope, $scopeId );
-		if ( $scope !== 'global' && $scopeId <= 0 ) {
-			return;
-		}
-
-		$encoded = is_array( $value ) || is_object( $value )
-			? wp_json_encode( $value )
-			: ( is_bool( $value ) ? ( $value ? 'true' : 'false' ) : (string) $value );
-
-		$table    = $wpdb->prefix . 'erta_settings';
-		$tableSql = $table;
-
-		$ids = $wpdb->get_col(
-			$wpdb->prepare(
-				'SELECT id FROM %i
-				 WHERE scope = %s
-				   AND (scope_id = %d OR (scope_id IS NULL AND %d = 0))
-				   AND setting_key = %s
-				 ORDER BY id DESC',
-				$tableSql,
-				$scope,
-				$scopeId,
-				$scopeId,
-				$key
-			)
-		);
-
-		if ( ! empty( $ids ) ) {
-			$primaryId = (int) $ids[0];
-
-			$wpdb->update(
-				$table,
-				array(
-					'scope_id'      => $scopeId,
-					'setting_value' => $encoded,
-				),
-				array( 'id' => $primaryId )
-			);
-
-			if ( count( $ids ) > 1 ) {
-				$extraIds = array_map( 'intval', array_slice( $ids, 1 ) );
-
-				if ( ! empty( $extraIds ) ) {
-					foreach ( $extraIds as $extraId ) {
-						$wpdb->query(
-							$wpdb->prepare(
-								'DELETE FROM %i WHERE id = %d',
-								$tableSql,
-								$extraId
-							)
-						);
-					}
-				}
-			}
-		} else {
-			$wpdb->insert(
-				$table,
-				array(
-					'scope'         => $scope,
-					'scope_id'      => $scopeId,
-					'setting_key'   => $key,
-					'setting_value' => $encoded,
+		foreach ( $settings as $key => $value ) {
+			$wpdb->query(
+				$wpdb->prepare(
+					'INSERT INTO %i (setting_key, setting_value) VALUES (%s, %s)
+					 ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)',
+					$this->table(),
+					(string) $key,
+					self::encode( $value )
 				)
 			);
 		}
 
-		// Invalidate caches for this scope.
-		$this->invalidate( $scope, $scopeId );
+		$this->forget();
 	}
 
 	/**
-	 * Bulk-saves an associative array of settings for a given scope.
-	 *
-	 * @param array<string, mixed> $settings
+	 * Deletes a setting.
 	 */
-	public function bulkSet( string $scope, ?int $scopeId, array $settings ): void {
-		foreach ( $settings as $key => $value ) {
-			$this->set( $scope, $scopeId, $key, $value );
-		}
-	}
-
-	/**
-	 * Retrieves all settings for a scope as an associative array.
-	 *
-	 * @return array<string, mixed>
-	 */
-	public function getAll( string $scope, ?int $scopeId ): array {
-		return $this->loadScope( $scope, $scopeId );
-	}
-
-	/**
-	 * Deletes a single setting.
-	 */
-	public function delete( string $scope, ?int $scopeId, string $key ): void {
+	public function delete( string $key ): void {
 		global $wpdb;
-
-		$scopeId = $this->normalizeScopeId( $scope, $scopeId );
-		if ( $scope !== 'global' && $scopeId <= 0 ) {
-			return;
-		}
-		$table   = $wpdb->prefix . 'erta_settings';
-		$tableSql = $table;
-
-		$wpdb->query(
-			$wpdb->prepare(
-				'DELETE FROM %i
-				 WHERE scope = %s
-				   AND (scope_id = %d OR (scope_id IS NULL AND %d = 0))
-				   AND setting_key = %s',
-				$tableSql,
-				$scope,
-				$scopeId,
-				$scopeId,
-				$key
-			)
-		);
-
-		$this->invalidate( $scope, $scopeId );
+		$wpdb->delete( $this->table(), array( 'setting_key' => $key ) );
+		$this->forget();
 	}
 
 	// -------------------------------------------------------------------------
-	// Internal helpers
+	// Value encoding
 	// -------------------------------------------------------------------------
 
-	/**
-	 * Loads all settings for a scope from the database (or in-process cache).
-	 *
-	 * @return array<string, mixed>
-	 */
-	private function loadScope( string $scope, ?int $scopeId ): array {
-		$scopeId  = $this->normalizeScopeId( $scope, $scopeId );
-		if ( $scope !== 'global' && $scopeId <= 0 ) {
-			return array();
+	public static function encode( mixed $value ): string {
+		if ( is_array( $value ) || is_object( $value ) ) {
+			return (string) wp_json_encode( $value );
 		}
-		$cacheKey = "{$scope}:{$scopeId}";
-
-		if ( isset( $this->rawCache[ $cacheKey ] ) ) {
-			return $this->rawCache[ $cacheKey ];
+		if ( is_bool( $value ) ) {
+			return $value ? 'true' : 'false';
 		}
 
-		// Try transient cache first.
-		$transientKey = "erta_settings_{$scope}_" . ( $scopeId === 0 ? 'global' : (string) $scopeId );
-		$cached       = $this->cache->get( $transientKey );
-
-		if ( $cached !== false ) {
-			$this->rawCache[ $cacheKey ] = $cached;
-			return $cached;
-		}
-
-		// Query database.
-		global $wpdb;
-		$table = $wpdb->prefix . 'erta_settings';
-		$tableSql = $table;
-
-		$rows = $wpdb->get_results(
-			$wpdb->prepare(
-				'SELECT setting_key, setting_value FROM %i
-				 WHERE scope = %s
-				   AND (scope_id = %d OR (scope_id IS NULL AND %d = 0))
-				 ORDER BY id ASC',
-				$tableSql,
-				$scope,
-				$scopeId,
-				$scopeId
-			),
-			\ARRAY_A
-		);
-
-		$result = array();
-		foreach ( $rows as $row ) {
-			$result[ $row['setting_key'] ] = $this->decode( $row['setting_value'] );
-		}
-
-		$this->cache->set( $transientKey, $result, 300 );
-		$this->rawCache[ $cacheKey ] = $result;
-
-		return $result;
+		return (string) $value;
 	}
 
 	/**
-	 * Loads minimal provider metadata (department_id) needed for scope resolution.
-	 *
-	 * @return array{department_id: int|null}
+	 * Reverses encode(). A numeric text becomes a number only when nothing is
+	 * lost, so values such as "0850" keep their leading zero.
 	 */
-	private function loadProviderMeta( int $providerId ): array {
-		global $wpdb;
-		$table = $wpdb->prefix . 'erta_providers';
-		$tableSql = $table;
-
-		$row = $wpdb->get_row(
-			$wpdb->prepare(
-				'SELECT department_id FROM %i WHERE id = %d',
-				$tableSql,
-				$providerId
-			),
-			\ARRAY_A
-		);
-
-		return array( 'department_id' => $row ? ( $row['department_id'] ? (int) $row['department_id'] : null ) : null );
-	}
-
-	/**
-	 * Decodes a stored setting value. JSON arrays/objects are decoded; scalars returned as-is.
-	 */
-	private function decode( string|null $value ): mixed {
+	public static function decode( ?string $value ): mixed {
 		if ( $value === null ) {
 			return null;
 		}
@@ -330,44 +178,31 @@ final class SettingsManager {
 			}
 		}
 
-		// Boolean-like strings.
 		if ( $trimmed === 'true' ) {
 			return true;
 		}
 		if ( $trimmed === 'false' ) {
 			return false;
 		}
-		if ( is_numeric( $trimmed ) ) {
+		if ( is_numeric( $trimmed ) && (string) ( $trimmed + 0 ) === $trimmed ) {
 			return $trimmed + 0;
 		}
 
 		return $trimmed;
 	}
 
-	/**
-	 * Invalidates all caches for a given scope.
-	 */
-	private function invalidate( string $scope, ?int $scopeId ): void {
-		$scopeId      = $this->normalizeScopeId( $scope, $scopeId );
-		$cacheKey     = "{$scope}:{$scopeId}";
-		$transientKey = "erta_settings_{$scope}_" . ( $scopeId === 0 ? 'global' : (string) $scopeId );
+	// -------------------------------------------------------------------------
+	// Internals
+	// -------------------------------------------------------------------------
 
-		unset( $this->rawCache[ $cacheKey ] );
-		$this->cache->delete( $transientKey );
-
-		// Also clear any resolved provider configs (they depend on all scopes).
-		$this->resolvedCache = array();
+	private function table(): string {
+		global $wpdb;
+		return $wpdb->prefix . 'erta_settings';
 	}
 
-	/**
-	 * Normalizes nullable scope IDs for reliable comparisons and unique behavior.
-	 */
-	private function normalizeScopeId( string $scope, ?int $scopeId ): int {
-		if ( $scope === 'global' ) {
-			return 0;
-		}
-
-		return max( 0, (int) ( $scopeId ?? 0 ) );
+	private function forget(): void {
+		$this->loaded = null;
+		$this->cache->delete( self::CACHE_KEY );
 	}
 }
 

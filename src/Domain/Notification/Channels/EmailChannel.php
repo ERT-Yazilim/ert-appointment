@@ -12,7 +12,6 @@ use ERTAppointment\Settings\SettingsManager;
 
 /**
  * Email delivery channel using wp_mail().
- * Included in Lite; SMS channel is Pro-only.
  */
 final class EmailChannel implements ChannelInterface {
 
@@ -61,14 +60,11 @@ final class EmailChannel implements ChannelInterface {
 	}
 
 	/**
-	 * Settings → Sender Name, then the legacy option, then the site name.
+	 * Settings → Sender name, or the site name when it is empty.
 	 * Characters that could break the From header are removed.
 	 */
 	private function fromName(): string {
-		$name = trim( (string) ( $this->settings?->getGlobal( 'email_from_name', '' ) ?? '' ) );
-		if ( $name === '' ) {
-			$name = trim( (string) get_option( 'erta_email_from_name', '' ) );
-		}
+		$name = trim( (string) ( $this->settings?->get( 'email_from_name', '' ) ?? '' ) );
 		if ( $name === '' ) {
 			$name = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
 		}
@@ -77,12 +73,11 @@ final class EmailChannel implements ChannelInterface {
 	}
 
 	/**
-	 * Settings → Sender Email, then the legacy option, then the site admin email.
+	 * Settings → Sender email, or the site admin email when it is empty.
 	 */
 	private function fromAddress(): string {
 		foreach ( array(
-			(string) ( $this->settings?->getGlobal( 'email_from_address', '' ) ?? '' ),
-			(string) get_option( 'erta_email_from_address', '' ),
+			(string) ( $this->settings?->get( 'email_from_address', '' ) ?? '' ),
 			(string) get_option( 'admin_email', '' ),
 		) as $candidate ) {
 			$email = sanitize_email( $candidate );

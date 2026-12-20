@@ -4,93 +4,82 @@ declare(strict_types=1);
 
 namespace ERTAppointment\Tests\Unit\Appointment;
 
+use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 use ERTAppointment\Domain\Appointment\Appointment;
+use ERTAppointment\Domain\Appointment\AppointmentStatus;
+use ERTAppointment\Domain\Appointment\BookAppointmentDTO;
 
 final class AppointmentTest extends TestCase
 {
-    private function makeAppointment(array $overrides = []): Appointment
+    private function book(string $start = '2030-06-17 10:00:00', int $duration = 30): Appointment
     {
-        return Appointment::create(array_merge([
-            'provider_id'      => 1,
-            'department_id'    => 1,
-            'customer_name'    => 'Test User',
-            'customer_email'   => 'test@example.com',
-            'customer_phone'   => '',
-            'start_datetime'   => new \DateTimeImmutable('2025-06-15 10:00:00'),
-            'end_datetime'     => new \DateTimeImmutable('2025-06-15 10:30:00'),
-            'duration_minutes' => 30,
-            'status'           => 'pending',
-            'notes'            => '',
-        ], $overrides));
+        return Appointment::create(new BookAppointmentDTO(
+            startDatetime:        new DateTimeImmutable($start),
+            durationMinutes:      $duration,
+            customerName:         'Test User',
+            customerEmail:        'test@example.com',
+            customerPhone:        null,
+            customerUserId:       null,
+            notes:                null,
+            formId:               null,
+            formData:             [],
+            arrivalBufferMinutes: 0,
+        ));
     }
 
-    public function test_create_returns_appointment_instance(): void
+    public function test_a_new_appointment_is_pending_and_has_an_end(): void
     {
-        $appt = $this->makeAppointment();
-        $this->assertInstanceOf(Appointment::class, $appt);
+        $appt = $this->book(duration: 45);
+
+        $this->assertNull($appt->id);
+        $this->assertSame(AppointmentStatus::Pending, $appt->status);
+        $this->assertSame('2030-06-17 10:45', $appt->endDatetime->format('Y-m-d H:i'));
     }
 
-    public function test_status_is_pending_by_default(): void
+    public function test_with_status_returns_a_copy(): void
     {
-        $appt = $this->makeAppointment();
-        $this->assertSame('pending', $appt->status);
-    }
+        $appt      = $this->book();
+        $cancelled = $appt->withStatus(AppointmentStatus::Cancelled, 'Schedule conflict');
 
-    public function test_confirm_changes_status(): void
-    {
-        $appt      = $this->makeAppointment();
-        $confirmed = $appt->confirm();
-
-        $this->assertSame('confirmed', $confirmed->status);
-        // Original unchanged (immutable).
-        $this->assertSame('pending', $appt->status);
-    }
-
-    public function test_cancel_changes_status(): void
-    {
-        $appt      = $this->makeAppointment();
-        $cancelled = $appt->cancel('Schedule conflict');
-
-        $this->assertSame('cancelled', $cancelled->status);
+        $this->assertSame(AppointmentStatus::Cancelled, $cancelled->status);
         $this->assertSame('Schedule conflict', $cancelled->cancellationReason);
+        $this->assertFalse($cancelled->isCancellable());
+        $this->assertSame(AppointmentStatus::Pending, $appt->status);
     }
 
-    public function test_duration_is_correct(): void
+    public function test_date_and_time_keep_the_stored_wall_clock(): void
     {
-        $appt = $this->makeAppointment(['duration_minutes' => 45]);
-        $this->assertSame(45, $appt->durationMinutes);
-    }
+        $appt = $this->book();
 
-    public function test_formatted_date(): void
-    {
-        $appt = $this->makeAppointment();
-        $this->assertSame('2025-06-15', $appt->formattedDate('Y-m-d'));
-    }
-
-    public function test_formatted_time(): void
-    {
-        $appt = $this->makeAppointment();
+        $this->assertSame('2030-06-17', $appt->formattedDate('Y-m-d'));
         $this->assertSame('10:00', $appt->formattedTime('H:i'));
     }
 
-    public function test_is_upcoming_for_future_appointment(): void
+    public function test_has_started_uses_the_site_clock(): void
     {
-        $appt = $this->makeAppointment([
-            'start_datetime' => new \DateTimeImmutable('+1 day'),
-            'end_datetime'   => new \DateTimeImmutable('+1 day +30 minutes'),
-        ]);
+        $appt = $this->book();
 
+        $GLOBALS['erta_test_now'] = '2030-06-17 09:59:59';
+        $this->assertFalse($appt->hasStarted());
         $this->assertTrue($appt->isUpcoming());
+
+        $GLOBALS['erta_test_now'] = '2030-06-17 10:00:00';
+        $this->assertTrue($appt->hasStarted());
+        $this->assertFalse($appt->isUpcoming());
+
+        unset($GLOBALS['erta_test_now']);
     }
 
-    public function test_is_not_upcoming_for_past_appointment(): void
+    public function test_the_stored_row_has_only_plugin_columns(): void
     {
-        $appt = $this->makeAppointment([
-            'start_datetime' => new \DateTimeImmutable('-1 day'),
-            'end_datetime'   => new \DateTimeImmutable('-1 day +30 minutes'),
-        ]);
-
-        $this->assertFalse($appt->isUpcoming());
+        $this->assertSame(
+            [
+                'form_id', 'customer_user_id', 'customer_name', 'customer_email', 'customer_phone',
+                'start_datetime', 'end_datetime', 'duration_minutes', 'status', 'form_data', 'notes',
+                'internal_notes', 'cancellation_reason', 'rescheduled_from', 'arrival_buffer_minutes',
+            ],
+            array_keys($this->book()->toArray())
+        );
     }
 }

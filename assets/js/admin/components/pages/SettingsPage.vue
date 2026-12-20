@@ -12,41 +12,6 @@
     <div v-if="saved" class="erta-alert erta-alert--success">{{ t('settingsSaved') }}</div>
     <div v-if="error"  class="erta-alert erta-alert--error">{{ error }}</div>
 
-    <div class="erta-scope-row">
-      <label>{{ t('scope') }}</label>
-      <div class="erta-scope-grid">
-        <select class="erta-input" v-model="scope" @change="onScopeChanged">
-          <option value="global">{{ t('global') }}</option>
-          <option v-if="hasDepartments" value="department">{{ t('department') }}</option>
-          <option v-if="hasProviders" value="provider">{{ t('provider') }}</option>
-        </select>
-
-        <select
-          v-if="scope === 'department'"
-          class="erta-input"
-          v-model.number="scopeId"
-          @change="onScopeIdChanged"
-        >
-          <option :value="0">— {{ t('selectDepartment') }} —</option>
-          <option v-for="item in departments" :key="item.id" :value="item.id">
-            {{ item.name }}
-          </option>
-        </select>
-
-        <select
-          v-if="scope === 'provider'"
-          class="erta-input"
-          v-model.number="scopeId"
-          @change="onScopeIdChanged"
-        >
-          <option :value="0">— {{ t('selectProvider') }} —</option>
-          <option v-for="item in providers" :key="item.id" :value="item.id">
-            {{ item.name }}
-          </option>
-        </select>
-      </div>
-    </div>
-
     <div v-if="installation" class="erta-install-checklist-wrap">
       <button
         type="button"
@@ -110,7 +75,6 @@
         class="erta-admin-tab" :class="{ 'erta-admin-tab--active': activeTab === tab.key }"
         @click="activeTab = tab.key">
         {{ tab.label }}
-        <span v-if="tab.upsell" class="erta-pro-badge">PRO</span>
       </button>
     </div>
 
@@ -121,16 +85,8 @@
       v-else-if="activeTabDef?.extension"
       :key="'ext-' + activeTab"
       :extension="activeTabDef.extension"
-      :context="extensionCtx"
     />
 
-    <!-- Static preview of add-on settings -->
-    <ProUpsellPage
-      v-else-if="activeTabDef?.upsell"
-      :key="'upsell-' + activeTab"
-      :variant="activeTabDef.upsell"
-      embedded
-    />
 
     <form
       v-else
@@ -173,15 +129,6 @@
             <input type="checkbox" v-model="form.auto_confirm" />
             <span class="erta-toggle__slider"></span>
           </label>
-        </div>
-        <div class="erta-form-row">
-          <label>{{ t('currency') }}</label>
-          <select class="erta-input" v-model="form.currency">
-            <option value="TRY">{{ t('currencyTRY') }}</option>
-            <option value="USD">{{ t('currencyUSD') }}</option>
-            <option value="EUR">{{ t('currencyEUR') }}</option>
-            <option value="GBP">{{ t('currencyGBP') }}</option>
-          </select>
         </div>
         <div class="erta-form-row">
           <label>{{ t('bookingStartDate') }}</label>
@@ -240,43 +187,32 @@
             <p class="description">{{ t('changeDeadlineHoursDesc') }}</p>
           </div>
         </div>
-        <template v-if="scope === 'global'">
-          <h3 class="erta-settings-subhead">{{ t('emailSender') }}</h3>
-          <div class="erta-form-row">
-            <label>{{ t('emailFromName') }}</label>
-            <input class="erta-input" type="text" v-model="form.email_from_name" :placeholder="siteName" />
+        <h3 class="erta-settings-subhead">{{ t('emailSender') }}</h3>
+        <div class="erta-form-row">
+          <label>{{ t('emailFromName') }}</label>
+          <input class="erta-input" type="text" v-model="form.email_from_name" :placeholder="siteName" />
+        </div>
+        <div class="erta-form-row">
+          <label>{{ t('emailFromAddress') }}</label>
+          <div>
+            <input class="erta-input" type="email" v-model="form.email_from_address" :placeholder="siteAdminEmail" />
+            <p class="description">{{ t('emailFromAddressDesc') }}</p>
           </div>
-          <div class="erta-form-row">
-            <label>{{ t('emailFromAddress') }}</label>
-            <div>
-              <input class="erta-input" type="email" v-model="form.email_from_address" :placeholder="siteAdminEmail" />
-              <p class="description">{{ t('emailFromAddressDesc') }}</p>
-            </div>
+        </div>
+        <div class="erta-form-row">
+          <label>{{ t('adminNotificationEmail') }}</label>
+          <div>
+            <input class="erta-input" type="email" v-model="form.admin_email" :placeholder="siteAdminEmail" />
+            <p class="description">{{ t('adminNotificationEmailDesc') }}</p>
           </div>
-          <div class="erta-form-row">
-            <label>{{ t('adminNotificationEmail') }}</label>
-            <div>
-              <input class="erta-input" type="email" v-model="form.admin_email" :placeholder="siteAdminEmail" />
-              <p class="description">{{ t('adminNotificationEmailDesc') }}</p>
-            </div>
-          </div>
-        </template>
-        <div v-if="scope === 'global'" class="erta-form-row">
+        </div>
+        <div class="erta-form-row">
           <label>{{ t('removeDataOnUninstall') }}</label>
           <label class="erta-toggle">
             <input type="checkbox" v-model="form.remove_data_on_uninstall" />
             <span class="erta-toggle__slider"></span>
           </label>
           <span class="erta-form-hint">{{ t('removeDataOnUninstallHint') }}</span>
-        </div>
-        <div class="erta-form-row">
-          <label>{{ t('bookingMode') }}</label>
-          <select class="erta-input" v-model="form.booking_mode">
-            <option v-for="mode in bookingModes" :key="mode" :value="mode">
-              {{ bookingModeLabels[mode] || mode }}
-            </option>
-          </select>
-          <span class="erta-form-hint">{{ bookingModeHints[form.booking_mode] || '' }}</span>
         </div>
         <div class="erta-form-row">
           <label>{{ t('appointmentLocation') }}</label>
@@ -310,7 +246,6 @@ import { useAdminApi } from '../../composables/useAdminApi.js';
 import { useExtensions } from '../../composables/useExtensions.js';
 import DateField from '../common/DateField.vue';
 import ExtensionHost from '../common/ExtensionHost.vue';
-import ProUpsellPage from './ProUpsellPage.vue';
 
 const api       = useAdminApi();
 const t         = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
@@ -323,73 +258,35 @@ const checklistOpen = ref(false);
 const checkingInstallation = ref(false);
 const repairingInstallation = ref(false);
 const activeTab = ref('general');
-const scope = ref('global');
-const scopeId = ref(0);
-const departments = ref([]);
-const providers = ref([]);
-const isPro            = Boolean(window.ertaAdminData?.isPro);
-const hasDepartments   = Boolean(window.ertaAdminData?.features?.departments);
-const hasProviders = Boolean(window.ertaAdminData?.features?.providers);
-const bookingModes     = window.ertaAdminData?.bookingModes ?? ['general'];
 const extensions       = useExtensions();
 const dateInputFormatMode = window.ertaAdminData?.dateInputFormatMode || 'auto';
 const adminLocale      = window.ertaAdminData?.locale || 'en-US';
 const siteName         = window.ertaAdminData?.siteName || '';
 const siteAdminEmail   = window.ertaAdminData?.siteAdminEmail || '';
-// Sender / notification addresses are site-wide; never stored per department or staff.
-const GLOBAL_ONLY_KEYS = ['remove_data_on_uninstall', 'email_from_name', 'email_from_address', 'admin_email'];
-const bookingModeHints = {
-  provider_only:            t('bookingModeProviderHint'),
-  general:                  t('bookingModeGeneralHint'),
-  department_no_provider:   t('bookingModeDeptOnlyHint'),
-  department_with_provider: t('bookingModeDeptProviderHint'),
-};
-const bookingModeLabels = {
-  provider_only:            t('bookingModeProvider'),
-  general:                  t('bookingModeGeneral'),
-  department_no_provider:   t('bookingModeDeptOnly'),
-  department_with_provider: t('bookingModeDeptProvider'),
-};
-
-// Settings tabs: core "general" + add-on tabs. Without add-ons, static
-// previews advertise the Pro tabs.
-const upsellTabs = [
-  { key: 'payment',      label: t('payment'),      upsell: 'payment-settings' },
-  { key: 'integrations', label: t('integrations'), upsell: 'integrations' },
-];
+// Settings tabs: core "general" + add-on tabs.
 const tabs = computed(() => {
   const ext = extensions.value.settingsTabs.map((e) => ({ key: e.key, label: e.label ?? e.key, extension: e }));
-  const taken = new Set(ext.map((e) => e.key));
-  const previews = isPro ? [] : upsellTabs.filter((u) => !taken.has(u.key));
-  return [{ key: 'general', label: t('general') }, ...ext, ...previews];
+  return [{ key: 'general', label: t('general') }, ...ext];
 });
 const activeTabDef = computed(() => tabs.value.find((tab) => tab.key === activeTab.value));
-const extensionCtx = computed(() => ({
-  scope: scope.value,
-  scopeId: scope.value === 'global' ? null : (scopeId.value || null),
-}));
 
 const defaultForm = {
   slot_duration_minutes: 30,
-  buffer_before_minutes: 0,
   buffer_after_minutes: 0,
   min_notice_hours: 1,
   max_advance_days: 60,
   auto_confirm: false,
-  currency: 'TRY',
   booking_start_date: '',
   booking_end_date: '',
   date_input_format_mode: 'auto',
   remove_data_on_uninstall: false,
   arrival_buffer: 0,
-  booking_mode: 'general',
   show_arrival_reminder: false,
   appointment_location: '',
   booking_form_intro: '',
   booking_form_intro_color: '#dbeafe',
   post_booking_instructions: '',
   post_booking_instructions_color: '#f3f4f6',
-  allow_general_booking: false,
   cancellation_allowed: true,
   rescheduling_allowed: true,
   cancellation_policy_hours: 0,
@@ -401,8 +298,6 @@ const defaultForm = {
 const form = ref({ ...defaultForm });
 
 onMounted(async () => {
-  await loadScopeEntities();
-  parseScopeFromUrl();
   await loadSettings();
 
   // Allow deep links to a specific tab (?tab=integrations), e.g. after an
@@ -416,15 +311,7 @@ onMounted(async () => {
 });
 
 async function loadSettings() {
-  const currentScope = scope.value;
-  const currentScopeId = currentScope === 'global' ? null : (scopeId.value || null);
-
-  if (currentScope !== 'global' && !currentScopeId) {
-    Object.assign(form.value, defaultForm);
-    return;
-  }
-
-  const { data, error: err } = await api.getSettings(currentScope, currentScopeId);
+  const { data, error: err } = await api.getSettings();
   if (err) {
     error.value = err;
     return;
@@ -432,7 +319,10 @@ async function loadSettings() {
 
   if (data) {
     Object.assign(form.value, defaultForm);
-    Object.assign(form.value, data.settings ?? data ?? {});
+    for (const key of Object.keys(defaultForm)) {
+      const value = data.settings?.[key];
+      if (value !== undefined && value !== null) form.value[key] = value;
+    }
     normalizeBooleanSettings();
     installation.value = data.installation ?? null;
   }
@@ -441,7 +331,7 @@ async function loadSettings() {
 function normalizeBooleanSettings() {
   const booleanKeys = [
     'auto_confirm',
-    'allow_general_booking',
+    'remove_data_on_uninstall',
     'show_arrival_reminder',
     'cancellation_allowed',
     'rescheduling_allowed',
@@ -466,62 +356,9 @@ function normalizeBooleanSettings() {
   }
 }
 
-async function loadScopeEntities() {
-  const [deptRes, provRes] = await Promise.all([
-    hasDepartments ? api.listDepartments() : Promise.resolve({ data: [] }),
-    hasProviders ? api.listProviders() : Promise.resolve({ data: [] }),
-  ]);
-
-  departments.value = deptRes.data?.items ?? deptRes.data ?? [];
-  providers.value = provRes.data?.items ?? provRes.data ?? [];
-}
-
-function parseScopeFromUrl() {
-  const params = new URLSearchParams(window.location.search);
-  const nextScope = params.get('scope');
-  const nextScopeId = Number(params.get('scope_id') || 0);
-
-  if ((nextScope === 'department' && hasDepartments) || (nextScope === 'provider' && hasProviders) || nextScope === 'global') {
-    scope.value = nextScope;
-  }
-
-  if (scope.value === 'department' || scope.value === 'provider') {
-    scopeId.value = Number.isFinite(nextScopeId) ? nextScopeId : 0;
-  }
-}
-
-function updateUrlForScope() {
-  const url = new URL(window.location.href);
-  url.searchParams.set('page', 'erta-settings');
-  url.searchParams.set('scope', scope.value);
-
-  if (scope.value === 'global') {
-    url.searchParams.delete('scope_id');
-  } else {
-    url.searchParams.set('scope_id', String(scopeId.value || 0));
-  }
-
-  history.replaceState({}, '', url.toString());
-}
-
-async function onScopeChanged() {
-  scopeId.value = 0;
-  error.value = null;
-  updateUrlForScope();
-  Object.assign(form.value, defaultForm);
-  await loadSettings();
-}
-
-async function onScopeIdChanged() {
-  error.value = null;
-  updateUrlForScope();
-  Object.assign(form.value, defaultForm);
-  await loadSettings();
-}
-
 async function refreshInstallationChecklist() {
   checkingInstallation.value = true;
-  const { data, error: err } = await api.getSettings('global', null);
+  const { data, error: err } = await api.getSettings();
   checkingInstallation.value = false;
 
   if (err) {
@@ -555,23 +392,9 @@ async function repairInstallationNow() {
 async function save() {
   saving.value = true;
   error.value  = null;
-  const currentScope = scope.value;
-  const currentScopeId = currentScope === 'global' ? null : (scopeId.value || null);
-
-  if (currentScope !== 'global' && !currentScopeId) {
-    saving.value = false;
-    error.value = t('selectScopeItemFirst');
-    return;
-  }
-
   // Send only the keys this page owns; add-on tabs save their own settings.
-  const payload = Object.fromEntries(
-    Object.keys(defaultForm)
-      // Site-wide only keys are never stored on a department/provider scope.
-      .filter((key) => scope.value === 'global' || !GLOBAL_ONLY_KEYS.includes(key))
-      .map((key) => [key, form.value[key]])
-  );
-  const { error: err } = await api.saveSettings(currentScope, currentScopeId, payload);
+  const payload = Object.fromEntries(Object.keys(defaultForm).map((key) => [key, form.value[key]]));
+  const { error: err } = await api.saveSettings(payload);
   saving.value = false;
   if (err) { error.value = err; return; }
   saved.value = true;

@@ -1,13 +1,20 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
+
 namespace ERTAppointment\Infrastructure\Repositories;
 
 defined( 'ABSPATH' ) || exit;
 
-// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- repository performs intentional reads on plugin-owned custom tables.
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- repository reads and writes the plugin's own forms table.
 
+use RuntimeException;
 use ERTAppointment\Domain\Form\Form;
 use ERTAppointment\Domain\Form\FormRepository;
 
+/**
+ * WordPress / wpdb implementation of FormRepository.
+ */
 final class ERTFormRepository implements FormRepository {
 
 	private function table(): string {
@@ -15,47 +22,56 @@ final class ERTFormRepository implements FormRepository {
 		return $wpdb->prefix . 'erta_forms';
 	}
 
-	private function tableSql(): string {
-		return esc_sql( $this->table() );
-	}
-
-	public function findForScope( string $scope, ?int $scopeId ): ?Form {
+	public function all(): array {
 		global $wpdb;
-		$table = $this->table();
 
-		// Priority: exact scope → fall back to global.
-		if ( $scope !== 'global' && $scopeId !== null ) {
-			$row = $wpdb->get_row(
-				$wpdb->prepare( 'SELECT * FROM %i WHERE scope=%s AND scope_id=%d AND is_active=1 LIMIT 1', $table, $scope, $scopeId ),
-				ARRAY_A
-			);
-			if ( $row ) {
-				return Form::fromRow( $row );
-			}
-		}
-		$row = $wpdb->get_row(
-			$wpdb->prepare( 'SELECT * FROM %i WHERE scope=%s AND is_active=1 LIMIT 1', $table, 'global' ),
+		$rows = $wpdb->get_results(
+			$wpdb->prepare( 'SELECT * FROM %i ORDER BY is_active DESC, id ASC', $this->table() ),
 			ARRAY_A
 		);
+
+		return array_map( static fn( array $row ): Form => Form::fromRow( $row ), (array) $rows );
+	}
+
+	public function findDefault(): ?Form {
+		global $wpdb;
+
+		$row = $wpdb->get_row(
+			$wpdb->prepare( 'SELECT * FROM %i WHERE is_active = 1 ORDER BY id ASC LIMIT 1', $this->table() ),
+			ARRAY_A
+		);
+
 		return $row ? Form::fromRow( $row ) : null;
 	}
 
 	public function findById( int $id ): ?Form {
 		global $wpdb;
-		$table = $this->table();
-		$row   = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id=%d', $table, $id ), ARRAY_A );
+
+		$row = $wpdb->get_row(
+			$wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $this->table(), $id ),
+			ARRAY_A
+		);
+
 		return $row ? Form::fromRow( $row ) : null;
 	}
 
 	public function save( Form $form ): Form {
 		global $wpdb;
-		$data = $form->toArray();
-		if ( $form->id === null ) {
-			$wpdb->insert( $this->table(), $data );
-			return $this->findById( (int) $wpdb->insert_id );
+
+		$id = (int) $form->id;
+		if ( $id > 0 ) {
+			$wpdb->update( $this->table(), $form->toArray(), array( 'id' => $id ) );
+		} else {
+			$wpdb->insert( $this->table(), $form->toArray() );
+			$id = (int) $wpdb->insert_id;
 		}
-		$wpdb->update( $this->table(), $data, array( 'id' => $form->id ) );
-		return $this->findById( $form->id );
+
+		$saved = $this->findById( $id );
+		if ( $saved === null ) {
+			throw new RuntimeException( esc_html__( 'The form could not be saved.', 'ert-appointment' ) );
+		}
+
+		return $saved;
 	}
 
 	public function delete( int $id ): bool {

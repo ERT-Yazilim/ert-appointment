@@ -1,17 +1,17 @@
 ---
-title: "Appointment Booking by ERT — Değişiklikler"
+title: "ERT Appointment Booking — Değişiklikler"
 lang: tr
 ---
 
-*Appointment Booking by ERT 1.0.5 ve ERT Appointment Pro 1.1.2 · Son güncelleme: 11 Aralık 2026*
+*ERT Appointment Booking 1.1.2 ve ERT Appointment Pro 1.2.0 · Son güncelleme: 19 Aralık 2026*
 
 Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncellemeleri **Pano → Güncellemeler** ekranından yapın: ücretsiz eklenti WordPress.org'dan, Pro eklentisi ise lisansı etkinleştirildikten sonra ertyazilim.com'dan güncellenir.
 
-**Güncelleme sırası:** Bir Pro sürümü ücretsiz eklentinin daha yeni bir sürümünü gerektiriyorsa önce ücretsiz eklentiyi güncelleyin. Pro 1.1.0 ve sonrası, ücretsiz eklentinin 1.0.5 veya daha yeni sürümünü gerektirir.
+**Güncelleme sırası:** Bir Pro sürümü ücretsiz eklentinin daha yeni bir sürümünü gerektiriyorsa önce ücretsiz eklentiyi güncelleyin. Pro 1.2.0, ücretsiz eklentinin 1.1.2 veya daha yeni sürümünü gerektirir.
 
-# Ücretsiz eklenti (Appointment Booking by ERT)
+# Ücretsiz eklenti (ERT Appointment Booking)
 
-## 1.0.5 — WordPress.org'daki ilk sürüm
+## 1.1.2 — WordPress.org'daki ilk sürüm
 
 **Yeni**
 
@@ -22,24 +22,67 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 - Randevular **Araçlar → Kişisel verileri dışa aktar** ve **Kişisel verileri sil** araçlarına dahildir; eklenti gizlilik politikanız için metin önerir.
 - **Ayarlar → Genel** altında "Eklenti silindiğinde tüm verileri sil" ayarı.
 - Ön yüz stil ayarları ücretsiz eklentide de kullanılabilir.
-- Blok düzenleyicideki etiketler çevrilir.
+- Randevular tamamlandı veya gelmedi olarak işaretlenebilir; istenirse e-posta gönderilir.
+- Saat düğmelerinin kenarlık kalınlığı ve rengi Ön Yüz Stili'nden ayarlanabilir.
+
+**Güvenlik**
+
+- Bir randevuyu yalnızca yöneticiler, randevuyu alan hesap veya müşterinin e-postasındaki güvenli bağlantıyı açan kişi görebilir. Aynı e-posta adresine sahip başka bir hesap randevuyu açamaz.
+- Onaylama, onayı geri alma, tamamlandı ve gelmedi olarak işaretleme işlemlerinin her biri kendi iznini denetler. İptal ve erteleme istekleri randevuya ve isteyen kişiye göre denetlenir.
+- Bildirimler ekranındaki e-posta şablonu önizlemesi korumalı bir çerçevede gösterilir; şablona yazılan HTML yönetim ekranında çalışamaz.
 
 **Düzeltilen**
 
 - İki müşteri aynı saate randevu alabiliyordu.
+- Onay bekleyen randevu başka bir saate taşınınca onaylanmış sayılıyordu.
+- Boş saat olsa bile bugün seçilemiyordu.
 - E-postalardaki saatler ve ertelenen randevular, sitenin saat dilimi farkı kadar kayabiliyordu.
 - Randevu süresi, son randevu alma süresi ve en uzak randevu tarihi ayarları yeni kurulumlarda uygulanmıyordu.
 - Özel günler açık, etkin e-posta şablonları kapalı görünüyordu.
 - Geniş tablolar yönetim ekranlarını yana kaydırıyordu.
-- Bazı metinler çevrilmiyordu; paketle gelen altı dilin çevirisi tamamlandı.
+- Bazı metinler çevrilemiyordu; gün adları ve tarihler artık site dilini izler.
+- Randevular ve Pano ekranlarındaki tarihler WordPress kullanıcısının dili yerine tarayıcının dilini izliyordu.
+- Eklentinin tabloları eksikse günlüğe veritabanı hatası yazılıyordu; eklenti artık kurulumunu onarır.
 
 **Değişen**
 
-- Ücretsiz eklenti artık tek bir randevu takvimine odaklanır. Personel, bölümler, ödemeler, entegrasyonlar ve raporlar Pro eklentisindedir. Bunları önceki bir sürümde kullandıysanız korumak için Pro'yu kurun.
+- Eklentinin yeni adı **ERT Appointment Booking** (önceki: Appointment Booking by ERT).
+- Ücretsiz eklenti tek takvimde eksiksiz bir randevu akışı sunar. Personel, bölümler, ödemeler, entegrasyonlar ve raporlar Pro eklentisindedir.
+- Otomatik onay kapalıyken müşterinin taşıdığı onaylı randevu yeniden onay bekler.
+- Çeviriler translate.wordpress.org üzerinden gelir.
 
 Önceki sürümler WordPress.org'da yayınlanmadı.
 
 # Pro eklentisi (ERT Appointment Pro)
+
+## 1.2.0 — yakında
+
+Ücretsiz eklentinin 1.1.2 veya daha yeni sürümünü gerektirir.
+
+**Önemli:** Bu sürümde ödeme sağlayıcısı olarak yalnızca iyzico vardır. Ödeme bölümü, randevu ancak ödeme doğrulandıktan sonra onaylanacak şekilde yeniden yazıldı. PayTR, Stripe ve PayPal, testleri tamamlandığında sonraki bir sürümde geri gelecek. Mevcut randevuların ödeme bilgileri korunur. Daha önce PayTR, Stripe veya PayPal kullandıysanız **Ayarlar → Ödeme** sekmesinde iyzico'yu seçin veya **Onay için ödeme zorunlu** seçeneğini kapatın. Bunu yapana kadar ödeme gerektiren randevular alınamaz.
+
+**Yeni**
+
+- Bölümlerin ve personelin kendi çalışma saatleri, molaları, özel günleri, randevu formu ve ayarları tek ekranda düzenlenir.
+- Personel kendi Google Takvim'ini kendi panelinden bağlayabilir. Diğer randevular yöneticinin bağladığı takvime eklenir.
+- WhatsApp bildirimleri Meta'da onaylanmış şablonlarla gönderilir. Her bildirim için müşteriye ve personele gidecek şablon seçilir, test mesajı gönderilebilir.
+- Varsayılan ülke kodu, ülke kodu olmadan yazılan telefon numaralarına eklenir (SMS ve WhatsApp).
+- Geride kalan Zoom toplantıları ve takvim etkinlikleri otomatik silinir.
+
+**Düzeltilen**
+
+- Saat dilimi UTC olmayan sitelerde takvim etkinlikleri yanlış saatte oluşuyordu.
+- Onay e-postası Zoom bağlantısı hazır olmadan gönderiliyordu.
+- Twilio veya NetGSM'in reddettiği SMS'ler gönderildi olarak kaydediliyordu.
+- Raporlar ve Ödemeler ekranlarındaki toplamlar ve tarih filtreleri.
+
+**Değişen**
+
+- WhatsApp mesajları artık düz metin olarak gönderilmez. Meta bu mesajları çoğu zaman iletmiyordu; WhatsApp kullanıyorsanız **Ayarlar → Entegrasyonlar** altında şablon seçin.
+- Randevu akışı **Ayarlar → Gelişmiş** altından seçilir.
+- Otomatik onay kapalıyken müşterinin taşıdığı onaylı randevu yeniden onay bekler.
+- Müşteriler artık takvim etkinliklerine konuk olarak eklenmez; Zoom'un toplantı sahibi bağlantısı e-postalarda kullanılamaz.
+- Google hesabı bağlama daha güvenli: bağlantı bir kez ve kısa süre çalışır, erişim anahtarları artık lisans sunucumuzdan geçmez.
 
 ## 1.1.2 — 11 Aralık 2026
 
@@ -82,9 +125,3 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 ## 1.0.0 — 27 Şubat 2025
 
 İlk sürüm: çevrim içi ödeme (PayTR, iyzico, Stripe, PayPal), Google Takvim ve Zoom entegrasyonu, SMS bildirimleri (Twilio, NetGSM), bekleme listesi ve raporlar.
-
-# İlgili sayfalar
-
-- [Kılavuz](https://www.ertyazilim.com/eklentiler/ert-appointment/kilavuz/)
-- [Gizlilik bildirimi](https://www.ertyazilim.com/eklentiler/ert-appointment/gizlilik/)
-- [Destek](https://www.ertyazilim.com/eklentiler/ert-appointment/destek/)

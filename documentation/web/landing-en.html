@@ -1,11 +1,5 @@
-<!-- Page: https://www.ertyazilim.com/en/plugins/ert-appointment/
-     Paste into the block editor: ⋮ menu → Code editor → paste → back to Visual editor.
-     Images: upload the files in documentation/web/images/ to the Media Library in December 2026
-     so the /2026/12/ URLs below match (or replace the URLs after uploading).
-     TODO after WP.org approval: check the wordpress.org URL in the "Download" button. -->
-
 <!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size"><strong>Appointment Booking by ERT</strong> is a free, self-hosted appointment booking plugin for WordPress. Visitors choose a free time slot, fill in your form and receive an email confirmation. You manage everything from a modern admin panel inside WordPress.</p>
+<p class="has-large-font-size"><strong>ERT Appointment Booking</strong> is a free, self-hosted appointment booking plugin for WordPress. Visitors choose a free time slot, fill in your form and receive an email confirmation. You manage everything from a modern admin panel inside WordPress.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -23,7 +17,7 @@
 <!-- /wp:buttons -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"media"} -->
-<figure class="wp-block-image size-full"><a href="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-booking-calendar.png"><img src="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-booking-calendar.png" alt="Booking widget: the customer chooses a date and an available time slot"/></a><figcaption class="wp-element-caption">The customer chooses a date, then one of the free time slots.</figcaption></figure>
+<figure class="wp-block-image size-full"><a href="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-booking-calendar-v110.png"><img src="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-booking-calendar-v110.png" alt="Booking widget: the customer chooses a date and an available time slot"/></a><figcaption class="wp-element-caption">The customer chooses a date, then one of the free time slots.</figcaption></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading -->
@@ -32,7 +26,7 @@
 
 <!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item -->
-<li><strong>Booking calendar</strong> – time slots generated from your working hours, breaks, slot length and buffer times; holidays and special days; double-booking protection.</li>
+<li><strong>Booking calendar</strong> – time slots generated from your working hours, breaks, appointment length and gaps; holidays and special days; double-booking protection.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -48,7 +42,15 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Built for WordPress</strong> – block and <code>[erta_booking]</code> shortcode, REST API, hooks for developers; Turkish, German, French, Spanish, Arabic and Russian translations included.</li>
+<li><strong>Admin panel</strong> – a dashboard of today's, pending and upcoming appointments; an appointment list with search, filters and bulk actions; mark appointments as completed or as a no-show.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Privacy</strong> – appointments are included in WordPress's Export and Erase Personal Data tools, the plugin suggests text for your privacy policy, and all data can be removed when the plugin is deleted.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Built for WordPress</strong> – block and <code>[erta_booking]</code> shortcode, REST API, hooks for developers; translation ready.</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
@@ -59,13 +61,13 @@
 <!-- wp:columns -->
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
-<figure class="wp-block-image size-large"><a href="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-dashboard.png"><img src="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-dashboard.png" alt="Admin dashboard with today's, pending and upcoming appointments"/></a><figcaption class="wp-element-caption">Dashboard: today's, pending and upcoming appointments.</figcaption></figure>
+<figure class="wp-block-image size-large"><a href="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-dashboard-v110.png"><img src="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-dashboard-v110.png" alt="Admin dashboard with today's, pending and upcoming appointments"/></a><figcaption class="wp-element-caption">Dashboard: today's, pending and upcoming appointments.</figcaption></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
-<figure class="wp-block-image size-large"><a href="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-booking-form.png"><img src="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-booking-form.png" alt="Booking widget: the customer details form"/></a><figcaption class="wp-element-caption">The customer details form.</figcaption></figure>
+<figure class="wp-block-image size-large"><a href="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-booking-form-v110.png"><img src="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-booking-form-v110.png" alt="Booking widget: the customer details form"/></a><figcaption class="wp-element-caption">The customer details form.</figcaption></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
@@ -73,19 +75,19 @@
 <!-- wp:columns -->
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
-<figure class="wp-block-image size-large"><a href="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-working-hours.png"><img src="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-working-hours.png" alt="Working hours with breaks and special days"/></a><figcaption class="wp-element-caption">Working hours with breaks and special days.</figcaption></figure>
+<figure class="wp-block-image size-large"><a href="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-working-hours-v110.png"><img src="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-working-hours-v110.png" alt="Working hours with breaks and special days"/></a><figcaption class="wp-element-caption">Working hours with breaks and special days.</figcaption></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
-<figure class="wp-block-image size-large"><a href="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-form-builder.png"><img src="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-form-builder.png" alt="Form builder with field settings and style options"/></a><figcaption class="wp-element-caption">Form builder with field settings and style options.</figcaption></figure>
+<figure class="wp-block-image size-large"><a href="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-form-builder-v110.png"><img src="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-form-builder-v110.png" alt="Form builder with field settings and style options"/></a><figcaption class="wp-element-caption">Form builder with field settings and style options.</figcaption></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
 <!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
-<figure class="wp-block-image size-large"><a href="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-notifications.png"><img src="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-notifications.png" alt="Notification template editor with placeholders"/></a><figcaption class="wp-element-caption">Email templates with placeholders such as the customer's name and appointment time.</figcaption></figure>
+<figure class="wp-block-image size-large"><a href="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-notifications-v110.png"><img src="https://www.ertyazilim.com/wp-content/uploads/2026/12/ert-appointment-notifications-v110.png" alt="Notification template editor with placeholders"/></a><figcaption class="wp-element-caption">Email templates with placeholders such as the customer's name and appointment time.</figcaption></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading -->
@@ -102,7 +104,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Online payments (PayTR, iyzico, Stripe, PayPal)</li>
+<li>Online payments with iyzico (PayTR, Stripe and PayPal are planned)</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

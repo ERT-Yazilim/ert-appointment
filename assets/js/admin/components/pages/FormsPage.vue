@@ -17,18 +17,20 @@
         <table class="erta-table">
           <thead>
             <tr>
-              <th>#</th><th>{{ t('name') }}</th><th>{{ t('scope') }}</th>
-              <th>{{ t('fields') }}</th><th>Shortcode</th><th>{{ t('actions') }}</th>
+              <th>#</th><th>{{ t('name') }}</th>
+              <th>{{ t('fields') }}</th><th>{{ t('shortcode') }}</th><th>{{ t('actions') }}</th>
             </tr>
           </thead>
           <tbody>
             <tr v-if="!forms.length">
-              <td colspan="6" class="erta-empty-cell">{{ t('noForms') }}</td>
+              <td colspan="5" class="erta-empty-cell">{{ t('noForms') }}</td>
             </tr>
             <tr v-for="f in forms" :key="f.id">
               <td>#{{ f.id }}</td>
-              <td><strong>{{ f.name }}</strong></td>
-              <td><span class="erta-badge erta-badge--scope">{{ f.scope }}</span></td>
+              <td>
+                <strong>{{ f.name }}</strong>
+                <span v-if="f.is_default" class="erta-badge erta-badge--active" :title="t('defaultFormHint')">{{ t('defaultForm') }}</span>
+              </td>
               <td>{{ f.fields?.length ?? 0 }}</td>
               <td>
                 <div style="display:flex; gap:6px; align-items:center;">
@@ -69,36 +71,18 @@
           <label class="erta-form-label">{{ t('formName') }}</label>
           <input class="erta-input" v-model="editing.name" :placeholder="t('formName')" />
         </div>
-        <div class="erta-form-row">
-          <label class="erta-form-label">{{ t('scope') }}</label>
-          <select class="erta-input" v-model="editing.scope">
-            <option value="global">{{ t('global') }}</option>
-            <option v-if="hasDepartments" value="department">{{ t('department') }}</option>
-            <option v-if="hasProviders" value="provider">{{ t('provider') }}</option>
-          </select>
+        <div v-for="fs in formSettings" :key="fs.key" class="erta-form-row">
+          <label v-if="fs.type === 'checkbox'" class="erta-form-label">
+            <input type="checkbox" v-model="editing[fs.key]" /> {{ fs.label ?? fs.key }}
+          </label>
+          <template v-else>
+            <label class="erta-form-label">{{ fs.label ?? fs.key }}</label>
+            <input class="erta-input" v-model="editing[fs.key]" :placeholder="fs.placeholder ?? ''" />
+          </template>
         </div>
         <div class="erta-form-row">
           <label class="erta-form-label">{{ t('bookingButtonText') }}</label>
           <input class="erta-input" v-model="editing.submit_button_text" :placeholder="t('book')" />
-        </div>
-        <div v-if="hasDepartments" class="erta-form-row">
-          <label class="erta-form-label">{{ t('departmentLabel') }}</label>
-          <input class="erta-input" v-model="editing.department_label" :placeholder="t('selectDepartment')" />
-        </div>
-        <div v-if="hasProviders" class="erta-form-row">
-          <label class="erta-form-label">{{ t('providerLabel') }}</label>
-          <input class="erta-input" v-model="editing.provider_label" :placeholder="t('selectProvider')" />
-        </div>
-        <div class="erta-form-row">
-          <label class="erta-form-label">
-            {{ t('enableSearch') }}
-            <span class="erta-badge erta-badge--help" style="margin-left:4px;font-size:11px;cursor:help"
-              :title="t('enableSearchHelp')">?</span>
-          </label>
-          <label class="erta-toggle">
-            <input type="checkbox" v-model="editing.enable_search" />
-            <span class="erta-toggle__slider"></span>
-          </label>
         </div>
       </div>
 
@@ -109,68 +93,52 @@
 
         <fieldset class="erta-fieldset-reset">
           <div class="erta-form-row">
-            <label class="erta-form-label">Primary Color</label>
+            <label class="erta-form-label">{{ t('primaryColor') }}</label>
             <input class="erta-input" type="color" v-model="editing.ui_styles.primary_color" />
           </div>
           <div class="erta-form-row">
-            <label class="erta-form-label">Panel Background</label>
+            <label class="erta-form-label">{{ t('panelBackground') }}</label>
             <input class="erta-input" type="color" v-model="editing.ui_styles.panel_background" />
           </div>
           <div class="erta-form-row">
-            <label class="erta-form-label">Panel Radius</label>
+            <label class="erta-form-label">{{ t('panelRadius') }}</label>
             <input class="erta-input" type="text" v-model="editing.ui_styles.panel_radius" placeholder="8px" />
           </div>
           <div class="erta-form-row">
-            <label class="erta-form-label">Button Radius</label>
+            <label class="erta-form-label">{{ t('buttonRadius') }}</label>
             <input class="erta-input" type="text" v-model="editing.ui_styles.button_radius" placeholder="6px" />
           </div>
           <div class="erta-form-row">
-            <label class="erta-form-label">Input Radius</label>
+            <label class="erta-form-label">{{ t('inputRadius') }}</label>
             <input class="erta-input" type="text" v-model="editing.ui_styles.input_radius" placeholder="6px" />
           </div>
           <div class="erta-form-row">
-            <label class="erta-form-label">Title Font Size</label>
+            <label class="erta-form-label">{{ t('titleFontSize') }}</label>
             <input class="erta-input" type="text" v-model="editing.ui_styles.title_font_size" placeholder="1.2rem" />
           </div>
           <div class="erta-form-row">
-            <label class="erta-form-label">Body Font Size</label>
+            <label class="erta-form-label">{{ t('bodyFontSize') }}</label>
             <input class="erta-input" type="text" v-model="editing.ui_styles.body_font_size" placeholder="0.95rem" />
           </div>
           <div class="erta-form-row">
-            <label class="erta-form-label">Card Border Width</label>
-            <input class="erta-input" type="text" v-model="editing.ui_styles.card_border_width" placeholder="2px" />
+            <label class="erta-form-label">{{ t('slotBorderWidth') }}</label>
+            <input class="erta-input" type="text" v-model="editing.ui_styles.slot_border_width" placeholder="2px" />
           </div>
           <div class="erta-form-row">
-            <label class="erta-form-label">Card Border Color</label>
-            <input class="erta-input" type="color" v-model="editing.ui_styles.card_border_color" />
+            <label class="erta-form-label">{{ t('slotBorderColor') }}</label>
+            <input class="erta-input" type="color" v-model="editing.ui_styles.slot_border_color" />
           </div>
         </fieldset>
 
         <div class="erta-step-actions" style="margin-top:8px; justify-content:flex-start; flex-wrap:wrap;">
-          <button v-if="hasDepartments" type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'department' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'department'">Department</button>
-          <button v-if="hasProviders" type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'provider' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'provider'">Person</button>
-          <button type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'calendar' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'calendar'">Date/Time</button>
-          <button type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'form' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'form'">Form</button>
-          <button type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'success' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'success'">Success</button>
+          <button type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'calendar' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'calendar'">{{ t('datetime') }}</button>
+          <button type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'form' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'form'">{{ t('previewForm') }}</button>
+          <button type="button" class="erta-btn erta-btn--sm" :class="previewStep === 'success' ? 'erta-btn--primary' : 'erta-btn--ghost'" @click="previewStep = 'success'">{{ t('previewSuccess') }}</button>
         </div>
 
         <div class="erta-step-panel erta-style-preview" :style="previewStyleVars" style="margin-top:10px; border:1px solid #e5e7eb;">
-          <template v-if="previewStep === 'department'">
-            <h3 class="erta-step-title">{{ editing.department_label || 'Select Department/Service' }}</h3>
-            <div class="erta-card-list">
-              <div class="erta-card"><span class="erta-card__name">Dermatology</span><span class="erta-card__desc">Skin & Care</span></div>
-              <div class="erta-card"><span class="erta-card__name">Dental</span><span class="erta-card__desc">Teeth & Smile</span></div>
-            </div>
-          </template>
-          <template v-else-if="previewStep === 'provider'">
-            <h3 class="erta-step-title">{{ editing.provider_label || 'Select Person' }}</h3>
-            <div class="erta-card-list">
-              <div class="erta-card"><span class="erta-card__name">Dr. Jane Doe</span><span class="erta-card__desc">Specialist</span></div>
-              <div class="erta-card"><span class="erta-card__name">Dr. John Smith</span><span class="erta-card__desc">Consultant</span></div>
-            </div>
-          </template>
-          <template v-else-if="previewStep === 'calendar'">
-            <h3 class="erta-step-title">Choose a Date & Time</h3>
+          <template v-if="previewStep === 'calendar'">
+            <h3 class="erta-step-title">{{ t('selectTime') }}</h3>
             <div class="erta-slot-grid">
               <span class="erta-slot">09:00</span>
               <span class="erta-slot erta-slot--selected">10:00</span>
@@ -178,23 +146,23 @@
             </div>
           </template>
           <template v-else-if="previewStep === 'form'">
-            <h3 class="erta-step-title">Your Details</h3>
+            <h3 class="erta-step-title">{{ t('yourDetails') }}</h3>
             <div class="erta-form-field">
-              <label class="erta-form-label">Full Name</label>
-              <input class="erta-input" type="text" placeholder="John Doe" />
+              <label class="erta-form-label">{{ t('fullName') }}</label>
+              <input class="erta-input" type="text" />
             </div>
             <div class="erta-step-actions" style="margin-top:12px;">
-              <button type="button" class="erta-btn erta-btn--ghost">Back</button>
-              <button type="button" class="erta-btn erta-btn--primary">{{ editing.submit_button_text || 'Book Now' }}</button>
+              <button type="button" class="erta-btn erta-btn--ghost">{{ t('back') }}</button>
+              <button type="button" class="erta-btn erta-btn--primary">{{ editing.submit_button_text || t('book') }}</button>
             </div>
           </template>
           <template v-else>
-            <h3 class="erta-step-title">Booking Completed</h3>
+            <h3 class="erta-step-title">{{ t('bookingSuccess') }}</h3>
             <div class="erta-summary-bar">
-              <span>📅 2026-01-20</span>
+              <span>📅 {{ exampleDate }}</span>
               <span>🕐 10:00</span>
             </div>
-            <button type="button" class="erta-btn erta-btn--primary">Book Another Appointment</button>
+            <button type="button" class="erta-btn erta-btn--primary">{{ t('bookAnother') }}</button>
           </template>
         </div>
       </div>
@@ -231,23 +199,23 @@
           >
             <!-- Card header -->
             <div class="erta-field-card__header">
-              <span class="erta-field-card__drag" title="Drag to reorder">⠿</span>
+              <span class="erta-field-card__drag" :title="t('dragToReorder')">⠿</span>
               <span class="erta-field-card__type-badge">{{ fieldTypeLabel(field.type) }}</span>
               <span class="erta-field-card__label">{{ field.label || t('untitledField') }}</span>
               <div class="erta-field-card__actions">
                 <button
                   v-if="idx > 0"
-                  class="erta-icon-btn" title="Move up"
+                  class="erta-icon-btn" :title="t('moveUp')"
                   @click.stop="moveField(idx, -1)"
                 >↑</button>
                 <button
                   v-if="idx < editing.fields.length - 1"
-                  class="erta-icon-btn" title="Move down"
+                  class="erta-icon-btn" :title="t('moveDown')"
                   @click.stop="moveField(idx, 1)"
                 >↓</button>
                 <button
                   v-if="!field.system"
-                  class="erta-icon-btn erta-icon-btn--danger" title="Remove"
+                  class="erta-icon-btn erta-icon-btn--danger" :title="t('remove')"
                   @click.stop="removeField(idx)"
                 >✕</button>
               </div>
@@ -320,7 +288,7 @@
           <div v-for="field in editing.fields" :key="field.id" class="erta-preview-field">
             <template v-if="field.type === 'calendar'">
               <label class="erta-form-label">{{ field.label }}</label>
-              <div class="erta-datetime-badge">📅 2025-06-15 &bull; 10:00</div>
+              <div class="erta-datetime-badge">📅 {{ exampleDate }} &bull; 10:00</div>
             </template>
             <template v-else-if="field.type === 'textarea'">
               <label class="erta-form-label">{{ field.label }}<span v-if="field.required" class="erta-req">*</span></label>
@@ -329,7 +297,7 @@
             <template v-else-if="field.type === 'select'">
               <label class="erta-form-label">{{ field.label }}<span v-if="field.required" class="erta-req">*</span></label>
               <select class="erta-input" disabled>
-                <option>— select —</option>
+                <option>— {{ t('select') }} —</option>
                 <option v-for="o in field.options" :key="o.value">{{ o.label }}</option>
               </select>
             </template>
@@ -355,15 +323,21 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
+import { useExtensions } from '../../composables/useExtensions.js';
+import { sampleDate } from '../../utils/sampleDate.js';
 
 const api     = useAdminApi();
 const t       = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
-const hasDepartments = Boolean(window.ertaAdminData?.features?.departments);
-const hasProviders = Boolean(window.ertaAdminData?.features?.providers);
-const firstPreviewStep = hasDepartments ? 'department' : (hasProviders ? 'provider' : 'calendar');
+const extensions = useExtensions();
+const exampleDate = sampleDate();
+// Extra per-form settings that add-ons register ({ key, label, type: 'text'|'checkbox', placeholder }).
+// Each value is sent with the form under its own key.
+const formSettings = computed(() => extensions.value.formSettings ?? []);
+const firstPreviewStep = 'calendar';
 
 const loading    = ref(true);
 const saving     = ref(false);
+const error      = ref(null);
 const saveError  = ref(null);
 const forms      = ref([]);
 const editing    = ref(null);
@@ -372,15 +346,15 @@ const previewStep = ref(firstPreviewStep);
 
 // ── Field type palette ─────────────────────────────────────────────────────
 const fieldTypes = [
-  { type: 'text',     label: 'Text',        icon: '🔤' },
-  { type: 'email',    label: 'Email',       icon: '📧' },
-  { type: 'tel',      label: 'Phone',       icon: '📞' },
-  { type: 'number',   label: 'Number',      icon: '🔢' },
-  { type: 'date',     label: 'Date',        icon: '📅' },
-  { type: 'textarea', label: 'Textarea',    icon: '📝' },
-  { type: 'select',   label: 'Dropdown',    icon: '🔽' },
-  { type: 'checkbox', label: 'Checkbox',    icon: '☑️'  },
-  { type: 'calendar', label: 'Date & Time', icon: '🗓️'  },
+  { type: 'text',     label: t('fieldText'),     icon: '🔤' },
+  { type: 'email',    label: t('email'),         icon: '📧' },
+  { type: 'tel',      label: t('phone'),         icon: '📞' },
+  { type: 'number',   label: t('fieldNumber'),   icon: '🔢' },
+  { type: 'date',     label: t('date'),          icon: '📅' },
+  { type: 'textarea', label: t('textarea'),      icon: '📝' },
+  { type: 'select',   label: t('fieldDropdown'), icon: '🔽' },
+  { type: 'checkbox', label: t('fieldCheckbox'), icon: '☑️'  },
+  { type: 'calendar', label: t('datetime'),      icon: '🗓️'  },
 ];
 
 function fieldTypeLabel(type) {
@@ -408,11 +382,11 @@ async function copyShortcode(form) {
 
 // ── Default field set ──────────────────────────────────────────────────────
 const DEFAULT_FIELDS = () => [
-  { id: 'customer_name',  type: 'text',     label: 'Full Name',    required: true,  system: false },
-  { id: 'customer_email', type: 'email',    label: 'Email Address',required: true,  system: false },
-  { id: 'customer_phone', type: 'tel',      label: 'Phone Number', required: false, system: false },
-  { id: 'notes',          type: 'textarea', label: 'Notes',        required: false, system: false },
-  { id: '__calendar__',   type: 'calendar', label: 'Date & Time',  required: true,  system: true  },
+  { id: 'customer_name',  type: 'text',     label: t('fullName'),     required: true,  system: false },
+  { id: 'customer_email', type: 'email',    label: t('emailAddress'), required: true,  system: false },
+  { id: 'customer_phone', type: 'tel',      label: t('phoneNumber'),  required: false, system: false },
+  { id: 'notes',          type: 'textarea', label: t('notes'),        required: false, system: false },
+  { id: '__calendar__',   type: 'calendar', label: t('datetime'),     required: true,  system: true  },
 ];
 
 // ── Lifecycle ──────────────────────────────────────────────────────────────
@@ -420,7 +394,8 @@ onMounted(load);
 
 async function load() {
   loading.value = true;
-  const { data } = await api.getForms();
+  const { data, error: err } = await api.getForms();
+  error.value    = err;
   forms.value    = data ?? [];
   loading.value  = false;
 }
@@ -429,11 +404,7 @@ async function load() {
 function openNew() {
   editing.value  = {
     name: '',
-    scope: 'global',
     submit_button_text: '',
-    department_label: '',
-    provider_label: '',
-    enable_search: false,
     ui_styles: {
       primary_color: '#2563eb',
       panel_background: '#ffffff',
@@ -442,8 +413,8 @@ function openNew() {
       input_radius: '6px',
       title_font_size: '1.2rem',
       body_font_size: '0.95rem',
-      card_border_width: '2px',
-      card_border_color: '#e5e7eb',
+      slot_border_width: '2px',
+      slot_border_color: '#e5e7eb',
     },
     fields: DEFAULT_FIELDS(),
   };
@@ -454,8 +425,6 @@ function openNew() {
 function openEdit(f) {
   editing.value  = JSON.parse(JSON.stringify(f));
   editing.value.submit_button_text = editing.value.submit_button_text ?? '';
-  editing.value.department_label = editing.value.department_label ?? '';
-  editing.value.provider_label = editing.value.provider_label ?? '';
   editing.value.ui_styles = {
     primary_color: '#2563eb',
     panel_background: '#ffffff',
@@ -464,8 +433,8 @@ function openEdit(f) {
     input_radius: '6px',
     title_font_size: '1.2rem',
     body_font_size: '0.95rem',
-    card_border_width: '2px',
-    card_border_color: '#e5e7eb',
+    slot_border_width: '2px',
+    slot_border_color: '#e5e7eb',
     ...(editing.value.ui_styles ?? {}),
   };
   previewStep.value = firstPreviewStep;
@@ -475,15 +444,15 @@ function openEdit(f) {
 const previewStyleVars = computed(() => {
   const styles = editing.value?.ui_styles ?? {};
   return {
-    '--erta-pro-primary': styles.primary_color || '#2563eb',
-    '--erta-pro-panel-bg': styles.panel_background || '#ffffff',
-    '--erta-pro-panel-radius': styles.panel_radius || '8px',
-    '--erta-pro-button-radius': styles.button_radius || '6px',
-    '--erta-pro-input-radius': styles.input_radius || '6px',
-    '--erta-pro-title-size': styles.title_font_size || '1.2rem',
-    '--erta-pro-body-size': styles.body_font_size || '0.95rem',
-    '--erta-pro-card-border-width': styles.card_border_width || '2px',
-    '--erta-pro-card-border-color': styles.card_border_color || '#e5e7eb',
+    '--erta-style-primary': styles.primary_color || '#2563eb',
+    '--erta-style-panel-bg': styles.panel_background || '#ffffff',
+    '--erta-style-panel-radius': styles.panel_radius || '8px',
+    '--erta-style-button-radius': styles.button_radius || '6px',
+    '--erta-style-input-radius': styles.input_radius || '6px',
+    '--erta-style-title-size': styles.title_font_size || '1.2rem',
+    '--erta-style-body-size': styles.body_font_size || '0.95rem',
+    '--erta-style-slot-border-width': styles.slot_border_width || '2px',
+    '--erta-style-slot-border-color': styles.slot_border_color || '#e5e7eb',
   };
 });
 
@@ -528,7 +497,8 @@ async function saveForm() {
 
 async function del(id) {
   if (! confirm(t('deleteConfirm'))) return;
-  await api.deleteForm(id);
+  const { error: err } = await api.deleteForm(id);
   await load();
+  if (err) error.value = err;
 }
 </script>

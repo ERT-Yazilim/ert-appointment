@@ -1,92 +1,381 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<title>Appointment Booking by ERT — Değişiklikler</title>
-<style>
-body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem;
-       font: 16px/1.6 system-ui, sans-serif; color: #1e1e1e; }
-table { border-collapse: collapse; width: 100%; }
-th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left;
-         vertical-align: top; }
-code { background: #f2f2f2; padding: 0 .2em; }
-</style>
-</head>
-<body>
-<p><em>Appointment Booking by ERT 1.0.5 ve ERT Appointment Pro 1.1.2 · Son güncelleme: 11 Aralık 2026</em></p>
+<!-- wp:paragraph -->
+<p><em>ERT Appointment Booking 1.1.2 ve ERT Appointment Pro 1.2.0 · Son güncelleme: 19 Aralık 2026</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:ert/toc {"maxDepth":2} /-->
+
+<!-- wp:paragraph -->
 <p>Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncellemeleri <strong>Pano → Güncellemeler</strong> ekranından yapın: ücretsiz eklenti WordPress.org’dan, Pro eklentisi ise lisansı etkinleştirildikten sonra ertyazilim.com’dan güncellenir.</p>
-<p><strong>Güncelleme sırası:</strong> Bir Pro sürümü ücretsiz eklentinin daha yeni bir sürümünü gerektiriyorsa önce ücretsiz eklentiyi güncelleyin. Pro 1.1.0 ve sonrası, ücretsiz eklentinin 1.0.5 veya daha yeni sürümünü gerektirir.</p>
-<h2 id="ücretsiz-eklenti-appointment-booking-by-ert">Ücretsiz eklenti (Appointment Booking by ERT)</h2>
-<h3 id="wordpress.orgdaki-ilk-sürüm">1.0.5 — WordPress.org’daki ilk sürüm</h3>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Güncelleme sırası:</strong> Bir Pro sürümü ücretsiz eklentinin daha yeni bir sürümünü gerektiriyorsa önce ücretsiz eklentiyi güncelleyin. Pro 1.2.0, ücretsiz eklentinin 1.1.2 veya daha yeni sürümünü gerektirir.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Ücretsiz eklenti (ERT Appointment Booking)</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1.1.2 — WordPress.org’daki ilk sürüm</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
 <p><strong>Yeni</strong></p>
-<ul>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
 <li>Müşteriler randevu e-postalarındaki güvenli bağlantıyla, hesap açmadan randevularını görebilir, iptal edebilir veya erteleyebilir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li>İptal kuralları: çevrim içi iptal ve ertelemeye izin verme ya da kapatma, randevudan kaç saat öncesine kadar yapılabileceği.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li>E-postaların gönderen adı ve adresi ile yönetici bildirimlerinin gideceği adres Ayarlar’dan belirlenebilir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li>Tamamen dolu günler randevu takviminde işaretlenir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li>Randevular <strong>Araçlar → Kişisel verileri dışa aktar</strong> ve <strong>Kişisel verileri sil</strong> araçlarına dahildir; eklenti gizlilik politikanız için metin önerir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li><strong>Ayarlar → Genel</strong> altında “Eklenti silindiğinde tüm verileri sil” ayarı.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li>Ön yüz stil ayarları ücretsiz eklentide de kullanılabilir.</li>
-<li>Blok düzenleyicideki etiketler çevrilir.</li>
-</ul>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Randevular tamamlandı veya gelmedi olarak işaretlenebilir; istenirse e-posta gönderilir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Saat düğmelerinin kenarlık kalınlığı ve rengi Ön Yüz Stili’nden ayarlanabilir.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p><strong>Güvenlik</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Bir randevuyu yalnızca yöneticiler, randevuyu alan hesap veya müşterinin e-postasındaki güvenli bağlantıyı açan kişi görebilir. Aynı e-posta adresine sahip başka bir hesap randevuyu açamaz.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Onaylama, onayı geri alma, tamamlandı ve gelmedi olarak işaretleme işlemlerinin her biri kendi iznini denetler. İptal ve erteleme istekleri randevuya ve isteyen kişiye göre denetlenir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Bildirimler ekranındaki e-posta şablonu önizlemesi korumalı bir çerçevede gösterilir; şablona yazılan HTML yönetim ekranında çalışamaz.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
 <p><strong>Düzeltilen</strong></p>
-<ul>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
 <li>İki müşteri aynı saate randevu alabiliyordu.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Onay bekleyen randevu başka bir saate taşınınca onaylanmış sayılıyordu.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Boş saat olsa bile bugün seçilemiyordu.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li>E-postalardaki saatler ve ertelenen randevular, sitenin saat dilimi farkı kadar kayabiliyordu.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li>Randevu süresi, son randevu alma süresi ve en uzak randevu tarihi ayarları yeni kurulumlarda uygulanmıyordu.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li>Özel günler açık, etkin e-posta şablonları kapalı görünüyordu.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li>Geniş tablolar yönetim ekranlarını yana kaydırıyordu.</li>
-<li>Bazı metinler çevrilmiyordu; paketle gelen altı dilin çevirisi tamamlandı.</li>
-</ul>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Bazı metinler çevrilemiyordu; gün adları ve tarihler artık site dilini izler.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Randevular ve Pano ekranlarındaki tarihler WordPress kullanıcısının dili yerine tarayıcının dilini izliyordu.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Eklentinin tabloları eksikse günlüğe veritabanı hatası yazılıyordu; eklenti artık kurulumunu onarır.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
 <p><strong>Değişen</strong></p>
-<ul>
-<li>Ücretsiz eklenti artık tek bir randevu takvimine odaklanır. Personel, bölümler, ödemeler, entegrasyonlar ve raporlar Pro eklentisindedir. Bunları önceki bir sürümde kullandıysanız korumak için Pro’yu kurun.</li>
-</ul>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Eklentinin yeni adı <strong>ERT Appointment Booking</strong> (önceki: Appointment Booking by ERT).</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Ücretsiz eklenti tek takvimde eksiksiz bir randevu akışı sunar. Personel, bölümler, ödemeler, entegrasyonlar ve raporlar Pro eklentisindedir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Otomatik onay kapalıyken müşterinin taşıdığı onaylı randevu yeniden onay bekler.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Çeviriler translate.wordpress.org üzerinden gelir.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
 <p>Önceki sürümler WordPress.org’da yayınlanmadı.</p>
-<h2 id="pro-eklentisi-ert-appointment-pro">Pro eklentisi (ERT Appointment Pro)</h2>
-<h3 id="aralık-2026">1.1.2 — 11 Aralık 2026</h3>
-<ul>
-<li><strong>Düzeltilen:</strong> Pro’daki satın alma bağlantıları eski bir mağaza adresini yönlendirmeyle açıyordu. Artık doğrudan ürün sayfasını açar.</li>
-</ul>
-<h3 id="aralık-2026-1">1.1.1 — 10 Aralık 2026</h3>
-<ul>
-<li><strong>Düzeltilen:</strong> Pro silindiğinde verileri kaldırılmıyordu. Artık ücretsiz eklentinin “Eklenti silindiğinde tüm verileri sil” ayarına uyar.</li>
-<li><strong>Yeni:</strong> Tarihi geçmiş günlere ait bekleme listesi kayıtları her gün otomatik silinir.</li>
-<li><strong>Yeni:</strong> Bekleme listesi kayıtları WordPress’in kişisel verileri dışa aktarma ve silme araçlarına dahildir.</li>
-</ul>
-<h3 id="aralık-2026-2">1.1.0 — 4 Aralık 2026</h3>
-<p>Ücretsiz eklentinin 1.0.5 veya daha yeni sürümünü gerektirir. Eski sürümlerde Pro bir uyarı gösterir ve devre dışı kalır.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Pro eklentisi (ERT Appointment Pro)</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1.2.0 — yakında</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Ücretsiz eklentinin 1.1.2 veya daha yeni sürümünü gerektirir.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Önemli:</strong> Bu sürümde ödeme sağlayıcısı olarak yalnızca iyzico vardır. Ödeme bölümü, randevu ancak ödeme doğrulandıktan sonra onaylanacak şekilde yeniden yazıldı. PayTR, Stripe ve PayPal, testleri tamamlandığında sonraki bir sürümde geri gelecek. Mevcut randevuların ödeme bilgileri korunur. Daha önce PayTR, Stripe veya PayPal kullandıysanız <strong>Ayarlar → Ödeme</strong> sekmesinde iyzico’yu seçin veya <strong>Onay için ödeme zorunlu</strong> seçeneğini kapatın. Bunu yapana kadar ödeme gerektiren randevular alınamaz.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
 <p><strong>Yeni</strong></p>
-<ul>
-<li>Personel ve bölüm yönetimi ile bunları kullanan randevu akışları: personele göre, bölüme göre ya da bölüm ve personele göre. Bir sayfa randevuyu tek bir bölüme veya personele sabitleyebilir.</li>
-<li>Personel paneli: personelin randevularını gösteren aylık takvim ve kendi çalışma saatlerini, molalarını, izin günlerini düzenlediği <strong>Çalışma Saatlerim</strong> ekranı.</li>
-<li>Tamamen dolu günler için bekleme listesi. Bir saat boşaldığında tercihi uyan herkese e-posta gider; saati ilk alan randevuyu kazanır. Kötüye kullanıma karşı sınırlar <strong>Ayarlar → Gelişmiş → Bekleme listesi</strong> altından belirlenir.</li>
-<li>Bölüm sorumluları: herhangi bir WordPress kullanıcısına bir bölümün çalışma saatlerini düzenleme ya da randevularını görme, onaylama ve iptal etme yetkisi verilebilir.</li>
-<li>Personel, WooCommerce kurulu sitelerde de kendi paneline girebilir.</li>
-</ul>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Bölümlerin ve personelin kendi çalışma saatleri, molaları, özel günleri, randevu formu ve ayarları tek ekranda düzenlenir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Personel kendi Google Takvim’ini kendi panelinden bağlayabilir. Diğer randevular yöneticinin bağladığı takvime eklenir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>WhatsApp bildirimleri Meta’da onaylanmış şablonlarla gönderilir. Her bildirim için müşteriye ve personele gidecek şablon seçilir, test mesajı gönderilebilir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Varsayılan ülke kodu, ülke kodu olmadan yazılan telefon numaralarına eklenir (SMS ve WhatsApp).</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Geride kalan Zoom toplantıları ve takvim etkinlikleri otomatik silinir.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
 <p><strong>Düzeltilen</strong></p>
-<ul>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Saat dilimi UTC olmayan sitelerde takvim etkinlikleri yanlış saatte oluşuyordu.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Onay e-postası Zoom bağlantısı hazır olmadan gönderiliyordu.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Twilio veya NetGSM’in reddettiği SMS’ler gönderildi olarak kaydediliyordu.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Raporlar ve Ödemeler ekranlarındaki toplamlar ve tarih filtreleri.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p><strong>Değişen</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>WhatsApp mesajları artık düz metin olarak gönderilmez. Meta bu mesajları çoğu zaman iletmiyordu; WhatsApp kullanıyorsanız <strong>Ayarlar → Entegrasyonlar</strong> altında şablon seçin.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Randevu akışı <strong>Ayarlar → Gelişmiş</strong> altından seçilir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Otomatik onay kapalıyken müşterinin taşıdığı onaylı randevu yeniden onay bekler.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Müşteriler artık takvim etkinliklerine konuk olarak eklenmez; Zoom’un toplantı sahibi bağlantısı e-postalarda kullanılamaz.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Google hesabı bağlama daha güvenli: bağlantı bir kez ve kısa süre çalışır, erişim anahtarları artık lisans sunucumuzdan geçmez.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1.1.2 — 11 Aralık 2026</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Düzeltilen:</strong> Pro’daki satın alma bağlantıları eski bir mağaza adresini yönlendirmeyle açıyordu. Artık doğrudan ürün sayfasını açar.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1.1.1 — 10 Aralık 2026</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Düzeltilen:</strong> Pro silindiğinde verileri kaldırılmıyordu. Artık ücretsiz eklentinin “Eklenti silindiğinde tüm verileri sil” ayarına uyar.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Yeni:</strong> Tarihi geçmiş günlere ait bekleme listesi kayıtları her gün otomatik silinir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Yeni:</strong> Bekleme listesi kayıtları WordPress’in kişisel verileri dışa aktarma ve silme araçlarına dahildir.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1.1.0 — 4 Aralık 2026</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Ücretsiz eklentinin 1.0.5 veya daha yeni sürümünü gerektirir. Eski sürümlerde Pro bir uyarı gösterir ve devre dışı kalır.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Yeni</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Personel ve bölüm yönetimi ile bunları kullanan randevu akışları: personele göre, bölüme göre ya da bölüm ve personele göre. Bir sayfa randevuyu tek bir bölüme veya personele sabitleyebilir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Personel paneli: personelin randevularını gösteren aylık takvim ve kendi çalışma saatlerini, molalarını, izin günlerini düzenlediği <strong>Çalışma Saatlerim</strong> ekranı.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Tamamen dolu günler için bekleme listesi. Bir saat boşaldığında tercihi uyan herkese e-posta gider; saati ilk alan randevuyu kazanır. Kötüye kullanıma karşı sınırlar <strong>Ayarlar → Gelişmiş → Bekleme listesi</strong> altından belirlenir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Bölüm sorumluları: herhangi bir WordPress kullanıcısına bir bölümün çalışma saatlerini düzenleme ya da randevularını görme, onaylama ve iptal etme yetkisi verilebilir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Personel, WooCommerce kurulu sitelerde de kendi paneline girebilir.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p><strong>Düzeltilen</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
 <li>Personel seçilmeyen randevularda randevu kaydedildiği hâlde müşteriye hata gösteriliyor ve onay e-postası gitmiyordu.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li>Dili bölgeli olan sitelerde (ör. Türkçe (Türkiye)) personel takvimi boş kalıyordu.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li>Pro, ücretsiz eklentiden sonra etkinleştirildiğinde bekleme listesi tablosu oluşmuyordu.</li>
-</ul>
-<h3 id="aralık-2026-3">1.0.4 — 3 Aralık 2026</h3>
-<ul>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1.0.4 — 3 Aralık 2026</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
 <li><strong>Yeni:</strong> Lisanslı sitelere ertyazilim.com’dan otomatik güncelleme.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li><strong>Yeni:</strong> Lisans sayfası paketinizi gösterir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li><strong>Düzeltilen:</strong> Lisans sayfasındaki eksik çeviriler.</li>
-</ul>
-<h3 id="mayıs-2026">1.0.3 — 29 Mayıs 2026</h3>
-<ul>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1.0.3 — 29 Mayıs 2026</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
 <li><strong>Düzeltilen:</strong> Bir PHP 8.4 uyarısı, yönetim ekranlarının zaman zaman açılmaması ve raporlardaki tarih filtreleri.</li>
-</ul>
-<h3 id="şubat-2025">1.0.0 — 27 Şubat 2025</h3>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1.0.0 — 27 Şubat 2025</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
 <p>İlk sürüm: çevrim içi ödeme (PayTR, iyzico, Stripe, PayPal), Google Takvim ve Zoom entegrasyonu, SMS bildirimleri (Twilio, NetGSM), bekleme listesi ve raporlar.</p>
-<h2 id="ilgili-sayfalar">İlgili sayfalar</h2>
-<ul>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">İlgili sayfalar</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
 <li><a href="https://www.ertyazilim.com/eklentiler/ert-appointment/kilavuz/">Kılavuz</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li><a href="https://www.ertyazilim.com/eklentiler/ert-appointment/gizlilik/">Gizlilik bildirimi</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.ertyazilim.com/eklentiler/ert-appointment/kosullar/">Kullanım koşulları</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li><a href="https://www.ertyazilim.com/eklentiler/ert-appointment/destek/">Destek</a></li>
-</ul>
-</body>
-</html>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

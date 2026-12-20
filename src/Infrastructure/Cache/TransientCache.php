@@ -10,8 +10,7 @@ defined( 'ABSPATH' ) || exit;
  * Thin wrapper around WordPress transients with in-process request cache.
  *
  * The in-process layer avoids redundant DB/cache-backend hits within the
- * same PHP request (e.g. multiple calls to getAvailableSlots() for the same
- * provider on a page that lists many providers).
+ * same PHP request (e.g. repeated slot lookups for the same day).
  */
 final class TransientCache {
 
@@ -86,7 +85,11 @@ final class TransientCache {
 	public function deleteByPrefix( string $prefix ): void {
 		global $wpdb;
 
-		unset( $this->memory[ $prefix ] ); // best-effort in-memory clear
+		foreach ( array_keys( $this->memory ) as $key ) {
+			if ( str_starts_with( (string) $key, $prefix ) ) {
+				unset( $this->memory[ $key ] );
+			}
+		}
 
 		$like = $wpdb->esc_like( '_transient_erta_' . $prefix ) . '%';
 

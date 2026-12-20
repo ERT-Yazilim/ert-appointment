@@ -6,7 +6,6 @@ namespace ERTAppointment\Infrastructure\Repositories;
 
 defined( 'ABSPATH' ) || exit;
 
-use function esc_sql;
 use function sanitize_key;
 use function esc_html__;
 use const ARRAY_A;
@@ -17,7 +16,6 @@ use DateTimeImmutable;
 use RuntimeException;
 use ERTAppointment\Domain\Appointment\Appointment;
 use ERTAppointment\Domain\Appointment\AppointmentRepository;
-use ERTAppointment\Domain\Appointment\AppointmentStatus;
 
 /**
  * WordPress / wpdb implementation of AppointmentRepository.
@@ -27,10 +25,6 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 	private function table(): string {
 		global $wpdb;
 		return $wpdb->prefix . 'erta_appointments';
-	}
-
-	private function tableSql(): string {
-		return esc_sql( $this->table() );
 	}
 
 	// -------------------------------------------------------------------------
@@ -59,214 +53,46 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 		return $appointment;
 	}
 
-	public function findByProvider(
-		int $providerId,
-		DateTimeImmutable $from,
-		DateTimeImmutable $to
-	): array {
-		global $wpdb;
-		$table = $this->table();
-
-				$rows = $wpdb->get_results(
-						$wpdb->prepare(
-								'SELECT * FROM %i
-								 WHERE provider_id = %d
-									 AND start_datetime BETWEEN %s AND %s
-								 ORDER BY start_datetime ASC',
-								$table,
-								$providerId,
-								$from->format( 'Y-m-d H:i:s' ),
-								$to->format( 'Y-m-d H:i:s' )
-						),
-						ARRAY_A
-				);
-
-		return array_map( fn( $row ) => Appointment::fromRow( $row ), $rows );
-	}
-
-	public function findBookedBlocks( ?int $providerId, DateTimeImmutable $date, ?int $departmentId = null ): array {
+	public function findBookedBlocks( DateTimeImmutable $date ): array {
 		global $wpdb;
 
-		$table   = $this->table();
-		$dateStr = $date->format( 'Y-m-d' );
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT id, start_datetime, end_datetime FROM %i
+				 WHERE start_datetime >= %s
+				   AND start_datetime < %s
+				   AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
+				 ORDER BY start_datetime ASC',
+				$this->table(),
+				$date->format( 'Y-m-d 00:00:00' ),
+				$date->modify( '+1 day' )->format( 'Y-m-d 00:00:00' )
+			),
+			ARRAY_A
+		);
 
-		// Build the provider filter depending on whether a provider is assigned.
-		//
-		// provider_id > 0: normal provider-scoped booking (provider_only,
-		//   department_with_provider, department_no_provider with mode=auto).
-		//
-		// provider_id = null OR 0: provider-less booking (department_no_provider
-		//   with mode=none). The appointment was stored with provider_id = NULL.
-		//   We match NULL rows so these appointments correctly block their time slot.
-		if ( $providerId !== null && $providerId > 0 ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-			$rows = $wpdb->get_results(
-				$wpdb->prepare(
-					'SELECT start_datetime, end_datetime FROM %i
-					 WHERE provider_id = %d
-					   AND DATE(start_datetime) = %s
-					   AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
-					 ORDER BY start_datetime ASC',
-					$table,
-					$providerId,
-					$dateStr
-				),
-				ARRAY_A
-			);
-		} else {
-			// Provider-less: match rows where provider_id IS NULL.
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-			if ( $departmentId !== null && $departmentId > 0 ) {
-				// With department filtering
-				$rows = $wpdb->get_results(
-					$wpdb->prepare(
-						'SELECT start_datetime, end_datetime FROM %i
-						 WHERE provider_id IS NULL
-						   AND DATE(start_datetime) = %s
-						   AND department_id = %d
-						   AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
-						 ORDER BY start_datetime ASC',
-						$table,
-						$dateStr,
-						$departmentId
-					),
-					ARRAY_A
-				);
-			} else {
-				// Without department filtering
-				$rows = $wpdb->get_results(
-					$wpdb->prepare(
-						'SELECT start_datetime, end_datetime FROM %i
-						 WHERE provider_id IS NULL
-						   AND DATE(start_datetime) = %s
-						   AND status NOT IN (\'cancelled\', \'rescheduled\', \'no_show\')
-						 ORDER BY start_datetime ASC',
-						$table,
-						$dateStr
-					),
-					ARRAY_A
-				);
-			}
-		}
-
-		$blocks = array_map(
-			fn( $row ) => array(
+		return array_map(
+			static fn( array $row ): array => array(
+				'id'    => (int) $row['id'],
 				'start' => new DateTimeImmutable( $row['start_datetime'] ),
 				'end'   => new DateTimeImmutable( $row['end_datetime'] ),
 			),
 			$rows ?: array()
 		);
-
-		return $blocks;
 	}
 
-	public function findByCustomerEmail( string $email, ?array $statuses = null ): array {
+	public function findByCustomerUserId( int $userId ): array {
 		global $wpdb;
-
-		$table = $this->table();
-
-		if ( $statuses === null || count( $statuses ) === 0 ) {
-			$rows = $wpdb->get_results(
-				$wpdb->prepare(
-					'SELECT * FROM %i WHERE customer_email = %s ORDER BY start_datetime DESC',
-					$table,
-					$email
-				),
-				ARRAY_A
-			);
-		} else {
-			$normalized = array_values(
-				array_map(
-					fn( $status ) => $status instanceof AppointmentStatus ? $status->value : sanitize_key( (string) $status ),
-					$statuses
-				)
-			);
-
-			if ( count( $normalized ) === 1 ) {
-				$rows = $wpdb->get_results(
-					$wpdb->prepare(
-						'SELECT * FROM %i WHERE customer_email = %s AND status = %s ORDER BY start_datetime DESC',
-						$table,
-						$email,
-						$normalized[0]
-					),
-					ARRAY_A
-				);
-			} elseif ( count( $normalized ) === 2 ) {
-				$rows = $wpdb->get_results(
-					$wpdb->prepare(
-						'SELECT * FROM %i WHERE customer_email = %s AND status IN (%s, %s) ORDER BY start_datetime DESC',
-						$table,
-						$email,
-						$normalized[0],
-						$normalized[1]
-					),
-					ARRAY_A
-				);
-			} else {
-				$rows = $wpdb->get_results(
-					$wpdb->prepare(
-						'SELECT * FROM %i WHERE customer_email = %s AND status IN (%s, %s, %s) ORDER BY start_datetime DESC',
-						$table,
-						$email,
-						$normalized[0],
-						$normalized[1],
-						$normalized[2]
-					),
-					ARRAY_A
-				);
-			}
-		}
-
-		return array_map( fn( $row ) => Appointment::fromRow( $row ), $rows );
-	}
-
-	public function findUpcoming( int $limit = 50 ): array {
-		global $wpdb;
-		$table = $this->table();
-
-		$now = current_time( 'mysql' );
-
-				$rows = $wpdb->get_results(
-						$wpdb->prepare(
-								'SELECT * FROM %i
-								 WHERE start_datetime > %s
-									 AND status IN (\'pending\', \'confirmed\')
-								 ORDER BY start_datetime ASC
-								 LIMIT %d',
-								$table,
-								$now,
-								$limit
-						),
-						ARRAY_A
-				);
-
-		return array_map( fn( $row ) => Appointment::fromRow( $row ), $rows );
-	}
-
-	public function countByStatus( DateTimeImmutable $from, DateTimeImmutable $to ): array {
-		global $wpdb;
-		$table = $this->table();
 
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				'SELECT status, COUNT(*) AS cnt
-				 FROM %i
-				 WHERE start_datetime BETWEEN %s AND %s
-				 GROUP BY status',
-				$table,
-				$from->format( 'Y-m-d H:i:s' ),
-				$to->format( 'Y-m-d H:i:s' )
+				'SELECT * FROM %i WHERE customer_user_id = %d ORDER BY start_datetime DESC',
+				$this->table(),
+				$userId
 			),
 			ARRAY_A
 		);
 
-		$result = array();
-		foreach ( $rows as $row ) {
-			$result[ $row['status'] ] = (int) $row['cnt'];
-		}
-
-		return $result;
+		return array_map( static fn( array $row ): Appointment => Appointment::fromRow( $row ), $rows ?: array() );
 	}
 
 	public function paginate( int $page, int $perPage, array $filters = array() ): array {
@@ -274,23 +100,16 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 		$table  = $this->table();
 		$offset = ( $page - 1 ) * $perPage;
 
-		$providerId   = (int) ( $filters['provider_id'] ?? 0 );
-		$departmentId = (int) ( $filters['department_id'] ?? 0 );
-		// Department filter: booked in the department, or with one of its staff.
-		$providers    = $wpdb->prefix . 'erta_providers';
-		$statusList   = array_values( array_map( 'sanitize_key', (array) ( $filters['status'] ?? array() ) ) );
-		$dateFrom     = (string) ( $filters['date_from'] ?? '' );
-		$dateTo       = (string) ( $filters['date_to'] ?? '' );
-		$search       = (string) ( $filters['search'] ?? '' );
-		$orderByRaw   = (string) ( $filters['order_by'] ?? 'start_datetime' );
-		$orderRaw     = (string) ( $filters['order'] ?? 'desc' );
+		$statusList = array_values( array_map( 'sanitize_key', (array) ( $filters['status'] ?? array() ) ) );
+		$dateFrom   = (string) ( $filters['date_from'] ?? '' );
+		$dateTo     = (string) ( $filters['date_to'] ?? '' );
+		$search     = (string) ( $filters['search'] ?? '' );
+		$orderByRaw = (string) ( $filters['order_by'] ?? 'start_datetime' );
+		$orderRaw   = (string) ( $filters['order'] ?? 'desc' );
 
 		$like = $search ? '%' . $wpdb->esc_like( $search ) . '%' : '';
 
-		$statusList = array_slice( $statusList, 0, 3 );
-		while ( count( $statusList ) < 3 ) {
-			$statusList[] = '';
-		}
+		$statusList                          = array_pad( array_slice( $statusList, 0, 3 ), 3, '' );
 		list( $status1, $status2, $status3 ) = $statusList;
 
 		$allowedOrderBy = array( 'start_datetime', 'created_at', 'id' );
@@ -299,158 +118,213 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 
 		$total = (int) $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM %i
-				WHERE (%d = 0 OR provider_id = %d)
-				AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
-				AND (%s = %s OR status = %s OR status = %s OR status = %s)
+				'SELECT COUNT(*) FROM %i
+				WHERE (%s = %s OR status = %s OR status = %s OR status = %s)
 				AND (%s = %s OR start_datetime >= %s)
 				AND (%s = %s OR start_datetime <= %s)
-				AND (%s = %s OR customer_name LIKE %s OR customer_email LIKE %s)",
+				AND (%s = %s OR customer_name LIKE %s OR customer_email LIKE %s)',
 				$table,
-				$providerId, $providerId,
-				$departmentId, $departmentId, $providers, $departmentId,
-				$status1, '', $status1, $status2, $status3,
-				$dateFrom, '', $dateFrom,
-				$dateTo, '', $dateTo,
-				$search, '', $like, $like
+				$status1,
+				'',
+				$status1,
+				$status2,
+				$status3,
+				$dateFrom,
+				'',
+				$dateFrom,
+				$dateTo,
+				'',
+				$dateTo,
+				$search,
+				'',
+				$like,
+				$like
 			)
 		);
 
 		if ( $orderBy === 'start_datetime' && $orderDir === 'ASC' ) {
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT * FROM %i
-					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
-					AND (%s = %s OR status = %s OR status = %s OR status = %s)
+					'SELECT * FROM %i
+					WHERE (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
 					AND (%s = %s OR customer_name LIKE %s OR customer_email LIKE %s)
 					ORDER BY start_datetime ASC
-					LIMIT %d OFFSET %d",
+					LIMIT %d OFFSET %d',
 					$table,
-					$providerId, $providerId,
-					$departmentId, $departmentId, $providers, $departmentId,
-					$status1, '', $status1, $status2, $status3,
-					$dateFrom, '', $dateFrom,
-					$dateTo, '', $dateTo,
-					$search, '', $like, $like,
-					$perPage, $offset
+					$status1,
+					'',
+					$status1,
+					$status2,
+					$status3,
+					$dateFrom,
+					'',
+					$dateFrom,
+					$dateTo,
+					'',
+					$dateTo,
+					$search,
+					'',
+					$like,
+					$like,
+					$perPage,
+					$offset
 				),
 				ARRAY_A
 			);
 		} elseif ( $orderBy === 'start_datetime' && $orderDir === 'DESC' ) {
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT * FROM %i
-					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
-					AND (%s = %s OR status = %s OR status = %s OR status = %s)
+					'SELECT * FROM %i
+					WHERE (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
 					AND (%s = %s OR customer_name LIKE %s OR customer_email LIKE %s)
 					ORDER BY start_datetime DESC
-					LIMIT %d OFFSET %d",
+					LIMIT %d OFFSET %d',
 					$table,
-					$providerId, $providerId,
-					$departmentId, $departmentId, $providers, $departmentId,
-					$status1, '', $status1, $status2, $status3,
-					$dateFrom, '', $dateFrom,
-					$dateTo, '', $dateTo,
-					$search, '', $like, $like,
-					$perPage, $offset
+					$status1,
+					'',
+					$status1,
+					$status2,
+					$status3,
+					$dateFrom,
+					'',
+					$dateFrom,
+					$dateTo,
+					'',
+					$dateTo,
+					$search,
+					'',
+					$like,
+					$like,
+					$perPage,
+					$offset
 				),
 				ARRAY_A
 			);
 		} elseif ( $orderBy === 'created_at' && $orderDir === 'ASC' ) {
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT * FROM %i
-					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
-					AND (%s = %s OR status = %s OR status = %s OR status = %s)
+					'SELECT * FROM %i
+					WHERE (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
 					AND (%s = %s OR customer_name LIKE %s OR customer_email LIKE %s)
 					ORDER BY created_at ASC
-					LIMIT %d OFFSET %d",
+					LIMIT %d OFFSET %d',
 					$table,
-					$providerId, $providerId,
-					$departmentId, $departmentId, $providers, $departmentId,
-					$status1, '', $status1, $status2, $status3,
-					$dateFrom, '', $dateFrom,
-					$dateTo, '', $dateTo,
-					$search, '', $like, $like,
-					$perPage, $offset
+					$status1,
+					'',
+					$status1,
+					$status2,
+					$status3,
+					$dateFrom,
+					'',
+					$dateFrom,
+					$dateTo,
+					'',
+					$dateTo,
+					$search,
+					'',
+					$like,
+					$like,
+					$perPage,
+					$offset
 				),
 				ARRAY_A
 			);
 		} elseif ( $orderBy === 'created_at' && $orderDir === 'DESC' ) {
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT * FROM %i
-					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
-					AND (%s = %s OR status = %s OR status = %s OR status = %s)
+					'SELECT * FROM %i
+					WHERE (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
 					AND (%s = %s OR customer_name LIKE %s OR customer_email LIKE %s)
 					ORDER BY created_at DESC
-					LIMIT %d OFFSET %d",
+					LIMIT %d OFFSET %d',
 					$table,
-					$providerId, $providerId,
-					$departmentId, $departmentId, $providers, $departmentId,
-					$status1, '', $status1, $status2, $status3,
-					$dateFrom, '', $dateFrom,
-					$dateTo, '', $dateTo,
-					$search, '', $like, $like,
-					$perPage, $offset
+					$status1,
+					'',
+					$status1,
+					$status2,
+					$status3,
+					$dateFrom,
+					'',
+					$dateFrom,
+					$dateTo,
+					'',
+					$dateTo,
+					$search,
+					'',
+					$like,
+					$like,
+					$perPage,
+					$offset
 				),
 				ARRAY_A
 			);
 		} elseif ( $orderBy === 'id' && $orderDir === 'ASC' ) {
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT * FROM %i
-					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
-					AND (%s = %s OR status = %s OR status = %s OR status = %s)
+					'SELECT * FROM %i
+					WHERE (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
 					AND (%s = %s OR customer_name LIKE %s OR customer_email LIKE %s)
 					ORDER BY id ASC
-					LIMIT %d OFFSET %d",
+					LIMIT %d OFFSET %d',
 					$table,
-					$providerId, $providerId,
-					$departmentId, $departmentId, $providers, $departmentId,
-					$status1, '', $status1, $status2, $status3,
-					$dateFrom, '', $dateFrom,
-					$dateTo, '', $dateTo,
-					$search, '', $like, $like,
-					$perPage, $offset
+					$status1,
+					'',
+					$status1,
+					$status2,
+					$status3,
+					$dateFrom,
+					'',
+					$dateFrom,
+					$dateTo,
+					'',
+					$dateTo,
+					$search,
+					'',
+					$like,
+					$like,
+					$perPage,
+					$offset
 				),
 				ARRAY_A
 			);
 		} else {
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT * FROM %i
-					WHERE (%d = 0 OR provider_id = %d)
-					AND (%d = 0 OR department_id = %d OR provider_id IN (SELECT id FROM %i WHERE department_id = %d))
-					AND (%s = %s OR status = %s OR status = %s OR status = %s)
+					'SELECT * FROM %i
+					WHERE (%s = %s OR status = %s OR status = %s OR status = %s)
 					AND (%s = %s OR start_datetime >= %s)
 					AND (%s = %s OR start_datetime <= %s)
 					AND (%s = %s OR customer_name LIKE %s OR customer_email LIKE %s)
 					ORDER BY id DESC
-					LIMIT %d OFFSET %d",
+					LIMIT %d OFFSET %d',
 					$table,
-					$providerId, $providerId,
-					$departmentId, $departmentId, $providers, $departmentId,
-					$status1, '', $status1, $status2, $status3,
-					$dateFrom, '', $dateFrom,
-					$dateTo, '', $dateTo,
-					$search, '', $like, $like,
-					$perPage, $offset
+					$status1,
+					'',
+					$status1,
+					$status2,
+					$status3,
+					$dateFrom,
+					'',
+					$dateFrom,
+					$dateTo,
+					'',
+					$dateTo,
+					$search,
+					'',
+					$like,
+					$like,
+					$perPage,
+					$offset
 				),
 				ARRAY_A
 			);
@@ -471,6 +345,15 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 		$data = $appointment->toArray();
 
 		if ( $appointment->id === null ) {
+			/**
+			 * Filters the database row of a new appointment, so an add-on that
+			 * keeps its own columns can store them together with the row.
+			 *
+			 * @param array<string, mixed> $data        Column => value.
+			 * @param Appointment          $appointment The appointment being saved (id is null).
+			 */
+			$data = (array) apply_filters( 'erta_appointment_insert_data', $data, $appointment );
+
 			$wpdb->insert( $this->table(), $data );
 			$id = (int) $wpdb->insert_id;
 
@@ -517,10 +400,10 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 		$table = $this->table();
 		$logs  = $wpdb->prefix . 'erta_notification_logs';
 
-		$from = current_time( 'mysql', false );
-		// Add window bounds to now.
-		$windowStart = gmdate( 'Y-m-d H:i:s', time() + $windowFromMinutes * 60 );
-		$windowEnd   = gmdate( 'Y-m-d H:i:s', time() + $windowToMinutes   * 60 );
+		// Appointments are stored in the site's wall-clock time.
+		$now         = new DateTimeImmutable( (string) current_time( 'mysql' ) );
+		$windowStart = $now->modify( "+{$windowFromMinutes} minutes" )->format( 'Y-m-d H:i:s' );
+		$windowEnd   = $now->modify( "+{$windowToMinutes} minutes" )->format( 'Y-m-d H:i:s' );
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- intentional cron read on plugin table.
 		$rows = $wpdb->get_results(
@@ -547,7 +430,6 @@ final class ERTAppointmentRepository implements AppointmentRepository {
 
 		return array_map( fn( $row ) => Appointment::fromRow( $row ), $rows ?: array() );
 	}
-
 }
 
 // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching

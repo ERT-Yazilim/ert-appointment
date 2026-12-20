@@ -6,7 +6,8 @@ namespace ERTAppointment\Core;
 
 defined( 'ABSPATH' ) || exit;
 
-// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- block editor form list intentionally reads plugin-owned custom table.
+use ERTAppointment\Domain\Form\Form;
+use ERTAppointment\Domain\Form\FormRepository;
 
 /**
  * Registers Gutenberg blocks for ERT Appointment.
@@ -15,26 +16,24 @@ final class Blocks {
 
 	public function __construct(
 		private readonly Assets $assets,
-		private readonly Shortcodes $shortcodes
+		private readonly Shortcodes $shortcodes,
+		private readonly FormRepository $forms
 	) {}
 
 	public function register(): void {
 		$this->registerEditorAssets();
+		add_action( 'enqueue_block_editor_assets', array( $this, 'passFormsToEditor' ) );
 
 		register_block_type(
 			'ert-appointment/booking',
 			array(
-				'api_version'     => 2,
+				'api_version'     => 3,
 				'editor_script'   => 'erta-booking-block',
 				'render_callback' => array( $this, 'renderBookingBlock' ),
 				'attributes'      => array(
-					'formId'          => array(
+					'formId' => array(
 						'type'    => 'number',
 						'default' => 0,
-					),
-					'bookingMode'     => array(
-						'type'    => 'string',
-						'default' => '',
 					),
 				),
 			)
@@ -54,11 +53,6 @@ final class Blocks {
 			$shortcodeAttributes['form'] = (string) $formId;
 		}
 
-		$bookingMode = isset( $attributes['bookingMode'] ) ? sanitize_key( (string) $attributes['bookingMode'] ) : '';
-		if ( $bookingMode !== '' ) {
-			$shortcodeAttributes['booking_mode'] = $bookingMode;
-		}
-
 		return $this->shortcodes->renderBookingWidget( $shortcodeAttributes );
 	}
 
@@ -71,52 +65,32 @@ final class Blocks {
 			true
 		);
 
-		wp_set_script_translations( 'erta-booking-block', 'ert-appointment', ERTA_PATH . 'languages' );
+		wp_set_script_translations( 'erta-booking-block', 'ert-appointment' );
+	}
 
+	/**
+	 * Gives the block its form list; the query runs in the editor only.
+	 */
+	public function passFormsToEditor(): void {
 		wp_localize_script(
 			'erta-booking-block',
 			'ertaBookingBlockData',
 			array(
-				'forms'        => $this->getRegisteredForms(),
-				'bookingModes' => \ERTAppointment\Settings\ResolvedConfig::availableBookingModes(),
+				'forms' => $this->getRegisteredForms(),
 			)
 		);
 	}
 
 	/**
-	 * @return array<int, array<string, mixed>>
+	 * @return list<array{id: int, name: string}>
 	 */
 	private function getRegisteredForms(): array {
-		global $wpdb;
-
-		if ( ! ( $wpdb instanceof \wpdb ) ) {
-			return array();
-		}
-
-		$table = $wpdb->prefix . 'erta_forms';
-		$rows  = $wpdb->get_results(
-			$wpdb->prepare( 'SELECT id, name, scope, scope_id FROM %i ORDER BY scope ASC, id ASC', $table ),
-			ARRAY_A
-		);
-
-		if ( ! is_array( $rows ) ) {
-			return array();
-		}
-
-		return array_values(
-			array_map(
-				static function ( array $row ): array {
-					return array(
-						'id'       => isset( $row['id'] ) ? (int) $row['id'] : 0,
-						'name'     => sanitize_text_field( (string) ( $row['name'] ?? '' ) ),
-						'scope'    => sanitize_key( (string) ( $row['scope'] ?? 'global' ) ),
-						'scope_id' => isset( $row['scope_id'] ) ? (int) $row['scope_id'] : 0,
-					);
-				},
-				$rows
-			)
+		return array_map(
+			static fn( Form $form ): array => array(
+				'id'   => (int) $form->id,
+				'name' => $form->name,
+			),
+			$this->forms->all()
 		);
 	}
 }
-
-// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
