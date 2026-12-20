@@ -1,0 +1,4 @@
+# Multi-line strings in PHP files are translatable (default email templates).
+# With CRLF line endings their msgids change and no translation matches.
+*.php text eol=lf
+*.pot text eol=lf
