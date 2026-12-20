@@ -55,8 +55,9 @@ repomix-output.xml
 repomix-generator.bat
 repomix-generator.php
 
-# Local build/deploy helper scripts
+# Local build/deploy helper scripts (build.sh itself is tracked)
 build*.sh
+!build.sh
 build*.bat
 deploy*.bat
 
