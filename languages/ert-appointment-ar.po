@@ -1,18 +1,18 @@
 # Arabic translation for ERT Appointment
 msgid ""
 msgstr ""
-"Project-Id-Version: ERT Appointment 1.0.4\n"
+"Project-Id-Version: ERT Appointment Booking 1.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ert-appointment\n"
 "POT-Creation-Date: 2026-12-02 00:00+0000\n"
-"PO-Revision-Date: 2026-04-20 00:00+0000\n"
+"PO-Revision-Date: 2026-12-20 00:00+0000\n"
 "Last-Translator: ERT Appointment Team\n"
 "Language-Team: Arabic\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Domain: ert-appointment\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Domain: ert-appointment\n"
 
 #. Plugin Name of the plugin
 #: ert-appointment.php
@@ -21,26 +21,23 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: ert-appointment.php
-msgid ""
-"https://www.ertyazilim.com/magaza/wordpress-icin-randevu-rezervasyon-sistemi/"
+msgid "https://www.ertyazilim.com/magaza/wordpress-icin-randevu-rezervasyon-sistemi/"
 msgstr ""
 
 #. Description of the plugin
 #: ert-appointment.php
-msgid ""
-"A powerful, extensible appointment booking system for WordPress. Manage "
-"working hours, custom forms and email notifications."
-msgstr ""
+msgid "A powerful, extensible appointment booking system for WordPress. Manage working hours, custom forms and email notifications."
+msgstr "نظام قوي وقابل للتوسيع لحجز المواعيد في ووردبريس. أدر ساعات العمل والنماذج المخصصة وإشعارات البريد الإلكتروني."
 
 #. Author of the plugin
 #: ert-appointment.php
 msgid "ERT"
-msgstr ""
+msgstr "ERT"
 
 #. Author URI of the plugin
 #: ert-appointment.php
 msgid "https://www.ertyazilim.com/"
-msgstr ""
+msgstr "https://www.ertyazilim.com/"
 
 #: ert-appointment.php:28
 msgid "ERT Appointment requires PHP 8.1 or higher."
@@ -118,12 +115,9 @@ msgstr "الحقل \"resolved_provider_id\" مطلوب."
 
 #: src/Api/Controllers/AppointmentApiController.php:112
 msgid "Invalid start_datetime format. Use ISO 8601 (e.g. 2024-04-01T09:00:00)."
-msgstr ""
-"تنسيق start_datetime غير صالح. استخدم ISO 8601 (مثال: 2024-04-01T09:00:00)."
+msgstr "تنسيق start_datetime غير صالح. استخدم ISO 8601 (مثال: 2024-04-01T09:00:00)."
 
-#: src/Api/Controllers/AppointmentApiController.php:173
-#: src/Api/Controllers/AppointmentApiController.php:261
-#: src/Infrastructure/Repositories/ERTAppointmentRepository.php:56
+#: src/Api/Controllers/AppointmentApiController.php:173 src/Api/Controllers/AppointmentApiController.php:261 src/Infrastructure/Repositories/ERTAppointmentRepository.php:56
 msgid "Appointment not found."
 msgstr "لم يتم العثور على الموعد."
 
@@ -154,9 +148,7 @@ msgstr "فشل الحذف."
 #. translators: 1: location text, 2: minutes
 #: src/Api/Controllers/AppointmentApiController.php:569
 #, php-format
-msgid ""
-"Note: Please be in front of %1$s at least %2$d minutes before your "
-"appointment."
+msgid "Note: Please be in front of %1$s at least %2$d minutes before your appointment."
 msgstr "ملاحظة: يرجى التواجد أمام %1$s قبل موعدك بـ %2$d دقيقة على الأقل."
 
 #. translators: %d: minutes
@@ -165,10 +157,7 @@ msgstr "ملاحظة: يرجى التواجد أمام %1$s قبل موعدك ب
 msgid "Note: Please arrive at least %d minutes before your appointment."
 msgstr "ملاحظة: يرجى الحضور قبل موعدك بـ %d دقيقة على الأقل."
 
-#: src/Api/Controllers/AvailabilityApiController.php:54
-#: src/Api/Controllers/AvailabilityApiController.php:83
-#: src/Api/Controllers/AvailabilityApiController.php:126
-#: src/Api/Controllers/AvailabilityApiController.php:158
+#: src/Api/Controllers/AvailabilityApiController.php:54 src/Api/Controllers/AvailabilityApiController.php:83 src/Api/Controllers/AvailabilityApiController.php:126 src/Api/Controllers/AvailabilityApiController.php:158
 msgid "Invalid date format. Use YYYY-MM-DD."
 msgstr "تنسيق التاريخ غير صالح. استخدم YYYY-MM-DD."
 
@@ -180,14 +169,11 @@ msgstr "معرّف النموذج مطلوب."
 msgid "No form found for this scope."
 msgstr "لم يتم العثور على نموذج لهذا النطاق."
 
-#: src/Api/Controllers/NotificationTemplateApiController.php:83
-#: src/Api/Controllers/NotificationTemplateApiController.php:176
+#: src/Api/Controllers/NotificationTemplateApiController.php:83 src/Api/Controllers/NotificationTemplateApiController.php:176
 msgid "Template not found."
 msgstr "لم يتم العثور على القالب."
 
-#: src/Api/Controllers/NotificationTemplateApiController.php:192
-#: src/Api/Controllers/NotificationTemplateApiController.php:284
-#: src/Api/Controllers/NotificationTemplateApiController.php:300
+#: src/Api/Controllers/NotificationTemplateApiController.php:192 src/Api/Controllers/NotificationTemplateApiController.php:284 src/Api/Controllers/NotificationTemplateApiController.php:300
 msgid "Invalid channel."
 msgstr "قناة غير صالحة."
 
@@ -195,13 +181,11 @@ msgstr "قناة غير صالحة."
 msgid "Event is required."
 msgstr "الحدث مطلوب."
 
-#: src/Api/Controllers/NotificationTemplateApiController.php:280
-#: src/Api/Controllers/NotificationTemplateApiController.php:297
+#: src/Api/Controllers/NotificationTemplateApiController.php:280 src/Api/Controllers/NotificationTemplateApiController.php:297
 msgid "Invalid event."
 msgstr "حدث غير صالح."
 
-#: src/Api/Controllers/NotificationTemplateApiController.php:288
-#: src/Api/Controllers/NotificationTemplateApiController.php:303
+#: src/Api/Controllers/NotificationTemplateApiController.php:288 src/Api/Controllers/NotificationTemplateApiController.php:303
 msgid "Invalid recipient."
 msgstr "مستلم غير صالح."
 
@@ -213,8 +197,7 @@ msgstr "المحتوى مطلوب."
 msgid "Provider not found."
 msgstr "الموظف غير موجود."
 
-#: src/Api/Controllers/SettingsApiController.php:91
-#: src/Api/Controllers/SettingsApiController.php:115
+#: src/Api/Controllers/SettingsApiController.php:91 src/Api/Controllers/SettingsApiController.php:115
 msgid "scope_id must be provided for department/provider scope."
 msgstr "يجب تحديد scope_id لنطاق القسم/الخبير."
 
@@ -222,9 +205,7 @@ msgstr "يجب تحديد scope_id لنطاق القسم/الخبير."
 msgid "Settings must be an object."
 msgstr "يجب أن تكون الإعدادات كائنًا."
 
-#: src/Api/Controllers/WorkingHoursApiController.php:132
-#: src/Api/Controllers/WorkingHoursApiController.php:195
-#: src/Api/Controllers/WorkingHoursApiController.php:257
+#: src/Api/Controllers/WorkingHoursApiController.php:132 src/Api/Controllers/WorkingHoursApiController.php:195 src/Api/Controllers/WorkingHoursApiController.php:257
 msgid "Invalid payload."
 msgstr "بيانات غير صالحة."
 
@@ -382,21 +363,15 @@ msgstr "تاريخ ووقت جديد"
 
 #: src/Core/Assets.php:352
 msgid "Note"
-msgstr ""
-"نظام حجز مواعيد قوي وقابل للتوسيع لووردبريس. إدارة ساعات العمل، النماذج "
-"المخصصة وإشعارات البريد الإلكتروني."
+msgstr "نظام حجز مواعيد قوي وقابل للتوسيع لووردبريس. إدارة ساعات العمل، النماذج المخصصة وإشعارات البريد الإلكتروني."
 
 #: src/Core/Assets.php:353
 msgid "Your Appointment"
 msgstr "موعدك"
 
 #: src/Core/Assets.php:354
-msgid ""
-"This link is invalid or has expired. Please use the link in your latest "
-"appointment email."
-msgstr ""
-"هذا الرابط غير صالح أو منتهي الصلاحية. يرجى استخدام الرابط في أحدث رسالة "
-"بريد إلكتروني لموعدك."
+msgid "This link is invalid or has expired. Please use the link in your latest appointment email."
+msgstr "هذا الرابط غير صالح أو منتهي الصلاحية. يرجى استخدام الرابط في أحدث رسالة بريد إلكتروني لموعدك."
 
 #: src/Core/Assets.php:355
 msgid "Your appointment has been cancelled."
@@ -582,11 +557,11 @@ msgstr "الفجوة بين المواعيد (دقائق)"
 
 #: src/Core/Assets.php:443
 msgid "Booking Cutoff (hours)"
-msgstr "Booking Cutoff (hours)"
+msgstr "إغلاق الحجز (بالساعات)"
 
 #: src/Core/Assets.php:444
 msgid "How many hours before the appointment the booking window closes."
-msgstr "How many hours before the appointment the booking window closes."
+msgstr "عدد الساعات قبل الموعد التي يُغلق عندها الحجز."
 
 #: src/Core/Assets.php:445
 msgid "Maximum Advance (days)"
@@ -645,10 +620,8 @@ msgid "Year / Month / Day"
 msgstr "سنة / شهر / يوم"
 
 #: src/Core/Assets.php:459
-msgid ""
-"Controls how date pickers are shown in admin and booking search filters."
-msgstr ""
-"يحدد طريقة عرض منتقيات التاريخ في لوحة الإدارة وفي فلاتر البحث عن الحجوزات."
+msgid "Controls how date pickers are shown in admin and booking search filters."
+msgstr "يحدد طريقة عرض منتقيات التاريخ في لوحة الإدارة وفي فلاتر البحث عن الحجوزات."
 
 #: src/Core/Assets.php:460
 msgid "Arrival Reminder"
@@ -675,12 +648,8 @@ msgid "Change deadline (hours before)"
 msgstr "مهلة التغيير (ساعات قبل الموعد)"
 
 #: src/Core/Assets.php:466
-msgid ""
-"Customers cannot cancel or reschedule within this many hours of the "
-"appointment. 0 = until it starts. Staff and administrators are not limited."
-msgstr ""
-"لا يمكن للعملاء الإلغاء أو إعادة الجدولة خلال هذا العدد من الساعات قبل "
-"الموعد. 0 = حتى بدء الموعد. لا يخضع الموظفون والمسؤولون لهذا الحد."
+msgid "Customers cannot cancel or reschedule within this many hours of the appointment. 0 = until it starts. Staff and administrators are not limited."
+msgstr "لا يمكن للعملاء الإلغاء أو إعادة الجدولة خلال هذا العدد من الساعات قبل الموعد. 0 = حتى بدء الموعد. لا يخضع الموظفون والمسؤولون لهذا الحد."
 
 #: src/Core/Assets.php:467
 msgid "Email sender"
@@ -695,32 +664,20 @@ msgid "Sender email"
 msgstr "البريد الإلكتروني للمرسل"
 
 #: src/Core/Assets.php:470
-msgid ""
-"Leave empty to use the site name and administration email. Use an address on "
-"your own domain so emails are not marked as spam; an SMTP plugin may "
-"override the sender."
-msgstr ""
-"اتركه فارغًا لاستخدام اسم الموقع وبريد الإدارة. استخدم عنوانًا على نطاقك الخاص "
-"حتى لا تُصنَّف الرسائل كرسائل مزعجة؛ قد تستبدل إضافة SMTP المرسل."
+msgid "Leave empty to use the site name and administration email. Use an address on your own domain so emails are not marked as spam; an SMTP plugin may override the sender."
+msgstr "اتركه فارغًا لاستخدام اسم الموقع وبريد الإدارة. استخدم عنوانًا على نطاقك الخاص حتى لا تُصنَّف الرسائل كرسائل مزعجة؛ قد تستبدل إضافة SMTP المرسل."
 
 #: src/Core/Assets.php:471
 msgid "Admin notification email"
 msgstr "بريد إشعارات المسؤول"
 
 #: src/Core/Assets.php:472
-msgid ""
-"Where administrator notifications are sent. Empty = the site administration "
-"email."
+msgid "Where administrator notifications are sent. Empty = the site administration email."
 msgstr "العنوان الذي تُرسل إليه إشعارات المسؤول. فارغ = بريد إدارة الموقع."
 
 #: src/Core/Assets.php:473
-msgid ""
-"When enabled, deleting the plugin from the Plugins screen permanently "
-"removes its appointments, forms, settings and tables. Deactivating never "
-"deletes data."
-msgstr ""
-"عند التفعيل، يؤدي حذف الإضافة من شاشة الإضافات إلى إزالة المواعيد والنماذج "
-"والإعدادات والجداول نهائيًا. إلغاء التفعيل لا يحذف أي بيانات."
+msgid "When enabled, deleting the plugin from the Plugins screen permanently removes its appointments, forms, settings and tables. Deactivating never deletes data."
+msgstr "عند التفعيل، يؤدي حذف الإضافة من شاشة الإضافات إلى إزالة المواعيد والنماذج والإعدادات والجداول نهائيًا. إلغاء التفعيل لا يحذف أي بيانات."
 
 #: src/Core/Assets.php:474
 msgid "Appointment Location"
@@ -767,31 +724,19 @@ msgid "Provider-based (without department step)"
 msgstr "Provider-based (without department step)"
 
 #: src/Core/Assets.php:486
-msgid ""
-"Customer selects a provider then picks a date and time. No department step. "
-"Best for solo practitioners."
-msgstr ""
-"يختار العميل الموظف ثم التاريخ والوقت. بدون خطوة القسم. الأفضل للممارسين "
-"المستقلين."
+msgid "Customer selects a provider then picks a date and time. No department step. Best for solo practitioners."
+msgstr "يختار العميل الموظف ثم التاريخ والوقت. بدون خطوة القسم. الأفضل للممارسين المستقلين."
 
 #: src/Core/Assets.php:487
-msgid ""
-"Customer goes straight to date/time selection. No department or provider "
-"step. Best for single-resource businesses."
-msgstr ""
-"يختار العميل التاريخ/الوقت مباشرة. بدون خطوة القسم أو الموظف. الأفضل للأعمال "
-"ذات المورد الواحد."
+msgid "Customer goes straight to date/time selection. No department or provider step. Best for single-resource businesses."
+msgstr "يختار العميل التاريخ/الوقت مباشرة. بدون خطوة القسم أو الموظف. الأفضل للأعمال ذات المورد الواحد."
 
 #: src/Core/Assets.php:488
-msgid ""
-"Customer selects a department/service only. The system finds available slots "
-"across all providers in that department. Pro required."
+msgid "Customer selects a department/service only. The system finds available slots across all providers in that department. Pro required."
 msgstr "يختار العميل القسم/الخدمة فقط. يجد النظام المواعيد المتاحة. يتطلب Pro."
 
 #: src/Core/Assets.php:489
-msgid ""
-"Customer selects a department first then a provider. Full selection flow. "
-"Pro required."
+msgid "Customer selects a department first then a provider. Full selection flow. Pro required."
 msgstr "يختار العميل القسم ثم الموظف. تدفق اختيار كامل. يتطلب Pro."
 
 #: src/Core/Assets.php:492
@@ -799,12 +744,8 @@ msgid "Enable Search Widget"
 msgstr "تفعيل أداة البحث"
 
 #: src/Core/Assets.php:493
-msgid ""
-"Show a search panel above the booking form so customers can filter by date, "
-"department or provider before picking a slot."
-msgstr ""
-"يعرض لوحة بحث فوق نموذج الحجز حتى يتمكن العملاء من التصفية حسب التاريخ أو "
-"القسم أو الموظف."
+msgid "Show a search panel above the booking form so customers can filter by date, department or provider before picking a slot."
+msgstr "يعرض لوحة بحث فوق نموذج الحجز حتى يتمكن العملاء من التصفية حسب التاريخ أو القسم أو الموظف."
 
 #: src/Core/Assets.php:494
 msgid "Find an Appointment"
@@ -842,8 +783,7 @@ msgstr "تم حفظ الإعدادات."
 msgid "Message"
 msgstr "الرسالة"
 
-#: src/Core/Assets.php:503 src/Core/Assets.php:581
-#: assets/js/blocks/booking-block.js:17
+#: src/Core/Assets.php:503 src/Core/Assets.php:581 assets/js/blocks/booking-block.js:17
 msgid "Global"
 msgstr "عام"
 
@@ -864,8 +804,7 @@ msgid "Installation check passed: tables, roles and capabilities are ready."
 msgstr "اجتاز فحص التثبيت: الجداول والأدوار والصلاحيات جاهزة."
 
 #: src/Core/Assets.php:509
-msgid ""
-"Installation issues detected: some tables/roles/capabilities are missing."
+msgid "Installation issues detected: some tables/roles/capabilities are missing."
 msgstr "تم اكتشاف مشاكل في التثبيت: بعض الجداول/الأدوار/الصلاحيات مفقودة."
 
 #: src/Core/Assets.php:510
@@ -880,8 +819,7 @@ msgstr "إصلاح الآن"
 msgid "Please select a scope item first."
 msgstr "يرجى اختيار قسم عندما يكون النوع وحدة."
 
-#: src/Core/Assets.php:516 src/Domain/Appointment/AppointmentStatus.php:30
-#: src/Domain/Appointment/PaymentStatus.php:24
+#: src/Core/Assets.php:516 src/Domain/Appointment/AppointmentStatus.php:30 src/Domain/Appointment/PaymentStatus.php:24
 msgid "Pending"
 msgstr "قيد الانتظار"
 
@@ -1006,11 +944,8 @@ msgid "Departments management is available in Pro."
 msgstr "إدارة الأقسام متوفرة في النسخة الاحترافية."
 
 #: src/Core/Assets.php:551
-msgid ""
-"Staff management with per-staff working hours and settings is available with "
-"ERT Appointment Pro."
-msgstr ""
-"إدارة الموظفين مع ساعات عمل وإعدادات لكل موظف متاحة في ERT Appointment Pro."
+msgid "Staff management with per-staff working hours and settings is available with ERT Appointment Pro."
+msgstr "إدارة الموظفين مع ساعات عمل وإعدادات لكل موظف متاحة في ERT Appointment Pro."
 
 #: src/Core/Assets.php:554
 msgid "Staff Member"
@@ -1038,7 +973,7 @@ msgstr "اسم النموذج"
 
 #: src/Core/Assets.php:562
 msgid "Booking Button Text"
-msgstr "Booking Button Text"
+msgstr "نص زر الحجز"
 
 #: src/Core/Assets.php:563
 msgid "Fields"
@@ -1333,8 +1268,7 @@ msgid "Detailed analytics are available with ERT Appointment Pro."
 msgstr "التحليلات التفصيلية متاحة مع ERT Appointment Pro."
 
 #: src/Core/Assets.php:647
-msgid ""
-"Payment history and revenue tracking are available with ERT Appointment Pro."
+msgid "Payment history and revenue tracking are available with ERT Appointment Pro."
 msgstr "سجل المدفوعات وتتبع الإيرادات متاحان في ERT Appointment Pro."
 
 #: src/Core/Assets.php:648
@@ -1346,20 +1280,12 @@ msgid "Upgrade to Pro"
 msgstr "الترقية إلى Pro"
 
 #: src/Core/Assets.php:650
-msgid ""
-"Online payments with PayTR, iyzico, Stripe and PayPal are available with ERT "
-"Appointment Pro."
-msgstr ""
-"الدفع عبر الإنترنت باستخدام PayTR وiyzico وStripe وPayPal متاح في ERT "
-"Appointment Pro."
+msgid "Online payments with PayTR, iyzico, Stripe and PayPal are available with ERT Appointment Pro."
+msgstr "الدفع عبر الإنترنت باستخدام PayTR وiyzico وStripe وPayPal متاح في ERT Appointment Pro."
 
 #: src/Core/Assets.php:651
-msgid ""
-"Google Calendar sync, Zoom meetings, SMS and WhatsApp notifications are "
-"available with ERT Appointment Pro."
-msgstr ""
-"مزامنة تقويم Google واجتماعات Zoom وإشعارات SMS وWhatsApp متاحة في ERT "
-"Appointment Pro."
+msgid "Google Calendar sync, Zoom meetings, SMS and WhatsApp notifications are available with ERT Appointment Pro."
+msgstr "مزامنة تقويم Google واجتماعات Zoom وإشعارات SMS وWhatsApp متاحة في ERT Appointment Pro."
 
 #: src/Core/Assets.php:652
 msgid "Department/Service Label"
@@ -1455,8 +1381,7 @@ msgstr "لا يمكن إلغاء موعد حالته \"%s\"."
 msgid "This appointment cannot be rescheduled."
 msgstr "لا يمكن إعادة جدولة هذا الموعد."
 
-#: src/Domain/Appointment/AppointmentService.php:355
-#: src/Domain/Appointment/AppointmentService.php:379
+#: src/Domain/Appointment/AppointmentService.php:355 src/Domain/Appointment/AppointmentService.php:379
 msgid "The selected time slot is no longer available. Please choose another."
 msgstr "الموعد المحدد لم يعد متاحًا. يرجى اختيار موعد آخر."
 
@@ -1468,8 +1393,7 @@ msgstr "ليس لديك صلاحية لإلغاء هذا الموعد."
 msgid "You do not have permission to reschedule this appointment."
 msgstr "ليس لديك صلاحية لإعادة جدولة هذا الموعد."
 
-#: src/Domain/Appointment/AppointmentService.php:457
-#: src/Domain/Appointment/AppointmentService.php:472
+#: src/Domain/Appointment/AppointmentService.php:457 src/Domain/Appointment/AppointmentService.php:472
 msgid "This appointment can no longer be changed."
 msgstr "لم يعد بالإمكان تغيير هذا الموعد."
 
@@ -1478,8 +1402,7 @@ msgid "Online cancellation is not available. Please contact us to cancel."
 msgstr "الإلغاء عبر الإنترنت غير متاح. يرجى التواصل معنا للإلغاء."
 
 #: src/Domain/Appointment/AppointmentService.php:466
-msgid ""
-"Online rescheduling is not available. Please contact us to change the time."
+msgid "Online rescheduling is not available. Please contact us to change the time."
 msgstr "إعادة الجدولة عبر الإنترنت غير متاحة. يرجى التواصل معنا لتغيير الوقت."
 
 #. translators: %d: number of hours
@@ -1610,7 +1533,7 @@ msgstr "يضمّن نموذج حجز ERT مع إمكانية اختيار نمو
 
 #: assets/js/blocks/booking-block.js:56
 msgid "Selected form:"
-msgstr "Selected form:"
+msgstr "النموذج المحدد:"
 
 #: assets/js/blocks/booking-block.js:57
 msgid "Selected form: automatic resolution (global/department/provider)."
@@ -1622,11 +1545,11 @@ msgstr "Auto (from plugin settings)"
 
 #: assets/js/blocks/booking-block.js:78
 msgid "Booking Block Settings"
-msgstr "Booking Block Settings"
+msgstr "إعدادات مكوّن الحجز"
 
 #: assets/js/blocks/booking-block.js:80
 msgid "Form"
-msgstr "Form"
+msgstr "نموذج"
 
 #: assets/js/blocks/booking-block.js:86
 msgid "Booking Mode Override"
@@ -1635,64 +1558,25 @@ msgstr "Booking Mode Override"
 #: src/Core/PrivacyTools.php:171
 #, php-format
 msgid "%d upcoming appointment was kept. Cancel it, then erase the data again."
-msgid_plural ""
-"%d upcoming appointments were kept. Cancel them, then erase the data again."
-msgstr[0] ""
-"عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة "
-"أخرى."
-msgstr[1] ""
-"عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة "
-"أخرى."
-msgstr[2] ""
-"عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة "
-"أخرى."
-msgstr[3] ""
-"عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة "
-"أخرى."
-msgstr[4] ""
-"عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة "
-"أخرى."
-msgstr[5] ""
-"عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة "
-"أخرى."
+msgid_plural "%d upcoming appointments were kept. Cancel them, then erase the data again."
+msgstr[0] "عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة أخرى."
+msgstr[1] "عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة أخرى."
+msgstr[2] "عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة أخرى."
+msgstr[3] "عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة أخرى."
+msgstr[4] "عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة أخرى."
+msgstr[5] "عدد المواعيد القادمة التي تم الاحتفاظ بها: %d. ألغِها ثم امسح البيانات مرة أخرى."
 
 #: src/Core/PrivacyTools.php:194
-msgid ""
-"Appointment Booking by ERT stores the data entered in the booking form in "
-"this site's database. It does not send it to the plugin author or to other "
-"services, does not store IP addresses and sets no cookies. Booking data "
-"stays until you delete the appointment; the email log is cleared after 90 "
-"days. Pro integrations you turn on (payments, calendar, video, SMS, "
-"WhatsApp) send the data they need to those services; list them in your "
-"policy."
-msgstr ""
-"يحفظ Appointment Booking by ERT البيانات المُدخلة في نموذج الحجز في قاعدة "
-"بيانات هذا الموقع. ولا يرسلها إلى مطوّر الإضافة أو إلى خدمات أخرى، ولا يحفظ "
-"عناوين IP ولا يستخدم ملفات تعريف الارتباط. تبقى بيانات الحجز إلى أن تحذف "
-"الموعد، ويُفرَّغ سجل البريد الإلكتروني بعد 90 يومًا. ترسل تكاملات Pro التي "
-"تفعّلها (المدفوعات، التقويم، الفيديو، الرسائل القصيرة، واتساب) البيانات "
-"اللازمة إلى تلك الخدمات؛ اذكرها في سياستك."
+msgid "Appointment Booking by ERT stores the data entered in the booking form in this site's database. It does not send it to the plugin author or to other services, does not store IP addresses and sets no cookies. Booking data stays until you delete the appointment; the email log is cleared after 90 days. Pro integrations you turn on (payments, calendar, video, SMS, WhatsApp) send the data they need to those services; list them in your policy."
+msgstr "يحفظ Appointment Booking by ERT البيانات المُدخلة في نموذج الحجز في قاعدة بيانات هذا الموقع. ولا يرسلها إلى مطوّر الإضافة أو إلى خدمات أخرى، ولا يحفظ عناوين IP ولا يستخدم ملفات تعريف الارتباط. تبقى بيانات الحجز إلى أن تحذف الموعد، ويُفرَّغ سجل البريد الإلكتروني بعد 90 يومًا. ترسل تكاملات Pro التي تفعّلها (المدفوعات، التقويم، الفيديو، الرسائل القصيرة، واتساب) البيانات اللازمة إلى تلك الخدمات؛ اذكرها في سياستك."
 
 #: src/Core/PrivacyTools.php:196
 msgid "Suggested text:"
 msgstr "النص المقترح:"
 
 #: src/Core/PrivacyTools.php:197
-msgid ""
-"When you book an appointment on this site, we store your name, email "
-"address, phone number, the answers you give in the booking form, and the "
-"date and time of your appointment. We use them to manage your appointment "
-"and to send you confirmations and reminders by email. Your data is stored on "
-"this website's server and is not shared with third parties, except the "
-"services we use to run bookings. You can ask us for a copy of your data or "
-"ask us to delete it at any time."
-msgstr ""
-"عندما تحجز موعدًا على هذا الموقع، نحفظ اسمك وعنوان بريدك الإلكتروني ورقم "
-"هاتفك والإجابات التي تقدّمها في نموذج الحجز وتاريخ موعدك ووقته. نستخدم هذه "
-"البيانات لإدارة موعدك ولإرسال رسائل التأكيد والتذكير إليك عبر البريد "
-"الإلكتروني. تُحفظ بياناتك على خادم هذا الموقع ولا تُشارك مع أطراف ثالثة، "
-"باستثناء الخدمات التي نستخدمها لإدارة الحجوزات. يمكنك في أي وقت طلب نسخة من "
-"بياناتك أو طلب حذفها."
+msgid "When you book an appointment on this site, we store your name, email address, phone number, the answers you give in the booking form, and the date and time of your appointment. We use them to manage your appointment and to send you confirmations and reminders by email. Your data is stored on this website's server and is not shared with third parties, except the services we use to run bookings. You can ask us for a copy of your data or ask us to delete it at any time."
+msgstr "عندما تحجز موعدًا على هذا الموقع، نحفظ اسمك وعنوان بريدك الإلكتروني ورقم هاتفك والإجابات التي تقدّمها في نموذج الحجز وتاريخ موعدك ووقته. نستخدم هذه البيانات لإدارة موعدك ولإرسال رسائل التأكيد والتذكير إليك عبر البريد الإلكتروني. تُحفظ بياناتك على خادم هذا الموقع ولا تُشارك مع أطراف ثالثة، باستثناء الخدمات التي نستخدمها لإدارة الحجوزات. يمكنك في أي وقت طلب نسخة من بياناتك أو طلب حذفها."
 
 #: src/Core/PrivacyTools.php:212
 msgid "Start"
@@ -1705,3 +1589,392 @@ msgstr "النهاية"
 #: src/Core/PrivacyTools.php:217
 msgid "Booked at"
 msgstr "تاريخ الحجز"
+
+#: src/Core/Installer.php:611
+msgid ""
+"An appointment has been cancelled.\n"
+"\n"
+"👤 Customer: {{customer_name}}\n"
+"📅 Date: {{appointment_date}}\n"
+"🕐 Time: {{appointment_time}}\n"
+"Reason: {{cancellation_reason}}\n"
+"\n"
+"View in admin: {{admin_url}}"
+msgstr ""
+"تم إلغاء موعد.\n"
+"\n"
+"👤 العميل: {{customer_name}}\n"
+"📅 التاريخ: {{appointment_date}}\n"
+"🕐 الوقت: {{appointment_time}}\n"
+"السبب: {{cancellation_reason}}\n"
+"\n"
+"العرض في لوحة الإدارة: {{admin_url}}"
+
+#: src/Core/Installer.php:597
+msgid ""
+"A new appointment has been booked.\n"
+"\n"
+"👤 Customer: {{customer_name}}\n"
+"📧 Email: {{customer_email}}\n"
+"📞 Phone: {{customer_phone}}\n"
+"📅 Date: {{appointment_date}}\n"
+"🕐 Time: {{appointment_time}}\n"
+"📝 Notes: {{notes}}\n"
+"\n"
+"View in admin: {{admin_url}}"
+msgstr ""
+"تم حجز موعد جديد.\n"
+"\n"
+"👤 العميل: {{customer_name}}\n"
+"📧 البريد الإلكتروني: {{customer_email}}\n"
+"📞 الهاتف: {{customer_phone}}\n"
+"📅 التاريخ: {{appointment_date}}\n"
+"🕐 الوقت: {{appointment_time}}\n"
+"📝 ملاحظات: {{notes}}\n"
+"\n"
+"العرض في لوحة الإدارة: {{admin_url}}"
+
+#: src/Core/Installer.php:583
+msgid ""
+"A booking request is waiting for your approval.\n"
+"\n"
+"👤 Customer: {{customer_name}}\n"
+"📧 Email: {{customer_email}}\n"
+"📞 Phone: {{customer_phone}}\n"
+"📅 Date: {{appointment_date}}\n"
+"🕐 Time: {{appointment_time}}\n"
+"📝 Notes: {{notes}}\n"
+"\n"
+"Approve or cancel it here: {{admin_url}}"
+msgstr ""
+"هناك طلب حجز بانتظار موافقتك.\n"
+"\n"
+"👤 العميل: {{customer_name}}\n"
+"📧 البريد الإلكتروني: {{customer_email}}\n"
+"📞 الهاتف: {{customer_phone}}\n"
+"📅 التاريخ: {{appointment_date}}\n"
+"🕐 الوقت: {{appointment_time}}\n"
+"📝 ملاحظات: {{notes}}\n"
+"\n"
+"وافق عليه أو ألغِه من هنا: {{admin_url}}"
+
+#: src/Core/Installer.php:568
+msgid ""
+"Hi {{customer_name}},\n"
+"\n"
+"This is a friendly reminder about your appointment tomorrow.\n"
+"\n"
+"📅 Date: {{appointment_date}}\n"
+"🕐 Time: {{appointment_time}}\n"
+"\n"
+"Need to reschedule? {{manage_url}}\n"
+"\n"
+"See you soon,\n"
+"{{site_name}}"
+msgstr ""
+"مرحبًا {{customer_name}}،\n"
+"\n"
+"نذكّرك بموعدك غدًا.\n"
+"\n"
+"📅 التاريخ: {{appointment_date}}\n"
+"🕐 الوقت: {{appointment_time}}\n"
+"\n"
+"هل تحتاج إلى إعادة جدولة الموعد؟ {{manage_url}}\n"
+"\n"
+"نراك قريبًا،\n"
+"{{site_name}}"
+
+#: src/Core/Installer.php:553
+msgid ""
+"Hi {{customer_name}},\n"
+"\n"
+"Your appointment has been rescheduled.\n"
+"\n"
+"📅 New Date: {{appointment_date}}\n"
+"🕐 New Time: {{appointment_time}}\n"
+"\n"
+"To manage your appointment: {{manage_url}}\n"
+"\n"
+"Thanks,\n"
+"{{site_name}}"
+msgstr ""
+"مرحبًا {{customer_name}}،\n"
+"\n"
+"تمت إعادة جدولة موعدك.\n"
+"\n"
+"📅 التاريخ الجديد: {{appointment_date}}\n"
+"🕐 الوقت الجديد: {{appointment_time}}\n"
+"\n"
+"لإدارة موعدك: {{manage_url}}\n"
+"\n"
+"شكرًا،\n"
+"{{site_name}}"
+
+#: src/Core/Installer.php:523
+msgid ""
+"Hi {{customer_name}},\n"
+"\n"
+"Your appointment is confirmed! We look forward to seeing you.\n"
+"\n"
+"📅 Date: {{appointment_date}}\n"
+"🕐 Time: {{appointment_time}}\n"
+"\n"
+"To cancel or reschedule: {{manage_url}}\n"
+"\n"
+"Thanks,\n"
+"{{site_name}}"
+msgstr ""
+"مرحبًا {{customer_name}}،\n"
+"\n"
+"تم تأكيد موعدك! نتطلع إلى رؤيتك.\n"
+"\n"
+"📅 التاريخ: {{appointment_date}}\n"
+"🕐 الوقت: {{appointment_time}}\n"
+"\n"
+"للإلغاء أو إعادة الجدولة: {{manage_url}}\n"
+"\n"
+"شكرًا،\n"
+"{{site_name}}"
+
+#: src/Core/Installer.php:506
+msgid ""
+"Hi {{customer_name}},\n"
+"\n"
+"We've received your booking request. It is currently pending confirmation.\n"
+"\n"
+"📅 Date: {{appointment_date}}\n"
+"🕐 Time: {{appointment_time}}\n"
+"\n"
+"We'll send you another email once your appointment is confirmed.\n"
+"\n"
+"To manage your booking: {{manage_url}}\n"
+"\n"
+"Thanks,\n"
+"{{site_name}}"
+msgstr ""
+"مرحبًا {{customer_name}}،\n"
+"\n"
+"لقد تلقينا طلب الحجز الخاص بك، وهو الآن بانتظار التأكيد.\n"
+"\n"
+"📅 التاريخ: {{appointment_date}}\n"
+"🕐 الوقت: {{appointment_time}}\n"
+"\n"
+"سنرسل إليك رسالة أخرى عند تأكيد موعدك.\n"
+"\n"
+"لإدارة حجزك: {{manage_url}}\n"
+"\n"
+"شكرًا،\n"
+"{{site_name}}"
+
+#: src/Core/Installer.php:538
+msgid ""
+"Hi {{customer_name}},\n"
+"\n"
+"Your appointment on {{appointment_date}} at {{appointment_time}} has been cancelled.\n"
+"\n"
+"Reason: {{cancellation_reason}}\n"
+"\n"
+"We'd love to see you again. Book a new appointment here:\n"
+"{{booking_url}}\n"
+"\n"
+"Thanks,\n"
+"{{site_name}}"
+msgstr ""
+"مرحبًا {{customer_name}}،\n"
+"\n"
+"تم إلغاء موعدك بتاريخ {{appointment_date}} في الساعة {{appointment_time}}.\n"
+"\n"
+"السبب: {{cancellation_reason}}\n"
+"\n"
+"يسعدنا أن نراك مجددًا. احجز موعدًا جديدًا من هنا:\n"
+"{{booking_url}}\n"
+"\n"
+"شكرًا،\n"
+"{{site_name}}"
+
+#: assets/js/blocks/booking-block.js:45
+msgid "Selected form: default form."
+msgstr "النموذج المحدد: النموذج الافتراضي."
+
+#: assets/js/blocks/booking-block.js:14
+msgid "Default form"
+msgstr "النموذج الافتراضي"
+
+#: src/Infrastructure/Repositories/ERTFormRepository.php:71
+msgid "The form could not be saved."
+msgstr "تعذّر حفظ النموذج."
+
+#: src/Domain/Notification/TemplateRenderer.php:63
+msgid "Appointment location"
+msgstr "موقع الموعد"
+
+#: src/Domain/Appointment/AppointmentService.php:284
+msgid "Only a confirmed appointment whose start time has passed can be closed."
+msgstr "لا يمكن إغلاق إلا موعد مؤكَّد مضى وقت بدايته."
+
+#. translators: %s appointment status
+#: src/Domain/Appointment/AppointmentService.php:106
+#, php-format
+msgid "Cannot confirm an appointment with status \"%s\"."
+msgstr "لا يمكن تأكيد موعد حالته \"%s\"."
+
+#: src/Core/PrivacyTools.php:201
+msgid "ERT Appointment Booking stores the data entered in the booking form in this site's database. It does not send it to the plugin author or to other services, does not store IP addresses and sets no cookies. Booking data stays until you delete the appointment; the email log is cleared after 90 days. If an extension you install sends booking data to another service, list that service in your policy."
+msgstr "يحفظ ERT Appointment Booking البيانات المُدخلة في نموذج الحجز في قاعدة بيانات هذا الموقع. ولا يرسلها إلى مطوّر الإضافة أو إلى خدمات أخرى، ولا يحفظ عناوين IP ولا يستخدم ملفات تعريف الارتباط. تبقى بيانات الحجز إلى أن تحذف الموعد، ويُفرَّغ سجل البريد الإلكتروني بعد 90 يومًا. إذا كان امتداد تثبّته يرسل بيانات الحجز إلى خدمة أخرى، فاذكر تلك الخدمة في سياستك."
+
+#: src/Core/Installer.php:683
+msgid "Default Booking Form"
+msgstr "نموذج الحجز الافتراضي"
+
+#: src/Core/Installer.php:451
+msgid "New booking request awaiting approval – {{customer_name}}"
+msgstr "طلب حجز جديد بانتظار الموافقة – {{customer_name}}"
+
+#. translators: %s: database version
+#: src/Core/Installer.php:152
+#, php-format
+msgid "Database version matches the plugin (%s)"
+msgstr "إصدار قاعدة البيانات مطابق للإضافة (%s)"
+
+#. translators: %s: capability name
+#: src/Core/Installer.php:143
+#, php-format
+msgid "Administrator capability: %s"
+msgstr "صلاحية المسؤول: %s"
+
+#. translators: %s: database table name
+#: src/Core/Installer.php:132
+#, php-format
+msgid "Database table: %s"
+msgstr "جدول قاعدة البيانات: %s"
+
+#: src/Core/Assets.php:606
+msgid "Remove"
+msgstr "إزالة"
+
+#: src/Core/Assets.php:605
+msgid "Move down"
+msgstr "تحريك لأسفل"
+
+#: src/Core/Assets.php:604
+msgid "Move up"
+msgstr "تحريك لأعلى"
+
+#: src/Core/Assets.php:603
+msgid "Drag to reorder"
+msgstr "اسحب لإعادة الترتيب"
+
+#: src/Core/Assets.php:602
+msgid "Shortcode"
+msgstr "الكود المختصر"
+
+#: src/Core/Assets.php:597
+msgid "Success"
+msgstr "تم بنجاح"
+
+#: src/Core/Assets.php:595
+msgid "Time Slot Border Color"
+msgstr "لون حدود الفترات الزمنية"
+
+#: src/Core/Assets.php:594
+msgid "Time Slot Border Width"
+msgstr "سُمك حدود الفترات الزمنية"
+
+#: src/Core/Assets.php:593
+msgid "Body Font Size"
+msgstr "حجم خط النص"
+
+#: src/Core/Assets.php:592
+msgid "Title Font Size"
+msgstr "حجم خط العنوان"
+
+#: src/Core/Assets.php:591
+msgid "Input Radius"
+msgstr "استدارة حقول الإدخال"
+
+#: src/Core/Assets.php:590
+msgid "Button Radius"
+msgstr "استدارة الأزرار"
+
+#: src/Core/Assets.php:589
+msgid "Panel Radius"
+msgstr "استدارة اللوحة"
+
+#: src/Core/Assets.php:588
+msgid "Panel Background"
+msgstr "خلفية اللوحة"
+
+#: src/Core/Assets.php:587
+msgid "Primary Color"
+msgstr "اللون الأساسي"
+
+#: src/Core/Assets.php:516
+msgid "Checkbox"
+msgstr "خانة اختيار"
+
+#: src/Core/Assets.php:515
+msgid "Dropdown"
+msgstr "قائمة منسدلة"
+
+#: src/Core/Assets.php:514
+msgid "Number"
+msgstr "رقم"
+
+#: src/Core/Assets.php:513
+msgid "Text"
+msgstr "نص"
+
+#: src/Core/Assets.php:512
+msgid "Used by the shortcode and the block when no form is chosen."
+msgstr "يستخدمه الكود المختصر والمكوّن عند عدم اختيار نموذج."
+
+#: src/Core/Assets.php:511
+msgid "Default"
+msgstr "افتراضي"
+
+#: src/Core/Assets.php:493
+msgid "Customer did not come"
+msgstr "لم يحضر العميل"
+
+#: src/Core/Assets.php:492
+msgid "Mark as completed"
+msgstr "وضع علامة كمكتمل"
+
+#: src/Core/Assets.php:450
+msgid "Customers cannot cancel or reschedule within this many hours of the appointment. 0 = until it starts. Administrators are not limited."
+msgstr "لا يمكن للعملاء الإلغاء أو إعادة الجدولة خلال هذا العدد من الساعات قبل الموعد. 0 = حتى بدء الموعد. لا يخضع المسؤولون لهذا الحد."
+
+#: src/Core/Assets.php:356
+msgid "Your new time has been received and is waiting for approval."
+msgstr "تم استلام وقتك الجديد وهو بانتظار الموافقة."
+
+#. translators: 1: start time, 2: end time
+#: src/Api/Controllers/WorkingHoursApiController.php:264
+#, php-format
+msgid "The end time must be later than the start time (%1$s – %2$s)."
+msgstr "يجب أن يكون وقت الانتهاء بعد وقت البدء (%1$s – %2$s)."
+
+#: src/Api/Controllers/AdminFormApiController.php:288 src/Api/Controllers/FormApiController.php:36
+msgid "Form not found."
+msgstr "لم يتم العثور على النموذج."
+
+#: src/Api/Controllers/AdminFormApiController.php:184
+msgid "The form can have only one date and time field."
+msgstr "يمكن أن يحتوي النموذج على حقل تاريخ ووقت واحد فقط."
+
+#: src/Api/Controllers/AdminFormApiController.php:182
+msgid "The form must contain a date and time field."
+msgstr "يجب أن يحتوي النموذج على حقل تاريخ ووقت."
+
+#: src/Api/Controllers/AdminFormApiController.php:176
+msgid "At least one field is required."
+msgstr "مطلوب حقل واحد على الأقل."
+
+#: src/Api/Controllers/AdminFormApiController.php:172
+msgid "Form name is required."
+msgstr "اسم النموذج مطلوب."
+
+#. Plugin URI of the plugin
+#: ert-appointment.php:4
+msgid "https://www.ertyazilim.com/en/plugins/ert-appointment/"
+msgstr "https://www.ertyazilim.com/en/plugins/ert-appointment/"
