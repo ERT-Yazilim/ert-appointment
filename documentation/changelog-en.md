@@ -61,7 +61,7 @@ Earlier versions were not published on WordPress.org.
 
 # Pro add-on (ERT Appointment Pro)
 
-## 1.2.0 — coming soon
+## 1.2.0 — 21 December 2026
 
 Needs the free plugin 1.1.2 or later.
 
