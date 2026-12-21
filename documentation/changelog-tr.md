@@ -61,7 +61,7 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 
 # Pro eklentisi (ERT Appointment Pro)
 
-## 1.2.0 — yakında
+## 1.2.0 — 21 Aralık 2026
 
 Ücretsiz eklentinin 1.1.2 veya daha yeni sürümünü gerektirir.
 
