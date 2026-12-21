@@ -3,13 +3,19 @@ title: "ERT Appointment Booking — Değişiklikler"
 lang: tr
 ---
 
-*ERT Appointment Booking 1.1.2 ve ERT Appointment Pro 1.2.0 · Son güncelleme: 19 Aralık 2026*
+*ERT Appointment Booking 1.1.3 ve ERT Appointment Pro 1.2.0 · Son güncelleme: 21 Aralık 2026*
 
 Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncellemeleri **Pano → Güncellemeler** ekranından yapın: ücretsiz eklenti WordPress.org'dan, Pro eklentisi ise lisansı etkinleştirildikten sonra ertyazilim.com'dan güncellenir.
 
 **Güncelleme sırası:** Bir Pro sürümü ücretsiz eklentinin daha yeni bir sürümünü gerektiriyorsa önce ücretsiz eklentiyi güncelleyin. Pro 1.2.0, ücretsiz eklentinin 1.1.2 veya daha yeni sürümünü gerektirir.
 
 # Ücretsiz eklenti (ERT Appointment Booking)
+
+## 1.1.3 — 21 Aralık 2026
+
+**Düzeltilen**
+
+- Kalıcı bağlantılar **Ayarlar → Kalıcı bağlantılar** ekranında "Düz" olarak ayarlıyken randevu takvimi, boş saatler, e-postalardaki randevu yönetim bağlantısı ve yönetim ekranlarındaki randevu listesi yüklenmiyordu.
 
 ## 1.1.2 — WordPress.org'daki ilk sürüm
 
