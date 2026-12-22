@@ -115,7 +115,7 @@ msgstr "\"resolved_provider_id\" alanı zorunludur."
 
 #: src/Api/Controllers/AppointmentApiController.php:112
 msgid "Invalid start_datetime format. Use ISO 8601 (e.g. 2024-04-01T09:00:00)."
-msgstr "Geçersiz start_datetime formatı. ISO 8601 kullanın (örn. 2024-04-01T09:00:00)."
+msgstr "Geçersiz start_datetime biçimi. ISO 8601 kullanın (örn. 2024-04-01T09:00:00)."
 
 #: src/Api/Controllers/AppointmentApiController.php:173 src/Api/Controllers/AppointmentApiController.php:261 src/Infrastructure/Repositories/ERTAppointmentRepository.php:56
 msgid "Appointment not found."
@@ -159,7 +159,7 @@ msgstr "Not: Lütfen randevunuzdan en az %d dakika önce geliniz."
 
 #: src/Api/Controllers/AvailabilityApiController.php:54 src/Api/Controllers/AvailabilityApiController.php:83 src/Api/Controllers/AvailabilityApiController.php:126 src/Api/Controllers/AvailabilityApiController.php:158
 msgid "Invalid date format. Use YYYY-MM-DD."
-msgstr "Geçersiz tarih formatı. YYYY-MM-DD kullanın."
+msgstr "Geçersiz tarih biçimi. YYYY-MM-DD kullanın."
 
 #: src/Api/Controllers/FormApiController.php:21
 msgid "Form ID is required."
@@ -219,11 +219,11 @@ msgstr "Personel Seçin"
 
 #: src/Core/Assets.php:305
 msgid "Choose a Date"
-msgstr "Tarih Seçin"
+msgstr "Tarih seçin"
 
 #: src/Core/Assets.php:306
 msgid "Choose a Time"
-msgstr "Saat Seçin"
+msgstr "Saat seçin"
 
 #: src/Core/Assets.php:307
 msgid "Your Details"
@@ -231,7 +231,7 @@ msgstr "Bilgileriniz"
 
 #: src/Core/Assets.php:308 src/Core/Assets.php:402
 msgid "Book Now"
-msgstr "Randevu Al"
+msgstr "Randevu al"
 
 #: src/Core/Assets.php:309
 msgid "Submit"
@@ -267,11 +267,11 @@ msgstr "Onay e-postası gönderildi."
 
 #: src/Core/Assets.php:320
 msgid "Book Another Appointment"
-msgstr "Yeni Randevu Al"
+msgstr "Yeni randevu al"
 
 #: src/Core/Assets.php:321
 msgid "Book Again"
-msgstr "Tekrar Rezervasyon Yap"
+msgstr "Yeniden rezervasyon yap"
 
 #: src/Core/Assets.php:324
 msgid "Go to Payment"
@@ -343,11 +343,11 @@ msgstr "Randevunuz bulunmamaktadır."
 
 #: src/Core/Assets.php:347
 msgid "Reschedule"
-msgstr "Yeniden Planla"
+msgstr "Yeniden planla"
 
 #: src/Core/Assets.php:348
 msgid "Reschedule Appointment"
-msgstr "Randevuyu Yeniden Planla"
+msgstr "Randevuyu yeniden planla"
 
 #: src/Core/Assets.php:349 src/Core/Assets.php:529
 msgid "Cancel Appointment"
@@ -395,7 +395,7 @@ msgstr "Yeni bir saat seçin"
 
 #: src/Core/Assets.php:360
 msgid "Log in to see all your appointments."
-msgstr "Tüm randevularınızı görmek için giriş yapın."
+msgstr "Tüm randevularınızı görmek için oturum açın."
 
 #: src/Core/Assets.php:363 src/Core/Assets.php:420
 msgid "Date"
@@ -411,7 +411,7 @@ msgstr "Durum"
 
 #: src/Core/Assets.php:380
 msgid "Dashboard"
-msgstr "Gösterge Paneli"
+msgstr "Başlangıç ekranı"
 
 #: src/Core/Assets.php:383
 msgid "Staff"
@@ -435,7 +435,7 @@ msgstr "Sil"
 
 #: src/Core/Assets.php:397
 msgid "Undo Confirm"
-msgstr "Onayı Geri Al"
+msgstr "Onayı geri al"
 
 #: src/Core/Assets.php:398
 msgid "Close"
@@ -681,7 +681,7 @@ msgstr "Açıksa, eklentiyi Eklentiler ekranından sildiğinizde randevular, for
 
 #: src/Core/Assets.php:474
 msgid "Appointment Location"
-msgstr "Randevu Lokasyonu"
+msgstr "Randevu Konumu"
 
 #: src/Core/Assets.php:475
 msgid "Booking Form Intro"
@@ -809,7 +809,7 @@ msgstr "Kurulum sorunları tespit edildi: bazı tablolar/roller/yetkiler eksik."
 
 #: src/Core/Assets.php:510
 msgid "Recheck"
-msgstr "Yeniden Kontrol Et"
+msgstr "Yeniden kontrol et"
 
 #: src/Core/Assets.php:511
 msgid "Repair Now"
@@ -917,7 +917,7 @@ msgstr "Toplu Ret"
 
 #: src/Core/Assets.php:542
 msgid "Bulk Delete"
-msgstr "Toplu Sil"
+msgstr "Toplu sil"
 
 #: src/Core/Assets.php:543
 msgid "Pending Approval"
@@ -953,7 +953,7 @@ msgstr "Uzman"
 
 #: src/Core/Assets.php:555 src/Core/Assets.php:617
 msgid "Customer"
-msgstr "Kullanıcı"
+msgstr "Müşteri"
 
 #: src/Core/Assets.php:558
 msgid "New Form"
@@ -973,7 +973,7 @@ msgstr "Form Adı"
 
 #: src/Core/Assets.php:562
 msgid "Booking Button Text"
-msgstr "Randevu Butonu Metni"
+msgstr "Randevu düğmesi metni"
 
 #: src/Core/Assets.php:563
 msgid "Fields"
@@ -989,11 +989,11 @@ msgstr "Alan Etiketi"
 
 #: src/Core/Assets.php:566
 msgid "Field ID"
-msgstr "Alan ID"
+msgstr "Alan kimliği"
 
 #: src/Core/Assets.php:567
 msgid "Placeholder"
-msgstr "Yer Tutucu"
+msgstr "Yer belirtici"
 
 #: src/Core/Assets.php:568
 msgid "Required"
@@ -1005,7 +1005,7 @@ msgstr "Yardım Metni"
 
 #: src/Core/Assets.php:570
 msgid "Optional help text shown below the field…"
-msgstr "Alanın altında gösterilecek yardım metni…"
+msgstr "Alanın altında gösterilecek isteğe bağlı yardım metni…"
 
 #: src/Core/Assets.php:571
 msgid "Options"
@@ -1025,7 +1025,7 @@ msgstr "Seçenek Ekle"
 
 #: src/Core/Assets.php:575
 msgid "Preview"
-msgstr "Önizleme"
+msgstr "Ön izleme"
 
 #: src/Core/Assets.php:576
 msgid "No fields added yet."
@@ -1033,7 +1033,7 @@ msgstr "Henüz alan eklenmedi."
 
 #: src/Core/Assets.php:577
 msgid "Untitled Field"
-msgstr "Adsız Alan"
+msgstr "Adsız alan"
 
 #: src/Core/Assets.php:578
 msgid "Text Area"
@@ -1089,15 +1089,15 @@ msgstr "Her Gün"
 
 #: src/Core/Assets.php:594
 msgid "Break Name"
-msgstr "Mola Adı"
+msgstr "Mola adı"
 
 #: src/Core/Assets.php:595
 msgid "New Break"
-msgstr "Yeni Mola"
+msgstr "Yeni mola"
 
 #: src/Core/Assets.php:596
 msgid "Add Break"
-msgstr "Mola Ekle"
+msgstr "Mola ekle"
 
 #: src/Core/Assets.php:597
 msgid "No breaks defined."
@@ -1105,7 +1105,7 @@ msgstr "Mola tanımlanmadı."
 
 #: src/Core/Assets.php:598
 msgid "Special Day Name"
-msgstr "Özel Gün Adı"
+msgstr "Özel gün adı"
 
 #: src/Core/Assets.php:599
 msgid "Add Special Day"
@@ -1133,23 +1133,23 @@ msgstr "Şablon Ekle"
 
 #: src/Core/Assets.php:609
 msgid "Quick Template Combos"
-msgstr "Hızlı Şablon Kombinasyonları"
+msgstr "Hızlı şablon kombinasyonları"
 
 #: src/Core/Assets.php:610
 msgid "Create Customer + Admin Email"
-msgstr "Kullanıcı + Yönetici E-postası Oluştur"
+msgstr "Müşteri + yönetici e-postası oluştur"
 
 #: src/Core/Assets.php:611
 msgid "Template Group"
-msgstr "Şablon Grubu"
+msgstr "Şablon grubu"
 
 #: src/Core/Assets.php:612
 msgid "Template Channel"
-msgstr "Şablon Kanalı"
+msgstr "Şablon kanalı"
 
 #: src/Core/Assets.php:613
 msgid "Template Recipient"
-msgstr "Şablon Alıcısı"
+msgstr "Şablon alıcısı"
 
 #: src/Core/Assets.php:615
 msgid "SMS"
@@ -1169,7 +1169,7 @@ msgstr "Yönetici"
 
 #: src/Core/Assets.php:620
 msgid "New Booking (Pending)"
-msgstr "Yeni Rezervasyon (Beklemede)"
+msgstr "Yeni rezervasyon (bekleyen)"
 
 #: src/Core/Assets.php:621
 msgid "Booking Confirmed"
@@ -1181,15 +1181,15 @@ msgstr "Rezervasyon İptal Edildi"
 
 #: src/Core/Assets.php:623
 msgid "Booking Rescheduled"
-msgstr "Rezervasyon Yeniden Planlandı"
+msgstr "Rezervasyon yeniden zamanlandı"
 
 #: src/Core/Assets.php:624
 msgid "Appointment Completed"
-msgstr "Randevu Tamamlandı"
+msgstr "Randevu tamamlandı"
 
 #: src/Core/Assets.php:625
 msgid "No-Show Marked"
-msgstr "Gelmedi Olarak İşaretlendi"
+msgstr "Gelmedi olarak işaretlendi"
 
 #: src/Core/Assets.php:626
 msgid "Reminder"
@@ -1197,11 +1197,11 @@ msgstr "Hatırlatma"
 
 #: src/Core/Assets.php:627
 msgid "24h Reminder"
-msgstr "24 Saat Hatırlatma"
+msgstr "24 saat hatırlatma"
 
 #: src/Core/Assets.php:628
 msgid "1h Reminder"
-msgstr "1 Saat Hatırlatma"
+msgstr "1 saat hatırlatma"
 
 #: src/Core/Assets.php:629
 msgid "Waitlist Slot Available"
@@ -1249,7 +1249,7 @@ msgstr "Bildirim şablonu bulunamadı."
 
 #: src/Core/Assets.php:640
 msgid "Available Placeholders"
-msgstr "Kullanılabilir Yer Tutucular"
+msgstr "Kullanılabilir yer belirticiler"
 
 #: src/Core/Assets.php:641
 msgid "Click to insert"
@@ -1257,7 +1257,7 @@ msgstr "Eklemek için tıklayın"
 
 #: src/Core/Assets.php:642
 msgid "Use the placeholders above to personalise the message."
-msgstr "Mesajı kişiselleştirmek için yukarıdaki yer tutucuları kullanın."
+msgstr "İletiyi kişiselleştirmek için yukarıdaki yer belirticileri kullanın."
 
 #: src/Core/Assets.php:643
 msgid "Enter email subject…"
@@ -1297,7 +1297,7 @@ msgstr "Kişi Etiketi"
 
 #: src/Core/Assets.php:654
 msgid "Frontend Style"
-msgstr "Ön Yüz Stili"
+msgstr "Ön yüz stili"
 
 #: src/Core/Assets.php:660
 msgid "My Panel"
@@ -1337,7 +1337,7 @@ msgstr "Tarih Seçin"
 
 #: src/Core/Installer.php:842
 msgid "Date and time selector – renders the booking calendar widget"
-msgstr "Tarih ve saat seçici – rezervasyon takvim widgetını gösterir"
+msgstr "Tarih ve saat seçici – rezervasyon takvim bileşenini gösterir"
 
 #: src/Core/Installer.php:871
 msgid "Appointment Provider"
@@ -1359,11 +1359,11 @@ msgstr "Randevularınız yükleniyor…"
 #: src/Core/Shortcodes.php:168
 #, php-format
 msgid "Please %s to view and manage your appointments."
-msgstr "Randevularınızı görmek ve yönetmek için %s."
+msgstr "Randevularınızı görüntülemek ve yönetmek için lütfen %s."
 
 #: src/Core/Shortcodes.php:169
 msgid "log in"
-msgstr "giriş yapın"
+msgstr "oturum açın"
 
 #. translators: %s appointment status
 #: src/Domain/Appointment/AppointmentService.php:156
@@ -1383,7 +1383,7 @@ msgstr "Bu randevu yeniden planlanamaz."
 
 #: src/Domain/Appointment/AppointmentService.php:355 src/Domain/Appointment/AppointmentService.php:379
 msgid "The selected time slot is no longer available. Please choose another."
-msgstr "Seçilen zaman dilimi artık müsait değil. Lütfen başka bir seçin."
+msgstr "Seçilen zaman dilimi artık müsait değil. Lütfen başka bir zaman dilimi seçin."
 
 #: src/Domain/Appointment/AppointmentService.php:421
 msgid "You do not have permission to cancel this appointment."
@@ -1433,7 +1433,7 @@ msgstr "\"%s\" adresine e-posta gönderilemedi."
 #: src/Domain/Notification/NotificationService.php:173
 #, php-format
 msgid "You should be at %1$s at least %2$d minutes before your appointment."
-msgstr "Randevunuzdan en az %2$d dakika önce %1$s'de olmanız gerekmektedir."
+msgstr "Randevunuzdan en az %2$d dakika önce %1$s konumunda olmanız gerekmektedir."
 
 #. translators: %d: minutes
 #: src/Domain/Notification/NotificationService.php:180
@@ -1501,11 +1501,11 @@ msgstr "Web sitesi adı"
 
 #: src/Domain/Notification/TemplateRenderer.php:95
 msgid "Website URL"
-msgstr "Web sitesi URL'si"
+msgstr "Web sitesi adresi"
 
 #: src/Domain/Notification/TemplateRenderer.php:99
 msgid "Customer manage appointment URL"
-msgstr "Müşterinin randevu yönetim URL'si"
+msgstr "Müşterinin randevu yönetim adresi"
 
 #: src/Domain/Notification/TemplateRenderer.php:103
 msgid "Booking page URL"
@@ -1513,7 +1513,7 @@ msgstr "Rezervasyon sayfası URL'si"
 
 #: src/Domain/Notification/TemplateRenderer.php:107
 msgid "Admin appointment detail URL"
-msgstr "Yönetici randevu detay URL'si"
+msgstr "Yönetici randevu detay adresi"
 
 #: src/Infrastructure/Repositories/ERTAppointmentRepository.php:477
 msgid "Failed to save appointment to database."
@@ -1529,7 +1529,7 @@ msgstr "ERT Randevu Formu"
 
 #: assets/js/blocks/booking-block.js:32
 msgid "Embed the ERT booking form and optionally choose a saved form."
-msgstr "ERT randevu formunu ekleyin ve isteğe bağlı olarak kayıtlı bir form seçin."
+msgstr "ERT randevu formunu gömün ve isteğe bağlı olarak kayıtlı bir form seçin."
 
 #: assets/js/blocks/booking-block.js:56
 msgid "Selected form:"
@@ -1545,7 +1545,7 @@ msgstr "Otomatik (eklenti ayarlarından)"
 
 #: assets/js/blocks/booking-block.js:78
 msgid "Booking Block Settings"
-msgstr "Randevu Blok Ayarları"
+msgstr "Randevu blok ayarları"
 
 #: assets/js/blocks/booking-block.js:80
 msgid "Form"
@@ -1802,7 +1802,7 @@ msgstr "Form kaydedilemedi."
 
 #: src/Domain/Notification/TemplateRenderer.php:63
 msgid "Appointment location"
-msgstr "Randevu lokasyonu"
+msgstr "Randevu konumu"
 
 #: src/Domain/Appointment/AppointmentService.php:284
 msgid "Only a confirmed appointment whose start time has passed can be closed."
@@ -1816,7 +1816,7 @@ msgstr "\"%s\" durumundaki bir randevu onaylanamaz."
 
 #: src/Core/PrivacyTools.php:201
 msgid "ERT Appointment Booking stores the data entered in the booking form in this site's database. It does not send it to the plugin author or to other services, does not store IP addresses and sets no cookies. Booking data stays until you delete the appointment; the email log is cleared after 90 days. If an extension you install sends booking data to another service, list that service in your policy."
-msgstr "ERT Appointment Booking, randevu formuna girilen verileri bu sitenin veritabanında saklar. Bu verileri eklenti geliştiricisine veya başka hizmetlere göndermez, IP adresi saklamaz ve çerez oluşturmaz. Randevu verileri siz randevuyu silene kadar kalır; e-posta kaydı 90 gün sonra temizlenir. Kurduğunuz bir uzantı randevu verilerini başka bir hizmete gönderiyorsa o hizmeti politikanızda belirtin."
+msgstr "ERT Appointment Booking, randevu formuna girilen verileri bu sitenin veritabanında saklar. Bu verileri eklenti geliştiricisine veya başka hizmetlere göndermez, IP adresi saklamaz ve tanımlama bilgisi oluşturmaz. Randevu verileri siz randevuyu silene kadar kalır; e-posta kaydı 90 gün sonra temizlenir. Kurduğunuz bir uzantı randevu verilerini başka bir hizmete gönderiyorsa o hizmeti politikanızda belirtin."
 
 #: src/Core/Installer.php:683
 msgid "Default Booking Form"
@@ -1836,7 +1836,7 @@ msgstr "Veritabanı sürümü eklentiyle eşleşiyor (%s)"
 #: src/Core/Installer.php:143
 #, php-format
 msgid "Administrator capability: %s"
-msgstr "Yönetici yetkisi: %s"
+msgstr "Yönetici yetkinliği: %s"
 
 #. translators: %s: database table name
 #: src/Core/Installer.php:132
@@ -1878,11 +1878,11 @@ msgstr "Saat Dilimi Kenarlık Kalınlığı"
 
 #: src/Core/Assets.php:593
 msgid "Body Font Size"
-msgstr "Gövde Yazı Boyutu"
+msgstr "Gövde Yazı Tipi Boyutu"
 
 #: src/Core/Assets.php:592
 msgid "Title Font Size"
-msgstr "Başlık Yazı Boyutu"
+msgstr "Başlık Yazı Tipi Boyutu"
 
 #: src/Core/Assets.php:591
 msgid "Input Radius"
@@ -1890,7 +1890,7 @@ msgstr "Giriş Alanı Köşe Yarıçapı"
 
 #: src/Core/Assets.php:590
 msgid "Button Radius"
-msgstr "Buton Köşe Yarıçapı"
+msgstr "Düğme Köşe Yarıçapı"
 
 #: src/Core/Assets.php:589
 msgid "Panel Radius"
