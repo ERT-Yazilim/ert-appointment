@@ -67,3 +67,4 @@ venv/
 # PHPUnit cache
 .phpunit.result.cache
 .phpunit.cache/
+.dev-files/
