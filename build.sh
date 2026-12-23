@@ -104,6 +104,7 @@ EXCLUDES=(
     ".gitignore"
     ".gitattributes"
     ".github"
+    ".dev-files"
     ".cursorrules"
     ".curssorrules"
     ".vscode"
