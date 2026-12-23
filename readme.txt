@@ -3,7 +3,7 @@ Contributors: ertyazilim
 Tags: appointment, booking, scheduling, calendar, reservation
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -192,6 +192,11 @@ To rebuild them:
 
 == Changelog ==
 
+= 1.1.4 =
+* Fix: the ERT Appointments menu item opens the plugin on the first click on touch screens and in narrow admin windows.
+* New: a Settings link on the Plugins screen.
+* Changed: the setup checklist now speaks of the database schema version, so it is not mistaken for the plugin version.
+
 = 1.1.3 =
 * Fix: booking calendar and admin screens did not load when permalinks are set to Plain.
 
@@ -224,6 +229,9 @@ To rebuild them:
 * Development versions that were not published in the plugin directory.
 
 == Upgrade Notice ==
+
+= 1.1.4 =
+Fixes the admin menu item on touch screens and in narrow windows, and adds a Settings link on the Plugins screen.
 
 = 1.1.3 =
 Fixes the booking calendar on sites with Plain permalinks.

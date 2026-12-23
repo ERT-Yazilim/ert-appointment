@@ -3,13 +3,27 @@ title: "ERT Appointment Booking — Changelog"
 lang: en
 ---
 
-*ERT Appointment Booking 1.1.3 and ERT Appointment Pro 1.2.0 · Last updated: 21 December 2026*
+*ERT Appointment Booking 1.1.4 and ERT Appointment Pro 1.2.0 · Last updated: 23 December 2026*
 
 This page lists what changed in each version, in plain words. Update from **Dashboard → Updates**: the free plugin updates from WordPress.org, the Pro add-on from ertyazilim.com once its licence is activated.
 
 **Update order:** when a Pro version needs a newer free plugin, update the free plugin first. Pro 1.2.0 needs the free plugin 1.1.2 or later.
 
 # Free plugin (ERT Appointment Booking)
+
+## 1.1.4 — 23 December 2026
+
+**New**
+
+- A **Settings** link under the plugin on the **Plugins** screen.
+
+**Fixed**
+
+- On touch screens and in narrow admin windows, clicking the **ERT Appointments** menu item did not open the plugin; it now opens on the first click.
+
+**Changed**
+
+- The setup checklist item "Database version matches the plugin" now reads "Database schema is up to date (schema version …)". The number is the version of the database tables, not of the plugin.
 
 ## 1.1.3 — 21 December 2026
 
