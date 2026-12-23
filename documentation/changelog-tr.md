@@ -3,13 +3,27 @@ title: "ERT Appointment Booking — Değişiklikler"
 lang: tr
 ---
 
-*ERT Appointment Booking 1.1.3 ve ERT Appointment Pro 1.2.0 · Son güncelleme: 21 Aralık 2026*
+*ERT Appointment Booking 1.1.4 ve ERT Appointment Pro 1.2.0 · Son güncelleme: 23 Aralık 2026*
 
 Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncellemeleri **Pano → Güncellemeler** ekranından yapın: ücretsiz eklenti WordPress.org'dan, Pro eklentisi ise lisansı etkinleştirildikten sonra ertyazilim.com'dan güncellenir.
 
 **Güncelleme sırası:** Bir Pro sürümü ücretsiz eklentinin daha yeni bir sürümünü gerektiriyorsa önce ücretsiz eklentiyi güncelleyin. Pro 1.2.0, ücretsiz eklentinin 1.1.2 veya daha yeni sürümünü gerektirir.
 
 # Ücretsiz eklenti (ERT Appointment Booking)
+
+## 1.1.4 — 23 Aralık 2026
+
+**Yeni**
+
+- **Eklentiler** ekranında eklentinin altında **Ayarlar** bağlantısı.
+
+**Düzeltilen**
+
+- Dokunmatik ekranlarda ve dar yönetim pencerelerinde **ERT Appointments** menü başlığına tıklayınca eklenti açılmıyordu; artık ilk tıklamada açılır.
+
+**Değişen**
+
+- Kurulum kontrol listesindeki "Veritabanı sürümü eklentiyle eşleşiyor" maddesi "Veritabanı şeması güncel (şema sürümü …)" oldu. Parantezdeki numara eklentinin değil, veritabanı tablolarının sürümüdür.
 
 ## 1.1.3 — 21 Aralık 2026
 
