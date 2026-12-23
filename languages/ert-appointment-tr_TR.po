@@ -1826,11 +1826,11 @@ msgstr "Varsayılan Randevu Formu"
 msgid "New booking request awaiting approval – {{customer_name}}"
 msgstr "Onay bekleyen yeni randevu talebi – {{customer_name}}"
 
-#. translators: %s: database version
+#. translators: %s: database schema version
 #: src/Core/Installer.php:152
 #, php-format
-msgid "Database version matches the plugin (%s)"
-msgstr "Veritabanı sürümü eklentiyle eşleşiyor (%s)"
+msgid "Database schema is up to date (schema version %s)"
+msgstr "Veritabanı şeması güncel (şema sürümü %s)"
 
 #. translators: %s: capability name
 #: src/Core/Installer.php:143

@@ -1172,10 +1172,10 @@ msgstr ""
 msgid "Administrator capability: %s"
 msgstr ""
 
-#. translators: %s: database version
+#. translators: %s: database schema version
 #: src/Core/Installer.php:152
 #, php-format
-msgid "Database version matches the plugin (%s)"
+msgid "Database schema is up to date (schema version %s)"
 msgstr ""
 
 #: src/Core/Installer.php:410

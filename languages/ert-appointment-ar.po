@@ -1830,11 +1830,11 @@ msgstr "نموذج الحجز الافتراضي"
 msgid "New booking request awaiting approval – {{customer_name}}"
 msgstr "طلب حجز جديد بانتظار الموافقة – {{customer_name}}"
 
-#. translators: %s: database version
+#. translators: %s: database schema version
 #: src/Core/Installer.php:152
 #, php-format
-msgid "Database version matches the plugin (%s)"
-msgstr "إصدار قاعدة البيانات مطابق للإضافة (%s)"
+msgid "Database schema is up to date (schema version %s)"
+msgstr "مخطط قاعدة البيانات محدّث (إصدار المخطط %s)"
 
 #. translators: %s: capability name
 #: src/Core/Installer.php:143
