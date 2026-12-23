@@ -14,7 +14,7 @@ msgstr ""
 #. Short description.
 #, gp-priority: high
 msgid "Self-hosted appointment booking: working hours, time slots, custom booking forms and email notifications. No accounts, no monthly fees."
-msgstr "Kendi sitenizde çalışan randevu sistemi: çalışma saatleri, randevu saatleri, özel randevu formları ve e-posta bildirimleri. Hesap yok, aylık ücret yok."
+msgstr "Kullanıcı tarafından barındırılan randevu rezervasyonu: çalışma saatleri, zaman aralıkları, özel rezervasyon formları ve e-posta bildirimleri. Hesap yok, aylık ücret yok."
 
 #. Plugin name.
 #, gp-priority: high
@@ -23,63 +23,63 @@ msgstr "ERT Appointment Booking"
 
 #. Found in faq paragraph.
 msgid "Please use the <a href=\"https://wordpress.org/support/plugin/ert-appointment/\">support forum</a>."
-msgstr "Lütfen <a href=\"https://wordpress.org/support/plugin/ert-appointment/\">destek forumunu</a> kullanın."
+msgstr "Lütfen <a href=\"https://wordpress.org/support/plugin/ert-appointment/\">destek forumuna</a> bakın."
 
 #. Found in faq paragraph.
 msgid "See <strong>Source code and build</strong> below."
-msgstr "Aşağıdaki <strong>Kaynak kod ve derleme</strong> bölümüne bakın."
+msgstr "Aşağıdaki <strong>Kaynak kodu ve derleme</strong> bölümüne bakın."
 
 #. Found in faq paragraph.
 msgid "Actions include <code>erta_appointment_confirmed</code>, <code>erta_appointment_unconfirmed</code>, <code>erta_appointment_cancelled</code>, <code>erta_appointment_rescheduled</code>, <code>erta_appointment_completed</code>, <code>erta_appointment_no_show</code> and <code>erta_notification_dispatched</code>. Filters include <code>erta_available_slots</code>, <code>erta_booked_blocks</code>, <code>erta_slot_available</code>, <code>erta_after_booking_saved</code>, <code>erta_hold_booking_confirmation</code>, <code>erta_template_placeholders</code>, <code>erta_email_headers</code> and <code>erta_email_html_template</code>. Add-ons can register REST routes on <code>erta_rest_api_init</code>. The source code documents the parameters of every hook."
-msgstr "Eylemler arasında <code>erta_appointment_confirmed</code>, <code>erta_appointment_unconfirmed</code>, <code>erta_appointment_cancelled</code>, <code>erta_appointment_rescheduled</code>, <code>erta_appointment_completed</code>, <code>erta_appointment_no_show</code> ve <code>erta_notification_dispatched</code> bulunur. Süzgeçler arasında <code>erta_available_slots</code>, <code>erta_booked_blocks</code>, <code>erta_slot_available</code>, <code>erta_after_booking_saved</code>, <code>erta_hold_booking_confirmation</code>, <code>erta_template_placeholders</code>, <code>erta_email_headers</code> ve <code>erta_email_html_template</code> bulunur. Eklentiler <code>erta_rest_api_init</code> üzerinde REST yolları kaydedebilir. Her kancanın parametreleri kaynak kodda belgelenmiştir."
+msgstr "Eylemler arasında <code>erta_appointment_confirmed</code>, <code>erta_appointment_unconfirmed</code>, <code>erta_appointment_cancelled</code>, <code>erta_appointment_rescheduled</code>, <code>erta_appointment_completed</code>, <code>erta_appointment_no_show</code> ve <code>erta_notification_dispatched</code> bulunur. Süzgeçler arasında <code>erta_available_slots</code>, <code>erta_booked_blocks</code>, <code>erta_slot_available</code>, <code>erta_after_booking_saved</code>, <code>erta_hold_booking_confirmation</code>, <code>erta_template_placeholders</code>, <code>erta_email_headers</code> ve <code>erta_email_html_template</code> bulunur. Eklentiler, <code>erta_rest_api_init</code> üzerinde REST rotaları kaydedebilir. Kaynak kodu, her kancanın parametrelerini belgeler."
 
 #. Found in faq paragraph.
 msgid "Customer details (name, email, phone and form answers) are stored only in your own database and are not sent anywhere else. Mention the booking form in your privacy policy, as you would for any form that collects personal data. Appointments are included in <strong>Tools → Export Personal Data</strong> and <strong>Erase Personal Data</strong>, and <strong>Settings → Privacy</strong> suggests text for your policy. The <a href=\"https://www.ertyazilim.com/en/plugins/ert-appointment/privacy/\">privacy notice</a> lists everything the plugin stores and for how long."
-msgstr "Müşteri bilgileri (ad, e-posta, telefon ve form yanıtları) yalnızca kendi veritabanınızda saklanır ve başka bir yere gönderilmez. Kişisel veri toplayan her formda olduğu gibi randevu formunu da gizlilik politikanızda belirtin. Randevular <strong>Araçlar → Kişisel verileri dışa aktar</strong> ve <strong>Kişisel verileri sil</strong> araçlarına dahildir; <strong>Ayarlar → Gizlilik</strong> ekranı politikanız için metin önerir. <a href=\"https://www.ertyazilim.com/en/plugins/ert-appointment/privacy/\">Gizlilik bildirimi</a>, eklentinin sakladığı her şeyi ve ne kadar süre sakladığını listeler."
+msgstr "Müşteri ayrıntıları (ad, e-posta, telefon ve form yanıtları) yalnızca kendi veritabanınızda saklanır ve başka hiçbir yere gönderilmez. Kişisel verileri toplayan diğer tüm formlarda olduğu gibi, gizlilik ilkenizde rezervasyon formundan bahsedin. Randevular <strong>Araçlar → Kişisel verileri dışa aktar</strong> ve <strong>Kişisel verileri sil</strong> seçeneklerine dahildir; <strong>Ayarlar → Gizlilik</strong> ise ilkeniz için metin önerir. <a href=\"https://www.ertyazilim.com/en/plugins/ert-appointment/privacy/\">Gizlilik bildirimi</a>, eklentinin neleri ve ne kadar süreyle sakladığıyla ilgili tüm bilgileri listeler."
 
 #. Found in faq paragraph.
 msgid "By default, appointments and settings are kept, so you can reinstall without losing anything. To remove all plugin data when the plugin is deleted, enable <strong>Delete all data when the plugin is deleted</strong> under <strong>Settings → General</strong> first."
-msgstr "Randevular ve ayarlar varsayılan olarak korunur; böylece eklentiyi hiçbir şey kaybetmeden yeniden kurabilirsiniz. Eklenti silindiğinde tüm verilerinin de kaldırılması için önce <strong>Ayarlar → Genel</strong> altındaki <strong>Eklenti silindiğinde tüm verileri sil</strong> seçeneğini açın."
+msgstr "Varsayılan olarak randevular ve ayarlar korunur; böylece hiçbir şeyi kaybetmeden yeniden yükleyebilirsiniz. Eklenti silindiğinde tüm eklenti verilerini kaldırmak için önce <strong>Ayarlar → Genel</strong> altında <strong>Eklenti silindiğinde tüm verileri sil</strong> seçeneğini etkinleştirin."
 
 #. Found in faq paragraph.
 msgid "Translations are delivered through translate.wordpress.org. You can help translate the plugin into other languages on <a href=\"https://translate.wordpress.org/projects/wp-plugins/ert-appointment/\">translate.wordpress.org</a>."
-msgstr "Çeviriler translate.wordpress.org üzerinden dağıtılır. Eklentinin başka dillere çevrilmesine <a href=\"https://translate.wordpress.org/projects/wp-plugins/ert-appointment/\">translate.wordpress.org</a> üzerinden yardım edebilirsiniz."
+msgstr "Çeviriler translate.wordpress.org aracılığıyla sunulur. Eklentiyi başka dillere çevirmeye <a href=\"https://translate.wordpress.org/projects/wp-plugins/ert-appointment/\">translate.wordpress.org</a> adresinde yardımcı olabilirsiniz."
 
 #. Found in faq paragraph.
 msgid "The booking widget uses its own scoped styles and works with block and classic themes. The <strong>Frontend Style</strong> settings under <strong>Forms</strong> let you match colors, corners and font sizes."
-msgstr "Randevu bileşeni kendi kapsamlı stillerini kullanır; blok ve klasik temalarla çalışır. <strong>Formlar</strong> altındaki <strong>Ön yüz stili</strong> ayarlarıyla renkleri, köşeleri ve yazı tipi boyutlarını temanıza uydurabilirsiniz."
+msgstr "Rezervasyon bileşeni kendi kapsamlı stillerini kullanır ve blok ile klasik temalarla çalışır. <strong>Formlar</strong> altındaki <strong>Ön yüz stili</strong> ayarları renkleri, köşeleri ve yazı boyutlarını eşleştirmenizi sağlar."
 
 #. Found in faq paragraph.
 msgid "The plugin uses <code>wp_mail()</code>. If your host does not deliver mail reliably, install an SMTP plugin. Set the sender name and address under <strong>Settings → Email sender</strong>; use an address on your own domain so emails are not marked as spam. When left empty, your site name and administration email address are used. An SMTP plugin may override the sender."
-msgstr "Eklenti <code>wp_mail()</code> işlevini kullanır. Barındırma hizmetiniz e-postaları güvenilir biçimde iletmiyorsa bir SMTP eklentisi kurun. Gönderen adını ve adresini <strong>Ayarlar → E-posta gönderen</strong> altında belirleyin; e-postaların spam olarak işaretlenmemesi için kendi alan adınızdaki bir adresi kullanın. Boş bırakılırsa site adınız ve yönetim e-posta adresiniz kullanılır. Bir SMTP eklentisi göndereni değiştirebilir."
+msgstr "Eklenti <code>wp_mail()</code> işlevini kullanır. Sunucunuz e-postaları güvenilir şekilde teslim etmiyorsa bir SMTP eklentisi kurun. Gönderen adını ve adresini <strong>Ayarlar → E-posta göndereni</strong> altında ayarlayın; e-postaların istenmeyen olarak işaretlenmemesi için kendi etki alanınızdaki bir adresi kullanın. Boş bırakıldığında site adınız ve yönetici e-posta adresiniz kullanılır. Bir SMTP eklentisi göndereni değiştirebilir."
 
 #. Found in faq paragraph.
 msgid "Yes. An hourly WP-Cron task sends reminders 24 hours and 1 hour before confirmed appointments. On low-traffic sites, set up a real server cron for reliable timing."
-msgstr "Evet. Saatte bir çalışan bir WP-Cron görevi, onaylanmış randevulardan 24 saat ve 1 saat önce hatırlatma gönderir. Trafiği az olan sitelerde zamanlamanın güvenilir olması için sunucuda gerçek bir cron görevi kurun."
+msgstr "Evet. Saatlik bir WP-Cron görevi, onaylanmış randevulardan 24 saat ve 1 saat önce anımsatıcılar gönderir. Trafiği düşük sitelerde güvenilir zamanlama için gerçek bir sunucu cron'u kurun."
 
 #. Found in faq paragraph.
 msgid "Yes, also without an account. The confirmation emails contain a secure personal link (the <code>{{manage_url}}</code> placeholder) that opens the page containing <code>[erta_my_appointments]</code>; there the customer can cancel the appointment or move it to another free time. The link is signed and works only for that one appointment. Under <strong>Settings</strong> you decide whether customers may cancel and reschedule online and up to how many hours before the appointment. Logged-in customers additionally see the appointments they booked while logged in."
-msgstr "Evet, hesap olmadan da. Onay e-postalarında, <code>[erta_my_appointments]</code> içeren sayfayı açan güvenli ve kişiye özel bir bağlantı (<code>{{manage_url}}</code> yer belirticisi) bulunur; müşteri orada randevusunu iptal edebilir veya başka bir boş saate taşıyabilir. Bağlantı imzalıdır ve yalnızca o randevu için çalışır. Müşterilerin çevrim içi iptal ve yeniden planlama yapıp yapamayacağını ve bunu randevudan kaç saat öncesine kadar yapabileceklerini <strong>Ayarlar</strong> altında siz belirlersiniz. Oturum açmış müşteriler, oturum açıkken aldıkları randevuları da görür."
+msgstr "Evet, hesap olmadan da kullanılabilir. Onay e-postaları, <code>[erta_my_appointments]</code> kısa kodunu içeren sayfayı açan güvenli bir kişisel bağlantı (<code>{{manage_url}}</code> yer tutucusu) içerir; müşteri burada randevuyu iptal edebilir veya başka bir boş zamana taşıyabilir. Bağlantı imzalıdır ve yalnızca o randevu için çalışır. <strong>Ayarlar</strong> altında müşterilerin çevrim içi olarak randevuları iptal edip yeniden planlayıp planlayamayacağına ve randevudan kaç saat öncesine kadar bunu yapabileceklerine karar verirsiniz. Oturum açmış müşteriler ayrıca oturum açmışken aldıkları randevuları görür."
 
 #. Found in faq paragraph.
 msgid "Insert the <strong>ERT Appointment Booking</strong> block, or use the shortcode <code>[erta_booking]</code>. To show a specific saved form, use <code>[erta_booking form=\"ID\"]</code>."
-msgstr "<strong>ERT Appointment Booking</strong> bloğunu ekleyin veya <code>[erta_booking]</code> kısa kodunu kullanın. Kayıtlı belirli bir formu göstermek için <code>[erta_booking form=\"ID\"]</code> kullanın."
+msgstr "<strong>ERT Appointment Booking</strong> bloğunu ekleyin veya <code>[erta_booking]</code> kısa kodunu kullanın. Belirli bir kayıtlı formu göstermek için <code>[erta_booking form=\"ID\"]</code> kullanın."
 
 #. Found in faq paragraph.
 msgid "There is one shared calendar: the customer chooses a date and time, then fills in the form. The separate Pro add-on adds booking with staff or department selection."
-msgstr "Tek bir ortak takvim vardır: müşteri bir tarih ve saat seçer, ardından formu doldurur. Ayrı satılan Pro eklentisi personel veya bölüm seçerek randevu almayı ekler."
+msgstr "Tek bir ortak takvim vardır: müşteri bir tarih ve saat seçer, ardından formu doldurur. Ayrı Pro eklentisi, personel veya departman seçimiyle rezervasyon yapılmasını sağlar."
 
 #. Found in faq paragraph.
 msgid "No. The free plugin makes no requests to external servers. Emails are sent with WordPress's own <code>wp_mail()</code> function, so they use whatever mail setup your site already has."
-msgstr "Hayır. Ücretsiz eklenti dış sunuculara hiçbir istek göndermez. E-postalar WordPress'in kendi <code>wp_mail()</code> işleviyle gönderilir; yani sitenizde zaten kullanılan e-posta yapılandırmasını kullanır."
+msgstr "Hayır. Ücretsiz eklenti harici sunuculara hiçbir istek göndermez. E-postalar WordPress'in kendi <code>wp_mail()</code> işleviyle gönderilir, bu nedenle sitenizde zaten bulunan e-posta ayarları kullanılır."
 
 #. Found in faq paragraph.
 msgid "No. The plugin works on its own and stores everything in your WordPress database. The Pro add-on is optional."
-msgstr "Hayır. Eklenti tek başına çalışır ve her şeyi WordPress veritabanınızda saklar. Pro eklentisi isteğe bağlıdır."
+msgstr "Hayır. Eklenti kendi başına çalışır ve her şeyi WordPress veritabanınızda depolar. Pro eklentisi isteğe bağlıdır."
 
 #. Found in faq paragraph.
 msgid "The <a href=\"https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/\">user guide</a> covers installation, every admin screen, the customer's view and troubleshooting."
-msgstr "<a href=\"https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/\">Kullanım kılavuzu</a> kurulumu, tüm yönetim ekranlarını, müşterinin gördüğü ekranları ve sorun gidermeyi anlatır."
+msgstr "<a href=\"https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/\">Kullanıcı kılavuzu</a> kurulumu, her yönetici ekranını, müşterinin görünümünü ve sorun gidermeyi kapsar."
 
 #. Found in faq header.
 msgid "Where can I get support?"
@@ -91,7 +91,7 @@ msgstr "JavaScript dosyalarının kaynak kodu nerede?"
 
 #. Found in faq header.
 msgid "Which hooks are available for developers?"
-msgstr "Geliştiriciler için hangi kancalar var?"
+msgstr "Geliştiriciler için hangi kancalar kullanılabilir?"
 
 #. Found in faq header.
 msgid "Is it GDPR-friendly?"
@@ -111,31 +111,31 @@ msgstr "Temamla çalışır mı?"
 
 #. Found in faq header.
 msgid "Emails are not arriving. What can I check?"
-msgstr "E-postalar gelmiyor. Neleri kontrol edebilirim?"
+msgstr "E-postalar ulaşmıyor. Neleri kontrol edebilirim?"
 
 #. Found in faq header.
 msgid "Are reminder emails sent automatically?"
-msgstr "Hatırlatma e-postaları otomatik gönderilir mi?"
+msgstr "Hatırlatma e-postaları otomatik olarak gönderiliyor mu?"
 
 #. Found in faq header.
 msgid "Can customers cancel or reschedule themselves?"
-msgstr "Müşteriler randevularını kendileri iptal edebilir veya yeniden planlayabilir mi?"
+msgstr "Müşteriler iptal veya yeniden planlama işlemini kendileri yapabilir mi?"
 
 #. Found in faq header.
 msgid "How do I show the booking form?"
-msgstr "Randevu formunu nasıl gösteririm?"
+msgstr "Rezervasyon formunu nasıl gösteririm?"
 
 #. Found in faq header.
 msgid "How does booking work?"
-msgstr "Randevu alma nasıl çalışır?"
+msgstr "Rezervasyon nasıl çalışır?"
 
 #. Found in faq header.
 msgid "Does the plugin contact any external service?"
-msgstr "Eklenti herhangi bir dış hizmete bağlanıyor mu?"
+msgstr "Eklenti herhangi bir harici hizmetle iletişim kuruyor mu?"
 
 #. Found in faq header.
 msgid "Do I need an account or a paid plan?"
-msgstr "Bir hesaba veya ücretli bir pakete ihtiyacım var mı?"
+msgstr "Bir hesaba veya ücretli bir plana ihtiyacım var mı?"
 
 #. Found in faq header.
 msgid "Where is the documentation?"
@@ -143,15 +143,15 @@ msgstr "Belgeler nerede?"
 
 #. Found in installation paragraph.
 msgid "The <a href=\"https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/\">user guide</a> walks through each step."
-msgstr "<a href=\"https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/\">Kullanım kılavuzu</a> her adımı ayrıntılı olarak anlatır."
+msgstr "<a href=\"https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/\">Kullanıcı kılavuzu</a> her adımı açıklar."
 
 #. Found in installation list item.
 msgid "Optionally set the cancellation rules and the email sender under <strong>Settings</strong>."
-msgstr "İsterseniz <strong>Ayarlar</strong> altında iptal kurallarını ve e-posta gönderenini belirleyin."
+msgstr "İsteğe bağlı olarak iptal kurallarını ve e-posta gönderenini <strong>Ayarlar</strong> altında belirleyin."
 
 #. Found in installation list item.
 msgid "Create a page containing <code>[erta_my_appointments]</code> (for example with the slug <code>my-appointments</code>). The manage link in the emails opens this page."
-msgstr "<code>[erta_my_appointments]</code> içeren bir sayfa oluşturun (örneğin <code>my-appointments</code> kısa adıyla). E-postalardaki yönetim bağlantısı bu sayfayı açar."
+msgstr "<code>[erta_my_appointments]</code> içeren bir sayfa oluşturun (örneğin <code>my-appointments</code> adres son ekini kullanarak). E-postalardaki bağlantıyı yönet bu sayfayı açar."
 
 #. Found in installation list item.
 msgid "Add the <strong>ERT Appointment Booking</strong> block, or the <code>[erta_booking]</code> shortcode, to a page."
@@ -159,19 +159,19 @@ msgstr "<strong>ERT Appointment Booking</strong> bloğunu veya <code>[erta_booki
 
 #. Found in installation list item.
 msgid "Optionally adjust the booking form under <strong>Forms</strong> and the emails under <strong>Notifications</strong>."
-msgstr "İsterseniz randevu formunu <strong>Formlar</strong>, e-postaları <strong>Bildirimler</strong> altında düzenleyin."
+msgstr "İsteğe bağlı olarak <strong>Formlar</strong> altından rezervasyon formunu ve <strong>Bildirimler</strong> altından e-postaları ayarlayın."
 
 #. Found in installation list item.
 msgid "Open <strong>ERT Appointments → Settings</strong> and choose the appointment length, the gap between appointments and whether bookings are confirmed automatically."
-msgstr "<strong>ERT Randevular → Ayarlar</strong> ekranını açın; randevu süresini, randevular arasındaki boşluğu ve randevuların otomatik onaylanıp onaylanmayacağını seçin."
+msgstr "<strong>ERT Appointments → Ayarlar</strong> bölümünü açın ve randevu uzunluğunu, randevular arasındaki aralığı ve rezervasyonların otomatik olarak onaylanıp onaylanmayacağını seçin."
 
 #. Found in installation list item.
 msgid "Open <strong>ERT Appointments → Working Hours</strong> and set the days and hours you accept bookings."
-msgstr "<strong>ERT Randevular → Çalışma Saatleri</strong> ekranını açın ve randevu kabul ettiğiniz günleri ve saatleri belirleyin."
+msgstr "<strong>ERT Appointments → Çalışma saatleri</strong> bölümünü açın ve rezervasyonları kabul ettiğiniz günleri ve saatleri ayarlayın."
 
 #. Found in installation list item.
 msgid "In your WordPress admin go to <strong>Plugins → Add New</strong>, search for <strong>ERT Appointment Booking</strong>, then click <strong>Install Now</strong> and <strong>Activate</strong>."
-msgstr "WordPress yönetim panelinizde <strong>Eklentiler → Yeni eklenti ekle</strong> ekranına gidin, <strong>ERT Appointment Booking</strong> araması yapın, ardından <strong>Şimdi kur</strong> ve <strong>Etkinleştir</strong> düğmelerine tıklayın."
+msgstr "WordPress yöneticinizde <strong>Eklentiler → Yeni Ekle</strong> bölümüne gidin, <strong>ERT Appointment Booking</strong> için arama yapın, ardından <strong>Şimdi kur</strong> ve <strong>Etkinleştir</strong> seçeneklerine tıklayın."
 
 #. Found in description paragraph.
 msgid "package.json and <code>vite.config.js</code> are included in the plugin for this purpose."
@@ -183,27 +183,27 @@ msgstr "<code>npm run build</code> komutunu çalıştırın."
 
 #. Found in description paragraph.
 msgid "To rebuild them:"
-msgstr "Yeniden derlemek için:"
+msgstr "Bunları yeniden oluşturmak için:"
 
 #. Found in description paragraph.
 msgid "The admin panel and booking widget are written in Vue 3. The uncompiled source is included in the plugin under <code>assets/js/</code>. The compiled files in <code>assets/dist/</code> are built with Vite."
-msgstr "Yönetim paneli ve randevu bileşeni Vue 3 ile yazılmıştır. Derlenmemiş kaynak kod eklentide <code>assets/js/</code> altında bulunur. <code>assets/dist/</code> içindeki derlenmiş dosyalar Vite ile oluşturulur."
+msgstr "Yönetim paneli ve rezervasyon bileşeni Vue 3 ile yazılmıştır. Derlenmemiş kaynak, eklentinin <code>assets/js/</code> klasöründe bulunur. <code>assets/dist/</code> klasöründeki derlenmiş dosyalar Vite ile oluşturulur."
 
 #. Found in description paragraph.
 msgid "Consultants and coaches · therapists and clinics · beauty and wellness · tutors and lessons · legal and financial advisors · repair and service bookings · any business with a single appointment calendar"
-msgstr "Danışmanlar ve koçlar · terapistler ve klinikler · güzellik ve sağlıklı yaşam · özel ders ve kurslar · hukuk ve mali danışmanlar · onarım ve servis randevuları · tek randevu takvimi olan her işletme"
+msgstr "Danışmanlar ve koçlar · terapistler ve klinikler · güzellik ve sağlıklı yaşam · özel öğretmenler ve dersler · hukuk ve finans danışmanları · onarım ve servis rezervasyonları · tek bir randevu takvimine sahip her işletme"
 
 #. Found in description paragraph.
 msgid "Pro is sold separately and is not required: nothing in this plugin is locked or time-limited."
-msgstr "Pro ayrı satılır ve zorunlu değildir: bu eklentide kilitli veya süreyle sınırlı hiçbir şey yoktur."
+msgstr "PRO ayrı satılır ve gerekli değildir: bu eklentide hiçbir şey kilitli veya süreyle sınırlı değildir."
 
 #. Found in description paragraph.
 msgid "The free plugin is a complete booking system for a single calendar. If you need more, the separate <a href=\"https://www.ertyazilim.com/magaza/ert-appointment-pro/\">ERT Appointment Pro</a> add-on adds:"
-msgstr "Ücretsiz eklenti, tek takvim için eksiksiz bir randevu sistemidir. Daha fazlasına ihtiyacınız olursa ayrı satılan <a href=\"https://www.ertyazilim.com/magaza/ert-appointment-pro/\">ERT Appointment Pro</a> eklentisi şunları ekler:"
+msgstr "Ücretsiz eklenti, tek bir takvim için eksiksiz bir randevu sistemidir. Daha fazlasına ihtiyacınız varsa ayrı <a href=\"https://www.ertyazilim.com/magaza/ert-appointment-pro/\">ERT Appointment Pro</a> eklentisi şunları ekler:"
 
 #. Found in description paragraph.
 msgid "<strong>Built for WordPress</strong>"
-msgstr "<strong>WordPress için tasarlandı</strong>"
+msgstr "<strong>WordPress için geliştirildi</strong>"
 
 #. Found in description paragraph.
 msgid "<strong>Admin panel</strong>"
@@ -211,11 +211,11 @@ msgstr "<strong>Yönetim paneli</strong>"
 
 #. Found in description paragraph.
 msgid "<strong>Email sender</strong>"
-msgstr "<strong>E-posta gönderen</strong>"
+msgstr "<strong>E-posta göndereni</strong>"
 
 #. Found in description paragraph.
 msgid "<strong>Customer self-service</strong>"
-msgstr "<strong>Müşterinin kendi işlemleri</strong>"
+msgstr "<strong>Müşteri öz hizmeti</strong>"
 
 #. Found in description paragraph.
 msgid "<strong>Email notifications</strong>"
@@ -231,15 +231,15 @@ msgstr "<strong>Randevu takvimi</strong>"
 
 #. Found in description paragraph.
 msgid "Step-by-step setup and every screen are explained in the <a href=\"https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/\">user guide</a>."
-msgstr "Adım adım kurulum ve tüm ekranlar <a href=\"https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/\">kullanım kılavuzunda</a> anlatılır."
+msgstr "Adım adım kurulum ve her ekran <a href=\"https://www.ertyazilim.com/en/plugins/ert-appointment/user-guide/\">kullanım kılavuzunda</a> açıklanmıştır."
 
 #. Found in description paragraph.
 msgid "Everything runs on your own site: no external account, no third-party booking service and no data leaving your server."
-msgstr "Her şey kendi sitenizde çalışır: dış hesap yok, üçüncü taraf randevu hizmeti yok, sunucunuzdan çıkan veri yok."
+msgstr "Her şey kendi sitenizde çalışır: harici hesap, üçüncü taraf rezervasyon hizmeti yoktur ve hiçbir veri sunucunuzdan ayrılmaz."
 
 #. Found in description paragraph.
 msgid "<strong>ERT Appointment Booking</strong> adds a complete, self-hosted booking system to your WordPress site. Visitors pick a free time slot, fill in your form and receive an email confirmation. You manage everything from a modern admin panel inside WordPress."
-msgstr "<strong>ERT Appointment Booking</strong>, WordPress sitenize kendi sunucunuzda çalışan eksiksiz bir randevu sistemi ekler. Ziyaretçiler boş bir saat seçer, formunuzu doldurur ve e-postayla onay alır. Her şeyi WordPress içindeki modern bir yönetim panelinden yönetirsiniz."
+msgstr "<strong>ERT Appointment Booking</strong>, WordPress sitenize eksiksiz, kullanıcı tarafından barındırılan bir rezervasyon sistemi ekler. Ziyaretçiler boş bir zaman aralığı seçer, formunuzu doldurur ve e-posta onayı alır. Her şeyi WordPress içindeki modern bir yönetim panelinden yönetirsiniz."
 
 #. Found in description list item.
 msgid "In the plugin folder run <code>npm install</code>."
@@ -247,7 +247,7 @@ msgstr "Eklenti klasöründe <code>npm install</code> komutunu çalıştırın."
 
 #. Found in description list item.
 msgid "Install Node.js 18 or newer."
-msgstr "Node.js 18 veya daha yeni bir sürümü kurun."
+msgstr "Node.js 18 veya daha yeni bir sürümünü kurun."
 
 #. Found in description list item.
 msgid "Reports"
@@ -255,11 +255,11 @@ msgstr "Raporlar"
 
 #. Found in description list item.
 msgid "Department managers: put any user in charge of a department's calendar and appointments, with separate permissions"
-msgstr "Bölüm sorumluları: herhangi bir kullanıcıyı, ayrı izinlerle bir bölümün takviminden ve randevularından sorumlu yapın"
+msgstr "Departman yöneticileri: herhangi bir kullanıcıyı bir departmanın takviminden ve randevularından sorumlu tutun; ayrı izinler"
 
 #. Found in description list item.
 msgid "Waitlist: customers can join a waiting list on fully booked days"
-msgstr "Bekleme listesi: müşteriler tamamen dolu günlerde bekleme listesine katılabilir"
+msgstr "Bekleme listesi: müşteriler tamamen rezerve edilmiş günlerde bekleme listesine katılabilir"
 
 #. Found in description list item.
 msgid "SMS (Twilio, NetGSM) and WhatsApp notifications"
@@ -271,19 +271,19 @@ msgstr "Google Takvim eşitlemesi ve Zoom toplantıları"
 
 #. Found in description list item.
 msgid "Online payments with iyzico"
-msgstr "iyzico ile online ödeme"
+msgstr "iyzico ile çevrim içi ödemeler"
 
 #. Found in description list item.
 msgid "Booking flows with department and/or staff selection, plus preselected or locked choices per page"
-msgstr "Bölüm ve/veya personel seçimli randevu akışları; ayrıca sayfa başına önceden seçilmiş veya sabitlenmiş seçimler"
+msgstr "Departman ve/veya personel seçimi içeren rezervasyon akışları; ayrıca sayfa başına önceden seçilmiş veya kilitli seçenekler"
 
 #. Found in description list item.
 msgid "Staff and departments, with per-staff working hours, settings and a staff self-service panel"
-msgstr "Personel başına çalışma saatleri, ayarlar ve personelin kendi paneliyle personel ve bölümler"
+msgstr "Personel ve departmanlar; personel bazında çalışma saatleri, ayarlar ve personelin kendi hizmet paneli"
 
 #. Found in description list item.
 msgid "Action and filter hooks for developers (see the FAQ)"
-msgstr "Geliştiriciler için eylem ve süzgeç kancaları (SSS bölümüne bakın)"
+msgstr "Geliştiriciler için eylem ve süzgeç kancaları (SSS'ye bakın)"
 
 #. Found in description list item.
 msgid "REST API under <code>/wp-json/erta/v1/</code>"
@@ -295,27 +295,27 @@ msgstr "Çeviriye hazır; çeviriler translate.wordpress.org üzerinde yönetili
 
 #. Found in description list item.
 msgid "<code>[erta_booking]</code> shortcode and a native block for the block editor"
-msgstr "<code>[erta_booking]</code> kısa kodu ve blok düzenleyici için yerel bir blok"
+msgstr "<code>[erta_booking]</code> kısa kodu ve blok düzenleyici için yerel blok"
 
 #. Found in description list item.
 msgid "Settings for appointment length, gap, notice period, date format, location and post-booking instructions"
-msgstr "Randevu süresi, randevular arası boşluk, ön bildirim süresi, tarih biçimi, konum ve randevu sonrası talimatlar için ayarlar"
+msgstr "Randevu uzunluğu, randevular arasındaki aralık, bildirim süresi, tarih biçimi, konum ve rezervasyon sonrası talimatlar için ayarlar"
 
 #. Found in description list item.
 msgid "Working hours grid with breaks and special days"
-msgstr "Molalar ve özel günlerle çalışma saatleri tablosu"
+msgstr "Aralar ve özel günleri içeren çalışma saatleri ızgarası"
 
 #. Found in description list item.
 msgid "Mark past appointments as completed or as a no-show"
-msgstr "Geçmiş randevuları tamamlandı veya gelmedi olarak işaretleme"
+msgstr "Geçmiş randevuları tamamlandı veya gelmedi olarak işaretle"
 
 #. Found in description list item.
 msgid "Appointment list with search, status and date filters, quick confirm/cancel and bulk actions"
-msgstr "Arama, durum ve tarih süzgeçleri, hızlı onaylama/iptal ve toplu işlemler içeren randevu listesi"
+msgstr "Arama, durum ve tarih süzgeçleri, hızlı onaylama/iptal etme ve toplu işlemler içeren randevu listesi"
 
 #. Found in description list item.
 msgid "Dashboard with today's, pending and upcoming appointments"
-msgstr "Bugünkü, onay bekleyen ve yaklaşan randevuları gösteren başlangıç ekranı"
+msgstr "Bugünün, bekleyen ve yaklaşan randevularını içeren Başlangıç ekranı"
 
 #. Found in description list item.
 msgid "Works with SMTP plugins"
@@ -323,7 +323,7 @@ msgstr "SMTP eklentileriyle çalışır"
 
 #. Found in description list item.
 msgid "Set the sender name and sender address of all appointment emails, and the address that receives admin notifications, under Settings"
-msgstr "Tüm randevu e-postalarının gönderen adını ve adresini, ayrıca yönetici bildirimlerinin gideceği adresi Ayarlar altında belirleyin"
+msgstr "Tüm randevu e-postalarının gönderen adını ve gönderen adresini ve yönetici bildirimlerini alan adresi Ayarlar bölümünden belirleyin"
 
 #. Found in description list item.
 msgid "Administrators are not limited by these rules"
@@ -331,51 +331,51 @@ msgstr "Yöneticiler bu kurallarla sınırlı değildir"
 
 #. Found in description list item.
 msgid "When you approve bookings yourself, an appointment moved by the customer waits for your approval again"
-msgstr "Randevuları kendiniz onaylıyorsanız, müşterinin taşıdığı randevu yeniden onayınızı bekler"
+msgstr "Rezervasyonları kendiniz onayladığınızda, müşteri tarafından taşınan bir randevu yeniden onayınızı bekler"
 
 #. Found in description list item.
 msgid "Your rules: allow or disallow online cancellation and rescheduling, and close changes a set number of hours before the appointment"
-msgstr "Sizin kurallarınız: çevrim içi iptal ve yeniden planlamaya izin verin veya kapatın, değişiklikleri randevudan belirli bir saat önce kapatın"
+msgstr "Kurallarınız: çevrim içi iptal ve yeniden planlamaya izin verin veya vermeyin ve değişiklikleri randevudan belirli sayıda saat önce kapatın"
 
 #. Found in description list item.
 msgid "Rescheduling offers only free times from your calendar"
-msgstr "Yeniden planlamada yalnızca takviminizdeki boş saatler sunulur"
+msgstr "Yeniden planlama, takviminizdeki yalnızca uygun saatleri sunar"
 
 #. Found in description list item.
 msgid "<code>[erta_my_appointments]</code> also lists the upcoming and past appointments that a customer booked while logged in"
-msgstr "<code>[erta_my_appointments]</code>, müşterinin oturum açıkken aldığı yaklaşan ve geçmiş randevuları da listeler"
+msgstr "<code>[erta_my_appointments]</code> ayrıca bir müşterinin oturum açmışken aldığı yaklaşan ve geçmiş randevuları listeler"
 
 #. Found in description list item.
 msgid "Every confirmation email contains a secure link (<code>{{manage_url}}</code>) where the customer can view, cancel or reschedule that appointment, without an account or login"
-msgstr "Her onay e-postasında müşterinin hesap veya oturum açmadan o randevuyu görebileceği, iptal edebileceği veya yeniden planlayabileceği güvenli bir bağlantı (<code>{{manage_url}}</code>) bulunur"
+msgstr "Her onay e-postası, müşterinin hesap veya giriş yapma gerektirmeden bu randevuyu görüntüleyebileceği, iptal edebileceği veya yeniden planlayabileceği güvenli bir bağlantı (<code>{{manage_url}}</code>) içerir"
 
 #. Found in description list item.
 msgid "Placeholders such as <code>{{customer_name}}</code>, <code>{{appointment_date}}</code>, <code>{{appointment_time}}</code>, <code>{{appointment_location}}</code>, <code>{{manage_url}}</code> and <code>{{site_name}}</code>"
-msgstr "<code>{{customer_name}}</code>, <code>{{appointment_date}}</code>, <code>{{appointment_time}}</code>, <code>{{appointment_location}}</code>, <code>{{manage_url}}</code> ve <code>{{site_name}}</code> gibi yer belirticiler"
+msgstr "<code>{{customer_name}}</code>, <code>{{appointment_date}}</code>, <code>{{appointment_time}}</code>, <code>{{appointment_location}}</code>, <code>{{manage_url}}</code> ve <code>{{site_name}}</code> gibi yer tutucular"
 
 #. Found in description list item.
 msgid "Admin notification for new bookings"
-msgstr "Yeni randevular için yönetici bildirimi"
+msgstr "Yeni rezervasyonlar için yönetici bildirimi"
 
 #. Found in description list item.
 msgid "Automatic reminders 24 hours and 1 hour before the appointment (WP-Cron)"
-msgstr "Randevudan 24 saat ve 1 saat önce otomatik hatırlatma (WP-Cron)"
+msgstr "Randevudan 24 saat ve 1 saat önce otomatik hatırlatıcılar (WP-Cron)"
 
 #. Found in description list item.
 msgid "Editable templates for new booking (pending), confirmed, cancelled, rescheduled, completed and no-show events"
-msgstr "Yeni randevu (bekleyen), onaylandı, iptal edildi, yeniden planlandı, tamamlandı ve gelmedi olayları için düzenlenebilir şablonlar"
+msgstr "Yeni rezervasyon (bekleyen), onaylanmış, iptal edilmiş, yeniden planlanmış, tamamlanmış ve gelinmemiş etkinlikler için düzenlenebilir şablonlar"
 
 #. Found in description list item.
 msgid "Frontend Style options (colors, corners, font sizes) to match the booking form to your theme"
-msgstr "Randevu formunu temanıza uydurmak için ön yüz stili seçenekleri (renkler, köşeler, yazı tipi boyutları)"
+msgstr "Rezervasyon formunu temanıza uydurmak için ön yüz stil seçenekleri (renkler, köşeler, yazı boyutları)"
 
 #. Found in description list item.
 msgid "Required fields, placeholders, intro text and a custom submit button label"
-msgstr "Zorunlu alanlar, yer belirticiler, giriş metni ve özel bir gönder düğmesi etiketi"
+msgstr "Gerekli alanlar, yer tutucular, giriş metni ve özel gönder düğmesi etiketi"
 
 #. Found in description list item.
 msgid "Field types: text, email, phone, number, select, checkbox, date and textarea"
-msgstr "Alan türleri: metin, e-posta, telefon, sayı, seçim listesi, onay kutusu, tarih ve uzun metin"
+msgstr "Alan türleri: metin, e-posta, telefon, sayı, seçim, onay kutusu, tarih ve metin alanı"
 
 #. Found in description list item.
 msgid "Visual form builder, no code required"
@@ -383,39 +383,39 @@ msgstr "Görsel form oluşturucu, kod gerekmez"
 
 #. Found in description list item.
 msgid "Fully booked days are marked as such, so customers can tell them apart from closed days"
-msgstr "Tamamen dolu günler işaretlenir; böylece müşteriler bunları kapalı günlerden ayırt edebilir"
+msgstr "Tamamen dolu günler bu şekilde işaretlenir; böylece müşteriler bunları kapalı günlerden ayırt edebilir"
 
 #. Found in description list item.
 msgid "Double-booking protection: a slot disappears as soon as it is taken"
-msgstr "Çift randevu koruması: bir saat alındığı anda listeden kalkar"
+msgstr "Çifte rezervasyon koruması: bir zaman aralığı alındığı anda kaybolur"
 
 #. Found in description list item.
 msgid "Optional auto-confirm, or approve each request manually"
-msgstr "İsteğe bağlı otomatik onay veya her talebi elle onaylama"
+msgstr "İsteğe bağlı otomatik onaylama veya her isteği manuel olarak onaylama"
 
 #. Found in description list item.
 msgid "Special days: close a date (holiday) or give it custom hours"
-msgstr "Özel günler: bir tarihi kapatın (tatil) veya o güne özel saatler verin"
+msgstr "Özel günler: bir tarihi kapatın (tatil) veya ona özel saatler verin"
 
 #. Found in description list item.
 msgid "Minimum notice, maximum advance window and an optional bookable date range"
-msgstr "En kısa ön bildirim süresi, en uzak randevu süresi ve isteğe bağlı randevu alınabilir tarih aralığı"
+msgstr "En az bildirim süresi, en fazla ileri tarih aralığı ve isteğe bağlı rezerve edilebilir tarih aralığı"
 
 #. Found in description list item.
 msgid "Slots are generated from your working hours, breaks, appointment length and the gap between appointments"
-msgstr "Saatler; çalışma saatlerinize, molalarınıza, randevu süresine ve randevular arasındaki boşluğa göre oluşturulur"
+msgstr "Zaman aralıkları çalışma saatlerinize, molalarınıza, randevu uzunluğuna ve randevular arasındaki boşluğa göre oluşturulur"
 
 #. Found in description list item.
 msgid "Customers choose a date and an available time slot, then fill in your booking form"
-msgstr "Müşteriler bir tarih ve uygun bir saat seçer, ardından randevu formunuzu doldurur"
+msgstr "Müşteriler bir tarih ve uygun bir zaman aralığı seçip rezervasyon formunuzu doldurur"
 
 #. Found in description header.
 msgid "Source code and build"
-msgstr "Kaynak kod ve derleme"
+msgstr "Kaynak kodu ve derleme"
 
 #. Found in description header.
 msgid "Typical uses"
-msgstr "Tipik kullanımlar"
+msgstr "Yaygın kullanım alanları"
 
 #. Found in description header.
 msgid "ERT Appointment Pro (optional)"
@@ -423,43 +423,43 @@ msgstr "ERT Appointment Pro (isteğe bağlı)"
 
 #. Found in description header.
 msgid "What you get"
-msgstr "Neler sunar"
+msgstr "Elde edecekleriniz"
 
 #. Screenshot description.
 msgid "Settings: appointment length, gap, notice period and confirmation mode."
-msgstr "Ayarlar: randevu süresi, randevular arası boşluk, ön bildirim süresi ve onay biçimi."
+msgstr "Ayarlar: randevu uzunluğu, boşluk, bildirim süresi ve onay kipi."
 
 #. Screenshot description.
 msgid "Notification template editor with placeholders."
-msgstr "Yer belirticilerle bildirim şablonu düzenleyicisi."
+msgstr "Yer tutucular içeren bildirim şablonu düzenleyicisi."
 
 #. Screenshot description.
 msgid "Form builder with field settings and Frontend Style options."
-msgstr "Alan ayarları ve ön yüz stili seçenekleriyle form oluşturucu."
+msgstr "Alan ayarları ve ön yüz stil seçenekleri içeren form oluşturucu."
 
 #. Screenshot description.
 msgid "Working hours with breaks and special days."
-msgstr "Molalar ve özel günlerle çalışma saatleri."
+msgstr "Molalar ve özel günlerle birlikte çalışma saatleri."
 
 #. Screenshot description.
 msgid "Appointment list with search, filters and quick actions."
-msgstr "Arama, süzgeçler ve hızlı işlemlerle randevu listesi."
+msgstr "Arama, filtreler ve hızlı eylemler içeren randevu listesi."
 
 #. Screenshot description.
 msgid "Admin dashboard with today's, pending and upcoming appointments."
-msgstr "Bugünkü, onay bekleyen ve yaklaşan randevuları gösteren yönetim başlangıç ekranı."
+msgstr "Bugünkü, bekleyen ve yaklaşan randevuların bulunduğu yönetici başlangıç ekranı."
 
 #. Screenshot description.
 msgid "Booking confirmation shown to the customer."
-msgstr "Müşteriye gösterilen randevu onayı."
+msgstr "Müşteriye gösterilen rezervasyon onayı."
 
 #. Screenshot description.
 msgid "Booking widget: the customer details form."
-msgstr "Randevu bileşeni: müşteri bilgileri formu."
+msgstr "Rezervasyon bileşeni: müşteri bilgileri formu."
 
 #. Screenshot description.
 msgid "Booking widget: choosing a date and an available time slot."
-msgstr "Randevu bileşeni: tarih ve uygun bir saat seçme."
+msgstr "Rezervasyon bileşeni: tarih ve uygun zaman aralığı seçme."
 
 #. Found in changelog list item.
 #, gp-priority: low
@@ -469,99 +469,108 @@ msgstr "Eklenti dizininde yayımlanmamış geliştirme sürümleri."
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Fixed: weekday names and dates in the booking calendar follow the site language."
-msgstr "Düzeltildi: randevu takvimindeki gün adları ve tarihler site dilini izler."
+msgstr "Düzeltme: Hafta günü adları ve rezervasyon takvimindeki tarihler site dilini kullanıyor."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Fixed: opening hours, breaks and special days with invalid times are rejected instead of being saved silently."
-msgstr "Düzeltildi: geçersiz saatler içeren çalışma saatleri, molalar ve özel günler sessizce kaydedilmek yerine reddedilir."
+msgstr "Düzeltme: Geçersiz saatlere sahip açılış saatleri, molalar ve özel günler sessizce kaydedilmek yerine reddediliyor."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Fixed: customers can choose today when times are still free today."
-msgstr "Düzeltildi: bugün hâlâ boş saat varsa müşteriler bugünü seçebilir."
+msgstr "Düzeltildi: saatler bugün hâlâ boşsa müşteriler bugünü seçebilir."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Fixed: rescheduling a pending appointment no longer confirms it automatically, and the new time is always checked."
-msgstr "Düzeltildi: bekleyen bir randevunun yeniden planlanması onu artık otomatik olarak onaylamaz ve yeni saat her zaman kontrol edilir."
+msgstr "Düzeltildi: bekleyen bir randevunun yeniden planlanması artık randevuyu otomatik olarak onaylamıyor ve yeni zaman her zaman kontrol ediliyor."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "New: border width and color of the time slots in the Frontend Style settings."
-msgstr "Yeni: ön yüz stili ayarlarında saat düğmelerinin kenarlık kalınlığı ve rengi."
+msgstr "Yeni: Ön yüz stil ayarlarındaki zaman aralıklarının kenarlık genişliği ve rengi."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "New: mark appointments as completed or as a no-show from the appointment list; the matching emails are now sent."
-msgstr "Yeni: randevuları randevu listesinden tamamlandı veya gelmedi olarak işaretleme; ilgili e-postalar artık gönderilir."
+msgstr "Yeni: randevular randevu listesinden tamamlandı veya gelinmedi olarak işaretlenebilir; ilgili e-postalar artık gönderiliyor."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Changed: when automatic confirmation is off, a confirmed appointment moved by the customer waits for approval again."
-msgstr "Değişti: otomatik onay kapalıyken müşterinin taşıdığı onaylı bir randevu yeniden onay bekler."
+msgstr "Değiştirildi: otomatik onay kapalıyken müşteri tarafından taşınan onaylanmış bir randevu yeniden onay bekliyor."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Changed: translations are delivered through translate.wordpress.org instead of being bundled."
-msgstr "Değişti: çeviriler eklentiyle birlikte gelmek yerine translate.wordpress.org üzerinden dağıtılır."
+msgstr "Değiştirildi: çeviriler artık paketlenmek yerine translate.wordpress.org üzerinden sunuluyor."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Changed: the plugin contains one complete booking flow (date, time, form) for a single calendar. Code for staff, departments and payments was removed."
-msgstr "Değişti: eklenti tek takvim için tek bir eksiksiz randevu akışı (tarih, saat, form) içerir. Personel, bölüm ve ödeme kodu kaldırıldı."
+msgstr "Değiştirildi: eklenti, tek bir takvim için bir tam randevu akışı (tarih, zaman, form) içeriyor. Personel, departman ve ödeme kodları kaldırıldı."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Changed: the plugin is now called ERT Appointment Booking."
-msgstr "Değişti: eklentinin adı artık ERT Appointment Booking."
+msgstr "Değiştirildi: eklentinin adı artık ERT Appointment Booking."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Fixed: appointment dates on the Appointments and Dashboard screens follow the WordPress user's language instead of the browser's."
-msgstr "Düzeltildi: Randevular ve Başlangıç ekranlarındaki randevu tarihleri tarayıcının dili yerine WordPress kullanıcısının dilini izler."
+msgstr "Düzeltildi: Randevular ve Başlangıç ekranı ekranlarındaki randevu tarihleri tarayıcının dili yerine WordPress kullanıcısının dilini kullanıyor."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Security: cancel and reschedule requests are checked against the appointment and the person asking before they run."
-msgstr "Güvenlik: iptal ve yeniden planlama istekleri çalıştırılmadan önce randevuya ve isteyen kişiye göre denetlenir."
+msgstr "Güvenlik: iptal ve yeniden planlama istekleri çalıştırılmadan önce randevuya ve istekte bulunan kişiye göre kontrol ediliyor."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Security: confirming, undoing a confirmation, marking as completed and marking as a no-show each check their own permission."
-msgstr "Güvenlik: onaylama, onayı geri alma, tamamlandı olarak işaretleme ve gelmedi olarak işaretleme işlemlerinin her biri kendi iznini denetler."
+msgstr "Güvenlik: onaylama, bir onayı geri alma, tamamlandı olarak işaretleme ve gelmedi olarak işaretleme işlemlerinin her biri kendi iznini denetler."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Security: an appointment can only be viewed by administrators, by the account that booked it, or with the manage link from the customer's email. A matching account email address no longer gives access."
-msgstr "Güvenlik: bir randevuyu yalnızca yöneticiler, randevuyu alan hesap veya müşterinin e-postasındaki yönetim bağlantısıyla gelen kişi görebilir. Aynı e-posta adresine sahip bir hesap artık erişim sağlamaz."
+msgstr "Güvenlik: bir randevu yalnızca yöneticiler, randevuyu alan hesap veya müşterinin e-postasındaki bağlantıyı yönet seçeneğiyle görüntülenebilir. Eşleşen bir hesap e-posta adresi artık erişim sağlamaz."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Version sent for the plugin directory review; not published."
-msgstr "Eklenti dizini incelemesi için gönderilen sürüm; yayımlanmadı."
+msgstr "Eklenti dizini incelemesine gönderilen sürüm; yayımlanmadı."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Fixed: the installation self-check no longer queries the notification templates table when it does not exist; it repairs the installation instead of logging a database error."
-msgstr "Düzeltildi: kurulum öz denetimi, bildirim şablonları tablosu yokken artık bu tabloyu sorgulamaz; veritabanı hatası kaydetmek yerine kurulumu onarır."
+msgstr "Düzeltildi: yükleme öz denetimi, mevcut olmadığında bildirim şablonları tablosunu artık sorgulamıyor; bir veritabanı hatası günlüğe kaydetmek yerine yüklemeyi onarıyor."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Security: the email template preview on the Notifications screen is shown in a sandboxed frame, so HTML typed into a template cannot run scripts in the admin screen before it is saved."
-msgstr "Güvenlik: Bildirimler ekranındaki e-posta şablonu ön izlemesi korumalı bir çerçevede gösterilir; böylece şablona yazılan HTML, kaydedilmeden önce yönetim ekranında betik çalıştıramaz."
+msgstr "Güvenlik: Bildirimler ekranındaki e-posta şablonu ön izlemesi korumalı bir çerçevede gösterilir; böylece şablona yazılan HTML, kaydedilmeden önce yönetici ekranında betik çalıştıramaz."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "First release in the WordPress.org plugin directory."
-msgstr "WordPress.org eklenti dizinindeki ilk sürüm."
+msgstr "WordPress.org eklenti dizinindeki ilk dağıtım."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Fix: booking calendar and admin screens did not load when permalinks are set to Plain."
-msgstr "Düzeltme: kalıcı bağlantılar Düz olarak ayarlandığında randevu takvimi ve yönetim ekranları yüklenmiyordu."
+msgstr "Düzeltme: Kalıcı bağlantılar Düz olarak ayarlandığında rezervasyon takvimi ve yönetici ekranları yüklenmiyordu."
 
 #. Found in changelog header.
 #, gp-priority: low
 msgid "1.0.0 to 1.0.5"
-msgstr "1.0.0 – 1.0.5"
+msgstr "1.0.0'dan 1.0.5'e"
+
+msgid "Fix: the ERT Appointments menu item opens the plugin on the first click on touch screens and in narrow admin windows."
+msgstr "Düzeltme: ERT Appointments menü ögesi, dokunmatik ekranlarda ve dar yönetim pencerelerinde eklentiyi ilk tıklamada açıyor."
+
+msgid "New: a Settings link on the Plugins screen."
+msgstr "Yeni: Eklentiler ekranında Ayarlar bağlantısı."
+
+msgid "Changed: the setup checklist now speaks of the database schema version, so it is not mistaken for the plugin version."
+msgstr "Değiştirildi: kurulum kontrol listesi artık veritabanı şeması sürümünden söz ediyor; böylece eklenti sürümüyle karıştırılmıyor."
