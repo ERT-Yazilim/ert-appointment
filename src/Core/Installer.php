@@ -148,8 +148,8 @@ final class Installer {
 		$installedVersion = (string) get_option( self::DB_VERSION_OPTION, '' );
 		$items[]          = array(
 			'key'   => 'db_version_match',
-			/* translators: %s: database version */
-			'label' => sprintf( __( 'Database version matches the plugin (%s)', 'ert-appointment' ), self::DB_VERSION ),
+			/* translators: %s: database schema version */
+			'label' => sprintf( __( 'Database schema is up to date (schema version %s)', 'ert-appointment' ), self::DB_VERSION ),
 			'ok'    => $installedVersion === self::DB_VERSION,
 		);
 

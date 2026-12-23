@@ -82,6 +82,13 @@ final class AdminMenu {
 
 	public function enqueueHideSubmenuCss(): void {
 		wp_add_inline_style( 'admin-menu', '#toplevel_page_erta-dashboard .wp-submenu{display:none !important;}' );
+
+		// Core's touch and narrow-screen menu handlers turn a click on a parent item into
+		// "open the submenu". Ours is hidden, so the click must open the page instead.
+		wp_add_inline_script(
+			'common',
+			"jQuery(function($){var a=$('#toplevel_page_erta-dashboard > a');a.off('.wp-mobile-hover').on('click.erta-menu',function(e){e.stopPropagation();});});"
+		);
 	}
 
 	/**

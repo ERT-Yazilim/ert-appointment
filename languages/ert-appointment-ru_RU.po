@@ -1827,11 +1827,11 @@ msgstr "Форма записи по умолчанию"
 msgid "New booking request awaiting approval – {{customer_name}}"
 msgstr "Новая заявка на запись ожидает подтверждения – {{customer_name}}"
 
-#. translators: %s: database version
+#. translators: %s: database schema version
 #: src/Core/Installer.php:152
 #, php-format
-msgid "Database version matches the plugin (%s)"
-msgstr "Версия базы данных соответствует плагину (%s)"
+msgid "Database schema is up to date (schema version %s)"
+msgstr "Схема базы данных актуальна (версия схемы %s)"
 
 #. translators: %s: capability name
 #: src/Core/Installer.php:143

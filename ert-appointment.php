@@ -130,19 +130,25 @@ add_filter(
 	3
 );
 
-// Plugins list: one link to the separate Pro plugin. Nothing in this plugin depends on it.
+// Plugins list: a Settings link, and one link to the separate Pro plugin. Nothing in this plugin depends on Pro.
 add_filter(
 	'plugin_action_links_' . ERTA_BASENAME,
 	function ( array $links ): array {
-		if ( ! apply_filters( 'erta_show_upgrade_link', true ) ) {
-			return $links;
+		if ( apply_filters( 'erta_show_upgrade_link', true ) ) {
+			$buyProLink = '<a href="' . esc_url( 'https://www.ertyazilim.com/magaza/ert-appointment-pro/' ) . '" target="_blank" rel="noopener noreferrer" style="font-weight:600;">'
+			. esc_html__( 'Buy PRO', 'ert-appointment' )
+			. '</a>';
+
+			array_unshift( $links, $buyProLink );
 		}
 
-		$buyProLink = '<a href="' . esc_url( 'https://www.ertyazilim.com/magaza/ert-appointment-pro/' ) . '" target="_blank" rel="noopener noreferrer" style="font-weight:600;">'
-		. esc_html__( 'Buy PRO', 'ert-appointment' )
-		. '</a>';
+		if ( current_user_can( 'erta_manage_all' ) ) {
+			$settingsLink = '<a href="' . esc_url( admin_url( 'admin.php?page=erta-settings' ) ) . '">'
+			. esc_html__( 'Settings', 'ert-appointment' )
+			. '</a>';
 
-		array_unshift( $links, $buyProLink );
+			array_unshift( $links, $settingsLink );
+		}
 
 		return $links;
 	}

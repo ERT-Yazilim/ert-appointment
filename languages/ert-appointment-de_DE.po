@@ -1826,11 +1826,11 @@ msgstr "Standard-Buchungsformular"
 msgid "New booking request awaiting approval – {{customer_name}}"
 msgstr "Neue Buchungsanfrage wartet auf Bestätigung – {{customer_name}}"
 
-#. translators: %s: database version
+#. translators: %s: database schema version
 #: src/Core/Installer.php:152
 #, php-format
-msgid "Database version matches the plugin (%s)"
-msgstr "Die Datenbankversion stimmt mit dem Plugin überein (%s)"
+msgid "Database schema is up to date (schema version %s)"
+msgstr "Datenbankschema ist aktuell (Schemaversion %s)"
 
 #. translators: %s: capability name
 #: src/Core/Installer.php:143
