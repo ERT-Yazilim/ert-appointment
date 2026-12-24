@@ -334,8 +334,9 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
   transition: all .15s;
 }
 
-.erta-admin-tab--active { color: var(--erta-primary); border-bottom-color: var(--erta-primary); }
 .erta-admin-tab:hover { color: var(--erta-gray-800); }
+.erta-admin-tab--active,
+.erta-admin-tab--active:hover { color: var(--erta-primary); border-bottom-color: var(--erta-primary); }
 
 /* ── Buttons ─────────────────────────────────────────────────────────────── */
 .erta-btn {
@@ -444,7 +445,9 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
   transition: background .15s, color .15s;
 }
 .erta-nav__item:hover { background: rgba(255,255,255,.05); color: #fff; }
-.erta-nav__item--active { background: rgba(37,99,235,.3); color: #60a5fa; }
+/* :hover is more specific than a class, so the active item lists it too: otherwise it lost its colour while the pointer (or a tap) stayed on it. */
+.erta-nav__item--active,
+.erta-nav__item--active:hover { background: rgba(37,99,235,.3); color: #60a5fa; }
 .erta-nav__icon { font-size: 1rem; }
 /* min-width: 0 lets wide tables scroll inside the content instead of widening the page. */
 .erta-admin-content { flex: 1; min-width: 0; padding: 28px 32px; background: #fff; min-height: 80vh; }
@@ -773,41 +776,57 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
   font-size: .9rem;
 }
 
-/* Toggle switch */
+/* Toggle switch: a recessed track and a raised knob that slides across it. */
 .erta-toggle {
   position: relative;
   display: inline-flex;
+  vertical-align: middle;
   cursor: pointer;
 }
 
-.erta-toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+.erta-toggle input { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; }
 
 .erta-toggle__slider {
   display: block;
-  width: 36px; height: 20px;
-  background: var(--erta-gray-200);
-  border-radius: 20px;
-  transition: background var(--erta-transition);
+  flex-shrink: 0;
+  width: 44px; height: 24px;
+  background: linear-gradient(180deg, #cbd5e1, #e2e8f0);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, .35), inset 0 0 0 1px rgba(15, 23, 42, .08);
+  transition: background .2s ease, box-shadow .2s ease;
   position: relative;
 }
 
 .erta-toggle__slider::after {
   content: '';
   position: absolute;
-  width: 14px; height: 14px;
-  background: #fff;
+  width: 20px; height: 20px;
+  top: 2px; left: 2px;
+  background: linear-gradient(180deg, #fff 0%, #f1f5f9 100%);
   border-radius: 50%;
-  top: 3px; left: 3px;
-  transition: transform var(--erta-transition);
-  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+  box-shadow: 0 1px 1px rgba(15, 23, 42, .12), 0 2px 5px rgba(15, 23, 42, .3), inset 0 -1px 1px rgba(15, 23, 42, .06);
+  transition: transform .22s cubic-bezier(.3, 1.4, .6, 1);
 }
 
-.erta-toggle input:checked ~ .erta-toggle__slider { background: var(--erta-primary); }
-.erta-toggle input:checked ~ .erta-toggle__slider::after { transform: translateX(16px); }
+.erta-toggle:hover .erta-toggle__slider::after { box-shadow: 0 1px 1px rgba(15, 23, 42, .12), 0 3px 7px rgba(15, 23, 42, .35), inset 0 -1px 1px rgba(15, 23, 42, .06); }
 
-.erta-toggle--sm .erta-toggle__slider { width: 30px; height: 16px; }
-.erta-toggle--sm .erta-toggle__slider::after { width: 10px; height: 10px; }
-.erta-toggle--sm input:checked ~ .erta-toggle__slider::after { transform: translateX(14px); }
+.erta-toggle input:checked ~ .erta-toggle__slider {
+  background: linear-gradient(180deg, #1d4ed8, var(--erta-primary));
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, .4), inset 0 0 0 1px rgba(15, 23, 42, .1);
+}
+.erta-toggle input:checked ~ .erta-toggle__slider::after { transform: translateX(20px); }
+
+.erta-toggle input:focus-visible ~ .erta-toggle__slider { outline: 2px solid var(--erta-primary); outline-offset: 2px; }
+
+.erta-toggle input:disabled ~ .erta-toggle__slider { opacity: .5; cursor: not-allowed; }
+
+.erta-toggle--sm .erta-toggle__slider { width: 34px; height: 18px; }
+.erta-toggle--sm .erta-toggle__slider::after { width: 14px; height: 14px; }
+.erta-toggle--sm input:checked ~ .erta-toggle__slider::after { transform: translateX(16px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .erta-toggle__slider, .erta-toggle__slider::after { transition: none; }
+}
 
 /* ── Notifications page ───────────────────────────────────────────────────── */
 .erta-notif-group {
@@ -1030,6 +1049,17 @@ select.erta-input { -webkit-appearance: none; -moz-appearance: none; appearance:
   .erta-nav > li { flex: 0 0 auto; }
   .erta-nav__item { white-space: nowrap; padding: 10px 14px; }
   .erta-admin-content { padding: 16px; }
+
+  /* Side-by-side layouts stack: label above its field, preview below the editor. */
+  .erta-form-row,
+  .erta-builder-layout,
+  .erta-editor-layout { grid-template-columns: minmax(0, 1fr); }
+  .erta-form-row { gap: 6px; }
+  .erta-form-row label { padding-top: 0; }
+
+  /* Settings tabs scroll sideways instead of running off the screen. */
+  .erta-admin-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .erta-admin-tab { white-space: nowrap; flex: 0 0 auto; }
 }
 
 /* ── Form editor: Frontend Style preview ───────────────────────────────────
