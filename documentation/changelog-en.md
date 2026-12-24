@@ -3,13 +3,25 @@ title: "ERT Appointment Booking — Changelog"
 lang: en
 ---
 
-*ERT Appointment Booking 1.1.4 and ERT Appointment Pro 1.2.0 · Last updated: 23 December 2026*
+*ERT Appointment Booking 1.1.5 and ERT Appointment Pro 1.2.2 · Last updated: 24 December 2026*
 
 This page lists what changed in each version, in plain words. Update from **Dashboard → Updates**: the free plugin updates from WordPress.org, the Pro add-on from ertyazilim.com once its licence is activated.
 
 **Update order:** when a Pro version needs a newer free plugin, update the free plugin first. Pro 1.2.0 needs the free plugin 1.1.2 or later.
 
 # Free plugin (ERT Appointment Booking)
+
+## 1.1.5 — 24 December 2026
+
+**Fixed**
+
+- In the plugin's admin screens, the first click on a menu item sometimes kept the old page open or opened another one.
+- The active menu item and settings tab keep their highlight while the pointer or a tap stays on them; it no longer comes back only after a reload.
+
+**Changed**
+
+- On small screens, form labels sit above their fields, and the form and notification editors stack instead of squeezing into columns.
+- The on/off switches look like switches, with a knob that slides across the track.
 
 ## 1.1.4 — 23 December 2026
 
@@ -74,6 +86,19 @@ This page lists what changed in each version, in plain words. Update from **Dash
 Earlier versions were not published on WordPress.org.
 
 # Pro add-on (ERT Appointment Pro)
+
+## 1.2.2 — 24 December 2026
+
+**Fixed**
+
+- The license screen labels the name of the account the license belongs to "Account holder" instead of "Customer". (The 1.2.1 change did not reach this screen.)
+- On small screens, the status badge of the integration cards moves under the title instead of squeezing it.
+
+## 1.2.1 — 24 December 2026
+
+**Changed**
+
+- The "Customer" label on the license screen became "Account holder".
 
 ## 1.2.0 — 21 December 2026
 
