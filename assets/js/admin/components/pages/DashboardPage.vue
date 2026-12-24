@@ -117,6 +117,7 @@
 import { computed, ref, onMounted } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
 import { formatDateTime } from '../../utils/adminLocale.js';
+import { localIsoDate } from '../../../shared/localDate.js';
 
 const api = useAdminApi();
 const t = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
@@ -195,7 +196,7 @@ const pendingLimited = computed(() => [...pending.value]
   .slice(0, 5));
 
 onMounted(async () => {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localIsoDate();
   const [latestRes, upcomingRes, pendingRes] = await Promise.all([
     api.listAppointments({ page: 1, per_page: 50, order_by: 'created_at', order: 'desc' }),
     api.listAppointments({ date_from: today, per_page: 100, order_by: 'start_datetime', order: 'asc' }),
