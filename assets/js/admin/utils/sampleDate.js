@@ -1,4 +1,5 @@
 import { adminLocaleTag } from './adminLocale.js';
+import { localIsoDate } from '../../shared/localDate.js';
 
 /**
  * Example appointment date for previews: one week from now, in the admin
@@ -10,6 +11,6 @@ export function sampleDate() {
   try {
     return new Intl.DateTimeFormat(tag, { dateStyle: 'long' }).format(date);
   } catch {
-    return date.toISOString().slice(0, 10);
+    return localIsoDate(date);
   }
 }

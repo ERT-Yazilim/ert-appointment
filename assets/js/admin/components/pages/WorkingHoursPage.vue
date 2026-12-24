@@ -162,6 +162,7 @@
 import { ref, onMounted } from 'vue';
 import { useAdminApi } from '../../composables/useAdminApi.js';
 import DateField from '../common/DateField.vue';
+import { localIsoDate } from '../../../shared/localDate.js';
 
 const api = useAdminApi();
 const t   = (k) => window.ertaAdminData?.i18n?.[k] ?? k;
@@ -241,9 +242,8 @@ function addBreak() {
 }
 
 function addSpecialDay() {
-  const today = new Date().toISOString().slice(0, 10);
   specialDays.value.push({
-    date:              today,
+    date:              localIsoDate(),
     name:              '',
     is_closed:         true,
     custom_open_time:  '09:00',
