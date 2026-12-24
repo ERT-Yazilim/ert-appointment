@@ -3,13 +3,23 @@ title: "ERT Appointment Booking — Değişiklikler"
 lang: tr
 ---
 
-*ERT Appointment Booking 1.1.5 ve ERT Appointment Pro 1.2.2 · Son güncelleme: 24 Aralık 2026*
+*ERT Appointment Booking 1.1.6 ve ERT Appointment Pro 1.2.2 · Son güncelleme: 25 Aralık 2026*
 
 Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncellemeleri **Pano → Güncellemeler** ekranından yapın: ücretsiz eklenti WordPress.org'dan, Pro eklentisi ise lisansı etkinleştirildikten sonra ertyazilim.com'dan güncellenir.
 
 **Güncelleme sırası:** Bir Pro sürümü ücretsiz eklentinin daha yeni bir sürümünü gerektiriyorsa önce ücretsiz eklentiyi güncelleyin. Pro 1.2.0, ücretsiz eklentinin 1.1.2 veya daha yeni sürümünü gerektirir.
 
 # Ücretsiz eklenti (ERT Appointment Booking)
+
+## 1.1.6 — 25 Aralık 2026
+
+**Düzeltilen**
+
+- Gece yarısından sonraki ilk saatlerde (Türkiye'de üç saat) gösterge paneli bir önceki günün randevularını listeliyor ve sayıyordu; **Çalışma Saatleri** altında eklenen yeni özel gün de bir önceki günün tarihiyle açılıyordu. "Bugün" artık kendi saatinizdeki tarihtir.
+- Gösterge panelindeki **Bu Ay** kutusu tüm randevuların sayısını gösteriyordu. Artık tarihi içinde bulunulan aya düşen randevuları sayar.
+- Gösterge panelindeki **Onaylandı** kutusu yalnızca yaklaşan ilk 100 randevu içinde sayıyordu; yoğun takvimlerde eksik gösteriyordu.
+- Tabletlerde ve yan tutulan telefonlarda eklentinin menüsü artık sayfanın üstüne geçer; önceden sayfanın yanında kalıp sayfayı sıkıştırıyordu.
+- Telefonlarda **Çalışma Saatleri** ekranı artık ekrandan taşmaz: saat alanları etiketlerinin altına geçer.
 
 ## 1.1.5 — 24 Aralık 2026
 

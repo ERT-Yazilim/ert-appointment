@@ -3,13 +3,23 @@ title: "ERT Appointment Booking — Changelog"
 lang: en
 ---
 
-*ERT Appointment Booking 1.1.5 and ERT Appointment Pro 1.2.2 · Last updated: 24 December 2026*
+*ERT Appointment Booking 1.1.6 and ERT Appointment Pro 1.2.2 · Last updated: 25 December 2026*
 
 This page lists what changed in each version, in plain words. Update from **Dashboard → Updates**: the free plugin updates from WordPress.org, the Pro add-on from ertyazilim.com once its licence is activated.
 
 **Update order:** when a Pro version needs a newer free plugin, update the free plugin first. Pro 1.2.0 needs the free plugin 1.1.2 or later.
 
 # Free plugin (ERT Appointment Booking)
+
+## 1.1.6 — 25 December 2026
+
+**Fixed**
+
+- In the first hours after midnight (three hours in Turkey) the dashboard listed and counted the previous day's appointments, and a new special day under **Working Hours** started on the previous day's date. "Today" is now the date on your own clock.
+- The **This Month** tile on the dashboard showed the number of all appointments. It now counts the appointments dated in the current month.
+- The **Confirmed** tile on the dashboard counted only within the first 100 upcoming appointments, so it fell short on a busy calendar.
+- On tablets and on phones held sideways the plugin's menu now moves above the page; before, it stayed beside the page and squeezed it.
+- On phones the **Working Hours** screen no longer runs wider than the screen: the time fields move under their labels.
 
 ## 1.1.5 — 24 December 2026
 
