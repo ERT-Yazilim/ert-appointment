@@ -15,7 +15,7 @@ This page lists what changed in each version, in plain words. Update from **Dash
 
 **Fixed**
 
-- In the first hours after midnight (three hours in Turkey) the dashboard listed and counted the previous day's appointments, and a new special day under **Working Hours** started on the previous day's date. "Today" is now the date on your own clock.
+- For part of the day the dashboard listed and counted the wrong day's appointments, and a new special day under **Working Hours** started on the wrong date; in Turkey this was the first three hours after midnight. "Today" now comes from your own clock instead of UTC.
 - The **This Month** tile on the dashboard showed the number of all appointments. It now counts the appointments dated in the current month.
 - The **Confirmed** tile on the dashboard counted only within the first 100 upcoming appointments, so it fell short on a busy calendar.
 - On tablets and on phones held sideways the plugin's menu now moves above the page; before, it stayed beside the page and squeezed it.
