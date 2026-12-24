@@ -35,6 +35,13 @@ export default defineConfig(({ mode }) => ({
           if (chunkName === 'frontend') return 'ERTFrontendApp';
           return chunkName;
         }, */
+        // Vite's preload helper would otherwise sit in the entry, and every chunk
+        // would import "../admin.js" without the ?ver= the loader uses: a second
+        // copy of the entry, which mounted a second admin app. In its own chunk
+        // it is imported by one URL. See assets/js/admin/main.js.
+        manualChunks(id) {
+          if (id.includes('vite/preload-helper')) return 'preload-helper';
+        },
         // Predictable names for wp_enqueue_script.
         entryFileNames: '[name].js',
         chunkFileNames: 'chunks/[name]-[hash].js',

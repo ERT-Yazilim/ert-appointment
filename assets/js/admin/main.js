@@ -1,15 +1,11 @@
 /**
  * ERT Appointment — Admin SPA Entry Point
- * Vue 3 + Pinia. Mounts on #erta-admin-app.
+ *
+ * The loader imports this file as admin.js?ver=…, so nothing else may import
+ * it: a page chunk that imported "../admin.js" without the query would load a
+ * second copy, which mounted a second app over the first one. Keeping the
+ * entry empty puts all shared code in hashed chunks, which every chunk
+ * imports by the same URL.
  */
 
-import { createApp } from 'vue';
-import { createPinia } from 'pinia';
-import AdminApp from './components/AdminApp.vue';
-
-const adminEl = document.getElementById('erta-admin-app');
-if (adminEl) {
-    const app = createApp(AdminApp, { page: adminEl.dataset.page ?? 'erta-dashboard' });
-    app.use(createPinia());
-    app.mount(adminEl);
-}
+import('./bootstrap.js');
