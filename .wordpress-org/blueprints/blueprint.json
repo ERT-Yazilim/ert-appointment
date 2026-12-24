@@ -1,0 +1,35 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/wp-admin/admin.php?page=erta-dashboard",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"steps": [
+		{
+			"step": "login",
+			"username": "admin"
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Appointment Booking Demo",
+				"blogdescription": "A live preview of ERT Appointment Booking"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "ert-appointment"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\n\n// The booking page becomes the front page; a second page lists the visitor's own appointments.\n$booking = wp_insert_post(\n\tarray(\n\t\t'post_type'    => 'page',\n\t\t'post_status'  => 'publish',\n\t\t'post_title'   => 'Book an appointment',\n\t\t'post_content' => '<!-- wp:ert-appointment/booking /-->',\n\t)\n);\nwp_insert_post(\n\tarray(\n\t\t'post_type'    => 'page',\n\t\t'post_status'  => 'publish',\n\t\t'post_title'   => 'My appointments',\n\t\t'post_content' => '<!-- wp:shortcode -->[erta_my_appointments]<!-- /wp:shortcode -->',\n\t)\n);\nif ( $booking && ! is_wp_error( $booking ) ) {\n\tupdate_option( 'show_on_front', 'page' );\n\tupdate_option( 'page_on_front', $booking );\n}\n\n// Three sample bookings on the next working days, made through the plugin's own REST API,\n// so the admin screens are not empty. They are optional: if one fails the preview still opens.\ntry {\n\tadd_filter( 'pre_wp_mail', '__return_false' ); // The preview cannot send email.\n\t$people = array(\n\t\tarray( 'Emma Clark', 'emma.clark@example.com', 2 ),\n\t\tarray( 'Daniel Reed', 'daniel.reed@example.com', 5 ),\n\t\tarray( 'Sophie Turner', 'sophie.turner@example.com', 9 ),\n\t);\n\t$day = new DateTimeImmutable( 'tomorrow', wp_timezone() );\n\tfor ( $i = 0; $i < 14 && $people; $i++, $day = $day->modify( '+1 day' ) ) {\n\t\t$request = new WP_REST_Request( 'GET', '/erta/v1/availability/slots' );\n\t\t$request->set_param( 'date', $day->format( 'Y-m-d' ) );\n\t\t$data  = rest_do_request( $request )->get_data();\n\t\t$slots = is_array( $data ) && isset( $data['slots'] ) ? (array) $data['slots'] : array();\n\t\t$free  = array_values( array_filter( $slots, static fn( $slot ) => ! empty( $slot['available'] ) ) );\n\t\tlist( $name, $email, $index ) = $people[0];\n\t\tif ( empty( $free[ $index ]['datetime'] ) ) {\n\t\t\tcontinue;\n\t\t}\n\t\t$request = new WP_REST_Request( 'POST', '/erta/v1/appointments' );\n\t\t$request->set_body_params(\n\t\t\tarray(\n\t\t\t\t'start_datetime' => $free[ $index ]['datetime'],\n\t\t\t\t'customer_name'  => $name,\n\t\t\t\t'customer_email' => $email,\n\t\t\t)\n\t\t);\n\t\trest_do_request( $request );\n\t\tarray_shift( $people );\n\t}\n} catch ( Throwable $e ) {\n\tunset( $e );\n}\n"
+		}
+	]
+}
