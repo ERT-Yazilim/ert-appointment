@@ -3,13 +3,25 @@ title: "ERT Appointment Booking — Değişiklikler"
 lang: tr
 ---
 
-*ERT Appointment Booking 1.1.4 ve ERT Appointment Pro 1.2.0 · Son güncelleme: 23 Aralık 2026*
+*ERT Appointment Booking 1.1.5 ve ERT Appointment Pro 1.2.2 · Son güncelleme: 24 Aralık 2026*
 
 Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncellemeleri **Pano → Güncellemeler** ekranından yapın: ücretsiz eklenti WordPress.org'dan, Pro eklentisi ise lisansı etkinleştirildikten sonra ertyazilim.com'dan güncellenir.
 
 **Güncelleme sırası:** Bir Pro sürümü ücretsiz eklentinin daha yeni bir sürümünü gerektiriyorsa önce ücretsiz eklentiyi güncelleyin. Pro 1.2.0, ücretsiz eklentinin 1.1.2 veya daha yeni sürümünü gerektirir.
 
 # Ücretsiz eklenti (ERT Appointment Booking)
+
+## 1.1.5 — 24 Aralık 2026
+
+**Düzeltilen**
+
+- Eklentinin yönetim ekranlarında bir menü ögesine ilk tıklamada bazen eski sayfa açık kalıyor ya da başka bir sayfa açılıyordu.
+- Etkin menü ögesi ve ayar sekmesi, fare ya da parmak üzerindeyken de vurgulu kalır; artık yalnızca sayfa yenilenince maviye dönmüyor.
+
+**Değişen**
+
+- Küçük ekranlarda form etiketleri alanların üstünde durur; form ve bildirim düzenleyicileri sütunlara sıkışmak yerine alt alta dizilir.
+- Aç/kapa düğmeleri gerçek bir anahtar gibi görünür: topuz yolun üzerinde kayar.
 
 ## 1.1.4 — 23 Aralık 2026
 
@@ -74,6 +86,19 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 Önceki sürümler WordPress.org'da yayınlanmadı.
 
 # Pro eklentisi (ERT Appointment Pro)
+
+## 1.2.2 — 24 Aralık 2026
+
+**Düzeltilen**
+
+- Lisans ekranında lisansın bağlı olduğu hesabın adı "Müşteri" yerine "Hesap sahibi" başlığıyla gösterilir. (1.2.1'deki değişiklik bu ekrana yansımamıştı.)
+- Küçük ekranlarda entegrasyon kartlarının durum rozeti, başlığı sıkıştırmak yerine başlığın altına iner.
+
+## 1.2.1 — 24 Aralık 2026
+
+**Değişen**
+
+- Lisans ekranındaki "Müşteri" etiketi "Hesap sahibi" oldu.
 
 ## 1.2.0 — 21 Aralık 2026
 
