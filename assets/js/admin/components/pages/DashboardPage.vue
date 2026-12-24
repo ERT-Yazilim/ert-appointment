@@ -196,11 +196,17 @@ const pendingLimited = computed(() => [...pending.value]
   .slice(0, 5));
 
 onMounted(async () => {
-  const today = localIsoDate();
-  const [latestRes, upcomingRes, pendingRes] = await Promise.all([
+  const now        = new Date();
+  const today      = localIsoDate(now);
+  const monthStart = localIsoDate(new Date(now.getFullYear(), now.getMonth(), 1));
+  const monthEnd   = localIsoDate(new Date(now.getFullYear(), now.getMonth() + 1, 0));
+  const [latestRes, upcomingRes, pendingRes, confirmedRes, monthRes] = await Promise.all([
     api.listAppointments({ page: 1, per_page: 50, order_by: 'created_at', order: 'desc' }),
     api.listAppointments({ date_from: today, per_page: 100, order_by: 'start_datetime', order: 'asc' }),
     api.listAppointments({ status: 'pending', page: 1, per_page: 100, date_from: today, order_by: 'start_datetime', order: 'asc' }),
+    // Counts only: a list holds 100 rows at most, so these two tiles take the total the server reports.
+    api.listAppointments({ status: 'confirmed', date_from: today, per_page: 1 }),
+    api.listAppointments({ date_from: monthStart, date_to: monthEnd, per_page: 1 }),
   ]);
 
   loading.value = false;
@@ -211,8 +217,8 @@ onMounted(async () => {
   stats.value = {
     today: (upcomingRes.data?.items ?? []).filter((a) => String(a.start_datetime).startsWith(today)).length,
     pending: pendingRes.data?.total ?? pending.value.length,
-    confirmed: (upcomingRes.data?.items ?? []).filter((a) => a.status === 'confirmed').length,
-    thisMonth: latestRes.data?.total ?? latest.value.length,
+    confirmed: confirmedRes.data?.total ?? upcoming.value.filter((a) => a.status === 'confirmed').length,
+    thisMonth: monthRes.data?.total ?? 0,
   };
 });
 
