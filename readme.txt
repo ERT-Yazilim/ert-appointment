@@ -3,7 +3,7 @@ Contributors: ertyazilim
 Tags: appointment, booking, scheduling, calendar, reservation
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -192,6 +192,12 @@ To rebuild them:
 
 == Changelog ==
 
+= 1.1.5 =
+* Fix: the first click on a menu item in the plugin's admin screens sometimes kept the old page open or opened another one.
+* Fix: the active menu item and settings tab keep their highlight while the pointer or a tap stays on them.
+* Changed: on small screens, form labels sit above their fields, and the form and notification editors stack instead of squeezing into columns.
+* Changed: the on/off switches look like switches, with a knob that slides across the track.
+
 = 1.1.4 =
 * Fix: the ERT Appointments menu item opens the plugin on the first click on touch screens and in narrow admin windows.
 * New: a Settings link on the Plugins screen.
@@ -229,6 +235,9 @@ To rebuild them:
 * Development versions that were not published in the plugin directory.
 
 == Upgrade Notice ==
+
+= 1.1.5 =
+Fixes menu clicks in the admin screens that sometimes opened the wrong page, and improves the admin screens on phones.
 
 = 1.1.4 =
 Fixes the admin menu item on touch screens and in narrow windows, and adds a Settings link on the Plugins screen.
