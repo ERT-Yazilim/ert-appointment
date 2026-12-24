@@ -3,7 +3,7 @@ Contributors: ertyazilim
 Tags: appointment, booking, scheduling, calendar, reservation
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -192,6 +192,13 @@ To rebuild them:
 
 == Changelog ==
 
+= 1.1.6 =
+* Fix: in the first hours after midnight the dashboard listed and counted the previous day's appointments, and a new special day started on the previous day's date. This happened in time zones ahead of UTC, for three hours in Turkey.
+* Fix: the This Month tile on the dashboard showed the number of all appointments. It now counts the appointments dated in the current month.
+* Fix: the Confirmed tile on the dashboard counted only within the first 100 upcoming appointments.
+* Fix: on tablets and on phones held sideways the plugin's menu moves above the page instead of squeezing it.
+* Fix: on phones the Working Hours screen no longer runs wider than the screen.
+
 = 1.1.5 =
 * Fix: the first click on a menu item in the plugin's admin screens sometimes kept the old page open or opened another one.
 * Fix: the active menu item and settings tab keep their highlight while the pointer or a tap stays on them.
@@ -235,6 +242,9 @@ To rebuild them:
 * Development versions that were not published in the plugin directory.
 
 == Upgrade Notice ==
+
+= 1.1.6 =
+Fixes the dashboard's date and counters after midnight and on busy calendars, and the admin screens on tablets and phones.
 
 = 1.1.5 =
 Fixes menu clicks in the admin screens that sometimes opened the wrong page, and improves the admin screens on phones.
