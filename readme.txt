@@ -193,7 +193,7 @@ To rebuild them:
 == Changelog ==
 
 = 1.1.6 =
-* Fix: in the first hours after midnight the dashboard listed and counted the previous day's appointments, and a new special day started on the previous day's date. This happened in time zones ahead of UTC, for three hours in Turkey.
+* Fix: for part of the day the dashboard listed and counted the wrong day's appointments, and a new special day started on the wrong date (in Turkey, in the first three hours after midnight). Today's date now comes from your own clock instead of UTC.
 * Fix: the This Month tile on the dashboard showed the number of all appointments. It now counts the appointments dated in the current month.
 * Fix: the Confirmed tile on the dashboard counted only within the first 100 upcoming appointments.
 * Fix: on tablets and on phones held sideways the plugin's menu moves above the page instead of squeezing it.
@@ -244,7 +244,7 @@ To rebuild them:
 == Upgrade Notice ==
 
 = 1.1.6 =
-Fixes the dashboard's date and counters after midnight and on busy calendars, and the admin screens on tablets and phones.
+Fixes the dashboard showing the wrong day for part of the day, its counters on busy calendars, and the admin screens on tablets and phones.
 
 = 1.1.5 =
 Fixes menu clicks in the admin screens that sometimes opened the wrong page, and improves the admin screens on phones.
