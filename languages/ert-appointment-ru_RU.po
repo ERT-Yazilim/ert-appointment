@@ -1525,7 +1525,7 @@ msgstr "Auto (Global/Scope Resolution)"
 
 #: assets/js/blocks/booking-block.js:31 assets/js/blocks/booking-block.js:96
 msgid "ERT Appointment Booking"
-msgstr "Запись ERT"
+msgstr "ERT Appointment Booking"
 
 #: assets/js/blocks/booking-block.js:32
 msgid "Embed the ERT booking form and optionally choose a saved form."
