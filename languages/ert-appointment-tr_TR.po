@@ -241,7 +241,7 @@ msgstr "Geçerli bir e-posta adresi girin."
 
 #: src/Core/Assets.php:338 src/Core/Installer.php:810
 msgid "Full Name"
-msgstr "Ad Soyad"
+msgstr "Tam İsim"
 
 #: src/Core/Assets.php:339 src/Core/Installer.php:817
 msgid "Email Address"
@@ -1155,7 +1155,7 @@ msgstr "Randevu veritabanına kaydedilemedi."
 
 #: assets/js/blocks/booking-block.js:31 assets/js/blocks/booking-block.js:96
 msgid "ERT Appointment Booking"
-msgstr "ERT Randevu Formu"
+msgstr "ERT Appointment Booking"
 
 #: assets/js/blocks/booking-block.js:32
 msgid "Embed the ERT booking form and optionally choose a saved form."
