@@ -3,7 +3,7 @@ title: "ERT Appointment Booking — Changelog"
 lang: en
 ---
 
-*ERT Appointment Booking 1.1.6 and ERT Appointment Pro 1.2.2 · Last updated: 25 December 2026*
+*ERT Appointment Booking 1.1.6 and ERT Appointment Pro 1.2.3 · Last updated: 25 December 2026*
 
 This page lists what changed in each version, in plain words. Update from **Dashboard → Updates**: the free plugin updates from WordPress.org, the Pro add-on from ertyazilim.com once its licence is activated.
 
@@ -96,6 +96,21 @@ This page lists what changed in each version, in plain words. Update from **Dash
 Earlier versions were not published on WordPress.org.
 
 # Pro add-on (ERT Appointment Pro)
+
+## 1.2.3 — 25 December 2026
+
+**Fixed**
+
+- After Pro was updated, the **Plugins** screen kept saying that an update was available, and the update had to be run a second time. The notice now goes away with the first update.
+- On the **Plugins** screen, Pro's "Enable auto-updates" link was there only while an update was waiting. It is now always there, so automatic updates can be turned on in advance.
+- For part of the day the default date range of **Reports**, a new special day in the calendar of a department or a staff member, and the earliest date of the booking form's search box were a day off; in Turkey this was the first three hours after midnight. They now use the date on your own clock. (The dashboard and **Working Hours** got the same fix in the free plugin 1.1.6.)
+- In the booking form, the staff of every department were listed for a moment after a department was picked. The list now shows "Loading…" until the staff of the chosen department arrive.
+- In **Settings → Integrations**, labels sit above their fields and long values stay inside the card.
+- On phones, the date filter on the **Reports** screen wraps to the next line; the **Apply** button no longer falls off the screen.
+
+**Changed**
+
+- Turkish translation: 71 texts now follow the official WordPress glossary for Turkish.
 
 ## 1.2.2 — 24 December 2026
 

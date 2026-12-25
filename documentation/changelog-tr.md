@@ -3,7 +3,7 @@ title: "ERT Appointment Booking — Değişiklikler"
 lang: tr
 ---
 
-*ERT Appointment Booking 1.1.6 ve ERT Appointment Pro 1.2.2 · Son güncelleme: 25 Aralık 2026*
+*ERT Appointment Booking 1.1.6 ve ERT Appointment Pro 1.2.3 · Son güncelleme: 25 Aralık 2026*
 
 Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncellemeleri **Pano → Güncellemeler** ekranından yapın: ücretsiz eklenti WordPress.org'dan, Pro eklentisi ise lisansı etkinleştirildikten sonra ertyazilim.com'dan güncellenir.
 
@@ -96,6 +96,21 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 Önceki sürümler WordPress.org'da yayınlanmadı.
 
 # Pro eklentisi (ERT Appointment Pro)
+
+## 1.2.3 — 25 Aralık 2026
+
+**Düzeltilen**
+
+- Pro güncellendikten sonra **Eklentiler** ekranında güncelleme bildirimi kalıyor, güncellemeyi ikinci kez başlatmak gerekiyordu. Bildirim artık ilk güncellemeyle kalkar.
+- **Eklentiler** ekranında Pro'nun "Otomatik güncellemeyi aç" bağlantısı yalnızca bekleyen bir güncelleme varken görünüyordu. Artık her zaman görünür; otomatik güncelleme önceden açılabilir.
+- **Raporlar** ekranının varsayılan tarih aralığı, bölüm ve personel takvimlerine eklenen yeni özel gün ve randevu formundaki arama kutusunun en erken tarihi günün bir bölümünde bir gün kayıyordu; Türkiye'de bu, gece yarısından sonraki ilk üç saatte oluyordu. Artık kendi saatinizdeki tarih kullanılır. (Başlangıç ekranı ve **Çalışma Saatleri** için aynı düzeltme ücretsiz eklentinin 1.1.6 sürümündedir.)
+- Randevu formunda bölüm seçildikten sonra bir an için bütün bölümlerin personeli listeleniyordu. Liste artık seçilen bölümün personeli gelene kadar "Yükleniyor…" gösterir.
+- **Ayarlar → Bütünleştirmeler** kartlarında etiketler alanların üstünde durur ve uzun değerler kartın dışına taşmaz.
+- Telefonlarda **Raporlar** ekranındaki tarih süzgeci alt satıra geçer; **Uygula** düğmesi ekranın dışında kalmaz.
+
+**Değişen**
+
+- Türkçe çeviride 71 metin WordPress'in resmî Türkçe sözlüğüne göre düzeltildi.
 
 ## 1.2.2 — 24 Aralık 2026
 
