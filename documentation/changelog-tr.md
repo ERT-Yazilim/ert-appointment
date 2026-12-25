@@ -41,7 +41,7 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 
 **Düzeltilen**
 
-- Dokunmatik ekranlarda ve dar yönetim pencerelerinde **ERT Appointments** menü başlığına tıklayınca eklenti açılmıyordu; artık ilk tıklamada açılır.
+- Dokunmatik ekranlarda ve dar yönetim pencerelerinde **ERT Randevular** menü başlığına tıklayınca eklenti açılmıyordu; artık ilk tıklamada açılır.
 
 **Değişen**
 

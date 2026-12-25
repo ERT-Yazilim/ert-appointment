@@ -1,0 +1,55 @@
+{
+  "name": "ERT Appointment Booking – WordPress Randevu Eklentisi (Ücretsiz)",
+  "short_description": "WordPress siteniz için ücretsiz randevu sistemi: çalışma saatleri, randevu formu, e-posta bildirimleri ve müşterinin kendi randevusunu yönetmesi.",
+  "description": "store-tr.html",
+  "changelog": "store-tr-changelog.md",
+  "release": "changelog",
+  "fields": {
+    "_ert_documentation_url": "https://www.ertyazilim.com/eklentiler/ert-appointment/kilavuz/",
+    "_ert_wp_min_version": "6.2",
+    "_ert_wp_tested_version": "7.2",
+    "_ert_php_min_version": "8.1"
+  },
+  "install_steps": [
+    {
+      "num": "01",
+      "title": "Kurun",
+      "icon": "",
+      "desc": "Eklentiler → Eklenti ekle ekranında \"ERT Appointment Booking\" araması yapın, kurun ve etkinleştirin."
+    },
+    {
+      "num": "02",
+      "title": "Ayarlayın",
+      "icon": "",
+      "desc": "Çalışma saatlerinizi, randevu süresini ve formunuzu düzenleyin."
+    },
+    {
+      "num": "03",
+      "title": "Yayınlayın",
+      "icon": "",
+      "desc": "[erta_booking] kısa kodunu veya ERT Appointment Booking bloğunu bir sayfaya ekleyin."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Gerçekten ücretsiz mi?",
+      "a": "Evet. Hesap, üyelik veya lisans anahtarı istemez; kilitli ya da süreli bir özelliği yoktur."
+    },
+    {
+      "q": "Birden çok personel veya bölüm için randevu alabilir miyim?",
+      "a": "Ücretsiz eklenti tek takvimle çalışır. Personel ve bölümler, personel paneli ve online ödeme ERT Appointment Pro eklentisindedir."
+    },
+    {
+      "q": "Müşteri verileri nerede tutulur?",
+      "a": "Kendi sitenizin veritabanında. Eklenti dış bir hizmete bağlanmaz."
+    },
+    {
+      "q": "Türkçe kullanabilir miyim?",
+      "a": "Eklentinin çevirileri WordPress.org üzerinden dağıtılır; siteniz Türkçeyse çeviriler WordPress güncellemeleriyle iner."
+    },
+    {
+      "q": "Temamla uyumlu mu?",
+      "a": "Randevu formu kendi stilini kullanır; renkleri ve köşe yuvarlaklığını ayarlardan temanıza uydurabilirsiniz."
+    }
+  ]
+}
