@@ -588,13 +588,13 @@ msgid "Changed: the on/off switches look like switches, with a knob that slides 
 msgstr "Değiştirildi: aç/kapa düğmeleri artık gerçek bir anahtar gibi görünüyor; topuz yolun üzerinde kayıyor."
 
 msgid "Fix: for part of the day the dashboard listed and counted the wrong day's appointments, and a new special day started on the wrong date (in Turkey, in the first three hours after midnight). Today's date now comes from your own clock instead of UTC."
-msgstr "Düzeltme: Günün bir bölümünde pano yanlış günün randevularını listeliyordu ve sayıyordu; yeni bir özel gün yanlış tarihte başlıyordu (Türkiye'de gece yarısından sonraki ilk üç saatte). Bugünün tarihi artık UTC yerine yerel saatten alınıyor."
+msgstr "Düzeltme: Günün bir bölümünde Başlangıç ekranı yanlış günün randevularını listeliyordu ve sayıyordu; yeni bir özel gün yanlış tarihte başlıyordu (Türkiye'de gece yarısından sonraki ilk üç saatte). Bugünün tarihi artık UTC yerine yerel saatten alınıyor."
 
 msgid "Fix: the This Month tile on the dashboard showed the number of all appointments. It now counts the appointments dated in the current month."
-msgstr "Düzeltme: Panodaki bu ay kutucuğu tüm randevuların sayısını gösteriyordu. Artık yalnızca bu aydaki randevuları sayıyor."
+msgstr "Düzeltme: Başlangıç ekranındaki Bu Ay kutucuğu tüm randevuların sayısını gösteriyordu. Artık yalnızca bu aydaki randevuları sayıyor."
 
 msgid "Fix: the Confirmed tile on the dashboard counted only within the first 100 upcoming appointments."
-msgstr "Düzeltme: Panodaki onaylanmış kutucuğu yalnızca ilk 100 yaklaşan randevuyu sayıyordu."
+msgstr "Düzeltme: Başlangıç ekranındaki Onaylandı kutucuğu yalnızca ilk 100 yaklaşan randevuyu sayıyordu."
 
 msgid "Fix: on tablets and on phones held sideways the plugin's menu moves above the page instead of squeezing it."
 msgstr "Düzeltme: Tabletlerde ve yana tutulmuş telefonlarda eklentinin menüsü sayfayı sıkıştırmak yerine sayfanın üzerine taşınıyor."
