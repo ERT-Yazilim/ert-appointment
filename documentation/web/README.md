@@ -22,8 +22,12 @@ Each `.html` file here is the complete content of one page on ertyazilim.com, as
 1. Edit the Markdown file (or the landing page HTML), not the generated HTML.
 2. Run `python scripts/build-user-guides.py`. It adds the table of contents block (`ert/toc`), the contact form on the support pages (where the source has `<!-- ert:contact-form -->`) and the "Related pages" list, using `../pages.json`.
 3. Publish, either way:
-   - **Script:** set `ERT_WP_USER` and `ERT_WP_APP_PASSWORD` (an Application Password from Users → Profile), run `python scripts/publish-docs.py` to see which pages differ from the site (`--diff` shows the lines), then `--apply` to update them. WordPress keeps a revision of each update.
+   - **Script:** set `ERT_WP_USER` and `ERT_WP_APP_PASSWORD` (an Application Password from Users → Profile), run `python scripts/publish-docs.py` to see which pages differ from the site (`--diff` shows the lines), then `--apply` to update them. WordPress keeps a revision of each update. The script also saves the previous content under `dist/site-backups/`.
    - **By hand:** open the page in the block editor, ⋮ menu → Code editor, replace everything with the file's content, Update.
+
+## Store product page
+
+The same script updates the plugin's page in the store from the files in `../store/`. See `../store/README.md`.
 
 ## Notes
 
