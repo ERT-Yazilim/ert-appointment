@@ -15,9 +15,9 @@ Bu sayfa her sürümde nelerin değiştiğini sade bir dille anlatır. Güncelle
 
 **Düzeltilen**
 
-- Günün bir bölümünde gösterge paneli yanlış günün randevularını listeliyor ve sayıyordu; **Çalışma Saatleri** altında eklenen yeni özel gün de yanlış tarihle açılıyordu. Türkiye'de bu, gece yarısından sonraki ilk üç saatte oluyordu. "Bugün" artık UTC'den değil, kendi saatinizden alınır.
-- Gösterge panelindeki **Bu Ay** kutusu tüm randevuların sayısını gösteriyordu. Artık tarihi içinde bulunulan aya düşen randevuları sayar.
-- Gösterge panelindeki **Onaylandı** kutusu yalnızca yaklaşan ilk 100 randevu içinde sayıyordu; yoğun takvimlerde eksik gösteriyordu.
+- Günün bir bölümünde Başlangıç ekranı yanlış günün randevularını listeliyor ve sayıyordu; **Çalışma Saatleri** altında eklenen yeni özel gün de yanlış tarihle açılıyordu. Türkiye'de bu, gece yarısından sonraki ilk üç saatte oluyordu. "Bugün" artık UTC'den değil, kendi saatinizden alınır.
+- Başlangıç ekranındaki **Bu Ay** kutusu tüm randevuların sayısını gösteriyordu. Artık tarihi içinde bulunulan aya düşen randevuları sayar.
+- Başlangıç ekranındaki **Onaylandı** kutusu yalnızca yaklaşan ilk 100 randevu içinde sayıyordu; yoğun takvimlerde eksik gösteriyordu.
 - Tabletlerde ve yan tutulan telefonlarda eklentinin menüsü artık sayfanın üstüne geçer; önceden sayfanın yanında kalıp sayfayı sıkıştırıyordu.
 - Telefonlarda **Çalışma Saatleri** ekranı artık ekrandan taşmaz: saat alanları etiketlerinin altına geçer.
 
