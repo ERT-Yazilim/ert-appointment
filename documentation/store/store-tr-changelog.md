@@ -13,7 +13,7 @@
 
 ## 1.1.4 - 2026-12-23
 - Eklentiler ekranında eklentinin altında "Ayarlar" bağlantısı.
-- Düzeltildi: dokunmatik ekranlarda ve dar yönetim pencerelerinde "ERT Appointments" menü başlığına tıklayınca eklenti açılmıyordu.
+- Düzeltildi: dokunmatik ekranlarda ve dar yönetim pencerelerinde "ERT Randevular" menü başlığına tıklayınca eklenti açılmıyordu.
 - Kurulum kontrol listesindeki veritabanı maddesi artık "Veritabanı şeması güncel" diye yazar; parantezdeki numara eklentinin değil, veritabanı tablolarının sürümüdür.
 
 ## 1.1.3 - 2026-12-21
