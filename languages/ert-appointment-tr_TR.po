@@ -241,7 +241,7 @@ msgstr "Geçerli bir e-posta adresi girin."
 
 #: src/Core/Assets.php:338 src/Core/Installer.php:810
 msgid "Full Name"
-msgstr "Tam İsim"
+msgstr "Ad soyad"
 
 #: src/Core/Assets.php:339 src/Core/Installer.php:817
 msgid "Email Address"
