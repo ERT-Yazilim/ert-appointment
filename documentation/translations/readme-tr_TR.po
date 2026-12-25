@@ -574,3 +574,30 @@ msgstr "Yeni: Eklentiler ekranında Ayarlar bağlantısı."
 
 msgid "Changed: the setup checklist now speaks of the database schema version, so it is not mistaken for the plugin version."
 msgstr "Değiştirildi: kurulum kontrol listesi artık veritabanı şeması sürümünden söz ediyor; böylece eklenti sürümüyle karıştırılmıyor."
+
+msgid "Fix: the first click on a menu item in the plugin's admin screens sometimes kept the old page open or opened another one."
+msgstr "Düzeltme: Eklentinin yönetim ekranlarında bir menü ögesine ilk tıklama bazen eski sayfayı açık bırakıyor ya da başka bir sayfa açıyordu."
+
+msgid "Fix: the active menu item and settings tab keep their highlight while the pointer or a tap stays on them."
+msgstr "Düzeltme: Etkin menü ögesi ve ayarlar sekmesi, fare imleci üzerindeyken ya da dokunulduğunda da vurgulu kalıyor."
+
+msgid "Changed: on small screens, form labels sit above their fields, and the form and notification editors stack instead of squeezing into columns."
+msgstr "Değiştirildi: küçük ekranlarda form etiketleri alanlarının üstünde duruyor; form ve bildirim düzenleyicileri sütunlara sıkışmak yerine alt alta diziliyor."
+
+msgid "Changed: the on/off switches look like switches, with a knob that slides across the track."
+msgstr "Değiştirildi: aç/kapa düğmeleri artık gerçek bir anahtar gibi görünüyor; topuz yolun üzerinde kayıyor."
+
+msgid "Fix: for part of the day the dashboard listed and counted the wrong day's appointments, and a new special day started on the wrong date (in Turkey, in the first three hours after midnight). Today's date now comes from your own clock instead of UTC."
+msgstr "Düzeltme: Günün bir bölümünde Başlangıç ekranı yanlış günün randevularını listeliyor ve sayıyor, yeni özel gün de yanlış tarihle açılıyordu (Türkiye'de gece yarısından sonraki ilk üç saatte). Bugünün tarihi artık UTC yerine kendi saatinizden alınıyor."
+
+msgid "Fix: the This Month tile on the dashboard showed the number of all appointments. It now counts the appointments dated in the current month."
+msgstr "Düzeltme: Başlangıç ekranındaki Bu Ay kutusu tüm randevuların sayısını gösteriyordu. Artık tarihi içinde bulunulan ayda olan randevuları sayıyor."
+
+msgid "Fix: the Confirmed tile on the dashboard counted only within the first 100 upcoming appointments."
+msgstr "Düzeltme: Başlangıç ekranındaki Onaylandı kutusu yalnızca yaklaşan ilk 100 randevu içinde sayıyordu."
+
+msgid "Fix: on tablets and on phones held sideways the plugin's menu moves above the page instead of squeezing it."
+msgstr "Düzeltme: Tabletlerde ve yan tutulan telefonlarda eklentinin menüsü sayfayı sıkıştırmak yerine sayfanın üstüne geçiyor."
+
+msgid "Fix: on phones the Working Hours screen no longer runs wider than the screen."
+msgstr "Düzeltme: Telefonlarda Çalışma Saatleri ekranı artık ekrandan taşmıyor."
