@@ -23,5 +23,8 @@
                        "contact_form": "[ert_contact_form id=\"form_1796936283\" application=\"ERT Appointment Booking\"]" },
     "support-tr":    { "id": 2826, "path": "/eklentiler/ert-appointment/destek/",         "label": "Destek",
                        "contact_form": "[ert_contact_form id=\"form_1796933801\" uygulama_urun=\"ERT Randevu Rezervasyon Eklentisi\"]" }
+  },
+  "products": {
+    "store-tr":      { "id": 2709, "path": "/magaza/wordpress-icin-randevu-rezervasyon-sistemi/" }
   }
 }
