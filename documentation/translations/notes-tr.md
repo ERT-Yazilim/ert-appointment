@@ -15,6 +15,7 @@ Aynı yöntem diğer diller için de geçerlidir (`--only de_DE` gibi).
 ## Türkçe ekibin kuralları (bu eklentide uygulananlar)
 
 - Başlık, düğme ve menü metinlerinde yalnızca ilk harf büyük yazılır ("Tarih seçin", "Randevu blok ayarları"). Özel adlar ve ürün adları (ERT Appointment Booking, Google Takvim) olduğu gibi kalır.
+- `ERT Appointment Booking` metninin karşılığı yine `ERT Appointment Booking` yazılır. Bu metin hem eklentinin adı (Eklentiler ekranı, güncelleme bildirimleri) hem de blok düzenleyicideki bloğun adıdır; çevrilirse eklentinin adı da değişir. Kural bütün dillerde geçerlidir.
 - Sözlük:
 
 | İngilizce | Kullanılan | Kullanılmayan |

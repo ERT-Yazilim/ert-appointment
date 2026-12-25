@@ -196,7 +196,7 @@ Göndereni **Ayarlar → E-posta gönderen** bölümünden belirleyin: **Gönder
 
 ## Blok
 
-Blok düzenleyicide sayfaya **ERT Randevu Formu** bloğunu ekleyin. Kenar çubuğundaki ayarlardan form seçebilirsiniz.
+Blok düzenleyicide sayfaya **ERT Appointment Booking** bloğunu ekleyin. Kenar çubuğundaki ayarlardan form seçebilirsiniz.
 
 ## Kısa kod
 
